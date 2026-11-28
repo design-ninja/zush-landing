@@ -4,6 +4,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import AppLink from '@/components/AppLink';
 import Heading from '@/components/Heading';
 import Text from '@/components/Text';
+import { NEAT_NET_TRICKS_REVIEW } from '@/data/neatNetTricksReview';
+import { SOFTPEDIA_REVIEW } from '@/data/accountantsLanding';
 import {
   APP_CONFIG,
   APP_STORE_URL,
@@ -79,6 +81,17 @@ const screenshotCount = screenshotGroups.reduce((count, group) => count + group.
 const demoVideos = [
   { name: 'Mac demo', video: MAC_DEMO_VIDEO, meta: '76 s: drag in a folder, preview names, sort into folders, apply the batch. mp4' },
   { name: 'Windows demo', video: WINDOWS_DEMO_VIDEO, meta: '88 s: the same workflow in Zush for Windows. mp4' },
+];
+
+const coverage = [
+  {
+    label: `${NEAT_NET_TRICKS_REVIEW.publication}: Zush review, verdict “${NEAT_NET_TRICKS_REVIEW.verdict}” (November 2026)`,
+    href: NEAT_NET_TRICKS_REVIEW.href,
+  },
+  {
+    label: `${SOFTPEDIA_REVIEW.publication}: editorial review, rated ${SOFTPEDIA_REVIEW.rating} (August 2026)`,
+    href: SOFTPEDIA_REVIEW.href,
+  },
 ];
 
 const productLinks = [
@@ -235,6 +248,20 @@ const productLinks = [
                 </li>
               );
             })}
+          </ul>
+        </section>
+
+        <section class={styles.Press__Section}>
+          <Heading as='h2' size='h3' className={styles.Press__SectionTitle}>Coverage</Heading>
+          <ul class={`${styles.Press__Body} ${styles.Press__List}`}>
+            {coverage.map((item) => (
+              <li>
+                <AppLink href={item.href} variant='legal' className={styles.Press__ProductLink}>
+                  {item.label}
+                  <ArrowUpRight aria-hidden='true' size={15} strokeWidth={2} />
+                </AppLink>
+              </li>
+            ))}
           </ul>
         </section>
 

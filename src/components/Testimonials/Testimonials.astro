@@ -6,14 +6,38 @@ import { DEFAULT_LOCALE, type Locale } from '@/i18n/config';
 import { WINDOWS_STORE_US_URL } from '@/constants';
 import { MICROSOFT_STORE_IRELAND_REVIEW, MICROSOFT_STORE_REVIEWS } from '@/data/microsoftStoreReviews';
 import { SOFTPEDIA_REVIEW } from '@/data/accountantsLanding';
+import { NEAT_NET_TRICKS_REVIEW } from '@/data/neatNetTricksReview';
+import type { DownloadOS } from '@/utils/download';
 import sectionHeaderStyles from '@/components/SectionHeader/SectionHeader.module.scss';
 import styles from './Testimonials.module.scss';
 
 interface Props {
   locale?: Locale;
+  platform?: DownloadOS;
 }
 
-const testimonials = [
+interface Testimonial {
+  name: string;
+  title: string;
+  quote: string;
+  rating?: number;
+  publishedAt: string;
+  source: string;
+  sourceLabel: string;
+}
+
+const { locale = DEFAULT_LOCALE, platform } = Astro.props as Props;
+
+const neatNetTricksTestimonial: Testimonial = {
+  name: NEAT_NET_TRICKS_REVIEW.author,
+  title: `Editorial verdict: ${NEAT_NET_TRICKS_REVIEW.verdict}`,
+  quote: NEAT_NET_TRICKS_REVIEW.quote,
+  publishedAt: NEAT_NET_TRICKS_REVIEW.publishedAt,
+  source: NEAT_NET_TRICKS_REVIEW.href,
+  sourceLabel: NEAT_NET_TRICKS_REVIEW.publication,
+};
+
+const testimonials: Testimonial[] = [
   MICROSOFT_STORE_IRELAND_REVIEW,
   ...MICROSOFT_STORE_REVIEWS.map((review) => ({
     ...review,
@@ -28,6 +52,7 @@ const testimonials = [
     source: SOFTPEDIA_REVIEW.href,
     sourceLabel: SOFTPEDIA_REVIEW.publication,
   },
+  ...(platform === 'windows' ? [neatNetTricksTestimonial] : []),
 ];
 
 const copyByLocale: Partial<Record<Locale, { title: string; description: string; sourcePrefix: string; dateLocale: string; storeLink: string }>> = {
@@ -43,7 +68,6 @@ const copyByLocale: Partial<Record<Locale, { title: string; description: string;
   'zh-cn': { title: '客户如何评价', description: '来自 Microsoft Store 的公开评论，以及 Softpedia 的独立编辑评测。', sourcePrefix: '查看来源', dateLocale: 'zh-CN', storeLink: '在 Microsoft Store 查看全部评论' },
 };
 
-const { locale = DEFAULT_LOCALE } = Astro.props as Props;
 const copy = copyByLocale[locale] ?? copyByLocale.en!;
 ---
 
@@ -61,14 +85,16 @@ const copy = copyByLocale[locale] ?? copyByLocale.en!;
     <div class={styles.Testimonials__Grid}>
       {testimonials.map((testimonial) => (
         <article class={styles.TestimonialCard}>
-          <div class={styles.TestimonialCard__Rating}>
-            <StarRating
-              className={styles.TestimonialCard__Stars}
-              value={testimonial.rating}
-              label={`${testimonial.rating} out of 5 stars`}
-            />
-            <span>{testimonial.rating.toFixed(1)}</span>
-          </div>
+          {testimonial.rating !== undefined && (
+            <div class={styles.TestimonialCard__Rating}>
+              <StarRating
+                className={styles.TestimonialCard__Stars}
+                value={testimonial.rating}
+                label={`${testimonial.rating} out of 5 stars`}
+              />
+              <span>{testimonial.rating.toFixed(1)}</span>
+            </div>
+          )}
           <h3 class={styles.TestimonialCard__Title}>{testimonial.title}</h3>
           <blockquote class={styles.TestimonialCard__Quote} lang='en'>
             <Text as='p' size='sm'>{testimonial.quote}</Text>

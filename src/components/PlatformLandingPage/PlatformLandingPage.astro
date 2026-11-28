@@ -363,7 +363,7 @@ const jsonLdItems = [
       </nav>
     </section>
   )}
-  <Testimonials locale={locale} />
+  <Testimonials locale={locale} platform={platform} />
   {platform === 'mac' && locale === DEFAULT_LOCALE && <MacSeoSection />}
   {platform === 'mac' && locale === DEFAULT_LOCALE && <ComparisonTable {...MAC_COMPARISON} />}
   {platform === 'windows' && locale === DEFAULT_LOCALE && <WindowsSeoSection />}
