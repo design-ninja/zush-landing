@@ -1,5 +1,24 @@
 # Changelog
 
+## [3.19.9.0] - 2026-11-29
+
+### Added
+- Preview and edit the metadata tags AI Rename will write to each file before renaming.
+- AI Rename flags files when the suggested name matches the current one. Use Retry unchanged to request a different name.
+
+### Improved
+- Rename errors explain why access was denied. Long messages appear as a short note with the full text on hover.
+- Video analysis starts sooner and checks the first 90 seconds for speech.
+- List thumbnails stay sharp for tall or wide images, including long screenshots.
+- AI Rename shows when it is regenerating names for files that already have suggestions.
+- The naming block add button and row action buttons take up less space.
+
+### Fixed
+- Batch analysis can continue when Windows stalls while reading a file's media properties.
+- Clicking the background of the AI Rename drop zone no longer opens the file picker.
+- Corrected a spelling error in Portuguese reports.
+
+
 ## [3.19.8.0] - 2026-11-26
 
 ### Improved
