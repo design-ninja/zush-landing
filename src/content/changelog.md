@@ -1,5 +1,22 @@
 # Changelog
 
+## [3.28.0] - 2026-11-29
+### New
+- Report an unhelpful or inappropriate AI-generated name directly from the file row menu.
+- See when the AI suggests a file's current name, and retry those files together with one click.
+- Added the latest Gemini, OpenAI, and Claude models for Bring Your Own Key.
+### Improved
+- Cloud AI analysis is faster.
+- File rows now show "Regenerating" while Zush generates a new name for an already named file.
+- Video previews keep the video's aspect ratio for more accurate AI names.
+- Local Ollama models automatically request a larger context window when long rename rules do not fit.
+- Delivery notes and forms more reliably keep the counterparty or employer name in the title.
+- Row menus now show clearer action icons.
+### Fixed
+- Files whose AI reply has no usable title are no longer renamed to "Untitled" in AI Rename or folder monitoring.
+- Folder monitoring now notifies you when files are skipped because the AI could not name them.
+- Older saved OpenAI BYOK models automatically switch to their current replacements instead of falling back to another model.
+
 ## [3.27.0] - 2026-11-26
 ### New
 - Right-click a folder in Finder and choose Rename with Zush to rename the files inside it. Files in subfolders stay as they are.
