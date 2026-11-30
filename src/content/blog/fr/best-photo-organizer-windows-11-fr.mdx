@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "File Explorer"
 tldr: "Commencez par Microsoft Photos pour la consultation, digiKam pour une photothèque gratuite avec visages et tags, ACDSee Photo Studio pour un catalogue acheté une fois, ou Lightroom Classic pour la retouche. Pour des dossiers de photos ordinaires, Zush propose des noms descriptifs et trie les photos prises en charge par contenu, en mode Auto ou avec vos propres Folder rules. Vérifiez les noms et les groupes avant d'appliquer. Une licence Zush couvre jusqu'à 3 appareils."
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "fr"
 translationOf: "best-photo-organizer-windows-11"
 ---
@@ -20,7 +20,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Réponse rapide : pour la plupart des gens, le meilleur organiseur de photos sous Windows 11 est celui qui est déjà installé, **Microsoft Photos**. Pour une photothèque gratuite avec reconnaissance faciale, tags et notes, prenez **digiKam**. Pour un catalogue payant acheté une seule fois, **ACDSee Photo Studio**. Pour la retouche et le catalogage, **Lightroom Classic**. Pour une visionneuse rapide et gratuite avec traitements par lot, **FastStone Image Viewer** ou **IrfanView**.
 
-**Notre méthode :** rédigé par l'éditeur de [Zush](/). Les prix, fonctions et notes des concurrents ont été vérifiés sur les sites des éditeurs et les boutiques officielles le 17 novembre 2026 ([sources en bas de page](#sources-and-how-we-checked)). Ce comparatif porte sur les fonctions documentées, pas sur un test en laboratoire.
+**Notre méthode :** rédigé par l'éditeur de [Zush](/). Les prix, fonctions et notes des concurrents ont été vérifiés sur les sites des éditeurs et les boutiques officielles le 17 novembre 2026 ([sources en bas de page](#sources-and-how-we-checked)). Le 30 novembre 2026, nous avons aussi testé six de ces applications sur les mêmes 30 photos ([résultats du test](#hands-on-test-six-apps-the-same-30-photos)).
 
 Les photos rangées dans des dossiers ordinaires ont aussi besoin de noms utiles et d'une structure compréhensible sans ouvrir de catalogue : `IMG_4382.jpg` ne dit pas grand-chose. Une photothèque ne retient ce que montre une photo qu'à l'intérieur de l'application. Dès que vous copiez un dossier sur un disque, le joignez à un e-mail ou changez d'application, cette connaissance reste derrière. [Zush](/windows) propose des noms de fichiers descriptifs et peut regrouper les photos prises en charge dans de vrais dossiers selon leur contenu, avec un aperçu avant tout changement.
 
@@ -38,6 +38,32 @@ Les photos rangées dans des dossiers ordinaires ont aussi besoin de noms utiles
 | IrfanView | Visionneuse légère et convertisseur par lot | Non | Gratuit pour un usage non commercial ; 18 $ en usage commercial |
 | Mylio Photos | Photothèque privée synchronisée entre appareils | Oui, sur l'appareil | Démarrage gratuit ; formules payantes |
 | Zush | Noms selon le contenu, tri en dossiers par IA, suppression des doublons exacts | Pas une photothèque | 50 renommages gratuits ; 10 $/mois ou 48 $ en paiement unique |
+
+<span id="hands-on-test-six-apps-the-same-30-photos"></span>
+
+## Test pratique : six applications, les mêmes 30 photos
+
+Le 30 novembre 2026, nous avons confié à six de ces applications les mêmes 30 photos du domaine public (CC0) : 10 fichiers RAW dans huit formats d'appareils (CR3, CR2, NEF, RAF, ARW, ORF, RW2, DNG), 10 JPG et 10 HEIC. Chaque application a reçu une copie neuve du dossier et a tourné avec ses réglages par défaut. Nous avons vérifié les vignettes, cherché 10 sujets (dog, beach, bridge, cake, bicycle, sunset, coffee, boat, snow, bird), ajouté 3 copies exactes et comparé la somme SHA-256 de chaque fichier avant et après.
+
+| Application | Compte | Vignettes RAW · HEIC | Recherche, 10 sujets | Copies exactes | Tri en dossiers | Fichiers après |
+|---|---|---|---|---|---|---|
+| XnView MP 1.12.3 | Non | 10 · 10 | Noms de fichiers seulement | 3 sur 3 | Non | Inchangés |
+| digiKam 9.1.0 | Non | 10 · 10 | 0 sur 10 | 3 sur 3 | Non | Inchangés ; 4 fichiers de base ajoutés |
+| FastStone 8.5 | Non | 10 · 10 | Noms de fichiers seulement | Pas d'outil | Non | Inchangés |
+| IrfanView 4.76 | Non | 10 · 10 | 0 sur 10 (noms, métadonnées) | Pas d'outil | Non | Inchangés |
+| Mylio Photos 24.8 | E-mail | 9 · 10 | 2 sur 10 | 3 sur 3 ; suppression avec Photos+ | Non | Inchangés ; fichier de verrou ajouté |
+| Zush 3.19.9 | Non | 10 · 10 | 5 sur 10 dans les nouveaux noms | 3 sur 3, marquées dans le nom | Oui, selon le contenu | Renommés, contenu intact ; annulation en 0,9 s |
+
+Ce qui ressort :
+
+- **Recherche.** Après le téléchargement de 1,2 Go de modèles, digiKam a étiqueté 13 des 30 photos, avec un mot-clé anglais chacune. L'oiseau a reçu « spoonbill », donc la recherche « bird » l'a manqué. Mylio a trouvé le bateau et l'oiseau. Zush n'a pas de recherche intégrée. Ses nouveaux noms, comme `Dog Resting On Pier.JPG` et `Livorno Harbor Boat Canal View.HEIC`, contiennent 5 des 10 sujets, donc l'Explorateur et la recherche Windows retrouvent ces photos par leur nom.
+- **RAW.** Mylio a indiqué un CR3 Canon comme non pris en charge. Les cinq autres applications l'ont affiché.
+- **Dossiers.** Avec le regroupement Auto, Zush a mis 31 fichiers sur 33 dans un seul dossier Photos. Avec une Folder rule de six lignes (Animals, People, Food & Drink, Nature, City & Transport, Other), il a réparti les 30 photos dans ces dossiers, dont le chat, la vache, le chien et la spatule dans Animals, et a montré les groupes avant de déplacer quoi que ce soit.
+- **Installation.** Mylio demande un compte avant d'afficher une photo. digiKam ouvre un assistant en 7 étapes, propose ensuite de télécharger ces 1,2 Go de modèles pour les visages et les mots-clés, et place par défaut ses fichiers de base (2,2 Mo) dans le dossier des photos.
+
+Zush est la seule application du test qui renomme et range les fichiers eux-mêmes. XnView MP est la meilleure visionneuse gratuite du test.
+
+PC de test : Windows 11 Pro 25H2 (ARM64) dans une machine virtuelle Parallels sur un Mac Apple Silicon, avec 6 Go de mémoire. Zush et Mylio tournent nativement sur ARM ; les quatre autres ont tourné en émulation x64. Zush utilisait une licence Pro ; ses 50 renommages gratuits suffisent pour 30 photos. Voir notre [méthodologie](/methodology).
 
 ## Gestion de photothèque et dossiers de photos ordinaires
 

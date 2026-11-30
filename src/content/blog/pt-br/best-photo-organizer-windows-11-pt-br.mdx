@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "File Explorer"
 tldr: "Comece pelo Microsoft Photos para navegar, pelo digiKam para uma biblioteca gratuita com rostos e tags, pelo ACDSee Photo Studio para um catálogo de compra única ou pelo Lightroom Classic para editar. Para pastas de fotos comuns, o Zush sugere nomes descritivos e organiza fotos compatíveis pelo conteúdo com Auto ou com suas próprias Folder rules. Revise os nomes e os grupos antes de aplicar. Uma licença do Zush cobre até 3 dispositivos."
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "pt-br"
 translationOf: "best-photo-organizer-windows-11"
 ---
@@ -20,7 +20,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Resposta rápida: para a maioria das pessoas, o melhor organizador de fotos no Windows 11 é o que já vem instalado, o **Microsoft Photos**. Para uma biblioteca gratuita com reconhecimento facial, tags e classificações, use o **digiKam**. Para um catálogo pago que você compra uma vez, o **ACDSee Photo Studio**. Para edição junto com catálogo, o **Lightroom Classic**. Para um visualizador gratuito e rápido com ferramentas em lote, o **FastStone Image Viewer** ou o **IrfanView**.
 
-**Como verificamos:** escrito pelo criador do [Zush](/). Preços, recursos e avaliações dos concorrentes foram conferidos nos sites dos fornecedores e nas lojas oficiais em 17 de novembro de 2026 ([fontes abaixo](#sources-and-how-we-checked)). Esta é uma comparação de recursos documentados, não um teste de laboratório.
+**Como verificamos:** escrito pelo criador do [Zush](/). Preços, recursos e avaliações dos concorrentes foram conferidos nos sites dos fornecedores e nas lojas oficiais em 17 de novembro de 2026 ([fontes abaixo](#sources-and-how-we-checked)). Em 30 de novembro de 2026 também testamos seis desses apps com as mesmas 30 fotos ([resultados do teste](#hands-on-test-six-apps-the-same-30-photos)).
 
 Arquivos de foto em pastas comuns também precisam de nomes úteis e de uma estrutura que se entenda sem abrir um catálogo: `IMG_4382.jpg` sozinho diz pouco. As bibliotecas só lembram o que há em uma foto dentro do próprio app. Quando você copia uma pasta para um disco, anexa a um e-mail ou troca de app, esse conhecimento fica para trás. O [Zush](/windows) sugere nomes de arquivo descritivos e pode agrupar fotos compatíveis em pastas reais pelo conteúdo, com uma prévia antes de qualquer alteração.
 
@@ -38,6 +38,32 @@ Arquivos de foto em pastas comuns também precisam de nomes úteis e de uma estr
 | IrfanView | Visualizador leve e conversor em lote | Não | Gratuito para uso não comercial; $18 comercial |
 | Mylio Photos | Biblioteca privada sincronizada entre dispositivos | Sim, no dispositivo | Começa grátis; planos pagos |
 | Zush | Nomes pelo conteúdo, organização em pastas com IA, limpeza de duplicatas exatas | Não é uma biblioteca | 50 renomeações grátis; $10/mês ou $48 pagamento único |
+
+<span id="hands-on-test-six-apps-the-same-30-photos"></span>
+
+## Teste prático: seis apps, as mesmas 30 fotos
+
+Em 30 de novembro de 2026 demos a seis desses apps as mesmas 30 fotos de domínio público (CC0): 10 arquivos RAW em oito formatos de câmera (CR3, CR2, NEF, RAF, ARW, ORF, RW2, DNG), 10 JPG e 10 HEIC. Cada app recebeu uma cópia nova da pasta e rodou com as configurações padrão. Verificamos as miniaturas, buscamos 10 temas (dog, beach, bridge, cake, bicycle, sunset, coffee, boat, snow, bird), adicionamos 3 cópias exatas e comparamos o checksum SHA-256 de cada arquivo antes e depois.
+
+| App | Conta | Miniaturas RAW · HEIC | Busca, 10 temas | Cópias exatas | Organiza em pastas | Arquivos depois |
+|---|---|---|---|---|---|---|
+| XnView MP 1.12.3 | Não | 10 · 10 | Só nomes de arquivo | 3 de 3 | Não | Sem alteração |
+| digiKam 9.1.0 | Não | 10 · 10 | 0 de 10 | 3 de 3 | Não | Sem alteração; adiciona 4 arquivos de banco de dados |
+| FastStone 8.5 | Não | 10 · 10 | Só nomes de arquivo | Sem recurso | Não | Sem alteração |
+| IrfanView 4.76 | Não | 10 · 10 | 0 de 10 (nomes, metadados) | Sem recurso | Não | Sem alteração |
+| Mylio Photos 24.8 | E-mail | 9 · 10 | 2 de 10 | 3 de 3; remoção só no Photos+ | Não | Sem alteração; adiciona um arquivo de bloqueio |
+| Zush 3.19.9 | Não | 10 · 10 | 5 de 10 nos novos nomes | 3 de 3, marcadas no nome | Sim, pelo conteúdo | Renomeados, conteúdo intacto; desfazer em 0,9 s |
+
+O que chamou atenção:
+
+- **Busca.** Depois de baixar 1,2 GB de modelos, o digiKam marcou 13 das 30 fotos com uma etiqueta em inglês cada. A ave recebeu "spoonbill", então a busca por "bird" não a encontrou. O Mylio encontrou o barco e a ave. O Zush não tem busca própria. Os novos nomes, como `Dog Resting On Pier.JPG` e `Livorno Harbor Boat Canal View.HEIC`, contêm 5 dos 10 temas, então o Explorador de Arquivos e a pesquisa do Windows encontram essas fotos pelo nome.
+- **RAW.** O Mylio mostrou um CR3 da Canon como não suportado. Os outros cinco apps o exibiram.
+- **Pastas.** Com o agrupamento Auto, o Zush colocou 31 de 33 arquivos numa única pasta Photos. Com uma Folder rule de seis linhas (Animals, People, Food & Drink, Nature, City & Transport, Other), distribuiu as 30 fotos nessas pastas, com o gato, a vaca, o cachorro e o colhereiro em Animals, e mostrou os grupos antes de mover qualquer coisa.
+- **Configuração.** O Mylio pede uma conta antes de mostrar uma foto. O digiKam abre um assistente de 7 etapas, depois oferece baixar esses 1,2 GB de modelos para rostos e etiquetas e, por padrão, grava seus arquivos de banco de dados (2,2 MB) na pasta das fotos.
+
+O Zush foi o único app do teste que renomeia e organiza os próprios arquivos. O XnView MP foi o melhor visualizador gratuito do teste.
+
+PC de teste: Windows 11 Pro 25H2 (ARM64) numa máquina virtual Parallels em um Mac com Apple Silicon, com 6 GB de memória. Zush e Mylio rodam nativamente em ARM; os outros quatro rodaram em emulação x64. O Zush usou uma licença Pro; as 50 renomeações grátis cobrem 30 fotos. Veja nossa [metodologia](/methodology).
 
 ## Gerenciamento de biblioteca e pastas de fotos comuns
 

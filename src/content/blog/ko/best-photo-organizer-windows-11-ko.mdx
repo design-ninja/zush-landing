@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "File Explorer"
 tldr: "보기에는 Microsoft Photos, 얼굴과 태그를 쓰는 무료 보관함에는 digiKam, 한 번 구매하는 카탈로그에는 ACDSee Photo Studio, 편집에는 Lightroom Classic으로 시작하세요. 일반 사진 폴더라면 Zush가 설명형 이름을 제안하고, Auto나 직접 쓴 Folder rules로 지원되는 사진을 내용에 따라 분류합니다. 적용 전에 이름과 그룹을 검토하세요. Zush 라이선스 하나로 최대 3대에서 쓸 수 있습니다."
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "ko"
 translationOf: "best-photo-organizer-windows-11"
 ---
@@ -20,7 +20,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 짧은 답: 대부분의 사람에게 Windows 11에서 가장 좋은 사진 정리 프로그램은 이미 설치된 **Microsoft Photos**입니다. 얼굴 인식, 태그, 별점이 있는 무료 보관함이 필요하면 **digiKam**, 한 번 사서 쓰는 유료 카탈로그는 **ACDSee Photo Studio**, 편집과 카탈로그를 함께 하려면 **Lightroom Classic**을 쓰세요. 일괄 처리 도구가 있는 빠른 무료 뷰어로는 **FastStone Image Viewer**나 **IrfanView**가 있습니다.
 
-**확인 방법:** 이 글은 [Zush](/) 제작사가 썼습니다. 경쟁 제품의 가격, 기능, 평점은 2026년 11월 17일에 각 제조사 사이트와 공식 스토어에서 확인했습니다([아래 출처](#sources-and-how-we-checked)). 실험실 테스트가 아니라 문서로 확인된 기능을 비교한 글입니다.
+**확인 방법:** 이 글은 [Zush](/) 제작사가 썼습니다. 경쟁 제품의 가격, 기능, 평점은 2026년 11월 17일에 각 제조사 사이트와 공식 스토어에서 확인했습니다([아래 출처](#sources-and-how-we-checked)). 또한 2026년 11월 30일에 이 중 6개 앱을 같은 사진 30장으로 직접 테스트했습니다([테스트 결과](#hands-on-test-six-apps-the-same-30-photos)).
 
 일반 폴더에 있는 사진 파일에도 쓸모 있는 이름과, 카탈로그를 열지 않아도 이해할 수 있는 구조가 필요합니다. `IMG_4382.jpg`라는 이름만으로는 알 수 있는 게 거의 없습니다. 보관함 앱은 사진에 무엇이 담겼는지를 앱 안에서만 기억합니다. 폴더를 드라이브에 복사하거나, 이메일에 첨부하거나, 앱을 바꾸면 그 정보는 남겨집니다. [Zush](/windows)는 설명형 파일 이름을 제안하고 지원되는 사진을 내용에 따라 실제 폴더로 묶을 수 있으며, 무엇이든 바뀌기 전에 미리 보여 줍니다.
 
@@ -38,6 +38,32 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | IrfanView | 가벼운 뷰어와 일괄 변환 | 아니요 | 비상업적 사용 무료, 상업용 $18 |
 | Mylio Photos | 기기 간 동기화되는 개인 보관함 | 예, 기기 내 | 무료로 시작, 유료 요금제 |
 | Zush | 내용 기반 파일 이름, AI 폴더 분류, 완전 중복 정리 | 보관함 아님 | 50회 무료, 월 $10 또는 1회 $48 |
+
+<span id="hands-on-test-six-apps-the-same-30-photos"></span>
+
+## 직접 테스트: 앱 6개, 같은 사진 30장
+
+2026년 11월 30일, 이 중 6개 앱에 같은 퍼블릭 도메인(CC0) 사진 30장을 넣었습니다. 8가지 카메라 형식(CR3, CR2, NEF, RAF, ARW, ORF, RW2, DNG)의 RAW 10장, JPG 10장, HEIC 10장입니다. 각 앱은 폴더의 새 복사본을 받아 기본 설정으로 실행했습니다. 썸네일을 확인하고, 10개 주제(dog, beach, bridge, cake, bicycle, sunset, coffee, boat, snow, bird)로 검색하고, 똑같은 사본 3개를 추가했으며, 모든 파일의 SHA-256 체크섬을 테스트 전후로 비교했습니다.
+
+| 앱 | 계정 | RAW · HEIC 썸네일 | 검색, 주제 10개 | 똑같은 사본 | 폴더 분류 | 테스트 후 파일 |
+|---|---|---|---|---|---|---|
+| XnView MP 1.12.3 | 불필요 | 10 · 10 | 파일 이름만 | 3개 중 3개 | 없음 | 변경 없음 |
+| digiKam 9.1.0 | 불필요 | 10 · 10 | 10개 중 0개 | 3개 중 3개 | 없음 | 변경 없음, DB 파일 4개 추가 |
+| FastStone 8.5 | 불필요 | 10 · 10 | 파일 이름만 | 기능 없음 | 없음 | 변경 없음 |
+| IrfanView 4.76 | 불필요 | 10 · 10 | 10개 중 0개(이름, 메타데이터) | 기능 없음 | 없음 | 변경 없음 |
+| Mylio Photos 24.8 | 이메일 | 9 · 10 | 10개 중 2개 | 3개 중 3개, 삭제는 Photos+ | 없음 | 변경 없음, 잠금 파일 추가 |
+| Zush 3.19.9 | 불필요 | 10 · 10 | 새 파일 이름에 10개 중 5개 | 3개 중 3개, 이름에 표시 | 지원(내용 기준) | 이름 변경, 내용 그대로, 0.9초 만에 되돌림 |
+
+눈에 띈 점:
+
+- **검색.** digiKam은 1.2GB 모델을 내려받은 뒤 30장 중 13장에 영어 태그를 하나씩 달았습니다. 새에는 "spoonbill"이 붙어서 "bird"로 검색하면 나오지 않았습니다. Mylio는 배와 새를 찾았습니다. Zush에는 자체 검색창이 없습니다. `Dog Resting On Pier.JPG`, `Livorno Harbor Boat Canal View.HEIC` 같은 새 이름에 10개 주제 중 5개가 들어 있어 파일 탐색기와 Windows 검색에서 이름으로 찾을 수 있습니다.
+- **RAW.** Mylio는 Canon CR3 한 장을 지원하지 않는 파일로 표시했습니다. 나머지 다섯 앱은 표시했습니다.
+- **폴더.** Auto 설정에서 Zush는 33개 파일 중 31개를 Photos 폴더 하나에 넣었습니다. 6줄짜리 Folder rule(Animals, People, Food & Drink, Nature, City & Transport, Other)을 쓰자 30장을 모두 해당 폴더로 나눴고, 고양이, 소, 개, 저어새는 Animals로 갔습니다. 옮기기 전에 그룹을 먼저 보여 줬습니다.
+- **설정.** Mylio는 사진을 보여 주기 전에 계정을 요구합니다. digiKam은 7단계 설정 마법사를 연 뒤 얼굴과 태그용 1.2GB 모델 다운로드를 권하고, 기본값으로 데이터베이스 파일(2.2MB)을 사진 폴더에 만듭니다.
+
+이번 테스트에서 파일 자체의 이름을 바꾸고 폴더로 분류한 앱은 Zush뿐이었습니다. 무료 뷰어 중에서는 XnView MP가 가장 강했습니다.
+
+테스트 PC: Apple Silicon Mac의 Parallels 가상 머신에서 실행한 Windows 11 Pro 25H2(ARM64), 메모리 6GB. Zush와 Mylio는 ARM에서 네이티브로 실행되고 나머지 넷은 x64 에뮬레이션으로 실행했습니다. Zush는 Pro 라이선스로 썼으며, 무료 50회로도 사진 30장은 충분합니다. 자세한 내용은 [테스트 방법](/methodology)을 참고하세요.
 
 ## 보관함 관리와 일반 사진 폴더
 

@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "File Explorer"
 tldr: "Empieza con Microsoft Photos para ver tus fotos, digiKam para una biblioteca gratuita con caras y etiquetas, ACDSee Photo Studio para un catálogo de pago único o Lightroom Classic para editar. Para carpetas de fotos normales, Zush propone nombres descriptivos y clasifica las fotos compatibles por contenido con Auto o con tus propias Folder rules. Revisa los nombres y los grupos antes de aplicar. Una licencia de Zush cubre hasta 3 dispositivos."
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "es"
 translationOf: "best-photo-organizer-windows-11"
 ---
@@ -20,7 +20,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Respuesta rápida: para la mayoría de la gente, el mejor organizador de fotos en Windows 11 es el que ya viene instalado, **Microsoft Photos**. Para una biblioteca gratuita con reconocimiento facial, etiquetas y valoraciones, usa **digiKam**. Para un catálogo de pago que compras una sola vez, **ACDSee Photo Studio**. Para editar y catalogar a la vez, **Lightroom Classic**. Para un visor rápido y gratuito con herramientas por lotes, **FastStone Image Viewer** o **IrfanView**.
 
-**Cómo lo comprobamos:** escrito por el creador de [Zush](/). Los precios, funciones y valoraciones de la competencia se revisaron en las webs de los fabricantes y en las tiendas oficiales el 17 de noviembre de 2026 ([fuentes más abajo](#sources-and-how-we-checked)). Esto compara funciones documentadas, no es una prueba de laboratorio.
+**Cómo lo comprobamos:** escrito por el creador de [Zush](/). Los precios, funciones y valoraciones de la competencia se revisaron en las webs de los fabricantes y en las tiendas oficiales el 17 de noviembre de 2026 ([fuentes más abajo](#sources-and-how-we-checked)). El 30 de noviembre de 2026 además probamos seis de estas apps con las mismas 30 fotos ([resultados](#hands-on-test-six-apps-the-same-30-photos)).
 
 Las fotos guardadas en carpetas normales también necesitan nombres útiles y una estructura que se entienda sin abrir un catálogo: `IMG_4382.jpg` dice poco por sí solo. Las bibliotecas solo recuerdan lo que hay en una foto dentro de la propia app. En cuanto copias una carpeta a un disco, la adjuntas a un correo o cambias de app, ese conocimiento se queda atrás. [Zush](/windows) propone nombres de archivo descriptivos y puede agrupar las fotos compatibles en carpetas reales por contenido, con una vista previa antes de cambiar nada.
 
@@ -38,6 +38,32 @@ Las fotos guardadas en carpetas normales también necesitan nombres útiles y un
 | IrfanView | Visor ligero y conversor por lotes | No | Gratis para uso no comercial; $18 comercial |
 | Mylio Photos | Biblioteca privada sincronizada entre dispositivos | Sí, en el dispositivo | Gratis para empezar; planes de pago |
 | Zush | Nombres según el contenido, clasificación en carpetas con IA, limpieza de duplicados exactos | No es una biblioteca | 50 renombrados gratis; $10/mes o $48 pago único |
+
+<span id="hands-on-test-six-apps-the-same-30-photos"></span>
+
+## Prueba práctica: seis apps, las mismas 30 fotos
+
+El 30 de noviembre de 2026 dimos a seis de estas apps las mismas 30 fotos de dominio público (CC0): 10 archivos RAW en ocho formatos de cámara (CR3, CR2, NEF, RAF, ARW, ORF, RW2, DNG), 10 JPG y 10 HEIC. Cada app recibió una copia nueva de la carpeta y funcionó con su configuración predeterminada. Revisamos las miniaturas, buscamos 10 temas (dog, beach, bridge, cake, bicycle, sunset, coffee, boat, snow, bird), añadimos 3 copias exactas y comparamos la suma SHA-256 de cada archivo antes y después.
+
+| App | Cuenta | Miniaturas RAW · HEIC | Búsqueda, 10 temas | Copias exactas | Ordena en carpetas | Archivos después |
+|---|---|---|---|---|---|---|
+| XnView MP 1.12.3 | No | 10 · 10 | Solo nombres de archivo | 3 de 3 | No | Sin cambios |
+| digiKam 9.1.0 | No | 10 · 10 | 0 de 10 | 3 de 3 | No | Sin cambios; añade 4 archivos de base de datos |
+| FastStone 8.5 | No | 10 · 10 | Solo nombres de archivo | Sin buscador | No | Sin cambios |
+| IrfanView 4.76 | No | 10 · 10 | 0 de 10 (nombres, metadatos) | Sin buscador | No | Sin cambios |
+| Mylio Photos 24.8 | Correo | 9 · 10 | 2 de 10 | 3 de 3; borrar requiere Photos+ | No | Sin cambios; añade un archivo de bloqueo |
+| Zush 3.19.9 | No | 10 · 10 | 5 de 10 en los nuevos nombres | 3 de 3, marcadas en el nombre | Sí, por contenido | Renombrados, contenido intacto; deshacer en 0,9 s |
+
+Lo que destacó:
+
+- **Búsqueda.** Tras descargar 1,2 GB de modelos, digiKam etiquetó 13 de las 30 fotos con una etiqueta en inglés cada una. El ave recibió «spoonbill», así que la búsqueda «bird» no la encontró. Mylio encontró el barco y el ave. Zush no tiene buscador propio. Sus nuevos nombres, como `Dog Resting On Pier.JPG` y `Livorno Harbor Boat Canal View.HEIC`, contienen 5 de los 10 temas, así que el Explorador y la búsqueda de Windows encuentran esas fotos por el nombre.
+- **RAW.** Mylio mostró un CR3 de Canon como no compatible. Las otras cinco apps lo mostraron.
+- **Carpetas.** Con la agrupación Auto, Zush puso 31 de 33 archivos en una sola carpeta Photos. Con una Folder rule de seis líneas (Animals, People, Food & Drink, Nature, City & Transport, Other) repartió las 30 fotos en esas carpetas, con el gato, la vaca, el perro y la espátula en Animals, y mostró los grupos antes de mover nada.
+- **Configuración.** Mylio pide una cuenta antes de mostrar una foto. digiKam abre un asistente de 7 pasos, luego ofrece descargar esos 1,2 GB de modelos para caras y etiquetas y, por defecto, guarda sus archivos de base de datos (2,2 MB) en la carpeta de fotos.
+
+Zush fue la única app de la prueba que renombra y ordena los propios archivos. XnView MP fue el mejor visor gratuito de la prueba.
+
+PC de prueba: Windows 11 Pro 25H2 (ARM64) en una máquina virtual de Parallels sobre un Mac con Apple Silicon, con 6 GB de memoria. Zush y Mylio funcionan de forma nativa en ARM; las otras cuatro funcionaron con emulación x64. Zush usó una licencia Pro; sus 50 renombrados gratis cubren un lote de 30 fotos. Consulta nuestra [metodología](/methodology).
 
 ## Gestión de bibliotecas y carpetas de fotos normales
 

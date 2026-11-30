@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "File Explorer"
 tldr: "浏览照片可以先用 Microsoft Photos；想要带人脸和标签的免费图库选 digiKam；想要一次买断的目录选 ACDSee Photo Studio；需要编辑选 Lightroom Classic。对于普通照片文件夹，Zush 会给出描述性名称，并用 Auto 或你自己的 Folder rules 按内容分类受支持的照片。应用之前请检查名称和分组。一份 Zush 许可证最多可用于 3 台设备。"
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "zh-cn"
 translationOf: "best-photo-organizer-windows-11"
 ---
@@ -20,7 +20,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 快速结论：对大多数人来说，Windows 11 上最好的照片整理工具就是系统里已经装好的 **Microsoft Photos**。想要带人脸识别、标签和评分的免费图库，用 **digiKam**。想要一次买断的付费目录，用 **ACDSee Photo Studio**。编辑和编目兼顾，用 **Lightroom Classic**。想要带批量工具的快速免费看图软件，用 **FastStone Image Viewer** 或 **IrfanView**。
 
-**我们如何核查：** 本文由 [Zush](/) 的开发者撰写。竞品的价格、功能和评分均于 2026 年 11 月 17 日在厂商官网和官方应用商店核查（[来源见下文](#sources-and-how-we-checked)）。本文比较的是有文档记载的功能，并非实验室测试。
+**我们如何核查：** 本文由 [Zush](/) 的开发者撰写。竞品的价格、功能和评分均于 2026 年 11 月 17 日在厂商官网和官方应用商店核查（[来源见下文](#sources-and-how-we-checked)）。2026 年 11 月 30 日，我们还用同一组 30 张照片实际测试了其中 6 款应用（[测试结果](#hands-on-test-six-apps-the-same-30-photos)）。
 
 普通文件夹里的照片文件也需要有用的文件名，以及不打开目录软件也能看懂的结构：`IMG_4382.jpg` 本身几乎说明不了什么。图库软件只在应用内部记得照片里有什么。一旦你把文件夹复制到硬盘、作为邮件附件发送或换用别的应用，这些信息就留在了原处。[Zush](/windows) 会给出描述性文件名，并能按内容把受支持的照片分到真实的文件夹中，任何改动之前都有预览。
 
@@ -38,6 +38,32 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | IrfanView | 轻量看图和批量转换 | 否 | 非商业用途免费；商业版 $18 |
 | Mylio Photos | 跨设备同步的私有图库 | 是，在设备上运行 | 可免费开始；付费方案 |
 | Zush | 基于内容的文件名、AI 文件夹分类、完全相同重复项清理 | 不是图库 | 50 次免费重命名；$10/月或 $48 一次性买断 |
+
+<span id="hands-on-test-six-apps-the-same-30-photos"></span>
+
+## 实测：6 款应用，同一组 30 张照片
+
+2026 年 11 月 30 日，我们给其中 6 款应用导入了同一组 30 张公有领域（CC0）照片：8 种相机格式（CR3、CR2、NEF、RAF、ARW、ORF、RW2、DNG）的 RAW 10 张、JPG 10 张、HEIC 10 张。每款应用都拿到文件夹的全新副本，并使用默认设置。我们检查了缩略图，搜索了 10 个主题（dog、beach、bridge、cake、bicycle、sunset、coffee、boat、snow、bird），加入了 3 个完全相同的副本，并在测试前后比对了每个文件的 SHA-256 校验值。
+
+| 应用 | 需要账号 | RAW · HEIC 缩略图 | 搜索 10 个主题 | 完全相同的副本 | 分类到文件夹 | 测试后的文件 |
+|---|---|---|---|---|---|---|
+| XnView MP 1.12.3 | 否 | 10 · 10 | 仅文件名 | 3/3 | 否 | 未改动 |
+| digiKam 9.1.0 | 否 | 10 · 10 | 0/10 | 3/3 | 否 | 未改动；新增 4 个数据库文件 |
+| FastStone 8.5 | 否 | 10 · 10 | 仅文件名 | 无此功能 | 否 | 未改动 |
+| IrfanView 4.76 | 否 | 10 · 10 | 0/10（文件名、元数据） | 无此功能 | 否 | 未改动 |
+| Mylio Photos 24.8 | 邮箱 | 9 · 10 | 2/10 | 3/3；删除需 Photos+ | 否 | 未改动；新增锁文件 |
+| Zush 3.19.9 | 否 | 10 · 10 | 新文件名中含 5/10 | 3/3，在文件名中标注 | 是，按内容 | 已重命名，内容不变；0.9 秒全部撤销 |
+
+值得注意的几点：
+
+- **搜索。** digiKam 下载 1.2 GB 模型后，给 30 张照片中的 13 张各打了一个英文标签。鸟被标成「spoonbill」，所以搜索「bird」找不到它。Mylio 找到了船和鸟。Zush 没有自己的搜索框，但它生成的新文件名，例如 `Dog Resting On Pier.JPG` 和 `Livorno Harbor Boat Canal View.HEIC`，包含了 10 个主题中的 5 个，因此文件资源管理器和 Windows 搜索可以按文件名找到这些照片。
+- **RAW。** Mylio 把一张佳能 CR3 显示为不支持。其余 5 款应用都能显示。
+- **文件夹。** 使用 Auto 分组时，Zush 把 33 个文件中的 31 个放进了同一个 Photos 文件夹。写一条六行的 Folder rule（Animals、People、Food & Drink、Nature、City & Transport、Other）后，它把 30 张照片全部分进这些文件夹，猫、牛、狗和琵鹭进了 Animals，并在移动前先展示分组。
+- **初始设置。** Mylio 在显示照片前要求先登录账号。digiKam 会打开 7 步设置向导，随后建议下载用于人脸和标签的 1.2 GB 模型，并默认把数据库文件（2.2 MB）写进照片文件夹。
+
+在本次测试中，只有 Zush 会直接重命名文件并把它们分类到文件夹。XnView MP 是测试中最强的免费看图软件。
+
+测试电脑：Apple Silicon Mac 上 Parallels 虚拟机中的 Windows 11 Pro 25H2（ARM64），内存 6 GB。Zush 和 Mylio 在 ARM 上原生运行，其余 4 款通过 x64 模拟运行。Zush 使用 Pro 授权；免费的 50 次重命名足够处理 30 张照片。详见我们的[测试方法](/methodology)。
 
 ## 图库管理与普通照片文件夹
 

@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "File Explorer"
 tldr: "Beginnen Sie mit Microsoft Photos zum Betrachten, digiKam für eine kostenlose Bibliothek mit Gesichtern und Tags, ACDSee Photo Studio für einen Katalog zum Einmalpreis oder Lightroom Classic zum Bearbeiten. Für gewöhnliche Fotoordner schlägt Zush aussagekräftige Namen vor und sortiert unterstützte Fotos per Auto oder nach Ihren eigenen Folder rules nach Inhalt. Prüfen Sie Namen und Gruppen vor dem Anwenden. Eine Zush-Lizenz gilt für bis zu 3 Geräte."
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "de"
 translationOf: "best-photo-organizer-windows-11"
 ---
@@ -20,7 +20,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Kurze Antwort: Für die meisten ist der beste Fotoorganisator unter Windows 11 der, der schon installiert ist: **Microsoft Photos**. Für eine kostenlose Bibliothek mit Gesichtserkennung, Tags und Bewertungen nehmen Sie **digiKam**. Für einen kostenpflichtigen Katalog, den Sie einmal kaufen, **ACDSee Photo Studio**. Zum Bearbeiten und Katalogisieren **Lightroom Classic**. Für einen schnellen kostenlosen Bildbetrachter mit Stapelfunktionen **FastStone Image Viewer** oder **IrfanView**.
 
-**So haben wir geprüft:** Verfasst vom Entwickler von [Zush](/). Preise, Funktionen und Bewertungen der Mitbewerber haben wir am 17. November 2026 auf den Websites der Anbieter und in den offiziellen Stores geprüft ([Quellen unten](#sources-and-how-we-checked)). Verglichen werden dokumentierte Funktionen, es handelt sich nicht um einen Labortest.
+**So haben wir geprüft:** Verfasst vom Entwickler von [Zush](/). Preise, Funktionen und Bewertungen der Mitbewerber haben wir am 17. November 2026 auf den Websites der Anbieter und in den offiziellen Stores geprüft ([Quellen unten](#sources-and-how-we-checked)). Am 30. November 2026 haben wir außerdem sechs dieser Apps mit denselben 30 Fotos getestet ([Testergebnisse](#hands-on-test-six-apps-the-same-30-photos)).
 
 Fotodateien in gewöhnlichen Ordnern brauchen außerdem brauchbare Dateinamen und eine Struktur, die man ohne Katalog versteht: `IMG_4382.jpg` sagt für sich genommen wenig. Bibliotheken merken sich nur innerhalb der App, was auf einem Foto ist. Sobald Sie einen Ordner auf ein Laufwerk kopieren, an eine E-Mail hängen oder die App wechseln, bleibt dieses Wissen zurück. [Zush](/windows) schlägt aussagekräftige Dateinamen vor und kann unterstützte Fotos nach Inhalt in echte Ordner gruppieren, mit Vorschau, bevor sich etwas ändert.
 
@@ -38,6 +38,32 @@ Fotodateien in gewöhnlichen Ordnern brauchen außerdem brauchbare Dateinamen un
 | IrfanView | Schlanker Betrachter und Stapelkonverter | Nein | Kostenlos für nicht kommerzielle Nutzung; 18 $ kommerziell |
 | Mylio Photos | Private Bibliothek, über Geräte synchronisiert | Ja, auf dem Gerät | Kostenloser Einstieg; Bezahlpläne |
 | Zush | Dateinamen nach Inhalt, KI-Ordnersortierung, Aufräumen exakter Duplikate | Keine Bibliothek | 50 kostenlose Umbenennungen; 10 $/Monat oder 48 $ einmalig |
+
+<span id="hands-on-test-six-apps-the-same-30-photos"></span>
+
+## Praxistest: sechs Apps, dieselben 30 Fotos
+
+Am 30. November 2026 haben wir sechs dieser Apps dieselben 30 gemeinfreien Fotos (CC0) gegeben: 10 RAW-Dateien in acht Kameraformaten (CR3, CR2, NEF, RAF, ARW, ORF, RW2, DNG), 10 JPG und 10 HEIC. Jede App bekam eine frische Kopie des Ordners und lief mit Standardeinstellungen. Wir haben die Miniaturen geprüft, nach 10 Motiven gesucht (dog, beach, bridge, cake, bicycle, sunset, coffee, boat, snow, bird), 3 exakte Kopien hinzugefügt und vorher und nachher die SHA-256-Prüfsumme jeder Datei verglichen.
+
+| App | Konto nötig | RAW · HEIC Miniaturen | Suche, 10 Motive | Exakte Kopien | Sortiert in Ordner | Fotodateien danach |
+|---|---|---|---|---|---|---|
+| XnView MP 1.12.3 | Nein | 10 · 10 | Nur Dateinamen | 3 von 3 | Nein | Unverändert |
+| digiKam 9.1.0 | Nein | 10 · 10 | 0 von 10 | 3 von 3 | Nein | Unverändert; 4 Datenbankdateien hinzugefügt |
+| FastStone 8.5 | Nein | 10 · 10 | Nur Dateinamen | Keine Funktion | Nein | Unverändert |
+| IrfanView 4.76 | Nein | 10 · 10 | 0 von 10 (Namen, Metadaten) | Keine Funktion | Nein | Unverändert |
+| Mylio Photos 24.8 | E-Mail | 9 · 10 | 2 von 10 | 3 von 3; Löschen nur mit Photos+ | Nein | Unverändert; Sperrdatei hinzugefügt |
+| Zush 3.19.9 | Nein | 10 · 10 | 5 von 10 in den neuen Dateinamen | 3 von 3, im Namen markiert | Ja, nach Inhalt | Umbenannt, Inhalt unverändert; Rückgängig in 0,9 s |
+
+Das fiel auf:
+
+- **Suche.** Nach dem Download von 1,2 GB Modellen hat digiKam 13 der 30 Fotos automatisch mit je einem englischen Schlagwort versehen. Der Vogel bekam „spoonbill“, deshalb fand die Suche nach „bird“ ihn nicht. Mylio fand das Boot und den Vogel. Zush hat keine eigene Suche. Seine neuen Namen wie `Dog Resting On Pier.JPG` und `Livorno Harbor Boat Canal View.HEIC` enthalten 5 der 10 Motive, sodass Explorer und Windows-Suche diese Fotos über den Namen finden.
+- **RAW.** Mylio zeigte eine Canon-CR3-Datei als nicht unterstützt an. Die anderen fünf Apps zeigten sie an.
+- **Ordner.** Mit Auto-Gruppierung legte Zush 31 von 33 Dateien in einen einzigen Ordner „Photos“. Mit einer sechszeiligen Folder rule (Animals, People, Food & Drink, Nature, City & Transport, Other) sortierte es alle 30 Fotos in diese Ordner, darunter Katze, Kuh, Hund und Löffler in Animals, und zeigte die Gruppen, bevor etwas verschoben wurde.
+- **Einrichtung.** Mylio verlangt ein Konto, bevor es ein Foto zeigt. digiKam öffnet einen Einrichtungsassistenten mit 7 Schritten, bietet dann den Download der 1,2 GB Modelle für Gesichter und Schlagwörter an und legt seine Datenbankdateien (2,2 MB) standardmäßig im Fotoordner ab.
+
+Zush war die einzige App im Test, die die Dateien selbst umbenennt und in Ordner sortiert. XnView MP war der stärkste kostenlose Viewer im Test.
+
+Test-PC: Windows 11 Pro 25H2 (ARM64) in einer virtuellen Parallels-Maschine auf einem Mac mit Apple Silicon, 6 GB Arbeitsspeicher. Zush und Mylio laufen nativ auf ARM, die anderen vier liefen in x64-Emulation. Zush lief mit einer Pro-Lizenz; die 50 kostenlosen Umbenennungen reichen für 30 Fotos. Mehr dazu in unserer [Methodik](/methodology).
 
 ## Bibliotheksverwaltung und gewöhnliche Fotoordner
 

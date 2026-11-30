@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "File Explorer"
 tldr: "Begin met Microsoft Photos om te bladeren, digiKam voor een gratis bibliotheek met gezichten en tags, ACDSee Photo Studio voor een catalogus die je eenmalig koopt, of Lightroom Classic om te bewerken. Voor gewone fotomappen stelt Zush beschrijvende namen voor en sorteert het ondersteunde foto's op inhoud met Auto of je eigen Folder rules. Controleer de namen en groepen voordat je toepast. Eén Zush-licentie geldt voor maximaal 3 apparaten."
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "nl"
 translationOf: "best-photo-organizer-windows-11"
 ---
@@ -20,7 +20,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Kort antwoord: voor de meeste mensen is de beste foto-organizer op Windows 11 de app die al geïnstalleerd is, **Microsoft Photos**. Voor een gratis bibliotheek met gezichtsherkenning, tags en beoordelingen gebruik je **digiKam**. Voor een betaalde catalogus die je één keer koopt: **ACDSee Photo Studio**. Voor bewerken plus catalogiseren: **Lightroom Classic**. Voor een snelle gratis viewer met batchfuncties: **FastStone Image Viewer** of **IrfanView**.
 
-**Hoe we dit controleerden:** geschreven door de maker van [Zush](/). Prijzen, functies en beoordelingen van concurrenten zijn op 17 november 2026 gecontroleerd op de sites van de makers en in de officiële stores ([bronnen onderaan](#sources-and-how-we-checked)). Dit is een vergelijking van gedocumenteerde functies, geen labtest.
+**Hoe we dit controleerden:** geschreven door de maker van [Zush](/). Prijzen, functies en beoordelingen van concurrenten zijn op 17 november 2026 gecontroleerd op de sites van de makers en in de officiële stores ([bronnen onderaan](#sources-and-how-we-checked)). Op 30 november 2026 hebben we daarnaast zes van deze apps getest met dezelfde 30 foto's ([testresultaten](#hands-on-test-six-apps-the-same-30-photos)).
 
 Fotobestanden in gewone mappen hebben ook bruikbare bestandsnamen nodig en een structuur die je begrijpt zonder een catalogus te openen: `IMG_4382.jpg` zegt op zichzelf weinig. Bibliotheken onthouden wat er op een foto staat alleen binnen de app. Kopieer je een map naar een schijf, stuur je hem als bijlage mee of stap je over naar een andere app, dan blijft die kennis achter. [Zush](/windows) stelt beschrijvende bestandsnamen voor en kan ondersteunde foto's op inhoud in echte mappen groeperen, met een voorbeeld voordat er iets verandert.
 
@@ -38,6 +38,32 @@ Fotobestanden in gewone mappen hebben ook bruikbare bestandsnamen nodig en een s
 | IrfanView | Lichte viewer en batchconverter | Nee | Gratis voor niet-commercieel gebruik; $18 zakelijk |
 | Mylio Photos | Privébibliotheek gesynchroniseerd tussen apparaten | Ja, op het apparaat | Gratis starten; betaalde abonnementen |
 | Zush | Bestandsnamen op inhoud, sorteren in mappen met AI, exacte duplicaten opruimen | Geen bibliotheek | 50 gratis hernoemingen; $10/mnd of $48 eenmalig |
+
+<span id="hands-on-test-six-apps-the-same-30-photos"></span>
+
+## Praktijktest: zes apps, dezelfde 30 foto's
+
+Op 30 november 2026 gaven we zes van deze apps dezelfde 30 rechtenvrije foto's (CC0): 10 RAW-bestanden in acht cameraformaten (CR3, CR2, NEF, RAF, ARW, ORF, RW2, DNG), 10 JPG en 10 HEIC. Elke app kreeg een verse kopie van de map en draaide met de standaardinstellingen. We controleerden de miniaturen, zochten naar 10 onderwerpen (dog, beach, bridge, cake, bicycle, sunset, coffee, boat, snow, bird), voegden 3 exacte kopieën toe en vergeleken vooraf en achteraf de SHA-256-controlesom van elk bestand.
+
+| App | Account | Miniaturen RAW · HEIC | Zoeken, 10 onderwerpen | Exacte kopieën | Sorteert in mappen | Bestanden na de test |
+|---|---|---|---|---|---|---|
+| XnView MP 1.12.3 | Nee | 10 · 10 | Alleen bestandsnamen | 3 van 3 | Nee | Ongewijzigd |
+| digiKam 9.1.0 | Nee | 10 · 10 | 0 van 10 | 3 van 3 | Nee | Ongewijzigd; voegt 4 databasebestanden toe |
+| FastStone 8.5 | Nee | 10 · 10 | Alleen bestandsnamen | Geen functie | Nee | Ongewijzigd |
+| IrfanView 4.76 | Nee | 10 · 10 | 0 van 10 (namen, metadata) | Geen functie | Nee | Ongewijzigd |
+| Mylio Photos 24.8 | E-mail | 9 · 10 | 2 van 10 | 3 van 3; verwijderen met Photos+ | Nee | Ongewijzigd; voegt een lockbestand toe |
+| Zush 3.19.9 | Nee | 10 · 10 | 5 van 10 in de nieuwe namen | 3 van 3, gemarkeerd in de naam | Ja, op inhoud | Hernoemd, inhoud intact; ongedaan in 0,9 s |
+
+Wat opviel:
+
+- **Zoeken.** Na het downloaden van 1,2 GB aan modellen gaf digiKam 13 van de 30 foto's elk één Engels label. De vogel kreeg 'spoonbill', dus een zoekopdracht naar 'bird' vond hem niet. Mylio vond de boot en de vogel. Zush heeft geen eigen zoekfunctie. De nieuwe namen, zoals `Dog Resting On Pier.JPG` en `Livorno Harbor Boat Canal View.HEIC`, bevatten 5 van de 10 onderwerpen, dus Verkenner en Windows Zoeken vinden die foto's op naam.
+- **RAW.** Mylio toonde één Canon-CR3 als niet ondersteund. De andere vijf apps lieten hem wel zien.
+- **Mappen.** Met Auto-groepering zette Zush 31 van de 33 bestanden in één map Photos. Met een Folder rule van zes regels (Animals, People, Food & Drink, Nature, City & Transport, Other) verdeelde het alle 30 foto's over die mappen, met de kat, koe, hond en lepelaar in Animals, en liet het de groepen zien voordat er iets verplaatst werd.
+- **Installatie.** Mylio vraagt om een account voordat het een foto toont. digiKam opent een installatiewizard van 7 stappen, biedt daarna de download van die 1,2 GB aan modellen voor gezichten en tags aan en zet standaard zijn databasebestanden (2,2 MB) in de fotomap.
+
+Zush was de enige app in de test die de bestanden zelf hernoemt en in mappen sorteert. XnView MP was de sterkste gratis viewer in de test.
+
+Test-pc: Windows 11 Pro 25H2 (ARM64) in een virtuele Parallels-machine op een Mac met Apple Silicon, met 6 GB geheugen. Zush en Mylio draaien native op ARM; de andere vier draaiden in x64-emulatie. Zush draaide op een Pro-licentie; de 50 gratis hernoemingen zijn genoeg voor 30 foto's. Zie onze [methodologie](/methodology).
 
 ## Bibliotheekbeheer en gewone fotomappen
 

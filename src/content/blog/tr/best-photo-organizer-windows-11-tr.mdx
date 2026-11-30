@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "File Explorer"
 tldr: "Görüntüleme için Microsoft Photos, yüzler ve etiketler içeren ücretsiz bir kitaplık için digiKam, bir kez satın alınan katalog için ACDSee Photo Studio, düzenleme için Lightroom Classic ile başlayın. Sıradan fotoğraf klasörleri için Zush açıklayıcı adlar önerir ve desteklenen fotoğrafları Auto ya da kendi Folder rules kurallarınızla içeriğe göre ayırır. Uygulamadan önce adları ve grupları gözden geçirin. Tek bir Zush lisansı en fazla 3 cihazı kapsar."
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "tr"
 translationOf: "best-photo-organizer-windows-11"
 ---
@@ -20,7 +20,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Kısa cevap: Çoğu kişi için Windows 11'deki en iyi fotoğraf düzenleyici zaten yüklü olandır: **Microsoft Photos**. Yüz tanıma, etiketler ve puanlar içeren ücretsiz bir kitaplık için **digiKam**'ı kullanın. Bir kez satın alınan ücretli bir katalog için **ACDSee Photo Studio**. Düzenleme ve kataloglama birlikte için **Lightroom Classic**. Toplu işlem araçları olan hızlı, ücretsiz bir görüntüleyici için **FastStone Image Viewer** ya da **IrfanView**.
 
-**Nasıl kontrol ettik:** Bu yazı [Zush](/) geliştiricisi tarafından yazıldı. Rakiplerin fiyatları, özellikleri ve puanları 17 Kasım 2026'da üretici sitelerinde ve resmî mağazalarda kontrol edildi ([kaynaklar aşağıda](#sources-and-how-we-checked)). Bu yazı belgelenmiş özellikleri karşılaştırır; bir laboratuvar testi değildir.
+**Nasıl kontrol ettik:** Bu yazı [Zush](/) geliştiricisi tarafından yazıldı. Rakiplerin fiyatları, özellikleri ve puanları 17 Kasım 2026'da üretici sitelerinde ve resmî mağazalarda kontrol edildi ([kaynaklar aşağıda](#sources-and-how-we-checked)). 30 Kasım 2026'da bu uygulamalardan altısını aynı 30 fotoğrafla ayrıca test ettik ([test sonuçları](#hands-on-test-six-apps-the-same-30-photos)).
 
 Sıradan klasörlerdeki fotoğraf dosyalarının da işe yarar adlara ve bir katalog açmadan anlaşılabilen bir yapıya ihtiyacı vardır: `IMG_4382.jpg` tek başına pek bir şey söylemez. Kitaplıklar bir fotoğrafta ne olduğunu yalnızca uygulamanın içinde hatırlar. Bir klasörü bir diske kopyaladığınızda, bir e-postaya eklediğinizde ya da uygulama değiştirdiğinizde bu bilgi geride kalır. [Zush](/windows) açıklayıcı dosya adları önerir ve desteklenen fotoğrafları içeriğe göre gerçek klasörlerde gruplayabilir; hiçbir şey değişmeden önce bir önizleme gösterir.
 
@@ -38,6 +38,32 @@ Sıradan klasörlerdeki fotoğraf dosyalarının da işe yarar adlara ve bir kat
 | IrfanView | Hafif görüntüleyici ve toplu dönüştürücü | Hayır | Ticari olmayan kullanım için ücretsiz; ticari $18 |
 | Mylio Photos | Cihazlar arasında eşitlenen özel kitaplık | Evet, cihaz üzerinde | Ücretsiz başlangıç; ücretli planlar |
 | Zush | İçeriğe dayalı dosya adları, yapay zekâ ile klasörlere ayırma, birebir yinelenen temizliği | Kitaplık değil | 50 ücretsiz yeniden adlandırma; aylık $10 veya tek seferlik $48 |
+
+<span id="hands-on-test-six-apps-the-same-30-photos"></span>
+
+## Uygulamalı test: altı uygulama, aynı 30 fotoğraf
+
+30 Kasım 2026'da bu uygulamalardan altısına aynı 30 kamu malı (CC0) fotoğrafı verdik: sekiz kamera biçiminde 10 RAW dosyası (CR3, CR2, NEF, RAF, ARW, ORF, RW2, DNG), 10 JPG ve 10 HEIC. Her uygulama klasörün yeni bir kopyasını aldı ve varsayılan ayarlarla çalıştı. Küçük resimleri kontrol ettik, 10 konuyu aradık (dog, beach, bridge, cake, bicycle, sunset, coffee, boat, snow, bird), 3 birebir kopya ekledik ve her dosyanın SHA-256 sağlama toplamını öncesi ve sonrası karşılaştırdık.
+
+| Uygulama | Hesap | RAW · HEIC küçük resim | Arama, 10 konu | Birebir kopyalar | Klasörlere ayırır | Sonra dosyalar |
+|---|---|---|---|---|---|---|
+| XnView MP 1.12.3 | Hayır | 10 · 10 | Yalnızca dosya adları | 3/3 | Hayır | Değişmedi |
+| digiKam 9.1.0 | Hayır | 10 · 10 | 10'da 0 | 3/3 | Hayır | Değişmedi; 4 veritabanı dosyası ekler |
+| FastStone 8.5 | Hayır | 10 · 10 | Yalnızca dosya adları | Özellik yok | Hayır | Değişmedi |
+| IrfanView 4.76 | Hayır | 10 · 10 | 10'da 0 (adlar, meta veriler) | Özellik yok | Hayır | Değişmedi |
+| Mylio Photos 24.8 | E-posta | 9 · 10 | 10'da 2 | 3/3; silmek Photos+ ister | Hayır | Değişmedi; kilit dosyası ekler |
+| Zush 3.19.9 | Hayır | 10 · 10 | Yeni adlarda 10'da 5 | 3/3, adda işaretli | Evet, içeriğe göre | Yeniden adlandırıldı, içerik aynı; 0,9 sn'de geri alındı |
+
+Öne çıkanlar:
+
+- **Arama.** 1,2 GB model indirdikten sonra digiKam 30 fotoğrafın 13'üne birer İngilizce etiket verdi. Kuşa "spoonbill" dendi, bu yüzden "bird" araması onu bulamadı. Mylio tekneyi ve kuşu buldu. Zush'un kendi arama kutusu yok. `Dog Resting On Pier.JPG` ve `Livorno Harbor Boat Canal View.HEIC` gibi yeni adlar 10 konunun 5'ini içeriyor, bu yüzden Dosya Gezgini ve Windows Arama bu fotoğrafları adlarıyla buluyor.
+- **RAW.** Mylio bir Canon CR3 dosyasını desteklenmiyor olarak gösterdi. Diğer beş uygulama onu gösterdi.
+- **Klasörler.** Auto gruplamayla Zush 33 dosyanın 31'ini tek bir Photos klasörüne koydu. Altı satırlık bir Folder rule ile (Animals, People, Food & Drink, Nature, City & Transport, Other) 30 fotoğrafın hepsini bu klasörlere ayırdı; kedi, inek, köpek ve kaşıkçı Animals'a gitti. Grupları hiçbir şeyi taşımadan önce gösterdi.
+- **Kurulum.** Mylio bir fotoğraf göstermeden önce hesap istiyor. digiKam 7 adımlı bir kurulum sihirbazı açıyor, ardından yüzler ve etiketler için bu 1,2 GB modeli indirmeyi öneriyor ve varsayılan olarak veritabanı dosyalarını (2,2 MB) fotoğraf klasörüne yazıyor.
+
+Testte dosyaların kendisini yeniden adlandıran ve klasörlere ayıran tek uygulama Zush oldu. XnView MP testteki en güçlü ücretsiz görüntüleyiciydi.
+
+Test bilgisayarı: Apple Silicon bir Mac üzerinde Parallels sanal makinesinde Windows 11 Pro 25H2 (ARM64), 6 GB bellek. Zush ve Mylio ARM'de yerel çalışıyor; diğer dördü x64 öykünmesiyle çalıştı. Zush Pro lisansla çalıştı; 50 ücretsiz yeniden adlandırma 30 fotoğraf için yeterli. Ayrıntılar [metodolojimizde](/methodology).
 
 ## Kitaplık yönetimi ve sıradan fotoğraf klasörleri
 
