@@ -23,7 +23,7 @@ const jsonLd = {
         'Public methodology for AI file renaming on Mac and Windows: scoring rubric, benchmark protocol, decision policy, and published pilot evidence.',
       inLanguage: 'en',
       datePublished: toIsoDateTime('2026-01-15'),
-      dateModified: toIsoDateTime('2026-11-27'),
+      dateModified: toIsoDateTime('2026-11-30'),
       isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
       mainEntity: SOFTWARE_REF,
       breadcrumb: {
@@ -35,6 +35,34 @@ const jsonLd = {
       },
       publisher: ORGANIZATION_REF,
       author: { '@id': `${PRIMARY_AUTHOR.url}#person` },
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${SITE_ORIGIN}/benchmarks/windows-photo-organizers-2026-11-30/#dataset`,
+      name: 'Photo organizers on Windows: six apps, one 30-photo set',
+      description:
+        'XnView MP, digiKam, FastStone Image Viewer, IrfanView, Mylio Photos and Zush each opened the same 30 CC0 photos (10 RAW, 10 JPG, 10 HEIC) on Windows 11 on 30 November 2026. Includes RAW and HEIC thumbnail counts, a 10-word subject search per app, exact-copy detection, folder sorting and SHA-256 checks of the files before and after.',
+      url: `${SITE_ORIGIN}/benchmarks/windows-photo-organizers-2026-11-30/README.md`,
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      isBasedOn: `${pageUrl}#about`,
+      temporalCoverage: '2026-11-30',
+      datePublished: '2026-11-30',
+      creator: ORGANIZATION_REF,
+      publisher: ORGANIZATION_REF,
+      isAccessibleForFree: true,
+      keywords: ['photo organizer', 'Windows', 'benchmark', 'RAW', 'HEIC', 'duplicate photos'],
+      distribution: [
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'text/csv',
+          contentUrl: `${SITE_ORIGIN}/benchmarks/windows-photo-organizers-2026-11-30/results.csv`,
+        },
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'text/csv',
+          contentUrl: `${SITE_ORIGIN}/benchmarks/windows-photo-organizers-2026-11-30/searches.csv`,
+        },
+      ],
     },
     {
       '@type': 'Dataset',
