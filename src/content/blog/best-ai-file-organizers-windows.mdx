@@ -11,10 +11,10 @@ tags:
   - "Tool Comparisons"
   - "Automation"
 tldr: "Zush combines content-aware naming with AI folder sorting on Windows 10 and 11, with 50 free AI renames that need no account, card or API key. Sortio suits Linux and team users, Wisfile is free for PDFs and Word files, RenameClick bundles a local model, and File Juggler or DropIt cover rules without AI. One Zush license covers up to 3 devices."
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 itemList:
   name: "Best AI file organizers for Windows 11"
-  description: "Editorial ranking by the maker of Zush, based on documented features checked November 17, 2026."
+  description: "Editorial ranking by the maker of Zush, based on documented features checked November 17, 2026, and a hands-on sorting test of three apps in November 2026."
   items:
     - name: "Zush"
       description: "Renames files by content and sorts them into folders by plain-language rules, with preview, Rename History and a $48 license that includes cloud AI."
@@ -42,7 +42,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Quick answer: for most Windows users the best AI file organizer is [Zush](/windows), because what makes a PC messy is usually the filenames. `scan_0042.pdf` and `IMG_4382.jpg` stay unfindable in any folder tree. Zush reads each file, proposes a descriptive name, and can sort it into folders from your own instruction, and you review everything before it changes. Pick Sortio if you also need Linux, Wisfile for a free one-off document cleanup, RenameClick for a bundled local model, and File Juggler for exact rules without AI.
 
-**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). This compares documented features, not a lab test.
+**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). Zush, Sortio and RenameClick also sorted the same 33-file folder in our [hands-on test](#hands-on-test-zush-sortio-and-renameclick-on-the-same-33-files).
 
 ## Quick comparison
 
@@ -58,6 +58,24 @@ Quick answer: for most Windows users the best AI file organizer is [Zush](/windo
 | DropIt | Rule-based sort and move, no AI | Not AI | Yes, timed scans | No | Free, open source |
 
 Only need better filenames, without moving anything? See the [AI file renamers for Windows compared](/blog/best-ai-file-renamer-tools-windows-compared).
+
+## Hands-on test: Zush, Sortio and RenameClick on the same 33 files
+
+In November 2026 we gave three of these apps the same unsorted folder: 20 everyday documents (invoices, a lease, a payslip, a train ticket, 4 scans with no text layer), 10 photos including RAW and HEIC, and 3 exact copies. Each app got a fresh copy of the folder and its default settings, unless the row says otherwise.
+
+| Run | Files moved into folders | Folders | Renamed in the same pass | Copies flagged (of 3) | Undo of the whole sort |
+|---|---|---|---|---|---|
+| **Zush 3.19.2, Auto** | <BlogHighlight>33 of 33</BlogHighlight> | 7 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | All 33 restored |
+| **Zush 3.19.2, Folder rules** | <BlogHighlight>33 of 33</BlogHighlight> | 8, as named in the rules | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | All 33 restored |
+| Sortio 9.1.1, first-run setup | 17 of 33 | 4 | 0 | 0 | All 33 restored |
+| Sortio 9.1.1, signed in, content analysis on | 33 of 33 | 14 | 0 | 0 | All 33 restored |
+| RenameClick 4.1.4 | 21 of 33 | 7 | 21 | Badge on the originals | Yes; 3 copies kept their new names |
+
+- **Zush** showed the folders and new names before moving anything. Auto kept the folders broad: the lease, the CV and the warranty shared one Documents folder, and the payslip went to Invoices. A short Folder rule naming eight household folders (Bills & Invoices, Work & Pay, Home & Insurance, Travel and four more) put 32 of 33 files where it asked. The one miss was a trip expense report that went to Work & Pay instead of Travel.
+- **Sortio** ran its first sort without an account, from file names only, and skipped 12 media files ("Images and videos are indexed with Pro"). After sign-in, with "Analyze file contents" turned on in Settings, it planned all 33 files and used 8% of the one-time trial. Most document folders were named by format: PDFs, Word, Spreadsheets. Renaming and setting duplicates aside are separate switches, off by default.
+- **RenameClick** skipped the 3 RAW photos and left 7 documents where they were. Its duplicate badge landed on the originals, and 2 files left the folder.
+
+Test PC: Windows 11 Pro (ARM64) in a Parallels virtual machine on an Apple Silicon Mac, with 6 GB of memory. RenameClick used our OpenAI key, Sortio its free hosted trial, and Zush a Pro license. The same test with AI File Sorter is in the [best AI file sorters](/blog/best-ai-file-sorters#hands-on-test-four-sorters-the-same-33-files), and every file per app is in the [published results](/benchmarks/windows-ai-sorters-2026-11-30/README.md).
 
 <BlogProductIntro
   title="Filenames on your Windows PC tell you nothing?"
@@ -105,7 +123,7 @@ The [AI file organizer](/ai-file-organizer) page shows how Zush sorts and names 
 
 ## 2. Sortio: prompt-based sorting, plus Linux
 
-Sortio takes a plain-language instruction ("put invoices by year, screenshots by project"), shows a plan, then renames, creates folders and moves files. It runs on Windows 10/11, macOS and Linux, and you sign in with an email account.
+Sortio takes a plain-language instruction ("put invoices by year, screenshots by project"), shows a plan, then renames, creates folders and moves files. It runs on Windows 10/11, macOS and Linux. The first setup sort works without an account; after that you sign in with email or Google.
 
 The free plan covers rule-based sorting with up to five rules and three Spaces, a one-time AI trial, preview, sort history and undo. Watch folders and automations now need Pro, at $14.99 per month or $99 per year with a monthly AI allowance. Your own key bypasses that allowance, and Ollama keeps processing local (8 GB RAM minimum).
 

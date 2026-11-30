@@ -11,7 +11,7 @@ tags:
   - "AI File Renaming"
 tldr: "Zush and Sortio both sort files into folders from a plain-language prompt. Choose Zush for video, audio, RAW, and design files, precise filename Templates, no sign-up, and a $48 one-time license that includes managed cloud AI. Choose Sortio if you need Linux or team seats with shared workspaces."
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
@@ -20,7 +20,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Quick answer: [Zush](/ai-file-sorter) and Sortio both sort files into folders from a plain-language prompt and rename them in the same pass. Pick Zush if you sort more than documents and images (video, audio, RAW photos, design files), want exact control over filenames, want to start without an account, or prefer a <BlogHighlight>$48 one-time license that includes managed cloud AI</BlogHighlight>. Pick Sortio if you need Linux or shared team workspaces with an admin console.
 
-**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). This compares documented features, not a lab test.
+**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). On November 25 and 30, 2026 we also sorted the same 33 files with both apps on Windows ([results below](#tested-side-by-side-on-windows)).
 
 ## Zush vs Sortio at a glance
 
@@ -32,14 +32,36 @@ Quick answer: [Zush](/ai-file-sorter) and Sortio both sort files into folders fr
 | Existing folders | Reuse existing folders, create new ones when nothing fits | Restrict to a folder list, fallback folder for unmatched files |
 | Automation | Monitor with a sorting Template, including external drives on Mac | Watch folders and on-change automations on Pro; not on the free plan |
 | Review and undo | Preview names and folders; persistent Rename History with batch undo | Preview, undo, and sort history |
-| Duplicates | Detected during AI Rename; copies use no credits | Not stated by vendor |
+| Duplicates | Detected during AI Rename; copies use no credits | "Set aside duplicate files" switch in the sort plan, off by default |
 | Local AI | LM Studio or Ollama for analysis and folder planning | Ollama or LM Studio and BYOK on every plan, including Free (local: 8 GB RAM minimum, 16 GB+ recommended, 10 GB disk); watch folders need Pro |
 | Hardware in cloud mode | 4 GB RAM minimum, about 200 MB app | Not stated by vendor |
 | Platforms | Mac (macOS 15+, Apple Silicon and Intel), Windows 10/11 | Mac, Windows, Linux |
-| Free start | 50 AI renames on managed Zush Cloud AI, no account, card, or API key | One-time AI trial, rule-based sorting (up to 5 rules, 3 Spaces), undo; email account required |
+| Free start | 50 AI renames on managed Zush Cloud AI, no account, card, or API key | One-time AI trial, rule-based sorting (up to 5 rules, 3 Spaces), undo; the first setup sort runs without an account, sign-in (email or Google) after that |
 | Paid | <BlogHighlight>$10/mo or $48 one-time, no file meter, managed cloud included</BlogHighlight> | Pro $14.99/mo or $99/yr on the website ($19.99/mo in the App Store); Team $29/seat/mo or $290/seat/yr; Enterprise from $50/seat/mo |
 | Hosted processing | Managed cloud, BYOK, or local routes selected by the user | Filenames/metadata sent by default; file contents only with content features; homepage says hosted content is purged on a 30-day window |
 | Teams | Per-user desktop licensing; no shared team admin workspace | Shared workspaces and automations, pooled allowance, admin console, central LLM policy |
+
+## Tested side by side on Windows
+
+We gave both apps the same unsorted folder of 33 files on Windows 11: 20 everyday documents (an invoice, a lease, a payslip, a train ticket, receipts, 4 scans with no text layer), 10 photos including RAW and HEIC, and 3 exact copies. Each app ran with its default settings on a fresh copy of the folder.
+
+| Run | Account | Files moved | Folders | Renamed | Copies flagged (of 3) | Undo |
+|---|---|---|---|---|---|---|
+| <BlogHighlight>Zush 3.19.2, Auto</BlogHighlight> | <BlogHighlight>No</BlogHighlight> | <BlogHighlight>33 of 33</BlogHighlight> | 7 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | All 33 restored |
+| Zush 3.19.2, Folder rules | No | 33 of 33 | 8, as named in the rule | 33 | 3 | All 33 restored |
+| Sortio 9.1.1, first-run setup | Not for this sort | 17 of 33 | 4 | 0 | 0 | All 33 restored |
+| Sortio 9.1.1, content analysis on | Yes | 33 of 33 | 14 | 0 | 0 | All 33 restored |
+
+- **Sortio's first sort read file names only.** Content analysis is off by default, and the setup plan covered 17 files: it skipped 12 media files with "Images and videos are indexed with Pro". All 5 scans went to a Scans folder, whatever they contained.
+- **With "Analyze file contents" on**, Sortio planned all 33 files in under a minute and filed photos into Photos and RAW and HEIC files into Misc. Most document folders were named by format: PDFs, Word, Spreadsheets, Screenshots. Renaming and duplicate handling are separate switches, both off by default.
+- **Zush read every file on Auto**, gave each one a descriptive name and put it in one of 7 folders, such as Invoices, Receipts, Tickets and Photos. With a short Folder rule naming eight household folders, 32 of 33 files landed where the rule asked. It marked all 3 copies.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/sortio-content-plan.webp" alt="Sortio plan for 33 files with Photos and Misc folders, and the Give files clearer names and Set aside duplicate files switches turned off." width="1270" height="1029" loading="lazy" decoding="async" />
+  <figcaption>Sortio with content analysis on: a plan for all 33 files, with renaming and duplicate handling switched off by default.</figcaption>
+</figure>
+
+Every file and folder per run is in the [published results](/benchmarks/windows-ai-sorters-2026-11-30/README.md). Test PC: Windows 11 Pro (ARM64) in a virtual machine with 6 GB of memory; Sortio ran in x64 emulation on its free hosted trial, Zush natively on a Pro license.
 
 ## Where Zush is stronger
 
@@ -47,7 +69,7 @@ Quick answer: [Zush](/ai-file-sorter) and Sortio both sort files into folders fr
 
 **Filenames you fully control.** In Zush, the folder rule and the filename are separate: Folder rules decide where a file goes, and a Template built from 145+ Naming Blocks decides what it is called, including dates, vendors, amounts, capture metadata, sequence numbers, case, separators, and language. You preview every name, can double-click one to edit it, and nothing moves until you click Rename.
 
-**Works right away.** Zush's first 50 AI renames run on managed Zush Cloud AI with no account, card, API key, or model download. Sortio asks for an email account before you start. In cloud mode Zush needs 4 GB of RAM and about 200 MB of disk; Sortio's local models need at least 8 GB of RAM and 10 GB of disk.
+**Works right away.** Zush's first 50 AI renames run on managed Zush Cloud AI with no account, card, API key, or model download. Sortio runs its first setup sort without an account, then asks you to sign in with email or Google. In cloud mode Zush needs 4 GB of RAM and about 200 MB of disk; Sortio's local models need at least 8 GB of RAM and 10 GB of disk.
 
 **A one-time license that includes the cloud.** Zush PRO is $48 once or $10/month with no rename cap, and the one-time license includes Zush Cloud AI, BYOK, Ollama, LM Studio, all future updates, and up to 3 devices across Mac and Windows. Sortio Pro is a subscription with a hosted AI allowance that its pricing page doesn't publish as a fixed number of files; BYOK is unmetered but provider charges are separate. A three-year license-only scenario is $48 for Zush One-Time and $297 for Sortio Pro Annual, assuming unchanged prices, before taxes or API costs. See [Zush pricing](/pricing).
 
@@ -73,7 +95,7 @@ Zush also supports nested folder rules, such as grouping by year and then month,
 
 **Hosted retention and remote metadata.** Sortio's homepage says hosted content is purged on a 30-day window. By default, AI planning sends filenames and metadata; content-based features can also send file text or images. For a strict no-upload requirement, select a local model (Ollama or LM Studio) and verify it. BYOK sends data to your selected provider; it is not automatically offline.
 
-**Account and allowance.** Sortio needs an email account even for the free plan. Pro and Team are recurring subscriptions with hosted allowances shown as a percentage indicator rather than a fixed count; Pro AI sorts are listed at up to 5,000 files per run. The App Store lists Pro at $19.99/month versus $14.99 on the website, so check where you buy.
+**Account and allowance.** After the first setup sort, Sortio needs an account (email or Google), on the free plan too. In our test, one content-aware sort of 33 files used 8% of the one-time trial. Pro and Team are recurring subscriptions with hosted allowances shown as a percentage indicator rather than a fixed count; Pro AI sorts are listed at up to 5,000 files per run. The App Store lists Pro at $19.99/month versus $14.99 on the website, so check where you buy.
 
 **Backup size.** Sortio keeps backups for the ten most recent sorts and skips a backup when the batch exceeds its default 500 MB cap. You can change or remove that cap; history-based undo is separate. For a large media batch, check the backup setting rather than assuming a safety copy exists.
 
@@ -121,7 +143,7 @@ Yes, on Mac and Windows. Zush also sorts files into folders from a plain-languag
 
 ### Is Sortio free?
 
-Partly. Sortio's free plan includes rule-based sorting with up to five rules and three Spaces, preview, undo, and a one-time AI trial, and it needs an email account. Watch folders require Pro at $14.99 a month or $99 a year on the website. Ongoing AI sorting needs Pro, your own API key, or a local model via Ollama or LM Studio, which Sortio allows on the free plan too. Zush's free tier gives 50 AI renames with no account, card, or API key.
+Partly. Sortio's free plan includes rule-based sorting with up to five rules and three Spaces, preview, undo, and a one-time AI trial; an account is needed after the first setup sort. Watch folders require Pro at $14.99 a month or $99 a year on the website. Ongoing AI sorting needs Pro, your own API key, or a local model via Ollama or LM Studio, which Sortio allows on the free plan too. Zush's free tier gives 50 AI renames with no account, card, or API key.
 
 ### Which is better value: Zush $48 or Sortio Pro?
 

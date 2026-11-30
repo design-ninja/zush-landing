@@ -11,10 +11,10 @@ tags:
   - "Automation"
 tldr: "Zush is the best AI file sorter for most people on Mac and Windows: describe the folders in plain language or use Auto, and Zush reads each file, renames it, and moves it into the right folder after review. It handles video by speech and subtitles, runs on local AI too, and $48 one-time includes the managed cloud AI. Sortio is the closest alternative if you need Linux. One Zush license covers up to 3 devices."
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 itemList:
   name: "Best AI file sorters for Mac and Windows"
-  description: "Editorial ranking by the maker of Zush, based on documented features checked November 17, 2026."
+  description: "Editorial ranking by the maker of Zush, based on documented features checked November 17, 2026, and a hands-on test of four sorters on the same 33 files in November 2026."
   items:
     - name: "Zush"
       description: "Plain-language Folder rules or Auto, content-aware filenames in the same reviewed batch, Mac and Windows, $48 one-time including cloud AI."
@@ -39,7 +39,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Quick answer: to sort files into folders by what they contain, choose the [Zush AI file sorter](/ai-file-sorter). You write the folder logic in plain language, such as "Group invoices by company and receipts by month," or leave it on Auto, and Zush renames and files each document, photo, video or audio file after you review the batch. Zush can also sort by date or file type. Choose Sortio if you need Linux, RenameClick if your categories are fixed in advance, and Hazel or File Juggler if your rules have to run scripts or commands.
 
-**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). This compares documented features, not a lab test.
+**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). In November 2026 we also gave four of these sorters the same unsorted folder of 33 files on Windows ([test results](#hands-on-test-four-sorters-the-same-33-files)).
 
 ## Quick comparison
 
@@ -52,6 +52,40 @@ Quick answer: to sort files into folders by what they contain, choose the [Zush 
 | NameQuick | Conditional Rules after renaming | Yes | Mac, Windows | Self-Managed plan | 30 free renames; from $12/mo metered or $69 Self-Managed |
 | AI File Sorter | Suggested categories and whitelists | Suggestions | Windows, Mac, Linux | Yes | Free, open source |
 | Hazel | Conditions you write | Pattern rename | Mac | No AI | $42 |
+
+## Hands-on test: four sorters, the same 33 files
+
+We gave Zush, RenameClick, AI File Sorter and Sortio the same unsorted folder: 20 everyday documents (invoices, a lease, a payslip, a train ticket, receipts, 4 scans with no text layer), 10 photos including RAW and HEIC, and 3 exact copies. Each app got a fresh copy of the folder and ran with its default settings. We recorded where every file ended up and compared SHA-256 checksums before the sort, after it and after undo.
+
+| Run | Sign-up before the first sort | Files moved | Folders | Renamed in the same pass | Copies flagged (of 3) | Undo of the whole sort |
+|---|---|---|---|---|---|---|
+| Zush 3.19.2, Auto | No | 33 of 33 | 7 | 33 | 3 | All 33 restored |
+| Zush 3.19.2, Folder rules | No | 33 of 33 | 8, as named in the rules | 33 | 3 | All 33 restored |
+| RenameClick 4.1.4 | No account; AI needs your key or a 4 GB model | 21 of 33 | 7 | 21 | Badge on the originals | Yes; 3 copies kept new names |
+| AI File Sorter 2.0.0 | No account; AI needs your key or a local model | 32 of 33 | 22 | 0 | 0 | All 33 restored |
+| Sortio 9.1.1, first-run setup | Not for this sort; sign-in right after | 17 of 33 | 4 | 0 | 0 | All 33 restored |
+| Sortio 9.1.1, content analysis on | Yes | 33 of 33 | 14 | 0 | 0 | All 33 restored |
+
+What stood out:
+
+- **Zush** renamed every file and showed the folders before moving anything. On Auto it made 7 broad folders: Invoices, Receipts, Tickets, Recipes, Spreadsheets, Photos, and Documents for the lease, the CV, the warranty and six other papers. A short Folder rule naming eight household folders (Bills & Invoices, Work & Pay, Home & Insurance, Travel and four more) put 32 of 33 files where the rule asked; the trip expense report went to Work & Pay instead of Travel. It found all 3 copies by content and marked them in the name.
+- **RenameClick** sorted 21 files into 7 folders such as Contracts & Legal and Travel & Tickets. It skipped the RAW photos and left 7 documents where they were. The payslip and a parking fine went to Invoices & Receipts. Its duplicate badge landed on the originals, and 2 files left the folder.
+- **AI File Sorter** in its default mode, "Use existing folder structure", proposed nothing for a folder with no subfolders. Switched to "Create category folders", it analyzed the folder in 26 seconds and made 22 folders. Invoices, the CV and the meeting notes got fitting folders. The lease, the train ticket and the payslip went to folders named "Unrestricted", "Unrestricted Category" and "Unrestricted Documents", and the renovation estimate to "Quotes/Inspirational Quotes". It reads photos only with a downloaded vision model, so the RAW and HEIC files went to "Uncategorized".
+- **Sortio** ran its first sort without an account. That plan used file names only (content analysis is off by default) and covered 17 files: the setup skipped 12 media files with "Images and videos are indexed with Pro", and all 5 scans went to a Scans folder whatever they contained. After sign-in, with "Analyze file contents" on, it planned all 33 files in under a minute and used 8% of its one-time trial. Most document folders were named by format: PDFs, Word, Spreadsheets, Screenshots.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/aifilesorter-review-unrestricted.webp" alt="AI File Sorter review window proposing Unrestricted and Unrestricted Category folders for a lease, a recipe and a train ticket, and Uncategorized for RAW and HEIC photos." width="1600" height="965" loading="lazy" decoding="async" />
+  <figcaption>AI File Sorter in our test: a lease and a train ticket headed for "Unrestricted", RAW and HEIC photos for "Uncategorized".</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/sortio-content-plan.webp" alt="Sortio plan for 33 files with Photos and Misc folders, and the Give files clearer names and Set aside duplicate files switches turned off." width="1270" height="1029" loading="lazy" decoding="async" />
+  <figcaption>Sortio with content analysis on: a plan for all 33 files, with renaming and duplicate handling switched off by default.</figcaption>
+</figure>
+
+Undo brought every file back in Zush, AI File Sorter and Sortio. With default settings, only Zush renamed every file and marked the 3 copies.
+
+Test PC: Windows 11 Pro (ARM64) in a Parallels virtual machine on an Apple Silicon Mac, with 6 GB of memory. Zush runs natively on ARM; the other three ran in x64 emulation. RenameClick and AI File Sorter used our OpenAI key, Sortio its free hosted trial, and Zush a Pro license (its 50 free renames cover a 33-file folder). Every file and folder per app is in the [published results](/benchmarks/windows-ai-sorters-2026-11-30/README.md). See our [methodology](/methodology).
 
 ## How AI file sorters decide where a file goes
 
@@ -96,7 +130,9 @@ Ratings as of November 17, 2026: 5.0 from 8 ratings on the Microsoft Store (US),
 
 Sortio is also prompt-driven: describe the organization in plain English, review the plan, and it renames files, creates folders and routes them. It can restrict sorting to existing folders and send unmatched files to a fallback. It runs on macOS, Windows and Linux, and recent versions read photo and video location metadata.
 
-The free plan has unlimited rule-based sorting with up to five rules and three Spaces, a one-time AI trial, preview, sort history and undo. Watch folders and automations need Pro: $14.99 per month or $99 per year with a monthly AI allowance (the App Store lists $19.99/month). Local models via Ollama or LM Studio and BYOK are available on every plan, including Free. You sign in with an email account.
+The free plan has unlimited rule-based sorting with up to five rules and three Spaces, a one-time AI trial, preview, sort history and undo. Watch folders and automations need Pro: $14.99 per month or $99 per year with a monthly AI allowance (the App Store lists $19.99/month). Local models via Ollama or LM Studio and BYOK are available on every plan, including Free. The first sort in the setup works without an account; after that you sign in with email or Google.
+
+By default Sortio plans from file names and metadata. Reading inside files is a separate setting, "Analyze file contents", which sends an excerpt of about 4 KB per file and uses your AI allowance. In our test, turning it on took the plan from 17 files to all 33.
 
 Choose Sortio if you need Linux or team seats. Weakness: the free plan no longer watches folders, and hosted AI use is metered unless you bring a key or run a local model. Full breakdown: [Zush vs Sortio](/blog/zush-vs-sortio).
 
@@ -130,9 +166,11 @@ Choose NameQuick for if/then routing after AI naming. Weakness: each destination
 
 ## 6. AI File Sorter: free and open source
 
-AI File Sorter is a free, AGPL-3.0 desktop app for Windows, macOS and Linux (version 1.9.2). It suggests categories and optional subcategories for each file, supports whitelists of allowed categories, reads images with a local vision model, extracts text from documents, and can suggest new filenames. It runs on local models or a remote API, and Edit > Undo last run reverses the latest batch.
+AI File Sorter is a free, AGPL-3.0 desktop app for Windows, macOS and Linux (version 1.9.2 on GitHub; 2.0.0 in the Microsoft Store). It suggests categories and optional subcategories for each file, supports whitelists of allowed categories, extracts text from documents, and can suggest new filenames. It runs on local models or your own API key, and the review window can undo the last sort.
 
-Choose AI File Sorter for a free, one-off cleanup when you are comfortable picking a local model. Weakness: audio and video are named from embedded metadata only, and the project does not document a watch folder.
+Version 2.0 sorts into your existing subfolders by default. On a flat folder, switch the mode to "Create category folders" first. Photos are read only with a downloaded local vision model (Qwen3.5 4B by default) or a vision-enabled custom API connection.
+
+Choose AI File Sorter for a free, one-off cleanup when you are comfortable picking a model. Weakness: in our test 7 of 33 files went to placeholder folders such as "Unrestricted", audio and video are named from embedded metadata only, and the project does not document a watch folder.
 
 ## 7. Hazel, File Juggler, and DropIt: rules without AI
 
