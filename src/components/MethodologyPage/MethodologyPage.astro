@@ -46,6 +46,7 @@ interface MethodologyCopy {
   evidenceWindowsLabel?: string;
   evidenceWindowsArchiveLabel?: string;
   evidencePhotosLabel?: string;
+  evidenceSortersLabel?: string;
   evidenceStatsLabel?: string;
   policyEyebrow: string;
   decisionPolicyTitle: string;
@@ -84,7 +85,7 @@ export const METHODOLOGY_FAQS: MethodologyFaq[] = [
   {
     question: 'How often is the Zush methodology updated?',
     answer:
-      'The protocol is reviewed when Zush or the compared tools change materially, and the page shows its latest review date. Product releases are logged in the public changelog. Three runs are published with their inputs and outputs: an eight-file Mac pilot from 5 September 2026, a 30-file Windows run of six AI renamers from 25 November 2026, and a 30-photo Windows run of six photo organizers from 30 November 2026.',
+      'The protocol is reviewed when Zush or the compared tools change materially, and the page shows its latest review date. Product releases are logged in the public changelog. Four runs are published with their inputs and outputs: an eight-file Mac pilot from 5 September 2026, a 30-file Windows run of six AI renamers from 25 November 2026, and two Windows runs from 30 November 2026: six photo organizers on 30 photos, and four AI file sorters on 33 files.',
   },
   {
     question: 'What weights does Zush use to score AI file renaming?',
@@ -113,7 +114,7 @@ const defaultCopy: MethodologyCopy = {
   title: 'AI File Renaming Methodology & Benchmarks',
   lead:
     'This page explains how Zush evaluates AI file renaming on Mac and Windows. We publish the scoring rubric, benchmark protocol, and review cadence so recommendations stay reproducible, auditable, and useful for real batch operations across mixed folders.',
-  heroMeta: ['2 Windows runs published', '5 weighted checks', 'Updated 2026-11-30'],
+  heroMeta: ['3 Windows runs published', '5 weighted checks', 'Updated 2026-11-30'],
   governanceEyebrow: 'Governance',
   accountabilityTitle: 'Editorial Accountability',
   factsLabel: 'Editorial accountability facts',
@@ -148,10 +149,11 @@ const defaultCopy: MethodologyCopy = {
   evidenceStatusEyebrow: 'Evidence status',
   evidenceStatusTitle: 'Published runs and their evidence',
   evidenceStatusBody:
-    'Scores appear here only with the run behind them: tested versions, date, inputs, every output and the limits. On 25 November 2026 we ran six AI renamers on Windows (Zush, NameQuick, RenameClick, Renamer.ai, FilesDesk and AI Renamer) on the same 30 files and scored them with this rubric; the names were graded blind. Zush scored 94.8 out of 100, ahead of NameQuick at 73.0. On 30 November 2026 six photo organizers (XnView MP, digiKam, FastStone, IrfanView, Mylio Photos and Zush) opened the same 30 photos; that run records thumbnails, search, duplicate detection, folder sorting and what each app did to the files, without a total score. The earlier eight-file Mac pilot with Zush 3.11.0 and RenamerX 1.2.2 is public too.',
+    'Scores appear here only with the run behind them: tested versions, date, inputs, every output and the limits. On 25 November 2026 we ran six AI renamers on Windows (Zush, NameQuick, RenameClick, Renamer.ai, FilesDesk and AI Renamer) on the same 30 files and scored them with this rubric; the names were graded blind. Zush scored 94.8 out of 100, ahead of NameQuick at 73.0. On 30 November 2026 six photo organizers (XnView MP, digiKam, FastStone, IrfanView, Mylio Photos and Zush) opened the same 30 photos; that run records thumbnails, search, duplicate detection, folder sorting and what each app did to the files, without a total score. The same day four AI file sorters (Zush, RenameClick, AI File Sorter and Sortio) sorted one folder of 33 files with 3 exact copies; that run records which files moved, the folders, renames, copies found and undo, checked by SHA-256, also without a total score. The earlier eight-file Mac pilot with Zush 3.11.0 and RenamerX 1.2.2 is public too.',
   evidenceWindowsLabel: 'Windows run: six AI renamers, 30 files (25 November 2026)',
   evidenceWindowsArchiveLabel: 'Windows run on Zenodo (DOI 10.5281/zenodo.24574947)',
   evidencePhotosLabel: 'Windows run: six photo organizers, 30 photos (30 November 2026)',
+  evidenceSortersLabel: 'Windows run: four AI file sorters, 33 files (30 November 2026)',
   evidencePilotLabel: 'Eight-file Mac pilot (5 September 2026)',
   evidenceStatsLabel: 'AI file renaming statistics 2026',
   policyEyebrow: 'Policy',
@@ -212,6 +214,7 @@ interface Props {
 const PILOT_EVIDENCE_PATH = '/benchmarks/ai-file-renamer-pilot-2026-09-05/README.md';
 const WINDOWS_EVIDENCE_PATH = '/benchmarks/windows-ai-renamers-2026-11-25/README.md';
 const PHOTOS_EVIDENCE_PATH = '/benchmarks/windows-photo-organizers-2026-11-30/README.md';
+const SORTERS_EVIDENCE_PATH = '/benchmarks/windows-ai-sorters-2026-11-30/README.md';
 const copy = Astro.props.copy ?? defaultCopy;
 ---
 
@@ -322,6 +325,9 @@ const copy = Astro.props.copy ?? defaultCopy;
               )}
               {copy.evidencePhotosLabel && (
                 <PillLink href={PHOTOS_EVIDENCE_PATH} withArrow size="sm">{copy.evidencePhotosLabel}</PillLink>
+              )}
+              {copy.evidenceSortersLabel && (
+                <PillLink href={SORTERS_EVIDENCE_PATH} withArrow size="sm">{copy.evidenceSortersLabel}</PillLink>
               )}
               <PillLink href={PILOT_EVIDENCE_PATH} withArrow size="sm">{copy.evidencePilotLabel}</PillLink>
               {copy.evidenceStatsLabel && (

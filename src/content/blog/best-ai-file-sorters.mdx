@@ -65,6 +65,7 @@ We gave Zush, RenameClick, AI File Sorter and Sortio the same unsorted folder: 2
 | AI File Sorter 2.0.0 | No account; AI needs your key or a local model | 32 of 33 | 22 | 0 | 0 | All 33 restored |
 | Sortio 9.1.1, first-run setup | Not for this sort; sign-in right after | 17 of 33 | 4 | 0 | 0 | All 33 restored |
 | Sortio 9.1.1, content analysis on | Yes | 33 of 33 | 14 | 0 | 0 | All 33 restored |
+| Sortio 9.1.1, names and duplicates switched on | Yes | 30 of 33 | 9 | 4 | 3, moved to _Duplicates | All 33 restored |
 
 What stood out:
 
@@ -83,7 +84,7 @@ What stood out:
   <figcaption>Sortio with content analysis on: a plan for all 33 files, with renaming and duplicate handling switched off by default.</figcaption>
 </figure>
 
-Undo brought every file back in Zush, AI File Sorter and Sortio. With default settings, only Zush renamed every file and marked the 3 copies.
+Undo brought every file back in Zush, AI File Sorter and Sortio. With default settings, only Zush renamed every file and marked the 3 copies. With both switches on, Sortio found all 3 copies and moved them to a _Duplicates folder, but it renamed only 4 of 33 files, and only one new name described the file (`Camping_Packing_List.txt`).
 
 Test PC: Windows 11 Pro (ARM64) in a Parallels virtual machine on an Apple Silicon Mac, with 6 GB of memory. Zush runs natively on ARM; the other three ran in x64 emulation. RenameClick and AI File Sorter used our OpenAI key, Sortio its free hosted trial, and Zush a Pro license (its 50 free renames cover a 33-file folder). Every file and folder per app is in the [published results](/benchmarks/windows-ai-sorters-2026-11-30/README.md). See our [methodology](/methodology).
 

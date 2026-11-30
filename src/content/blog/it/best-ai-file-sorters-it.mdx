@@ -50,6 +50,7 @@ Abbiamo dato a Zush, RenameClick, AI File Sorter e Sortio la stessa cartella dis
 | AI File Sorter 2.0.0 | Nessun account; l'IA richiede la tua chiave o un modello locale | 32 su 33 | 22 | 0 | 0 | Tutti i 33 ripristinati |
 | Sortio 9.1.1, configurazione iniziale | Non per questo ordinamento; accesso subito dopo | 17 su 33 | 4 | 0 | 0 | Tutti i 33 ripristinati |
 | Sortio 9.1.1, analisi del contenuto attiva | Sì | 33 su 33 | 14 | 0 | 0 | Tutti i 33 ripristinati |
+| Sortio 9.1.1, nomi e duplicati attivi | Sì | 30 su 33 | 9 | 4 | 3, spostate in _Duplicates | Tutti i 33 ripristinati |
 
 Cosa è emerso:
 
@@ -68,7 +69,7 @@ Cosa è emerso:
   <figcaption>Sortio con l'analisi del contenuto attiva: un piano per tutti i 33 file, con rinomina e gestione dei duplicati disattivate di default.</figcaption>
 </figure>
 
-L'annullamento ha riportato al loro posto tutti i file in Zush, AI File Sorter e Sortio. Con le impostazioni predefinite, solo Zush ha rinominato ogni file e segnato le 3 copie.
+L'annullamento ha riportato al loro posto tutti i file in Zush, AI File Sorter e Sortio. Con le impostazioni predefinite, solo Zush ha rinominato ogni file e segnato le 3 copie. Con entrambi gli interruttori attivi, Sortio ha trovato tutte e 3 le copie e le ha spostate in una cartella _Duplicates, ma ha rinominato solo 4 file su 33, e un solo nuovo nome descriveva il file (`Camping_Packing_List.txt`).
 
 PC di prova: Windows 11 Pro (ARM64) in una macchina virtuale Parallels su un Mac Apple Silicon, con 6 GB di memoria. Zush gira in modo nativo su ARM; gli altri tre in emulazione x64. RenameClick e AI File Sorter usavano la nostra chiave OpenAI, Sortio la sua prova ospitata gratuita e Zush una licenza Pro (le sue 50 rinomine gratuite bastano per una cartella di 33 file). Ogni file e ogni cartella per app sono nei [risultati pubblicati](/benchmarks/windows-ai-sorters-2026-11-30/README.md). Vedi la nostra [metodologia](/methodology).
 

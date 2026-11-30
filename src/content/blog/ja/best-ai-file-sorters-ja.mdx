@@ -50,6 +50,7 @@ Zush、RenameClick、AI File Sorter、Sortioに、同じ未整理のフォルダ
 | AI File Sorter 2.0.0 | アカウント不要、AIには自分のキーかローカルモデルが必要 | 33件中32件 | 22 | 0 | 0 | 33件すべて復元 |
 | Sortio 9.1.1、初回セットアップ | この仕分けでは不要、直後にサインイン | 33件中17件 | 4 | 0 | 0 | 33件すべて復元 |
 | Sortio 9.1.1、内容の解析をオン | 必要 | 33件中33件 | 14 | 0 | 0 | 33件すべて復元 |
+| Sortio 9.1.1、名前と重複をオン | 必要 | 33件中30件 | 9 | 4 | 3（_Duplicatesに移動） | 33件すべて復元 |
 
 目立った点：
 
@@ -68,7 +69,7 @@ Zush、RenameClick、AI File Sorter、Sortioに、同じ未整理のフォルダ
   <figcaption>内容の解析をオンにしたSortio：33件すべてのプランができたが、リネームと重複の処理は既定でオフ。</figcaption>
 </figure>
 
-Zush、AI File Sorter、Sortioでは、元に戻すとすべてのファイルが戻りました。既定の設定で、すべてのファイルをリネームし、3つのコピーに印を付けたのはZushだけでした。
+Zush、AI File Sorter、Sortioでは、元に戻すとすべてのファイルが戻りました。既定の設定で、すべてのファイルをリネームし、3つのコピーに印を付けたのはZushだけでした。両方のスイッチをオンにすると、Sortioは3つのコピーをすべて見つけて_Duplicatesフォルダに移しましたが、リネームしたのは33件中4件だけで、内容を表す名前になったのは1件（`Camping_Packing_List.txt`）だけでした。
 
 テスト環境：Apple SiliconのMac上のParallels仮想マシンで動くWindows 11 Pro（ARM64）、メモリ6 GB。ZushはARMでネイティブに動き、ほかの3本はx64エミュレーションで動作しました。RenameClickとAI File Sorterには私たちのOpenAIキーを、Sortioには無料のホスト型お試しを使い、ZushはProライセンスで使いました（無料の50回で33ファイルのフォルダは足ります）。アプリごとのすべてのファイルとフォルダは[公開した結果](/benchmarks/windows-ai-sorters-2026-11-30/README.md)にあります。[テスト方法](/methodology)もご覧ください。
 

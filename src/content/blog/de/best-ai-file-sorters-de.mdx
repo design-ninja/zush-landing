@@ -50,6 +50,7 @@ Zush, RenameClick, AI File Sorter und Sortio bekamen denselben unsortierten Ordn
 | AI File Sorter 2.0.0 | Kein Konto; KI braucht Ihren Schlüssel oder ein lokales Modell | 32 von 33 | 22 | 0 | 0 | Alle 33 wiederhergestellt |
 | Sortio 9.1.1, Ersteinrichtung | Nicht für diese Sortierung; Anmeldung direkt danach | 17 von 33 | 4 | 0 | 0 | Alle 33 wiederhergestellt |
 | Sortio 9.1.1, Inhaltsanalyse an | Ja | 33 von 33 | 14 | 0 | 0 | Alle 33 wiederhergestellt |
+| Sortio 9.1.1, Namen und Duplikate eingeschaltet | Ja | 30 von 33 | 9 | 4 | 3, nach _Duplicates verschoben | Alle 33 wiederhergestellt |
 
 Das fiel auf:
 
@@ -68,7 +69,7 @@ Das fiel auf:
   <figcaption>Sortio mit Inhaltsanalyse: ein Plan für alle 33 Dateien, Umbenennen und Duplikatbehandlung sind standardmäßig ausgeschaltet.</figcaption>
 </figure>
 
-Bei Zush, AI File Sorter und Sortio brachte Rückgängig jede Datei zurück. Mit Standardeinstellungen hat nur Zush jede Datei umbenannt und die 3 Kopien markiert.
+Bei Zush, AI File Sorter und Sortio brachte Rückgängig jede Datei zurück. Mit Standardeinstellungen hat nur Zush jede Datei umbenannt und die 3 Kopien markiert. Mit beiden Schaltern an fand Sortio alle 3 Kopien und verschob sie in einen Ordner _Duplicates, benannte aber nur 4 von 33 Dateien um, und nur ein einziger neuer Name beschrieb die Datei (`Camping_Packing_List.txt`).
 
 Test-PC: Windows 11 Pro (ARM64) in einer virtuellen Parallels-Maschine auf einem Mac mit Apple Silicon, mit 6 GB Arbeitsspeicher. Zush läuft nativ auf ARM, die anderen drei liefen in x64-Emulation. RenameClick und AI File Sorter nutzten unseren OpenAI-Schlüssel, Sortio seinen kostenlosen gehosteten Test und Zush eine Pro-Lizenz (die 50 kostenlosen Umbenennungen reichen für einen Ordner mit 33 Dateien). Jede Datei und jeden Ordner pro App finden Sie in den [veröffentlichten Ergebnissen](/benchmarks/windows-ai-sorters-2026-11-30/README.md). Siehe auch unsere [Methodik](/methodology).
 

@@ -50,10 +50,11 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | **Zush 3.19.2、Folder rules** | <BlogHighlight>33件中33件</BlogHighlight> | 8（ルールで指定した名前） | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | 33件すべて復元 |
 | Sortio 9.1.1、初回セットアップ | 33件中17件 | 4 | 0 | 0 | 33件すべて復元 |
 | Sortio 9.1.1、サインイン後、内容の解析をオン | 33件中33件 | 14 | 0 | 0 | 33件すべて復元 |
+| Sortio 9.1.1、名前と重複をオン | 33件中30件 | 9 | 4 | 3（_Duplicatesに移動） | 33件すべて復元 |
 | RenameClick 4.1.4 | 33件中21件 | 7 | 21 | 元のファイルにバッジ | 可能、ただしコピー3つは新しい名前のまま |
 
 - **Zush**は何かを動かす前に、フォルダと新しい名前を表示しました。Autoではフォルダを大まかに保ち、賃貸契約書、履歴書、保証書は同じDocumentsフォルダに入り、給与明細はInvoicesに入りました。家庭向けの8つのフォルダ（Bills & Invoices、Work & Pay、Home & Insurance、Travelほか4つ）を指定する短いFolder ruleでは、33件中32件をルールどおりの場所に入れました。外れた1件は出張の経費精算書で、TravelではなくWork & Payに入りました。
-- **Sortio**は最初の仕分けをアカウントなしで、ファイル名だけをもとに実行し、12件のメディアファイルを飛ばしました（「Images and videos are indexed with Pro」）。サインインしてSettingsで「Analyze file contents」をオンにすると、33件すべてのプランを作り、1回限りのお試し枠の8%を使いました。書類のフォルダの多くは、PDFs、Word、Spreadsheetsのように形式で名付けられていました。リネームと重複の振り分けは別々のスイッチで、既定ではオフです。
+- **Sortio**は最初の仕分けをアカウントなしで、ファイル名だけをもとに実行し、12件のメディアファイルを飛ばしました（「Images and videos are indexed with Pro」）。サインインしてSettingsで「Analyze file contents」をオンにすると、33件すべてのプランを作り、1回限りのお試し枠の8%を使いました。書類のフォルダの多くは、PDFs、Word、Spreadsheetsのように形式で名付けられていました。リネームと重複の振り分けは別々のスイッチで、既定ではオフです。両方のスイッチをオンにすると、Sortioは3つのコピーをすべて見つけて_Duplicatesフォルダに移しましたが、リネームしたのは33件中4件だけで、内容を表す名前になったのは1件（`Camping_Packing_List.txt`）だけでした。
 - **RenameClick**はRAW写真3枚を飛ばし、書類7件を元の場所に残しました。重複のバッジは元のファイルの側に付き、2件のファイルがフォルダの外に出ました。
 
 テスト環境：Apple SiliconのMac上のParallels仮想マシンで動くWindows 11 Pro（ARM64）、メモリ6 GB。RenameClickには私たちのOpenAIキーを、Sortioには無料のホスト型お試しを使い、ZushはProライセンスで使いました。AI File Sorterを含めた同じテストは[AIファイル仕分けソフトのおすすめ](/blog/best-ai-file-sorters#hands-on-test-four-sorters-the-same-33-files)に、アプリごとのすべてのファイルは[公開した結果](/benchmarks/windows-ai-sorters-2026-11-30/README.md)にあります。

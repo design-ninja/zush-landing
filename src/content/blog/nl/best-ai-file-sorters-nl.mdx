@@ -51,6 +51,7 @@ We gaven Zush, RenameClick, AI File Sorter en Sortio dezelfde ongesorteerde map:
 | AI File Sorter 2.0.0 | Geen account; AI vraagt je eigen sleutel of een lokaal model | 32 van 33 | 22 | 0 | 0 | Alle 33 teruggezet |
 | Sortio 9.1.1, eerste installatie | Niet voor deze sortering; direct daarna inloggen | 17 van 33 | 4 | 0 | 0 | Alle 33 teruggezet |
 | Sortio 9.1.1, inhoudsanalyse aan | Ja | 33 van 33 | 14 | 0 | 0 | Alle 33 teruggezet |
+| Sortio 9.1.1, namen en duplicaten aan | Ja | 30 van 33 | 9 | 4 | 3, verplaatst naar _Duplicates | Alle 33 teruggezet |
 
 Wat opviel:
 
@@ -69,7 +70,7 @@ Wat opviel:
   <figcaption>Sortio met inhoudsanalyse aan: een plan voor alle 33 bestanden, met hernoemen en de omgang met duplicaten standaard uitgeschakeld.</figcaption>
 </figure>
 
-Ongedaan maken zette elk bestand terug in Zush, AI File Sorter en Sortio. Met de standaardinstellingen was Zush de enige die elk bestand hernoemde en de 3 kopieën markeerde.
+Ongedaan maken zette elk bestand terug in Zush, AI File Sorter en Sortio. Met de standaardinstellingen was Zush de enige die elk bestand hernoemde en de 3 kopieën markeerde. Met beide schakelaars aan vond Sortio alle 3 kopieën en verplaatste het ze naar een map _Duplicates, maar het hernoemde slechts 4 van 33 bestanden, en maar één nieuwe naam beschreef het bestand (`Camping_Packing_List.txt`).
 
 Test-pc: Windows 11 Pro (ARM64) in een virtuele Parallels-machine op een Mac met Apple Silicon, met 6 GB geheugen. Zush draait native op ARM; de andere drie draaiden in x64-emulatie. RenameClick en AI File Sorter gebruikten onze OpenAI-sleutel, Sortio de gratis gehoste proef en Zush een Pro-licentie (de 50 gratis hernoemingen zijn genoeg voor een map van 33 bestanden). Elk bestand en elke map per app staat in de [gepubliceerde resultaten](/benchmarks/windows-ai-sorters-2026-11-30/README.md). Zie onze [methodologie](/methodology).
 

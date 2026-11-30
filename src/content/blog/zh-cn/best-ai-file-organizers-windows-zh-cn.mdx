@@ -50,10 +50,11 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | **Zush 3.19.2，Folder rules** | <BlogHighlight>33/33</BlogHighlight> | 8 个，按规则命名 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | 33 个全部还原 |
 | Sortio 9.1.1，首次运行设置 | 17/33 | 4 | 0 | 0 | 33 个全部还原 |
 | Sortio 9.1.1，已登录，开启内容分析 | 33/33 | 14 | 0 | 0 | 33 个全部还原 |
+| Sortio 9.1.1，开启重命名和重复文件处理 | 30/33 | 9 | 4 | 3 个，移至 _Duplicates | 33 个全部还原 |
 | RenameClick 4.1.4 | 21/33 | 7 | 21 | 标记打在原件上 | 可以；3 个副本保留了新名称 |
 
 - **Zush** 在移动任何文件之前，先展示文件夹和新文件名。Auto 把文件夹分得比较宽泛：租房合同、简历和保修单共用一个 Documents 文件夹，工资单进了 Invoices。一条简短的 Folder rule 列出了 8 个家庭文件夹（Bills & Invoices、Work & Pay、Home & Insurance、Travel 等），33 个文件中有 32 个放到了它要求的位置。唯一的失误是一份出差报销单进了 Work & Pay，而不是 Travel。
-- **Sortio** 的第一次分类无需账号，只依据文件名，并跳过了 12 个媒体文件（“Images and videos are indexed with Pro”）。登录并在 Settings 中开启“Analyze file contents”后，它为全部 33 个文件做好了方案，用掉了一次性试用额度的 8%。大多数文档文件夹按格式命名：PDFs、Word、Spreadsheets。重命名和把重复文件放到一边是两个单独的开关，默认关闭。
+- **Sortio** 的第一次分类无需账号，只依据文件名，并跳过了 12 个媒体文件（“Images and videos are indexed with Pro”）。登录并在 Settings 中开启“Analyze file contents”后，它为全部 33 个文件做好了方案，用掉了一次性试用额度的 8%。大多数文档文件夹按格式命名：PDFs、Word、Spreadsheets。重命名和把重复文件放到一边是两个单独的开关，默认关闭。两个开关都打开后，Sortio 找到了全部 3 个副本并移到 _Duplicates 文件夹，但只重命名了 33 个文件中的 4 个，其中只有一个新名称描述了文件内容（`Camping_Packing_List.txt`）。
 - **RenameClick** 跳过了 3 张 RAW 照片，有 7 份文档原地未动。它的重复标记打在了原件上，还有 2 个文件被移出了该文件夹。
 
 测试电脑：Apple Silicon Mac 上 Parallels 虚拟机中的 Windows 11 Pro（ARM64），内存 6 GB。RenameClick 使用我们的 OpenAI 密钥，Sortio 使用其免费的托管试用，Zush 使用 Pro 授权。包含 AI File Sorter 的同一测试见 [最佳 AI 文件分类工具](/blog/best-ai-file-sorters#hands-on-test-four-sorters-the-same-33-files)，每款应用的每个文件都列在[公开的测试结果](/benchmarks/windows-ai-sorters-2026-11-30/README.md)中。

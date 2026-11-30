@@ -50,6 +50,7 @@ Zush, RenameClick, AI File Sorter ve Sortio'ya aynı sıralanmamış klasörü v
 | AI File Sorter 2.0.0 | Hesap yok; yapay zekâ için kendi anahtarınız ya da yerel bir model gerekir | 33'te 32 | 22 | 0 | 0 | 33'ü de geri geldi |
 | Sortio 9.1.1, ilk çalıştırma kurulumu | Bu sıralama için hayır; hemen ardından oturum açma | 33'te 17 | 4 | 0 | 0 | 33'ü de geri geldi |
 | Sortio 9.1.1, içerik analizi açık | Evet | 33'te 33 | 14 | 0 | 0 | 33'ü de geri geldi |
+| Sortio 9.1.1, adlar ve kopyalar açık | Evet | 33'te 30 | 9 | 4 | 3, _Duplicates klasörüne taşındı | 33'ü de geri geldi |
 
 Öne çıkanlar:
 
@@ -68,7 +69,7 @@ Zush, RenameClick, AI File Sorter ve Sortio'ya aynı sıralanmamış klasörü v
   <figcaption>İçerik analizi açıkken Sortio: 33 dosyanın tamamı için bir plan; yeniden adlandırma ve kopyaları ayırma varsayılan olarak kapalı.</figcaption>
 </figure>
 
-Geri alma Zush, AI File Sorter ve Sortio'da her dosyayı geri getirdi. Varsayılan ayarlarla her dosyayı yeniden adlandıran ve 3 kopyayı işaretleyen tek uygulama Zush oldu.
+Geri alma Zush, AI File Sorter ve Sortio'da her dosyayı geri getirdi. Varsayılan ayarlarla her dosyayı yeniden adlandıran ve 3 kopyayı işaretleyen tek uygulama Zush oldu. İki anahtar da açıkken Sortio 3 kopyanın hepsini buldu ve bir _Duplicates klasörüne taşıdı, ama 33 dosyadan yalnızca 4'ünü yeniden adlandırdı ve dosyayı anlatan tek yeni ad `Camping_Packing_List.txt` oldu.
 
 Test bilgisayarı: Apple Silicon bir Mac üzerinde Parallels sanal makinesinde Windows 11 Pro (ARM64), 6 GB bellek. Zush ARM'de yerel çalışıyor; diğer üçü x64 öykünmesiyle çalıştı. RenameClick ve AI File Sorter bizim OpenAI anahtarımızı, Sortio ücretsiz barındırılan denemesini, Zush ise bir Pro lisansı kullandı (50 ücretsiz yeniden adlandırması 33 dosyalık bir klasöre yeter). Her uygulama için her dosya ve klasör [yayımlanan sonuçlarda](/benchmarks/windows-ai-sorters-2026-11-30/README.md). Ayrıntılar [metodolojimizde](/methodology).
 

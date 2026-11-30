@@ -50,6 +50,7 @@ Nous avons confié à Zush, RenameClick, AI File Sorter et Sortio le même dossi
 | AI File Sorter 2.0.0 | Pas de compte ; l'IA demande votre clé ou un modèle local | 32 sur 33 | 22 | 0 | 0 | Les 33 restaurés |
 | Sortio 9.1.1, configuration initiale | Pas pour ce tri ; connexion juste après | 17 sur 33 | 4 | 0 | 0 | Les 33 restaurés |
 | Sortio 9.1.1, analyse du contenu activée | Oui | 33 sur 33 | 14 | 0 | 0 | Les 33 restaurés |
+| Sortio 9.1.1, noms et doublons activés | Oui | 30 sur 33 | 9 | 4 | 3, déplacées dans _Duplicates | Les 33 restaurés |
 
 Ce qui ressort :
 
@@ -68,7 +69,7 @@ Ce qui ressort :
   <figcaption>Sortio avec l'analyse du contenu activée : un plan pour les 33 fichiers, avec le renommage et la gestion des doublons désactivés par défaut.</figcaption>
 </figure>
 
-L'annulation a remis chaque fichier en place dans Zush, AI File Sorter et Sortio. Avec les réglages par défaut, seul Zush a renommé chaque fichier et marqué les 3 copies.
+L'annulation a remis chaque fichier en place dans Zush, AI File Sorter et Sortio. Avec les réglages par défaut, seul Zush a renommé chaque fichier et marqué les 3 copies. Avec les deux options activées, Sortio a trouvé les 3 copies et les a déplacées dans un dossier _Duplicates, mais il n'a renommé que 4 fichiers sur 33, et un seul nouveau nom décrivait le fichier (`Camping_Packing_List.txt`).
 
 PC de test : Windows 11 Pro (ARM64) dans une machine virtuelle Parallels sur un Mac Apple Silicon, avec 6 Go de mémoire. Zush tourne nativement sur ARM ; les trois autres ont tourné en émulation x64. RenameClick et AI File Sorter utilisaient notre clé OpenAI, Sortio son essai hébergé gratuit, et Zush une licence Pro (ses 50 renommages gratuits suffisent pour un dossier de 33 fichiers). Chaque fichier et chaque dossier par application figurent dans les [résultats publiés](/benchmarks/windows-ai-sorters-2026-11-30/README.md). Voir notre [méthodologie](/methodology).
 

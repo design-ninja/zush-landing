@@ -51,6 +51,7 @@ Zush, RenameClick, AI File Sorter, Sortio에 정리되지 않은 같은 폴더�
 | AI File Sorter 2.0.0 | 계정 불필요, AI에는 본인 키나 로컬 모델 필요 | 33개 중 32개 | 22 | 0 | 0 | 33개 모두 복원 |
 | Sortio 9.1.1, 첫 실행 설정 | 이 분류에는 불필요, 직후 로그인 | 33개 중 17개 | 4 | 0 | 0 | 33개 모두 복원 |
 | Sortio 9.1.1, 내용 분석 켬 | 필요 | 33개 중 33개 | 14 | 0 | 0 | 33개 모두 복원 |
+| Sortio 9.1.1, 이름 변경과 중복 처리 켬 | 필요 | 33개 중 30개 | 9 | 4 | 3, _Duplicates로 이동 | 33개 모두 복원 |
 
 눈에 띈 점:
 
@@ -69,7 +70,7 @@ Zush, RenameClick, AI File Sorter, Sortio에 정리되지 않은 같은 폴더�
   <figcaption>내용 분석을 켠 Sortio: 33개 파일 전체의 계획을 세웠지만, 이름 변경과 중복 처리는 기본적으로 꺼져 있습니다.</figcaption>
 </figure>
 
-Zush, AI File Sorter, Sortio에서는 실행 취소로 모든 파일이 돌아왔습니다. 기본 설정에서 모든 파일의 이름을 바꾸고 사본 3개를 표시한 앱은 Zush뿐이었습니다.
+Zush, AI File Sorter, Sortio에서는 실행 취소로 모든 파일이 돌아왔습니다. 기본 설정에서 모든 파일의 이름을 바꾸고 사본 3개를 표시한 앱은 Zush뿐이었습니다. 두 스위치를 모두 켜자 Sortio는 사본 3개를 모두 찾아 _Duplicates 폴더로 옮겼지만, 이름을 바꾼 파일은 33개 중 4개뿐이었고 파일 내용을 설명하는 새 이름은 하나(`Camping_Packing_List.txt`)뿐이었습니다.
 
 테스트 PC: Apple Silicon Mac의 Parallels 가상 머신에서 실행한 Windows 11 Pro(ARM64), 메모리 6GB. Zush는 ARM에서 네이티브로 실행되고 나머지 셋은 x64 에뮬레이션으로 실행했습니다. RenameClick과 AI File Sorter는 저희 OpenAI 키를, Sortio는 무료 호스팅 체험을 썼고, Zush는 Pro 라이선스로 썼습니다(무료 50회로도 33개 파일 폴더는 충분합니다). 앱별 모든 파일과 폴더는 [공개한 결과](/benchmarks/windows-ai-sorters-2026-11-30/README.md)에 있습니다. [테스트 방법](/methodology)도 참고하세요.
 
