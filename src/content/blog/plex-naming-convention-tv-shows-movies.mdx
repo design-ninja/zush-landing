@@ -1,6 +1,6 @@
 ---
-title: "Plex Naming Convention: TV Shows, Movies & Episodes"
-description: "Copy Plex names like Show (2008) - S02E03.mkv and Movie (2017).mkv, with season, specials, and multi-episode folders plus a fix checklist."
+title: "Plex Naming Convention for TV Shows & Movies (Cheat Sheet)"
+description: "Copy-paste Plex names for movies, TV episodes, season folders, specials, editions and TMDB/TVDB IDs, plus a checklist for shows Plex won't match."
 date: "2026-10-07"
 slug: "plex-naming-convention-tv-shows-movies"
 platform: "general"
@@ -10,7 +10,7 @@ tags:
   - "AI File Renaming"
   - "File Naming"
 tldr: "Keep movies and TV shows in separate Plex libraries. Name films Movie Title (Year).ext; put episodes under TV Shows/Show Title (Year)/Season 01/ and include S01E01 in each filename. Check the episode order before renaming a whole season."
-reviewed: "2026-10-07"
+reviewed: "2026-11-30"
 ---
 
 import BlogCTA from '@/components/blog/BlogCTA.astro';
@@ -19,6 +19,30 @@ import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 **Quick answer:** Give Plex separate `Movies` and `TV Shows` library roots. A movie can be `Blade Runner 2049 (2017).mkv`. A TV episode should include its show name and season/episode number, such as `Breaking Bad (2008) - S02E03 - Bit by a Dead Bee.mkv`, inside the show's `Season 02` folder. Plex's [movie](https://support.plex.tv/articles/naming-and-organizing-your-movie-media-files/) and [TV show](https://support.plex.tv/articles/naming-and-organizing-your-tv-show-files/) guides describe both the filenames and the folder layout.
 
 If Plex shows the wrong title or cannot find an episode, check the path as well as the filename. A perfectly named `S02E03` file in a movie library still belongs to the wrong library type. This guide covers the conventions you can apply before scanning, then a short checklist for files already in Plex.
+
+## Plex naming cheat sheet
+
+Every pattern below comes from Plex's own naming guides. Replace `.ext` with the real file extension.
+
+| What you are naming | Pattern | Example |
+|---|---|---|
+| Movie | `Movie Title (Year).ext` | `Avatar (2009).mkv` |
+| Movie in its own folder (recommended) | `Movies/Movie Title (Year)/Movie Title (Year).ext` | `Movies/Batman Begins (2005)/Batman Begins (2005).mp4` |
+| Movie with a database ID | `Movie Title (Year) {tmdb-ID}` or `{imdb-ID}` | `Batman Begins (2005) {imdb-tt0372784}.mp4` |
+| Movie edition (needs Plex Pass) | `Movie Title (Year) {edition-Name}` | `Blade Runner (1982) {edition-Final Cut}.mkv` |
+| External subtitles | `Movie Title (Year).language.srt` next to the movie | `Batman Begins (2005).en.srt` |
+| Movie split into parts | `Movie Title (Year) - pt1.ext` inside the movie's folder | `The Dark Knight (2008) - pt1.mp4` |
+| TV episode | `Show (Year)/Season 02/Show (Year) - s02e17 - Episode Title.ext` | `Breaking Bad (2008) - s02e03 - Bit by a Dead Bee.mkv` |
+| Show folder with a database ID | `Show (Year) {tvdb-ID}`, `{tmdb-ID}` or `{imdb-ID}` | `The Office (US) (2005) {tvdb-73244}` |
+| Special | `Season 00` or `Specials` folder, episode `s00eXX` | `Grey's Anatomy (2005) - s00e01.mkv` |
+| Miniseries | Treat it as one season in `Season 01` | `From the Earth to the Moon (1998) - s01e02.mp4` |
+| Two or more episodes in one file | `sXXeYY-eZZ` | `Grey's Anatomy (2005) - s02e01-e03.avi` |
+| Date-based show | `Show (Year) - YYYY-MM-DD.ext` | `The Colbert Report (2005) - 2011-11-15.avi` |
+| Extra info Plex should ignore | Put it in square brackets | `Band of Brothers (2001) - s01e01 - Currahee [1080p Bluray].mkv` |
+
+Sources: [Plex movie naming](https://support.plex.tv/articles/naming-and-organizing-your-movie-media-files/) and [Plex TV naming](https://support.plex.tv/articles/naming-and-organizing-your-tv-show-files/). The season-episode code is what matters most, and Plex does not care whether you separate the parts of the name with dashes, dots or spaces.
+
+Most downloads and rips arrive with names like `Breaking.Bad.S02E03.720p.BluRay.x264.mkv`, and typing the pattern above by hand gets slow after the first season. [Zush Movies & TV](/rename-movies-and-tv-shows) reads names like that, checks the show and episode against TheTVDB, and shows the Plex-style name for every file before anything is renamed.
 
 <figure class="markdown-figure">
   <img class="markdown-image markdown-image--screenshot" src="/images/blog/plex-naming/movies-tv-template.png" alt="Zush AI Rename with the Movies & TV template selected and its Media Title naming block visible." width="1420" height="1108" loading="lazy" decoding="async" />
@@ -58,7 +82,7 @@ Use `Movie Title (Year).ext`. The year distinguishes films with the same or simi
 Movies/Blade Runner 2049 (2017)/Blade Runner 2049 (2017).mkv
 ```
 
-If a movie keeps matching the wrong entry, Plex also accepts a TMDB or IMDb ID in curly braces with its current Plex Movie agent. You usually do not need an ID for an unambiguous title; check [Plex's movie examples](https://support.plex.tv/articles/naming-and-organizing-your-movie-media-files/) before adding one.
+If a movie keeps matching the wrong entry, Plex also accepts a TMDB or IMDb ID in curly braces with its current Plex Movie agent, such as `Batman Begins (2005) {tmdb-272}`. You usually do not need an ID for an unambiguous title; check [Plex's movie examples](https://support.plex.tv/articles/naming-and-organizing-your-movie-media-files/) before adding one.
 
 ### TV shows: show, season, and episode code
 
@@ -112,3 +136,25 @@ For the exact setup path, including the ready-made Template and the Movies & TV 
 />
 
 For camera clips, screen recordings, and other videos that are *not* films or TV episodes, see the separate guide to [renaming video files with AI](/blog/rename-video-files-with-ai).
+
+## FAQ
+
+### How should I name TV shows for Plex?
+
+Put each show in its own folder with the series year, add a `Season 02` folder for each season, and give every episode the show name and a season-episode code: `TV Shows/Breaking Bad (2008)/Season 02/Breaking Bad (2008) - s02e03.mkv`. Point the Plex TV library at `TV Shows`, the folder that contains the show folders.
+
+### Does Plex need the episode title in the filename?
+
+No. Plex identifies the episode by the show folder and the `s02e03` code. The current Plex TV Series agent can use a title after the code as a matching hint, and people browsing the files will find it useful, but an episode named `Breaking Bad (2008) - s02e03.mkv` is enough.
+
+### Why does Plex show the wrong episode even though the numbers are right?
+
+The show probably uses a different episode order on TMDB and TheTVDB, for example aired versus DVD order. Plex uses TMDB aired order by default. If your files follow TheTVDB, change Episode Ordering for the library or for that show instead of renaming the files.
+
+### How do I name specials and bonus episodes for Plex?
+
+Put them in a `Season 00` or `Specials` folder and number them `s00e01`, `s00e02` and so on, using the special's number on TMDB. If the special is not listed there at all, add it as a show extra instead.
+
+### How do I force Plex to match the right show or movie?
+
+Add the database ID in curly braces to the show or movie folder name, such as `The Office (US) (2005) {tvdb-73244}` or `Batman Begins (2005) {tmdb-272}`, then scan the library again. For a single item that is already matched wrongly, Plex's Fix Match is quicker.
