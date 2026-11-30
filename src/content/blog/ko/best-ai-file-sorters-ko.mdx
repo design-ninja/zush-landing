@@ -11,7 +11,7 @@ tags:
   - "Automation"
 tldr: "Mac과 Windows 사용자 대부분에게는 Zush가 가장 좋은 AI 파일 분류 도구입니다. 폴더 구성을 평범한 문장으로 쓰거나 Auto를 쓰면, Zush가 파일을 하나씩 읽고 이름을 바꾼 뒤 검토를 거쳐 맞는 폴더로 옮깁니다. 동영상은 음성과 자막으로 이해하고, 로컬 AI로도 동작하며, $48 1회 결제에 관리형 클라우드 AI가 포함됩니다. Linux가 필요하면 Sortio가 가장 가까운 대안입니다. Zush 라이선스 하나로 최대 3대에서 쓸 수 있습니다."
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "ko"
 translationOf: "best-ai-file-sorters"
 ---
@@ -23,7 +23,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 짧은 답: 파일을 내용에 따라 폴더로 나누고 싶다면 [Zush AI 파일 분류](/ai-file-sorter)를 고르세요. "청구서는 회사별로, 영수증은 월별로 묶어 줘"처럼 폴더 규칙을 평범한 문장으로 쓰거나 Auto에 맡기면, 묶음을 검토한 뒤 Zush가 문서, 사진, 동영상, 오디오 파일마다 이름을 붙이고 폴더에 넣습니다. Zush는 날짜나 파일 형식으로도 분류할 수 있습니다. Linux가 필요하면 Sortio, 카테고리가 미리 정해져 있으면 RenameClick, 규칙이 스크립트나 명령을 실행해야 한다면 Hazel이나 File Juggler가 맞습니다.
 
-**확인 방법:** 이 글은 [Zush](/) 제작사가 썼습니다. 경쟁 제품의 가격, 기능, 평점은 2026년 11월 17일에 각 제조사 사이트와 공식 스토어에서 확인했습니다([아래 출처](#sources-and-how-we-checked)). 실험실 테스트가 아니라 문서로 확인된 기능을 비교한 글입니다.
+**확인 방법:** 이 글은 [Zush](/) 제작사가 썼습니다. 경쟁 제품의 가격, 기능, 평점은 2026년 11월 17일에 각 제조사 사이트와 공식 스토어에서 확인했습니다([아래 출처](#sources-and-how-we-checked)). 또한 2026년 11월에는 이 중 4개 분류 도구에 Windows에서 정리되지 않은 같은 33개 파일 폴더를 맡겼습니다([테스트 결과](#hands-on-test-four-sorters-the-same-33-files)).
 
 ## 빠른 비교
 
@@ -36,6 +36,42 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | NameQuick | 이름 변경 후 조건부 Rules | 예 | Mac, Windows | Self-Managed 요금제 | 30회 무료, 사용량제 월 $12부터 또는 Self-Managed $69 |
 | AI File Sorter | 카테고리 제안과 허용 목록 | 제안만 | Windows, Mac, Linux | 예 | 무료, 오픈 소스 |
 | Hazel | 직접 쓰는 조건 | 패턴 이름 변경 | Mac | AI 없음 | $42 |
+
+<span id="hands-on-test-four-sorters-the-same-33-files"></span>
+
+## 직접 테스트: 분류 도구 4개, 같은 파일 33개
+
+Zush, RenameClick, AI File Sorter, Sortio에 정리되지 않은 같은 폴더를 맡겼습니다. 일상 문서 20개(청구서, 임대차 계약서, 급여 명세서, 기차표, 영수증, 텍스트 레이어가 없는 스캔본 4개), RAW와 HEIC를 포함한 사진 10장, 똑같은 사본 3개입니다. 각 앱은 폴더의 새 복사본을 받아 기본 설정으로 실행했습니다. 파일마다 어디로 갔는지 기록하고, 분류 전, 분류 후, 실행 취소 후의 SHA-256 체크섬을 비교했습니다.
+
+| 실행 | 첫 분류 전 가입 | 옮긴 파일 | 폴더 | 같은 작업에서 이름 변경 | 찾아낸 사본(3개 중) | 분류 전체 실행 취소 |
+|---|---|---|---|---|---|---|
+| Zush 3.19.2, Auto | 불필요 | 33개 중 33개 | 7 | 33 | 3 | 33개 모두 복원 |
+| Zush 3.19.2, Folder rules | 불필요 | 33개 중 33개 | 8, 규칙에 적은 이름대로 | 33 | 3 | 33개 모두 복원 |
+| RenameClick 4.1.4 | 계정 불필요, AI에는 본인 키나 4GB 모델 필요 | 33개 중 21개 | 7 | 21 | 원본에 배지 | 가능, 단 사본 3개는 새 이름 유지 |
+| AI File Sorter 2.0.0 | 계정 불필요, AI에는 본인 키나 로컬 모델 필요 | 33개 중 32개 | 22 | 0 | 0 | 33개 모두 복원 |
+| Sortio 9.1.1, 첫 실행 설정 | 이 분류에는 불필요, 직후 로그인 | 33개 중 17개 | 4 | 0 | 0 | 33개 모두 복원 |
+| Sortio 9.1.1, 내용 분석 켬 | 필요 | 33개 중 33개 | 14 | 0 | 0 | 33개 모두 복원 |
+
+눈에 띈 점:
+
+- **Zush**는 모든 파일의 이름을 바꿨고, 무엇이든 옮기기 전에 폴더를 먼저 보여 줬습니다. Auto에서는 넓은 폴더 7개를 만들었습니다. Invoices, Receipts, Tickets, Recipes, Spreadsheets, Photos, 그리고 임대차 계약서, 이력서, 보증서와 다른 문서 6개를 담은 Documents입니다. 가정용 폴더 8개(Bills & Invoices, Work & Pay, Home & Insurance, Travel 외 4개)를 지정한 짧은 Folder rule로는 33개 중 32개를 규칙대로 넣었습니다. 출장 경비 보고서만 Travel이 아니라 Work & Pay로 갔습니다. 사본 3개는 모두 내용으로 찾아내 이름에 표시했습니다.
+- **RenameClick**은 21개 파일을 Contracts & Legal, Travel & Tickets 같은 폴더 7개로 나눴습니다. RAW 사진은 건너뛰었고 문서 7개는 원래 자리에 남겼습니다. 급여 명세서와 주차 위반 고지서는 Invoices & Receipts로 갔습니다. 중복 배지는 원본 쪽에 붙었고, 파일 2개가 폴더 밖으로 나갔습니다.
+- **AI File Sorter**는 기본 모드인 "Use existing folder structure"에서 하위 폴더가 없는 폴더에 아무것도 제안하지 않았습니다. "Create category folders"로 바꾸자 26초 만에 폴더를 분석해 폴더 22개를 만들었습니다. 청구서, 이력서, 회의록은 알맞은 폴더로 갔습니다. 임대차 계약서, 기차표, 급여 명세서는 "Unrestricted", "Unrestricted Category", "Unrestricted Documents"라는 폴더로, 리모델링 견적서는 "Quotes/Inspirational Quotes"로 갔습니다. 사진은 내려받은 비전 모델이 있어야만 읽기 때문에 RAW와 HEIC 파일은 "Uncategorized"로 갔습니다.
+- **Sortio**는 첫 분류를 계정 없이 실행했습니다. 이 계획은 파일 이름만 썼고(내용 분석은 기본적으로 꺼져 있음) 17개 파일을 다뤘습니다. 설정 과정에서 미디어 파일 12개는 "Images and videos are indexed with Pro"라며 건너뛰었고, 스캔본 5개는 내용과 상관없이 모두 Scans 폴더로 갔습니다. 로그인하고 "Analyze file contents"를 켜자 1분이 안 돼 33개 파일 전체의 계획을 세웠고, 1회성 체험의 8%를 썼습니다. 문서 폴더 대부분은 PDFs, Word, Spreadsheets, Screenshots처럼 형식으로 이름이 붙었습니다.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/aifilesorter-review-unrestricted.webp" alt="임대차 계약서, 레시피, 기차표에 Unrestricted와 Unrestricted Category 폴더를, RAW와 HEIC 사진에 Uncategorized를 제안하는 AI File Sorter 검토 창" width="1600" height="965" loading="lazy" decoding="async" />
+  <figcaption>테스트 중인 AI File Sorter: 임대차 계약서와 기차표는 "Unrestricted"로, RAW와 HEIC 사진은 "Uncategorized"로 향합니다.</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/sortio-content-plan.webp" alt="Photos와 Misc 폴더가 있는 33개 파일의 Sortio 계획과, 꺼져 있는 Give files clearer names 및 Set aside duplicate files 스위치" width="1270" height="1029" loading="lazy" decoding="async" />
+  <figcaption>내용 분석을 켠 Sortio: 33개 파일 전체의 계획을 세웠지만, 이름 변경과 중복 처리는 기본적으로 꺼져 있습니다.</figcaption>
+</figure>
+
+Zush, AI File Sorter, Sortio에서는 실행 취소로 모든 파일이 돌아왔습니다. 기본 설정에서 모든 파일의 이름을 바꾸고 사본 3개를 표시한 앱은 Zush뿐이었습니다.
+
+테스트 PC: Apple Silicon Mac의 Parallels 가상 머신에서 실행한 Windows 11 Pro(ARM64), 메모리 6GB. Zush는 ARM에서 네이티브로 실행되고 나머지 셋은 x64 에뮬레이션으로 실행했습니다. RenameClick과 AI File Sorter는 저희 OpenAI 키를, Sortio는 무료 호스팅 체험을 썼고, Zush는 Pro 라이선스로 썼습니다(무료 50회로도 33개 파일 폴더는 충분합니다). 앱별 모든 파일과 폴더는 [공개한 결과](/benchmarks/windows-ai-sorters-2026-11-30/README.md)에 있습니다. [테스트 방법](/methodology)도 참고하세요.
 
 ## AI 파일 분류 도구가 파일 위치를 정하는 방법
 
@@ -80,7 +116,9 @@ LM Studio나 Ollama를 쓰면 분석과 폴더 계획 모두 내 컴퓨터 안�
 
 Sortio도 프롬프트 방식입니다. 정리 방식을 영어 문장으로 설명하고 계획을 검토하면 파일 이름을 바꾸고 폴더를 만들어 옮깁니다. 기존 폴더로만 분류하도록 제한하고, 맞지 않는 파일은 대체 폴더로 보낼 수 있습니다. macOS, Windows, Linux에서 동작하며 최신 버전은 사진과 동영상의 위치 메타데이터도 읽습니다.
 
-무료 요금제에는 규칙 5개, Spaces 3개까지의 무제한 규칙 기반 분류, 1회성 AI 체험, 미리 보기, 분류 기록, 실행 취소가 있습니다. 폴더 감시와 자동화는 Pro가 필요합니다. 월간 AI 사용량을 포함해 월 $14.99 또는 연 $99입니다(App Store에는 월 $19.99로 표시). Ollama나 LM Studio를 통한 로컬 모델과 BYOK는 Free를 포함한 모든 요금제에서 쓸 수 있습니다. 이메일 계정으로 로그인해야 합니다.
+무료 요금제에는 규칙 5개, Spaces 3개까지의 무제한 규칙 기반 분류, 1회성 AI 체험, 미리 보기, 분류 기록, 실행 취소가 있습니다. 폴더 감시와 자동화는 Pro가 필요합니다. 월간 AI 사용량을 포함해 월 $14.99 또는 연 $99입니다(App Store에는 월 $19.99로 표시). Ollama나 LM Studio를 통한 로컬 모델과 BYOK는 Free를 포함한 모든 요금제에서 쓸 수 있습니다. 설정 과정의 첫 분류는 계정 없이 쓸 수 있고, 그 뒤에는 이메일이나 Google로 로그인합니다.
+
+Sortio는 기본적으로 파일 이름과 메타데이터로 계획을 세웁니다. 파일 안을 읽는 것은 "Analyze file contents"라는 별도 설정으로, 파일마다 약 4KB 분량의 발췌를 보내며 AI 사용량을 씁니다. 테스트에서는 이 설정을 켜자 계획 대상이 17개에서 33개 전체로 늘었습니다.
 
 Linux나 팀 좌석이 필요하면 Sortio를 고르세요. 약점: 무료 요금제에서는 더 이상 폴더를 감시하지 않고, 키를 직접 넣거나 로컬 모델을 쓰지 않으면 호스팅 AI 사용량이 제한됩니다. 자세한 비교: [Zush vs Sortio](/blog/zush-vs-sortio).
 
@@ -114,9 +152,11 @@ AI로 이름을 지은 뒤 if/then으로 보내고 싶다면 NameQuick을 고르
 
 ## 6. AI File Sorter: 무료 오픈 소스
 
-AI File Sorter는 Windows, macOS, Linux용 무료 AGPL-3.0 데스크톱 앱입니다(1.9.2 버전). 파일마다 카테고리와 선택적 하위 카테고리를 제안하고, 허용 카테고리 목록을 지원하며, 로컬 비전 모델로 이미지를 읽고, 문서에서 텍스트를 추출하고, 새 파일 이름도 제안할 수 있습니다. 로컬 모델이나 원격 API로 동작하며, Edit > Undo last run으로 마지막 묶음을 되돌립니다.
+AI File Sorter는 Windows, macOS, Linux용 무료 AGPL-3.0 데스크톱 앱입니다(GitHub에서는 1.9.2 버전, Microsoft Store에서는 2.0.0). 파일마다 카테고리와 선택적 하위 카테고리를 제안하고, 허용 카테고리 목록을 지원하며, 문서에서 텍스트를 추출하고, 새 파일 이름도 제안할 수 있습니다. 로컬 모델이나 본인 API 키로 동작하며, 검토 창에서 마지막 분류를 되돌릴 수 있습니다.
 
-로컬 모델을 고르는 데 익숙하고 무료로 한 번 크게 정리하고 싶다면 AI File Sorter를 고르세요. 약점: 오디오와 동영상은 내장 메타데이터로만 이름을 짓고, 감시 폴더 기능은 문서에 없습니다.
+2.0 버전은 기본적으로 기존 하위 폴더로 분류합니다. 하위 폴더가 없는 폴더라면 먼저 모드를 "Create category folders"로 바꾸세요. 사진은 내려받은 로컬 비전 모델(기본값 Qwen3.5 4B)이나 비전을 지원하는 사용자 지정 API 연결이 있어야만 읽습니다.
+
+모델을 고르는 데 익숙하고 무료로 한 번 크게 정리하고 싶다면 AI File Sorter를 고르세요. 약점: 테스트에서 33개 중 7개 파일이 "Unrestricted" 같은 임시 폴더로 갔고, 오디오와 동영상은 내장 메타데이터로만 이름을 지으며, 감시 폴더 기능은 문서에 없습니다.
 
 ## 7. Hazel, File Juggler, DropIt: AI 없는 규칙 도구
 

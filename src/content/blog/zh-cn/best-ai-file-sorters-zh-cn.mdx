@@ -11,7 +11,7 @@ tags:
   - "Automation"
 tldr: "对大多数 Mac 和 Windows 用户来说，Zush 是最好的 AI 文件分类工具：用日常语言描述文件夹或使用 Auto，Zush 会读取每个文件、重命名，并在你审阅后把它移进正确的文件夹。它能根据语音和字幕处理视频，也能使用本地 AI，$48 一次性买断就包含托管云端 AI。如果你需要 Linux，Sortio 是最接近的替代品。一份 Zush 许可证最多可用于 3 台设备。"
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "zh-cn"
 translationOf: "best-ai-file-sorters"
 ---
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 快速结论：如果要按内容把文件分类到文件夹，请选择 [Zush AI 文件分类工具](/ai-file-sorter)。你用日常语言写下文件夹逻辑，例如“发票按公司分组，收据按月份分组”，或者交给 Auto，Zush 会在你审阅整批结果后，为每份文档、照片、视频或音频文件重命名并归档。Zush 也能按日期或文件类型分类。如果你需要 Linux，选 Sortio；如果你的类别事先就固定好了，选 RenameClick；如果你的规则需要运行脚本或命令，选 Hazel 或 File Juggler。
 
-**我们如何核查：** 本文由 [Zush](/) 的开发者撰写。竞品的价格、功能和评分均于 2026 年 11 月 17 日在厂商官网和官方应用商店核查（[来源见下文](#sources-and-how-we-checked)）。本文比较的是有文档记载的功能，并非实验室测试。
+**我们如何核查：** 本文由 [Zush](/) 的开发者撰写。竞品的价格、功能和评分均于 2026 年 11 月 17 日在厂商官网和官方应用商店核查（[来源见下文](#sources-and-how-we-checked)）。2026 年 11 月，我们还在 Windows 上让其中 4 款分类工具处理同一个包含 33 个文件的未整理文件夹（[测试结果](#hands-on-test-four-sorters-the-same-33-files)）。
 
 ## 快速对比
 
@@ -35,6 +35,42 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | NameQuick | 重命名后执行条件 Rules | 是 | Mac、Windows | Self-Managed 方案 | 30 次免费重命名；按量计费 $12/月起，或 Self-Managed $69 |
 | AI File Sorter | 建议类别和白名单 | 提供建议 | Windows、Mac、Linux | 是 | 免费，开源 |
 | Hazel | 你编写的条件 | 按规则重命名 | Mac | 无 AI | $42 |
+
+<span id="hands-on-test-four-sorters-the-same-33-files"></span>
+
+## 实测：4 款分类工具，同一组 33 个文件
+
+我们给 Zush、RenameClick、AI File Sorter 和 Sortio 准备了同一个未整理的文件夹：20 份日常文档（发票、一份租房合同、一份工资单、一张火车票、收据、4 份没有文本层的扫描件）、10 张照片（包括 RAW 和 HEIC），以及 3 个完全相同的副本。每款应用都拿到文件夹的全新副本，并使用默认设置运行。我们记录了每个文件的去向，并在分类前、分类后和撤销后比对了 SHA-256 校验值。
+
+| 运行 | 首次分类前需要注册 | 移动的文件 | 文件夹数 | 同一次处理中重命名 | 标出的副本（共 3 个） | 撤销整次分类 |
+|---|---|---|---|---|---|---|
+| Zush 3.19.2，Auto | 否 | 33/33 | 7 | 33 | 3 | 33 个全部还原 |
+| Zush 3.19.2，Folder rules | 否 | 33/33 | 8 个，按规则命名 | 33 | 3 | 33 个全部还原 |
+| RenameClick 4.1.4 | 无需账号；AI 需要你自己的密钥或一个 4 GB 模型 | 21/33 | 7 | 21 | 标记打在原件上 | 可以；3 个副本保留了新名称 |
+| AI File Sorter 2.0.0 | 无需账号；AI 需要你自己的密钥或本地模型 | 32/33 | 22 | 0 | 0 | 33 个全部还原 |
+| Sortio 9.1.1，首次运行设置 | 这次分类不需要；紧接着要求登录 | 17/33 | 4 | 0 | 0 | 33 个全部还原 |
+| Sortio 9.1.1，开启内容分析 | 是 | 33/33 | 14 | 0 | 0 | 33 个全部还原 |
+
+值得注意的几点：
+
+- **Zush** 为每个文件重命名，并在移动任何文件之前先展示文件夹。使用 Auto 时，它建了 7 个宽泛的文件夹：Invoices、Receipts、Tickets、Recipes、Spreadsheets、Photos，以及存放租房合同、简历、保修单和另外 6 份文件的 Documents。一条简短的 Folder rule 列出了 8 个家庭文件夹（Bills & Invoices、Work & Pay、Home & Insurance、Travel 等），33 个文件中有 32 个放到了规则要求的位置；出差报销单进了 Work & Pay，而不是 Travel。它按内容找出了全部 3 个副本，并在文件名中标注。
+- **RenameClick** 把 21 个文件分进 7 个文件夹，例如 Contracts & Legal 和 Travel & Tickets。它跳过了 RAW 照片，有 7 份文档原地未动。工资单和一张停车罚单进了 Invoices & Receipts。它的重复标记打在了原件上，还有 2 个文件被移出了该文件夹。
+- **AI File Sorter** 在默认模式“Use existing folder structure”下，对没有子文件夹的文件夹没有给出任何建议。切换到“Create category folders”后，它用 26 秒分析完文件夹，建了 22 个文件夹。发票、简历和会议纪要都进了合适的文件夹。租房合同、火车票和工资单却进了名为“Unrestricted”“Unrestricted Category”和“Unrestricted Documents”的文件夹，装修报价单进了“Quotes/Inspirational Quotes”。它只有在下载视觉模型后才能读取照片，所以 RAW 和 HEIC 文件进了“Uncategorized”。
+- **Sortio** 的第一次分类无需账号。这次方案只依据文件名（内容分析默认关闭），覆盖 17 个文件：设置过程以“Images and videos are indexed with Pro”为由跳过了 12 个媒体文件，5 份扫描件不管内容如何都进了 Scans 文件夹。登录并开启“Analyze file contents”后，它在一分钟内为全部 33 个文件做好了方案，用掉了一次性试用额度的 8%。大多数文档文件夹按格式命名：PDFs、Word、Spreadsheets、Screenshots。
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/aifilesorter-review-unrestricted.webp" alt="AI File Sorter 审阅窗口，为租房合同、菜谱和火车票建议 Unrestricted 和 Unrestricted Category 文件夹，为 RAW 和 HEIC 照片建议 Uncategorized。" width="1600" height="965" loading="lazy" decoding="async" />
+  <figcaption>测试中的 AI File Sorter：租房合同和火车票要进“Unrestricted”，RAW 和 HEIC 照片要进“Uncategorized”。</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/sortio-content-plan.webp" alt="Sortio 为 33 个文件制定的方案，包含 Photos 和 Misc 文件夹，Give files clearer names 和 Set aside duplicate files 开关处于关闭状态。" width="1270" height="1029" loading="lazy" decoding="async" />
+  <figcaption>开启内容分析后的 Sortio：为全部 33 个文件制定了方案，重命名和重复文件处理默认关闭。</figcaption>
+</figure>
+
+在 Zush、AI File Sorter 和 Sortio 中，撤销都还原了每一个文件。在默认设置下，只有 Zush 为每个文件重命名并标出了 3 个副本。
+
+测试电脑：Apple Silicon Mac 上 Parallels 虚拟机中的 Windows 11 Pro（ARM64），内存 6 GB。Zush 在 ARM 上原生运行，其余 3 款通过 x64 模拟运行。RenameClick 和 AI File Sorter 使用我们的 OpenAI 密钥，Sortio 使用其免费的托管试用，Zush 使用 Pro 授权（免费的 50 次重命名足够处理 33 个文件的文件夹）。每款应用的每个文件和文件夹都列在[公开的测试结果](/benchmarks/windows-ai-sorters-2026-11-30/README.md)中。详见我们的[测试方法](/methodology)。
 
 ## AI 文件分类工具如何决定文件放在哪里
 
@@ -79,7 +115,9 @@ Zush 在同一次审阅的批处理中完成两件事：按内容为每个文件
 
 Sortio 同样由指令驱动：用日常英语描述整理方式，审阅方案，它就会重命名文件、创建文件夹并把文件分流过去。它可以只把文件分到现有文件夹，并把无法匹配的文件放到备用文件夹。它支持 macOS、Windows 和 Linux，近期版本还能读取照片和视频的位置元数据。
 
-免费版提供无限次规则分类（最多 5 条规则和 3 个 Spaces）、一次性 AI 试用、预览、分类历史和撤销。监控文件夹和自动化需要 Pro：每月 $14.99 或每年 $99，含每月 AI 用量（App Store 上标价 $19.99/月）。所有方案（包括免费版）都可以通过 Ollama 或 LM Studio 使用本地模型，也支持 BYOK。使用时需用电子邮件账号登录。
+免费版提供无限次规则分类（最多 5 条规则和 3 个 Spaces）、一次性 AI 试用、预览、分类历史和撤销。监控文件夹和自动化需要 Pro：每月 $14.99 或每年 $99，含每月 AI 用量（App Store 上标价 $19.99/月）。所有方案（包括免费版）都可以通过 Ollama 或 LM Studio 使用本地模型，也支持 BYOK。设置过程中的第一次分类无需账号，之后需要用电子邮件或 Google 登录。
+
+Sortio 默认根据文件名和元数据制定方案。读取文件内部内容是一个单独的设置“Analyze file contents”，它会为每个文件发送约 4 KB 的摘录，并消耗你的 AI 用量。在我们的测试中，开启它后，方案覆盖的文件从 17 个增加到全部 33 个。
 
 如果你需要 Linux 或团队席位，就选 Sortio。不足：免费版不再监控文件夹，而且除非自带密钥或运行本地模型，托管 AI 都按量计费。完整分析：[Zush 与 Sortio 对比](/blog/zush-vs-sortio)。
 
@@ -113,9 +151,11 @@ NameQuick 按内容重命名文档，然后运行条件 Rules，把文件移到�
 
 ## 6. AI File Sorter：免费开源
 
-AI File Sorter 是一款免费的 AGPL-3.0 桌面应用，支持 Windows、macOS 和 Linux（1.9.2 版）。它为每个文件建议类别和可选的子类别，支持允许类别的白名单，用本地视觉模型读取图片，从文档中提取文本，还能建议新的文件名。它可以使用本地模型或远程 API，“编辑 > 撤销上次运行”可以撤回最近一批操作。
+AI File Sorter 是一款免费的 AGPL-3.0 桌面应用，支持 Windows、macOS 和 Linux（GitHub 上为 1.9.2 版，Microsoft Store 中为 2.0.0 版）。它为每个文件建议类别和可选的子类别，支持允许类别的白名单，从文档中提取文本，还能建议新的文件名。它可以使用本地模型或你自己的 API 密钥，审阅窗口可以撤销上一次分类。
 
-如果你想免费做一次性清理，并且能自己挑选本地模型，就选 AI File Sorter。不足：音频和视频只根据内嵌元数据命名，项目文档也没有提到监控文件夹功能。
+2.0 版默认把文件分到你现有的子文件夹中。如果文件夹里没有子文件夹，先把模式切换到“Create category folders”。照片只有在下载本地视觉模型（默认为 Qwen3.5 4B）或使用支持视觉的自定义 API 连接时才能读取。
+
+如果你想免费做一次性清理，并且能自己挑选模型，就选 AI File Sorter。不足：在我们的测试中，33 个文件里有 7 个进了“Unrestricted”这类占位文件夹；音频和视频只根据内嵌元数据命名，项目文档也没有提到监控文件夹功能。
 
 ## 7. Hazel、File Juggler 和 DropIt：不含 AI 的规则
 

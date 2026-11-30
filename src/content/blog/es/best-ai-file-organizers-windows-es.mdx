@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "Automation"
 tldr: "Zush combina nombres basados en el contenido con clasificación en carpetas con IA en Windows 10 y 11, con 50 renombrados con IA gratis que no piden cuenta, tarjeta ni clave de API. Sortio encaja con usuarios de Linux y equipos, Wisfile es gratuito para PDF y archivos de Word, RenameClick incluye un modelo local, y File Juggler o DropIt cubren las reglas sin IA. Una licencia de Zush cubre hasta 3 dispositivos."
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "es"
 translationOf: "best-ai-file-organizers-windows"
 ---
@@ -21,7 +21,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Respuesta rápida: para la mayoría de los usuarios de Windows, el mejor organizador de archivos con IA es [Zush](/windows), porque lo que desordena un PC suelen ser los nombres de archivo. `scan_0042.pdf` e `IMG_4382.jpg` siguen siendo imposibles de encontrar en cualquier árbol de carpetas. Zush lee cada archivo, propone un nombre descriptivo y puede clasificarlo en carpetas según tu propia instrucción, y tú lo revisas todo antes de que cambie nada. Elige Sortio si además necesitas Linux, Wisfile para una limpieza puntual y gratuita de documentos, RenameClick por su modelo local incluido, y File Juggler para reglas exactas sin IA.
 
-**Cómo lo comprobamos:** escrito por el creador de [Zush](/). Los precios, funciones y valoraciones de la competencia se revisaron en las webs de los fabricantes y en las tiendas oficiales el 17 de noviembre de 2026 ([fuentes más abajo](#sources-and-how-we-checked)). Esto compara funciones documentadas, no es una prueba de laboratorio.
+**Cómo lo comprobamos:** escrito por el creador de [Zush](/). Los precios, funciones y valoraciones de la competencia se revisaron en las webs de los fabricantes y en las tiendas oficiales el 17 de noviembre de 2026 ([fuentes más abajo](#sources-and-how-we-checked)). Zush, Sortio y RenameClick también clasificaron la misma carpeta de 33 archivos en nuestra [prueba práctica](#hands-on-test-zush-sortio-and-renameclick-on-the-same-33-files).
 
 ## Comparativa rápida
 
@@ -37,6 +37,26 @@ Respuesta rápida: para la mayoría de los usuarios de Windows, el mejor organiz
 | DropIt | Clasificación y movimiento por reglas, sin IA | Sin IA | Sí, escaneos periódicos | No | Gratis, código abierto |
 
 ¿Solo necesitas mejores nombres de archivo, sin mover nada? Consulta la [comparativa de renombradores de archivos con IA para Windows](/blog/best-ai-file-renamer-tools-windows-compared).
+
+<span id="hands-on-test-zush-sortio-and-renameclick-on-the-same-33-files"></span>
+
+## Prueba práctica: Zush, Sortio y RenameClick con los mismos 33 archivos
+
+En noviembre de 2026 dimos a tres de estas apps la misma carpeta desordenada: 20 documentos cotidianos (facturas, un contrato de alquiler, una nómina, un billete de tren, 4 escaneos sin capa de texto), 10 fotos con RAW y HEIC incluidos y 3 copias exactas. Cada app recibió una copia nueva de la carpeta y su configuración predeterminada, salvo que la fila indique otra cosa.
+
+| Ejecución | Archivos movidos a carpetas | Carpetas | Renombrados en la misma pasada | Copias detectadas (de 3) | Deshacer toda la clasificación |
+|---|---|---|---|---|---|
+| **Zush 3.19.2, Auto** | <BlogHighlight>33 de 33</BlogHighlight> | 7 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | Los 33 restaurados |
+| **Zush 3.19.2, Folder rules** | <BlogHighlight>33 de 33</BlogHighlight> | 8, con los nombres de las reglas | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | Los 33 restaurados |
+| Sortio 9.1.1, configuración inicial | 17 de 33 | 4 | 0 | 0 | Los 33 restaurados |
+| Sortio 9.1.1, con sesión iniciada y análisis de contenido activado | 33 de 33 | 14 | 0 | 0 | Los 33 restaurados |
+| RenameClick 4.1.4 | 21 de 33 | 7 | 21 | Marca en los originales | Sí; 3 copias conservaron sus nombres nuevos |
+
+- **Zush** mostró las carpetas y los nombres nuevos antes de mover nada. Auto mantuvo las carpetas amplias: el contrato de alquiler, el CV y la garantía compartieron una carpeta Documents, y la nómina fue a Invoices. Una Folder rule breve con ocho carpetas domésticas (Bills & Invoices, Work & Pay, Home & Insurance, Travel y cuatro más) dejó 32 de 33 archivos donde pedía. El único fallo fue un informe de gastos de un viaje, que fue a Work & Pay en lugar de Travel.
+- **Sortio** hizo su primera clasificación sin cuenta, solo a partir de los nombres de archivo, y se saltó 12 archivos multimedia («Images and videos are indexed with Pro»). Tras iniciar sesión y con «Analyze file contents» activado en los ajustes, planificó los 33 archivos y gastó el 8 % de la prueba única. La mayoría de las carpetas de documentos llevaban el nombre del formato: PDFs, Word, Spreadsheets. Renombrar y apartar duplicados son interruptores aparte, desactivados por defecto.
+- **RenameClick** se saltó las 3 fotos RAW y dejó 7 documentos donde estaban. Su marca de duplicado cayó en los originales, y 2 archivos salieron de la carpeta.
+
+PC de prueba: Windows 11 Pro (ARM64) en una máquina virtual de Parallels sobre un Mac con Apple Silicon, con 6 GB de memoria. RenameClick usó nuestra clave de OpenAI, Sortio su prueba gratuita alojada y Zush una licencia Pro. La misma prueba con AI File Sorter está en los [mejores clasificadores de archivos con IA](/blog/best-ai-file-sorters#hands-on-test-four-sorters-the-same-33-files), y cada archivo por app aparece en los [resultados publicados](/benchmarks/windows-ai-sorters-2026-11-30/README.md).
 
 <BlogProductIntro
   title="¿Los nombres de archivo de tu PC con Windows no te dicen nada?"
@@ -84,7 +104,7 @@ La página del [organizador de archivos con IA](/ai-file-organizer) muestra cóm
 
 ## 2. Sortio: clasificación por instrucciones, y además Linux
 
-Sortio acepta una instrucción en lenguaje natural («pon las facturas por año y las capturas por proyecto»), muestra un plan y después renombra, crea carpetas y mueve archivos. Funciona en Windows 10/11, macOS y Linux, y se inicia sesión con una cuenta de correo.
+Sortio acepta una instrucción en lenguaje natural («pon las facturas por año y las capturas por proyecto»), muestra un plan y después renombra, crea carpetas y mueve archivos. Funciona en Windows 10/11, macOS y Linux. La primera clasificación de la configuración funciona sin cuenta; después inicias sesión con correo o con Google.
 
 El plan gratuito cubre clasificación por reglas con hasta cinco reglas y tres Spaces, una prueba de IA única, vista previa, historial de clasificación y deshacer. Las carpetas vigiladas y las automatizaciones ahora requieren Pro, por $14.99 al mes o $99 al año con un cupo mensual de IA. Tu propia clave evita ese cupo, y Ollama mantiene el procesamiento en local (mínimo 8 GB de RAM).
 

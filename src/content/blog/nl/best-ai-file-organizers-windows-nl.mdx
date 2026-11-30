@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "Automation"
 tldr: "Zush combineert namen op basis van inhoud met AI-sortering in mappen op Windows 10 en 11, met 50 gratis AI-hernoemingen zonder account, kaart of API-sleutel. Sortio past bij Linux- en teamgebruikers, Wisfile is gratis voor pdf's en Word-bestanden, RenameClick levert een lokaal model mee, en File Juggler of DropIt bieden regels zonder AI. Eén Zush-licentie geldt voor maximaal 3 apparaten."
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "nl"
 translationOf: "best-ai-file-organizers-windows"
 ---
@@ -21,7 +21,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Kort antwoord: voor de meeste Windows-gebruikers is [Zush](/windows) de beste AI-bestandsorganizer, want wat een pc rommelig maakt zijn meestal de bestandsnamen. `scan_0042.pdf` en `IMG_4382.jpg` blijven onvindbaar, in welke mappenstructuur ook. Zush leest elk bestand, stelt een beschrijvende naam voor en kan het met jouw eigen instructie in mappen sorteren, en je controleert alles voordat er iets verandert. Kies Sortio als je ook Linux nodig hebt, Wisfile voor een gratis eenmalige opruiming van documenten, RenameClick voor een meegeleverd lokaal model, en File Juggler voor exacte regels zonder AI.
 
-**Hoe we dit controleerden:** geschreven door de maker van [Zush](/). Prijzen, functies en beoordelingen van concurrenten zijn op 17 november 2026 gecontroleerd op de sites van de makers en in de officiële stores ([bronnen onderaan](#sources-and-how-we-checked)). Dit is een vergelijking van gedocumenteerde functies, geen labtest.
+**Hoe we dit controleerden:** geschreven door de maker van [Zush](/). Prijzen, functies en beoordelingen van concurrenten zijn op 17 november 2026 gecontroleerd op de sites van de makers en in de officiële stores ([bronnen onderaan](#sources-and-how-we-checked)). Zush, Sortio en RenameClick sorteerden ook dezelfde map met 33 bestanden in onze [praktijktest](#hands-on-test-zush-sortio-and-renameclick-on-the-same-33-files).
 
 ## Snelle vergelijking
 
@@ -37,6 +37,26 @@ Kort antwoord: voor de meeste Windows-gebruikers is [Zush](/windows) de beste AI
 | DropIt | Sorteren en verplaatsen op regels, geen AI | Geen AI | Ja, scans op een timer | Nee | Gratis, open source |
 
 Heb je alleen betere bestandsnamen nodig, zonder iets te verplaatsen? Zie de [vergelijking van AI-bestandshernoemers voor Windows](/blog/best-ai-file-renamer-tools-windows-compared).
+
+<span id="hands-on-test-zush-sortio-and-renameclick-on-the-same-33-files"></span>
+
+## Praktijktest: Zush, Sortio en RenameClick op dezelfde 33 bestanden
+
+In november 2026 gaven we drie van deze apps dezelfde ongesorteerde map: 20 alledaagse documenten (facturen, een huurcontract, een loonstrook, een treinkaartje, 4 scans zonder tekstlaag), 10 foto's inclusief RAW en HEIC, en 3 exacte kopieën. Elke app kreeg een verse kopie van de map en de standaardinstellingen, tenzij de rij iets anders vermeldt.
+
+| Run | Bestanden in mappen gezet | Mappen | Hernoemd in dezelfde ronde | Kopieën gemarkeerd (van 3) | Hele sortering ongedaan maken |
+|---|---|---|---|---|---|
+| **Zush 3.19.2, Auto** | <BlogHighlight>33 van 33</BlogHighlight> | 7 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | Alle 33 teruggezet |
+| **Zush 3.19.2, Folder rules** | <BlogHighlight>33 van 33</BlogHighlight> | 8, zoals benoemd in de regels | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | Alle 33 teruggezet |
+| Sortio 9.1.1, eerste installatie | 17 van 33 | 4 | 0 | 0 | Alle 33 teruggezet |
+| Sortio 9.1.1, ingelogd, inhoudsanalyse aan | 33 van 33 | 14 | 0 | 0 | Alle 33 teruggezet |
+| RenameClick 4.1.4 | 21 van 33 | 7 | 21 | Label op de originelen | Ja; 3 kopieën hielden hun nieuwe naam |
+
+- **Zush** liet de mappen en nieuwe namen zien voordat er iets werd verplaatst. Auto hield de mappen breed: het huurcontract, het cv en de garantie kwamen samen in één map Documents, en de loonstrook ging naar Invoices. Een korte Folder rule met acht huishoudmappen (Bills & Invoices, Work & Pay, Home & Insurance, Travel en nog vier) zette 32 van de 33 bestanden op de plek die de regel vroeg. De enige misser was de onkostendeclaratie van een reis, die naar Work & Pay ging in plaats van Travel.
+- **Sortio** deed de eerste sortering zonder account, alleen op bestandsnaam, en sloeg 12 mediabestanden over ("Images and videos are indexed with Pro"). Na het inloggen, met "Analyze file contents" aangezet in Settings, plande het alle 33 bestanden en gebruikte het 8% van de eenmalige proef. De meeste documentmappen waren naar het formaat genoemd: PDFs, Word, Spreadsheets. Hernoemen en duplicaten apart zetten zijn aparte schakelaars, die standaard uit staan.
+- **RenameClick** sloeg de 3 RAW-foto's over en liet 7 documenten staan waar ze stonden. Het duplicaatlabel kwam op de originelen terecht, en 2 bestanden belandden buiten de map.
+
+Test-pc: Windows 11 Pro (ARM64) in een virtuele Parallels-machine op een Mac met Apple Silicon, met 6 GB geheugen. RenameClick gebruikte onze OpenAI-sleutel, Sortio de gratis gehoste proef en Zush een Pro-licentie. Dezelfde test met AI File Sorter staat bij de [beste AI-bestandssorteerders](/blog/best-ai-file-sorters#hands-on-test-four-sorters-the-same-33-files), en elk bestand per app staat in de [gepubliceerde resultaten](/benchmarks/windows-ai-sorters-2026-11-30/README.md).
 
 <BlogProductIntro
   title="Zeggen de bestandsnamen op je Windows-pc je niets?"
@@ -84,7 +104,7 @@ Op de pagina [AI-bestandsorganizer](/ai-file-organizer) zie je hoe Zush bestande
 
 ## 2. Sortio: sorteren met instructies, plus Linux
 
-Sortio neemt een instructie in gewone taal ("facturen per jaar, screenshots per project"), toont een plan en hernoemt dan, maakt mappen en verplaatst bestanden. Het draait op Windows 10/11, macOS en Linux, en je logt in met een e-mailaccount.
+Sortio neemt een instructie in gewone taal ("facturen per jaar, screenshots per project"), toont een plan en hernoemt dan, maakt mappen en verplaatst bestanden. Het draait op Windows 10/11, macOS en Linux. De eerste sortering tijdens de installatie werkt zonder account; daarna log je in met e-mail of Google.
 
 Het gratis plan dekt sorteren op regels met maximaal vijf regels en drie Spaces, een eenmalige AI-proef, voorbeeldweergave, sorteergeschiedenis en ongedaan maken. Bewaakte mappen en automatiseringen vragen nu Pro, voor $14.99 per maand of $99 per jaar met een maandelijks AI-tegoed. Met een eigen sleutel omzeil je dat tegoed, en met Ollama blijft de verwerking lokaal (minimaal 8 GB RAM).
 

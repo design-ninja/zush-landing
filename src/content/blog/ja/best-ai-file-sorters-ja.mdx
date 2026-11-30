@@ -11,7 +11,7 @@ tags:
   - "Automation"
 tldr: "MacとWindowsで、ほとんどの人にとって最適なAIファイル仕分けソフトはZushです。フォルダの分け方を普通の言葉で書くかAutoにすると、Zushが各ファイルを読み取り、名前を付け、確認後に適切なフォルダへ移動します。動画は音声と字幕から理解し、ローカルAIでも動き、買い切り$48に管理型のクラウドAIが含まれます。Linuxが必要ならSortioが最も近い代替です。Zushのライセンス1つで最大3台のデバイスで使えます。"
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "ja"
 translationOf: "best-ai-file-sorters"
 ---
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 結論から言うと、ファイルを中身に応じてフォルダへ仕分けたいなら、[ZushのAIファイル仕分け](/ai-file-sorter)を選びましょう。「請求書は会社ごと、領収書は月ごとにまとめる」のようにフォルダの考え方を普通の言葉で書くか、Autoのままにしておけば、バッチを確認したあとで、Zushが書類、写真、動画、音声ファイルを1つずつリネームしてフォルダに入れます。Zushは日付やファイルの種類でも仕分けられます。Linuxが必要ならSortio、カテゴリがあらかじめ決まっているならRenameClick、ルールでスクリプトやコマンドを実行する必要があるならHazelやFile Jugglerが向いています。
 
-**確認方法：** 執筆は[Zush](/)の開発元です。競合ツールの価格、機能、評価は2026年11月17日に各社の公式サイトと公式ストアで確認しました（[出典は記事末尾](#sources-and-how-we-checked)）。ここで比べているのは公開されている機能で、実機テストの結果ではありません。
+**確認方法：** 執筆は[Zush](/)の開発元です。競合ツールの価格、機能、評価は2026年11月17日に各社の公式サイトと公式ストアで確認しました（[出典は記事末尾](#sources-and-how-we-checked)）。さらに2026年11月には、このうち4本の仕分けソフトに、Windows上で同じ未整理の33ファイルのフォルダを渡しました（[テスト結果](#hands-on-test-four-sorters-the-same-33-files)）。
 
 ## 早見表
 
@@ -35,6 +35,42 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | NameQuick | リネーム後の条件付きRules | する | Mac、Windows | Self-Managedプラン | 無料で30回、従量制で月額$12から、またはSelf-Managed $69 |
 | AI File Sorter | 提案されるカテゴリとホワイトリスト | 名前を提案 | Windows、Mac、Linux | あり | 無料、オープンソース |
 | Hazel | 自分で書く条件 | パターンでリネーム | Mac | AIなし | $42 |
+
+<span id="hands-on-test-four-sorters-the-same-33-files"></span>
+
+## 実機テスト：4本の仕分けソフトに同じ33ファイル
+
+Zush、RenameClick、AI File Sorter、Sortioに、同じ未整理のフォルダを渡しました。中身は日常的な書類20件（請求書、賃貸契約書、給与明細、乗車券、領収書、テキスト層のないスキャン4件）、RAWとHEICを含む写真10枚、完全に同じコピー3つです。各アプリにはフォルダの新しいコピーを渡し、既定の設定のまま実行しました。すべてのファイルの行き先を記録し、仕分けの前、仕分けの後、元に戻した後でSHA-256チェックサムを比べました。
+
+| 実行 | 最初の仕分け前の登録 | 移動したファイル | フォルダ | 同じ処理でリネーム | 検出したコピー（3つ中） | 仕分け全体の取り消し |
+|---|---|---|---|---|---|---|
+| Zush 3.19.2、Auto | 不要 | 33件中33件 | 7 | 33 | 3 | 33件すべて復元 |
+| Zush 3.19.2、Folder rules | 不要 | 33件中33件 | 8（ルールで指定した名前） | 33 | 3 | 33件すべて復元 |
+| RenameClick 4.1.4 | アカウント不要、AIには自分のキーか4 GBのモデルが必要 | 33件中21件 | 7 | 21 | 元のファイルにバッジ | 可能、ただしコピー3つは新しい名前のまま |
+| AI File Sorter 2.0.0 | アカウント不要、AIには自分のキーかローカルモデルが必要 | 33件中32件 | 22 | 0 | 0 | 33件すべて復元 |
+| Sortio 9.1.1、初回セットアップ | この仕分けでは不要、直後にサインイン | 33件中17件 | 4 | 0 | 0 | 33件すべて復元 |
+| Sortio 9.1.1、内容の解析をオン | 必要 | 33件中33件 | 14 | 0 | 0 | 33件すべて復元 |
+
+目立った点：
+
+- **Zush**はすべてのファイルをリネームし、何かを動かす前にフォルダを表示しました。Autoでは大まかなフォルダを7つ作りました。Invoices、Receipts、Tickets、Recipes、Spreadsheets、Photos、そして賃貸契約書、履歴書、保証書とほか6件の書類をまとめたDocumentsです。家庭向けの8つのフォルダ（Bills & Invoices、Work & Pay、Home & Insurance、Travelほか4つ）を指定する短いFolder ruleでは、33件中32件をルールどおりの場所に入れました。出張の経費精算書だけはTravelではなくWork & Payに入りました。3つのコピーはすべて中身から見つけ、名前に印を付けました。
+- **RenameClick**は21件をContracts & LegalやTravel & Ticketsなど7つのフォルダに仕分けました。RAW写真は飛ばし、書類7件は元の場所に残しました。給与明細と駐車違反の通知はInvoices & Receiptsに入りました。重複のバッジは元のファイルの側に付き、2件のファイルがフォルダの外に出ました。
+- **AI File Sorter**は、既定のモード「Use existing folder structure」では、サブフォルダのないフォルダに何も提案しませんでした。「Create category folders」に切り替えると、26秒でフォルダを解析し、22個のフォルダを作りました。請求書、履歴書、会議メモは適切なフォルダに入りました。賃貸契約書、乗車券、給与明細は「Unrestricted」「Unrestricted Category」「Unrestricted Documents」という名前のフォルダへ、リフォームの見積書は「Quotes/Inspirational Quotes」へ入りました。写真はダウンロードしたビジョンモデルがないと読めないため、RAWとHEICのファイルは「Uncategorized」に入りました。
+- **Sortio**は最初の仕分けをアカウントなしで実行しました。このプランはファイル名だけを使い（内容の解析は既定でオフ）、対象は17件でした。セットアップでは12件のメディアファイルが「Images and videos are indexed with Pro」として飛ばされ、スキャン5件は中身に関係なくすべてScansフォルダに入りました。サインインして「Analyze file contents」をオンにすると、1分足らずで33件すべてのプランを作り、1回限りのお試し枠の8%を使いました。書類のフォルダの多くは、PDFs、Word、Spreadsheets、Screenshotsのように形式で名付けられていました。
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/aifilesorter-review-unrestricted.webp" alt="賃貸契約書、レシピ、乗車券にUnrestrictedとUnrestricted Categoryのフォルダを、RAWとHEICの写真にUncategorizedを提案しているAI File Sorterの確認画面" width="1600" height="965" loading="lazy" decoding="async" />
+  <figcaption>テストでのAI File Sorter：賃貸契約書と乗車券は「Unrestricted」へ、RAWとHEICの写真は「Uncategorized」へ。</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/sortio-content-plan.webp" alt="PhotosとMiscのフォルダを含む33ファイル分のSortioのプランと、オフになったGive files clearer namesとSet aside duplicate filesのスイッチ" width="1270" height="1029" loading="lazy" decoding="async" />
+  <figcaption>内容の解析をオンにしたSortio：33件すべてのプランができたが、リネームと重複の処理は既定でオフ。</figcaption>
+</figure>
+
+Zush、AI File Sorter、Sortioでは、元に戻すとすべてのファイルが戻りました。既定の設定で、すべてのファイルをリネームし、3つのコピーに印を付けたのはZushだけでした。
+
+テスト環境：Apple SiliconのMac上のParallels仮想マシンで動くWindows 11 Pro（ARM64）、メモリ6 GB。ZushはARMでネイティブに動き、ほかの3本はx64エミュレーションで動作しました。RenameClickとAI File Sorterには私たちのOpenAIキーを、Sortioには無料のホスト型お試しを使い、ZushはProライセンスで使いました（無料の50回で33ファイルのフォルダは足ります）。アプリごとのすべてのファイルとフォルダは[公開した結果](/benchmarks/windows-ai-sorters-2026-11-30/README.md)にあります。[テスト方法](/methodology)もご覧ください。
 
 ## AIファイル仕分けソフトは振り分け先をどう決めるのか
 
@@ -79,7 +115,9 @@ Zushは、1回の確認済みバッチで2つの仕事をします。ファイ�
 
 Sortioも指示文で動きます。整理の仕方を普通の文章で説明し、プランを確認すると、ファイルのリネーム、フォルダの作成、振り分けを行います。仕分け先を既存のフォルダに限定し、合わないファイルを予備のフォルダへ送ることもできます。macOS、Windows、Linuxで動き、最近のバージョンは写真や動画の位置情報メタデータも読みます。
 
-無料プランには、最大5つのルールと3つのSpacesによる無制限のルールベース仕分け、1回限りのAIお試し、プレビュー、仕分け履歴、元に戻す機能が含まれます。フォルダ監視と自動化にはProが必要で、月額$14.99または年額$99、毎月一定量のAIが使えます（App Storeでは月額$19.99と表示）。OllamaやLM Studioによるローカルモデルと、BYOKはFreeを含むすべてのプランで使えます。サインインにはメールアドレスのアカウントを使います。
+無料プランには、最大5つのルールと3つのSpacesによる無制限のルールベース仕分け、1回限りのAIお試し、プレビュー、仕分け履歴、元に戻す機能が含まれます。フォルダ監視と自動化にはProが必要で、月額$14.99または年額$99、毎月一定量のAIが使えます（App Storeでは月額$19.99と表示）。OllamaやLM Studioによるローカルモデルと、BYOKはFreeを含むすべてのプランで使えます。セットアップ中の最初の仕分けはアカウントなしで使え、その後はメールアドレスかGoogleでサインインします。
+
+Sortioは既定ではファイル名とメタデータからプランを作ります。ファイルの中身を読むのは「Analyze file contents」という別の設定で、ファイルごとに約4 KBの抜粋を送り、AIの利用枠を消費します。テストでは、これをオンにするとプランの対象が17件から33件すべてに増えました。
 
 Linuxやチーム向けのシートが必要ならSortioです。弱点：無料プランではフォルダ監視ができなくなり、ホスト型AIは自分のキーかローカルモデルを使わない限り従量制です。詳しくは[Zush vs Sortio](/blog/zush-vs-sortio)をご覧ください。
 
@@ -113,9 +151,11 @@ AIで名前を付けたあとにif/thenで振り分けたいならNameQuickで�
 
 ## 6. AI File Sorter：無料のオープンソース
 
-AI File Sorterは、Windows、macOS、Linux向けの無料のAGPL-3.0のデスクトップアプリです（バージョン1.9.2）。ファイルごとにカテゴリと任意のサブカテゴリを提案し、許可するカテゴリのホワイトリストに対応し、ローカルのビジョンモデルで画像を読み、書類からテキストを抜き出し、新しいファイル名も提案できます。ローカルモデルかリモートのAPIで動き、「編集 > 前回の実行を取り消す」で直近のバッチを元に戻せます。
+AI File Sorterは、Windows、macOS、Linux向けの無料のAGPL-3.0のデスクトップアプリです（GitHubではバージョン1.9.2、Microsoft Storeでは2.0.0）。ファイルごとにカテゴリと任意のサブカテゴリを提案し、許可するカテゴリのホワイトリストに対応し、書類からテキストを抜き出し、新しいファイル名も提案できます。ローカルモデルか自分のAPIキーで動き、確認画面から直近の仕分けを元に戻せます。
 
-ローカルモデルを自分で選ぶのに抵抗がなく、無料で一度だけ片付けたいならAI File Sorterです。弱点：音声と動画は埋め込みメタデータからしか名前を付けられず、監視フォルダについての記載もありません。
+バージョン2.0は、既定では既存のサブフォルダに仕分けます。サブフォルダのないフォルダでは、先にモードを「Create category folders」に切り替えてください。写真を読むには、ダウンロードしたローカルのビジョンモデル（既定はQwen3.5 4B）か、ビジョン対応のカスタムAPI接続が必要です。
+
+モデルを自分で選ぶのに抵抗がなく、無料で一度だけ片付けたいならAI File Sorterです。弱点：テストでは33件中7件が「Unrestricted」のような仮のフォルダに入り、音声と動画は埋め込みメタデータからしか名前を付けられず、監視フォルダについての記載もありません。
 
 ## 7. Hazel、File Juggler、DropIt：AIなしのルール
 

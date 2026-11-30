@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "Automation"
 tldr: "Zush는 Windows 10과 11에서 내용 기반 이름 짓기와 AI 폴더 분류를 함께 제공하며, 계정, 카드, API 키 없이 AI 이름 변경 50회가 무료입니다. Linux나 팀 사용자에게는 Sortio, PDF와 Word 파일 무료 정리에는 Wisfile, 내장 로컬 모델을 원하면 RenameClick, AI 없는 규칙에는 File Juggler나 DropIt이 맞습니다. Zush 라이선스 하나로 최대 3대에서 쓸 수 있습니다."
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "ko"
 translationOf: "best-ai-file-organizers-windows"
 ---
@@ -21,7 +21,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 짧은 답: Windows 사용자 대부분에게 가장 좋은 AI 파일 정리 도구는 [Zush](/windows)입니다. PC가 어지러운 이유는 대개 파일 이름에 있기 때문입니다. `scan_0042.pdf`나 `IMG_4382.jpg`는 어떤 폴더 구조에 넣어도 찾기 어렵습니다. Zush는 파일을 하나씩 읽고 설명형 이름을 제안하며, 직접 쓴 지시에 따라 폴더로 분류할 수도 있고, 무엇이든 바뀌기 전에 모두 검토할 수 있습니다. Linux도 필요하면 Sortio, 무료로 문서를 한 번 정리하려면 Wisfile, 내장 로컬 모델을 원하면 RenameClick, AI 없이 정확한 규칙을 원하면 File Juggler를 고르세요.
 
-**확인 방법:** 이 글은 [Zush](/) 제작사가 썼습니다. 경쟁 제품의 가격, 기능, 평점은 2026년 11월 17일에 각 제조사 사이트와 공식 스토어에서 확인했습니다([아래 출처](#sources-and-how-we-checked)). 실험실 테스트가 아니라 문서로 확인된 기능을 비교한 글입니다.
+**확인 방법:** 이 글은 [Zush](/) 제작사가 썼습니다. 경쟁 제품의 가격, 기능, 평점은 2026년 11월 17일에 각 제조사 사이트와 공식 스토어에서 확인했습니다([아래 출처](#sources-and-how-we-checked)). Zush, Sortio, RenameClick은 [직접 테스트](#hands-on-test-zush-sortio-and-renameclick-on-the-same-33-files)에서 같은 33개 파일 폴더도 분류했습니다.
 
 ## 빠른 비교
 
@@ -37,6 +37,26 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | DropIt | 규칙 기반 분류와 이동, AI 없음 | AI 아님 | 예, 주기적 검사 | 아니요 | 무료, 오픈 소스 |
 
 파일을 옮기지 않고 이름만 더 잘 짓고 싶다면 [Windows용 AI 파일 이름 변경 도구 비교](/blog/best-ai-file-renamer-tools-windows-compared)를 보세요.
+
+<span id="hands-on-test-zush-sortio-and-renameclick-on-the-same-33-files"></span>
+
+## 직접 테스트: Zush, Sortio, RenameClick에 같은 파일 33개
+
+2026년 11월, 이 중 3개 앱에 정리되지 않은 같은 폴더를 맡겼습니다. 일상 문서 20개(청구서, 임대차 계약서, 급여 명세서, 기차표, 텍스트 레이어가 없는 스캔본 4개), RAW와 HEIC를 포함한 사진 10장, 똑같은 사본 3개입니다. 각 앱은 폴더의 새 복사본을 받았고, 행에 따로 적지 않은 한 기본 설정으로 실행했습니다.
+
+| 실행 | 폴더로 옮긴 파일 | 폴더 | 같은 작업에서 이름 변경 | 찾아낸 사본(3개 중) | 분류 전체 실행 취소 |
+|---|---|---|---|---|---|
+| **Zush 3.19.2, Auto** | <BlogHighlight>33개 중 33개</BlogHighlight> | 7 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | 33개 모두 복원 |
+| **Zush 3.19.2, Folder rules** | <BlogHighlight>33개 중 33개</BlogHighlight> | 8, 규칙에 적은 이름대로 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | 33개 모두 복원 |
+| Sortio 9.1.1, 첫 실행 설정 | 33개 중 17개 | 4 | 0 | 0 | 33개 모두 복원 |
+| Sortio 9.1.1, 로그인 후 내용 분석 켬 | 33개 중 33개 | 14 | 0 | 0 | 33개 모두 복원 |
+| RenameClick 4.1.4 | 33개 중 21개 | 7 | 21 | 원본에 배지 | 가능, 단 사본 3개는 새 이름 유지 |
+
+- **Zush**는 무엇이든 옮기기 전에 폴더와 새 이름을 보여 줬습니다. Auto는 폴더를 넓게 잡았습니다. 임대차 계약서, 이력서, 보증서는 Documents 폴더 하나에 함께 들어갔고, 급여 명세서는 Invoices로 갔습니다. 가정용 폴더 8개(Bills & Invoices, Work & Pay, Home & Insurance, Travel 외 4개)를 지정한 짧은 Folder rule로는 33개 중 32개를 규칙대로 넣었습니다. 빗나간 하나는 출장 경비 보고서로, Travel이 아니라 Work & Pay로 갔습니다.
+- **Sortio**는 첫 분류를 계정 없이 파일 이름만으로 실행했고, 미디어 파일 12개를 건너뛰었습니다("Images and videos are indexed with Pro"). 로그인한 뒤 Settings에서 "Analyze file contents"를 켜자 33개 파일 전체의 계획을 세웠고, 1회성 체험의 8%를 썼습니다. 문서 폴더 대부분은 PDFs, Word, Spreadsheets처럼 형식으로 이름이 붙었습니다. 이름 변경과 중복 파일 따로 두기는 별도 스위치이며 기본적으로 꺼져 있습니다.
+- **RenameClick**은 RAW 사진 3장을 건너뛰고 문서 7개를 원래 자리에 남겼습니다. 중복 배지는 원본 쪽에 붙었고, 파일 2개가 폴더 밖으로 나갔습니다.
+
+테스트 PC: Apple Silicon Mac의 Parallels 가상 머신에서 실행한 Windows 11 Pro(ARM64), 메모리 6GB. RenameClick은 저희 OpenAI 키를, Sortio는 무료 호스팅 체험을 썼고, Zush는 Pro 라이선스로 썼습니다. AI File Sorter를 포함한 같은 테스트는 [AI 파일 분류 도구 추천](/blog/best-ai-file-sorters#hands-on-test-four-sorters-the-same-33-files)에, 앱별 모든 파일은 [공개한 결과](/benchmarks/windows-ai-sorters-2026-11-30/README.md)에 있습니다.
 
 <BlogProductIntro
   title="Windows PC의 파일 이름이 아무것도 알려 주지 않나요?"
@@ -84,7 +104,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 ## 2. Sortio: 프롬프트 기반 분류, Linux도 지원
 
-Sortio는 "청구서는 연도별로, 스크린샷은 프로젝트별로" 같은 평범한 문장 지시를 받아 계획을 보여 준 뒤, 이름을 바꾸고 폴더를 만들어 파일을 옮깁니다. Windows 10/11, macOS, Linux에서 동작하며 이메일 계정으로 로그인해야 합니다.
+Sortio는 "청구서는 연도별로, 스크린샷은 프로젝트별로" 같은 평범한 문장 지시를 받아 계획을 보여 준 뒤, 이름을 바꾸고 폴더를 만들어 파일을 옮깁니다. Windows 10/11, macOS, Linux에서 동작합니다. 설정 과정의 첫 분류는 계정 없이 쓸 수 있고, 그 뒤에는 이메일이나 Google로 로그인합니다.
 
 무료 요금제에는 규칙 5개, Spaces 3개까지의 규칙 기반 분류, 1회성 AI 체험, 미리 보기, 분류 기록, 실행 취소가 있습니다. 폴더 감시와 자동화는 이제 Pro가 필요하며, 월간 AI 사용량을 포함해 월 $14.99 또는 연 $99입니다. 본인의 키를 쓰면 이 사용량 제한을 피할 수 있고, Ollama를 쓰면 처리가 로컬에 머뭅니다(RAM 최소 8 GB).
 

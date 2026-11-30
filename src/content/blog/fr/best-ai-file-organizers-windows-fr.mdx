@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "Automation"
 tldr: "Zush associe le nommage selon le contenu et le tri en dossiers par IA sous Windows 10 et 11, avec 50 renommages IA gratuits, sans compte, carte ni clé API. Sortio convient à Linux et aux équipes, Wisfile est gratuit pour les PDF et fichiers Word, RenameClick intègre un modèle local, et File Juggler ou DropIt couvrent les règles sans IA. Une licence Zush couvre jusqu'à 3 appareils."
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "fr"
 translationOf: "best-ai-file-organizers-windows"
 ---
@@ -21,7 +21,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Réponse rapide : pour la plupart des utilisateurs de Windows, le meilleur organisateur de fichiers IA est [Zush](/windows), car ce qui met un PC en désordre, ce sont généralement les noms de fichiers. `scan_0042.pdf` et `IMG_4382.jpg` restent introuvables, quelle que soit l'arborescence. Zush lit chaque fichier, propose un nom descriptif et peut le ranger dans des dossiers selon votre propre instruction, et vous vérifiez tout avant le moindre changement. Prenez Sortio si vous avez aussi besoin de Linux, Wisfile pour un nettoyage ponctuel et gratuit de documents, RenameClick pour un modèle local intégré, et File Juggler pour des règles exactes sans IA.
 
-**Notre méthode :** rédigé par l'éditeur de [Zush](/). Les prix, fonctions et notes des concurrents ont été vérifiés sur les sites des éditeurs et les boutiques officielles le 17 novembre 2026 ([sources en bas de page](#sources-and-how-we-checked)). Ce comparatif porte sur les fonctions documentées, pas sur un test en laboratoire.
+**Notre méthode :** rédigé par l'éditeur de [Zush](/). Les prix, fonctions et notes des concurrents ont été vérifiés sur les sites des éditeurs et les boutiques officielles le 17 novembre 2026 ([sources en bas de page](#sources-and-how-we-checked)). Zush, Sortio et RenameClick ont aussi trié le même dossier de 33 fichiers dans notre [test pratique](#hands-on-test-zush-sortio-and-renameclick-on-the-same-33-files).
 
 ## Comparatif rapide
 
@@ -37,6 +37,26 @@ Réponse rapide : pour la plupart des utilisateurs de Windows, le meilleur orga
 | DropIt | Tri et déplacement par règles, sans IA | Pas d'IA | Oui, analyses périodiques | Non | Gratuit, open source |
 
 Vous voulez seulement de meilleurs noms de fichiers, sans rien déplacer ? Consultez le [comparatif des outils de renommage IA pour Windows](/blog/best-ai-file-renamer-tools-windows-compared).
+
+<span id="hands-on-test-zush-sortio-and-renameclick-on-the-same-33-files"></span>
+
+## Test pratique : Zush, Sortio et RenameClick sur les mêmes 33 fichiers
+
+En novembre 2026, nous avons confié à trois de ces applications le même dossier non trié : 20 documents du quotidien (factures, un bail, une fiche de paie, un billet de train, 4 scans sans couche texte), 10 photos dont des RAW et des HEIC, et 3 copies exactes. Chaque application a reçu une copie neuve du dossier avec ses réglages par défaut, sauf mention contraire dans la ligne.
+
+| Essai | Fichiers rangés dans des dossiers | Dossiers | Renommés dans la même passe | Copies signalées (sur 3) | Annulation du tri entier |
+|---|---|---|---|---|---|
+| **Zush 3.19.2, Auto** | <BlogHighlight>33 sur 33</BlogHighlight> | 7 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | Les 33 restaurés |
+| **Zush 3.19.2, Folder rules** | <BlogHighlight>33 sur 33</BlogHighlight> | 8, nommés comme dans les règles | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | Les 33 restaurés |
+| Sortio 9.1.1, configuration initiale | 17 sur 33 | 4 | 0 | 0 | Les 33 restaurés |
+| Sortio 9.1.1, connecté, analyse du contenu activée | 33 sur 33 | 14 | 0 | 0 | Les 33 restaurés |
+| RenameClick 4.1.4 | 21 sur 33 | 7 | 21 | Badge sur les originaux | Oui ; 3 copies ont gardé leur nouveau nom |
+
+- **Zush** a montré les dossiers et les nouveaux noms avant de déplacer quoi que ce soit. Auto a gardé des dossiers larges : le bail, le CV et la garantie ont partagé un même dossier Documents, et la fiche de paie est allée dans Invoices. Une courte Folder rule nommant huit dossiers domestiques (Bills & Invoices, Work & Pay, Home & Insurance, Travel et quatre autres) a placé 32 fichiers sur 33 là où elle le demandait. Seule erreur : une note de frais de voyage, partie dans Work & Pay au lieu de Travel.
+- **Sortio** a fait son premier tri sans compte, à partir des seuls noms de fichiers, et a ignoré 12 fichiers multimédias (« Images and videos are indexed with Pro »). Après connexion, avec « Analyze file contents » activé dans Settings, il a planifié les 33 fichiers et utilisé 8 % de l'essai unique. La plupart des dossiers de documents portaient le nom d'un format : PDFs, Word, Spreadsheets. Le renommage et la mise à l'écart des doublons sont des options à part, désactivées par défaut.
+- **RenameClick** a ignoré les 3 photos RAW et laissé 7 documents à leur place. Son badge de doublon s'est posé sur les originaux, et 2 fichiers ont quitté le dossier.
+
+PC de test : Windows 11 Pro (ARM64) dans une machine virtuelle Parallels sur un Mac Apple Silicon, avec 6 Go de mémoire. RenameClick utilisait notre clé OpenAI, Sortio son essai hébergé gratuit, et Zush une licence Pro. Le même test avec AI File Sorter se trouve dans notre comparatif des [meilleurs outils de tri de fichiers IA](/blog/best-ai-file-sorters#hands-on-test-four-sorters-the-same-33-files), et chaque fichier par application figure dans les [résultats publiés](/benchmarks/windows-ai-sorters-2026-11-30/README.md).
 
 <BlogProductIntro
   title="Les noms de fichiers de votre PC Windows ne vous disent rien ?"
@@ -86,7 +106,7 @@ La page [organisateur de fichiers IA](/ai-file-organizer) montre comment Zush tr
 
 ## 2. Sortio : le tri par consigne, avec Linux en plus
 
-Sortio prend une instruction en langage courant (« range les factures par année, les captures d'écran par projet »), affiche un plan, puis renomme, crée des dossiers et déplace les fichiers. Il fonctionne sous Windows 10/11, macOS et Linux, et la connexion se fait avec un compte e-mail.
+Sortio prend une instruction en langage courant (« range les factures par année, les captures d'écran par projet »), affiche un plan, puis renomme, crée des dossiers et déplace les fichiers. Il fonctionne sous Windows 10/11, macOS et Linux. Le premier tri de la configuration fonctionne sans compte ; ensuite, vous vous connectez avec un e-mail ou un compte Google.
 
 L'offre gratuite couvre le tri par règles avec jusqu'à cinq règles et trois Spaces, un essai IA unique, l'aperçu, l'historique de tri et l'annulation. Les dossiers surveillés et les automatisations demandent désormais Pro, à 14,99 $ par mois ou 99 $ par an, avec un quota mensuel d'IA. Votre propre clé contourne ce quota, et Ollama garde le traitement en local (8 Go de RAM minimum).
 

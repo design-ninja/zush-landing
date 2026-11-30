@@ -13,7 +13,7 @@ tags:
   - "Otomasyon"
 tldr: "File Juggler, ücretli ve aktif olarak geliştirilen bir Windows kural motorudur (sürüm 3.1.9, Ekim 2026): vergi öncesi tek seferlik $50, 30 günlük tam deneme sürümüyle. Dosyalarınız tarif edebileceğiniz kalıpları izliyorsa onda kalın. Ekran görüntüleri, taramalar ve fotoğraflar gibi eşleşecek kalıbı olmayan dosyalarda Zush'a geçin: Zush her dosyayı okur, adlandırır ve klasörlere ayırabilir. DropIt ve PowerShell kural tabanlı ücretsiz seçeneklerdir; Wisfile ise PDF ve Word belgeleri için ücretsizdir. Tek bir Zush lisansı en fazla 3 cihazı kapsar."
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
@@ -91,7 +91,9 @@ Yalnızca "PDF'ler buraya, görseller şuraya" türü bir düzene ihtiyacınız 
 
 Sortio iki yaklaşımı birleştirir. Klasik kurallar yazabilir ya da düzeni sade bir dille tarif edip bir planı gözden geçirebilir, ardından yeniden adlandırma, klasör oluşturma ve dosya taşıma işini ona bırakabilirsiniz. Smart Folders planı yeni gelen dosyalara uygulamaya devam eder. Windows, macOS ve Linux'ta çalışır.
 
-Ücretsiz plan en fazla beş kural ve üç Space ile kural tabanlı ayırma, önizleme, ayırma geçmişi, geri alma ve bir kerelik yapay zekâ denemesi içerir. İzlenen klasörler ve otomasyonlar için aylık yapay zekâ kotası olan Pro gerekir: aylık $14.99 veya yıllık $99. Ollama işlemeyi yerelde tutar; oturumu bir e-posta hesabıyla açarsınız.
+Ücretsiz plan en fazla beş kural ve üç Space ile kural tabanlı ayırma, önizleme, ayırma geçmişi, geri alma ve bir kerelik yapay zekâ denemesi içerir. İzlenen klasörler ve otomasyonlar için aylık yapay zekâ kotası olan Pro gerekir: aylık $14.99 veya yıllık $99. Ollama işlemeyi yerelde tutar. İlk kurulum ayırması hesap olmadan çalışır; sonrasında e-posta veya Google ile oturum açarsınız.
+
+[Uygulamalı sıralama testimizde](/blog/best-ai-file-sorters#hands-on-test-four-sorters-the-same-33-files) ilk planı yalnızca dosya adlarını kullandı ve 33 dosyanın 17'sini kapsadı; "Analyze file contents" açıkken 33 dosyanın hepsini planladı. Yeniden adlandırma ayrı bir anahtardır ve varsayılan olarak kapalıdır.
 
 File Juggler tarzı kuralları ve yapay zekâyı tek uygulamada istiyorsanız ya da Linux'a ihtiyacınız varsa Sortio'yu seçin. Zayıf yanı: sürekli açık kısım yalnızca Pro'da. Ayrıntılı karşılaştırma: [Zush ve Sortio](/blog/zush-vs-sortio).
 

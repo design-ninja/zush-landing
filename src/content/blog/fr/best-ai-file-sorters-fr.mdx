@@ -11,7 +11,7 @@ tags:
   - "Automation"
 tldr: "Zush est le meilleur outil de tri de fichiers IA pour la plupart des gens sur Mac et Windows : décrivez les dossiers en langage courant ou utilisez Auto, et Zush lit chaque fichier, le renomme et le range dans le bon dossier après vérification. Il comprend la vidéo grâce à la parole et aux sous-titres, fonctionne aussi avec une IA locale, et la licence unique à $48 inclut l'IA cloud gérée. Sortio est l'alternative la plus proche si vous avez besoin de Linux. Une licence Zush couvre jusqu'à 3 appareils."
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "fr"
 translationOf: "best-ai-file-sorters"
 ---
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Réponse rapide : pour ranger des fichiers dans des dossiers selon leur contenu, choisissez [Zush, l'outil de tri de fichiers par IA](/ai-file-sorter). Vous écrivez la logique des dossiers en langage courant, par exemple « Regroupe les factures par entreprise et les reçus par mois », ou vous laissez le mode Auto, et Zush renomme et classe chaque document, photo, vidéo ou fichier audio une fois le lot vérifié. Zush peut aussi trier par date ou par type de fichier. Choisissez Sortio si vous avez besoin de Linux, RenameClick si vos catégories sont fixées à l'avance, et Hazel ou File Juggler si vos règles doivent lancer des scripts ou des commandes.
 
-**Notre méthode :** rédigé par l'éditeur de [Zush](/). Les prix, fonctions et notes des concurrents ont été vérifiés sur les sites des éditeurs et les boutiques officielles le 17 novembre 2026 ([sources en bas de page](#sources-and-how-we-checked)). Ce comparatif porte sur les fonctions documentées, pas sur un test en laboratoire.
+**Notre méthode :** rédigé par l'éditeur de [Zush](/). Les prix, fonctions et notes des concurrents ont été vérifiés sur les sites des éditeurs et les boutiques officielles le 17 novembre 2026 ([sources en bas de page](#sources-and-how-we-checked)). En novembre 2026, nous avons aussi confié à quatre de ces outils de tri le même dossier non trié de 33 fichiers sous Windows ([résultats du test](#hands-on-test-four-sorters-the-same-33-files)).
 
 ## Comparatif rapide
 
@@ -35,6 +35,42 @@ Réponse rapide : pour ranger des fichiers dans des dossiers selon leur contenu
 | NameQuick | Rules conditionnelles après le renommage | Oui | Mac, Windows | Formule Self-Managed | 30 renommages gratuits ; dès $12/mois à l'usage ou $69 en Self-Managed |
 | AI File Sorter | Catégories suggérées et listes blanches | Suggestions | Windows, Mac, Linux | Oui | Gratuit, open source |
 | Hazel | Conditions que vous écrivez | Renommage par motif | Mac | Pas d'IA | $42 |
+
+<span id="hands-on-test-four-sorters-the-same-33-files"></span>
+
+## Test pratique : quatre outils de tri, les mêmes 33 fichiers
+
+Nous avons confié à Zush, RenameClick, AI File Sorter et Sortio le même dossier non trié : 20 documents du quotidien (factures, un bail, une fiche de paie, un billet de train, des reçus, 4 scans sans couche texte), 10 photos dont des RAW et des HEIC, et 3 copies exactes. Chaque application a reçu une copie neuve du dossier et a tourné avec ses réglages par défaut. Nous avons noté où chaque fichier a atterri et comparé les sommes SHA-256 avant le tri, après le tri et après l'annulation.
+
+| Essai | Inscription avant le premier tri | Fichiers déplacés | Dossiers | Renommés dans la même passe | Copies signalées (sur 3) | Annulation du tri entier |
+|---|---|---|---|---|---|---|
+| Zush 3.19.2, Auto | Non | 33 sur 33 | 7 | 33 | 3 | Les 33 restaurés |
+| Zush 3.19.2, Folder rules | Non | 33 sur 33 | 8, nommés comme dans les règles | 33 | 3 | Les 33 restaurés |
+| RenameClick 4.1.4 | Pas de compte ; l'IA demande votre clé ou un modèle de 4 Go | 21 sur 33 | 7 | 21 | Badge sur les originaux | Oui ; 3 copies ont gardé leur nouveau nom |
+| AI File Sorter 2.0.0 | Pas de compte ; l'IA demande votre clé ou un modèle local | 32 sur 33 | 22 | 0 | 0 | Les 33 restaurés |
+| Sortio 9.1.1, configuration initiale | Pas pour ce tri ; connexion juste après | 17 sur 33 | 4 | 0 | 0 | Les 33 restaurés |
+| Sortio 9.1.1, analyse du contenu activée | Oui | 33 sur 33 | 14 | 0 | 0 | Les 33 restaurés |
+
+Ce qui ressort :
+
+- **Zush** a renommé chaque fichier et montré les dossiers avant de déplacer quoi que ce soit. En mode Auto, il a créé 7 grands dossiers : Invoices, Receipts, Tickets, Recipes, Spreadsheets, Photos, et Documents pour le bail, le CV, la garantie et six autres papiers. Une courte Folder rule nommant huit dossiers domestiques (Bills & Invoices, Work & Pay, Home & Insurance, Travel et quatre autres) a placé 32 fichiers sur 33 là où la règle le demandait ; la note de frais d'un voyage est allée dans Work & Pay au lieu de Travel. Il a repéré les 3 copies d'après leur contenu et les a marquées dans le nom.
+- **RenameClick** a trié 21 fichiers dans 7 dossiers comme Contracts & Legal et Travel & Tickets. Il a ignoré les photos RAW et laissé 7 documents à leur place. La fiche de paie et une amende de stationnement sont allées dans Invoices & Receipts. Son badge de doublon s'est posé sur les originaux, et 2 fichiers ont quitté le dossier.
+- **AI File Sorter**, dans son mode par défaut « Use existing folder structure », n'a rien proposé pour un dossier sans sous-dossiers. Passé en « Create category folders », il a analysé le dossier en 26 secondes et créé 22 dossiers. Les factures, le CV et les notes de réunion ont reçu des dossiers adaptés. Le bail, le billet de train et la fiche de paie sont allés dans des dossiers nommés « Unrestricted », « Unrestricted Category » et « Unrestricted Documents », et le devis de rénovation dans « Quotes/Inspirational Quotes ». Il ne lit les photos qu'avec un modèle de vision téléchargé : les fichiers RAW et HEIC sont donc partis dans « Uncategorized ».
+- **Sortio** a fait son premier tri sans compte. Ce plan ne s'appuyait que sur les noms de fichiers (l'analyse du contenu est désactivée par défaut) et couvrait 17 fichiers : la configuration a ignoré 12 fichiers multimédias avec « Images and videos are indexed with Pro », et les 5 scans sont tous allés dans un dossier Scans, quel que soit leur contenu. Après connexion, avec « Analyze file contents » activé, il a planifié les 33 fichiers en moins d'une minute et utilisé 8 % de son essai unique. La plupart des dossiers de documents portaient le nom d'un format : PDFs, Word, Spreadsheets, Screenshots.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/aifilesorter-review-unrestricted.webp" alt="Fenêtre de vérification d'AI File Sorter proposant les dossiers Unrestricted et Unrestricted Category pour un bail, une recette et un billet de train, et Uncategorized pour des photos RAW et HEIC." width="1600" height="965" loading="lazy" decoding="async" />
+  <figcaption>AI File Sorter dans notre test : un bail et un billet de train destinés à « Unrestricted », des photos RAW et HEIC à « Uncategorized ».</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/sortio-content-plan.webp" alt="Plan de Sortio pour 33 fichiers avec des dossiers Photos et Misc, et les options Give files clearer names et Set aside duplicate files désactivées." width="1270" height="1029" loading="lazy" decoding="async" />
+  <figcaption>Sortio avec l'analyse du contenu activée : un plan pour les 33 fichiers, avec le renommage et la gestion des doublons désactivés par défaut.</figcaption>
+</figure>
+
+L'annulation a remis chaque fichier en place dans Zush, AI File Sorter et Sortio. Avec les réglages par défaut, seul Zush a renommé chaque fichier et marqué les 3 copies.
+
+PC de test : Windows 11 Pro (ARM64) dans une machine virtuelle Parallels sur un Mac Apple Silicon, avec 6 Go de mémoire. Zush tourne nativement sur ARM ; les trois autres ont tourné en émulation x64. RenameClick et AI File Sorter utilisaient notre clé OpenAI, Sortio son essai hébergé gratuit, et Zush une licence Pro (ses 50 renommages gratuits suffisent pour un dossier de 33 fichiers). Chaque fichier et chaque dossier par application figurent dans les [résultats publiés](/benchmarks/windows-ai-sorters-2026-11-30/README.md). Voir notre [méthodologie](/methodology).
 
 ## Comment un outil de tri IA décide où va un fichier
 
@@ -81,7 +117,9 @@ Notes au 17 novembre 2026 : 5,0 sur 8 avis sur le Microsoft Store (États-Unis)
 
 Sortio fonctionne lui aussi par consigne : décrivez l'organisation en langage courant, vérifiez le plan, et il renomme les fichiers, crée les dossiers et les y achemine. Il peut limiter le tri aux dossiers existants et envoyer les fichiers non reconnus vers un dossier de repli. Il fonctionne sous macOS, Windows et Linux, et les versions récentes lisent les métadonnées de localisation des photos et vidéos.
 
-L'offre gratuite comprend le tri par règles illimité avec jusqu'à cinq règles et trois Spaces, un essai IA unique, l'aperçu, l'historique de tri et l'annulation. Les dossiers surveillés et les automatisations demandent Pro : $14,99 par mois ou $99 par an avec un quota mensuel d'IA (l'App Store affiche $19,99/mois). Les modèles locaux via Ollama ou LM Studio et BYOK sont disponibles sur toutes les offres, Free compris. La connexion se fait avec un compte e-mail.
+L'offre gratuite comprend le tri par règles illimité avec jusqu'à cinq règles et trois Spaces, un essai IA unique, l'aperçu, l'historique de tri et l'annulation. Les dossiers surveillés et les automatisations demandent Pro : $14,99 par mois ou $99 par an avec un quota mensuel d'IA (l'App Store affiche $19,99/mois). Les modèles locaux via Ollama ou LM Studio et BYOK sont disponibles sur toutes les offres, Free compris. Le premier tri de la configuration fonctionne sans compte ; ensuite, vous vous connectez avec un e-mail ou un compte Google.
+
+Par défaut, Sortio planifie à partir des noms de fichiers et des métadonnées. Lire l'intérieur des fichiers est un réglage à part, « Analyze file contents », qui envoie un extrait d'environ 4 Ko par fichier et consomme votre quota d'IA. Dans notre test, l'activer a fait passer le plan de 17 fichiers aux 33.
 
 Choisissez Sortio si vous avez besoin de Linux ou de licences d'équipe. Point faible : l'offre gratuite ne surveille plus les dossiers, et l'IA hébergée est facturée à l'usage, sauf si vous apportez votre clé ou utilisez un modèle local. Analyse complète : [Zush vs Sortio](/blog/zush-vs-sortio).
 
@@ -115,9 +153,11 @@ Choisissez NameQuick pour un acheminement de type si/alors après le nommage par
 
 ## 6. AI File Sorter : gratuit et open source
 
-AI File Sorter est une application de bureau gratuite sous licence AGPL-3.0 pour Windows, macOS et Linux (version 1.9.2). Elle suggère pour chaque fichier des catégories et, en option, des sous-catégories, prend en charge des listes blanches de catégories autorisées, lit les images avec un modèle de vision local, extrait le texte des documents et peut suggérer de nouveaux noms de fichiers. Elle fonctionne avec des modèles locaux ou une API distante, et Edit > Undo last run annule le dernier lot.
+AI File Sorter est une application de bureau gratuite sous licence AGPL-3.0 pour Windows, macOS et Linux (version 1.9.2 sur GitHub ; 2.0.0 sur le Microsoft Store). Elle suggère pour chaque fichier des catégories et, en option, des sous-catégories, prend en charge des listes blanches de catégories autorisées, extrait le texte des documents et peut suggérer de nouveaux noms de fichiers. Elle fonctionne avec des modèles locaux ou votre propre clé API, et la fenêtre de vérification peut annuler le dernier tri.
 
-Choisissez AI File Sorter pour un nettoyage ponctuel et gratuit, si choisir un modèle local ne vous fait pas peur. Point faible : l'audio et la vidéo ne sont nommés qu'à partir des métadonnées intégrées, et le projet ne documente pas de dossier surveillé.
+La version 2.0 trie par défaut dans vos sous-dossiers existants. Sur un dossier sans sous-dossiers, passez d'abord le mode sur « Create category folders ». Les photos ne sont lues qu'avec un modèle de vision local téléchargé (Qwen3.5 4B par défaut) ou une connexion API personnalisée compatible avec la vision.
+
+Choisissez AI File Sorter pour un nettoyage ponctuel et gratuit, si choisir un modèle ne vous fait pas peur. Point faible : dans notre test, 7 fichiers sur 33 sont allés dans des dossiers fourre-tout comme « Unrestricted », l'audio et la vidéo ne sont nommés qu'à partir des métadonnées intégrées, et le projet ne documente pas de dossier surveillé.
 
 ## 7. Hazel, File Juggler et DropIt : des règles sans IA
 

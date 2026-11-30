@@ -11,7 +11,7 @@ tags:
   - "Automation"
 tldr: "Zush is voor de meeste mensen de beste AI-bestandssorteerder op Mac en Windows: beschrijf de mappen in gewone taal of gebruik Auto, en Zush leest elk bestand, hernoemt het en zet het na controle in de juiste map. Het begrijpt video via spraak en ondertitels, draait ook op lokale AI, en $48 eenmalig is inclusief de beheerde cloud-AI. Sortio is het dichtstbijzijnde alternatief als je Linux nodig hebt. Eén Zush-licentie geldt voor maximaal 3 apparaten."
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "nl"
 translationOf: "best-ai-file-sorters"
 ---
@@ -23,7 +23,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Kort antwoord: wil je bestanden in mappen sorteren op basis van wat erin staat, kies dan de [AI-bestandssorteerder van Zush](/ai-file-sorter). Je schrijft de maplogica in gewone taal, zoals "Groepeer facturen per bedrijf en bonnetjes per maand", of laat het op Auto staan, en Zush hernoemt en archiveert elk document, elke foto, video of audiobestand nadat je de batch hebt gecontroleerd. Zush kan ook op datum of bestandstype sorteren. Kies Sortio als je Linux nodig hebt, RenameClick als je categorieën vooraf vastliggen, en Hazel of File Juggler als je regels scripts of commando's moeten uitvoeren.
 
-**Hoe we dit controleerden:** geschreven door de maker van [Zush](/). Prijzen, functies en beoordelingen van concurrenten zijn op 17 november 2026 gecontroleerd op de sites van de makers en in de officiële stores ([bronnen onderaan](#sources-and-how-we-checked)). Dit is een vergelijking van gedocumenteerde functies, geen labtest.
+**Hoe we dit controleerden:** geschreven door de maker van [Zush](/). Prijzen, functies en beoordelingen van concurrenten zijn op 17 november 2026 gecontroleerd op de sites van de makers en in de officiële stores ([bronnen onderaan](#sources-and-how-we-checked)). In november 2026 hebben we daarnaast vier van deze sorteerders dezelfde ongesorteerde map met 33 bestanden gegeven op Windows ([testresultaten](#hands-on-test-four-sorters-the-same-33-files)).
 
 ## Snelle vergelijking
 
@@ -36,6 +36,42 @@ Kort antwoord: wil je bestanden in mappen sorteren op basis van wat erin staat, 
 | NameQuick | Voorwaardelijke Rules na het hernoemen | Ja | Mac, Windows | Self-Managed-plan | 30 gratis hernoemingen; vanaf $12/mnd op verbruik of $69 Self-Managed |
 | AI File Sorter | Voorgestelde categorieën en whitelists | Suggesties | Windows, Mac, Linux | Ja | Gratis, open source |
 | Hazel | Voorwaarden die jij schrijft | Hernoemen op patroon | Mac | Geen AI | $42 |
+
+<span id="hands-on-test-four-sorters-the-same-33-files"></span>
+
+## Praktijktest: vier sorteerders, dezelfde 33 bestanden
+
+We gaven Zush, RenameClick, AI File Sorter en Sortio dezelfde ongesorteerde map: 20 alledaagse documenten (facturen, een huurcontract, een loonstrook, een treinkaartje, bonnetjes, 4 scans zonder tekstlaag), 10 foto's inclusief RAW en HEIC, en 3 exacte kopieën. Elke app kreeg een verse kopie van de map en draaide met de standaardinstellingen. We legden vast waar elk bestand terechtkwam en vergeleken de SHA-256-controlesommen vóór het sorteren, erna en na het ongedaan maken.
+
+| Run | Aanmelden vóór de eerste sortering | Verplaatste bestanden | Mappen | Hernoemd in dezelfde ronde | Kopieën gemarkeerd (van 3) | Hele sortering ongedaan maken |
+|---|---|---|---|---|---|---|
+| Zush 3.19.2, Auto | Nee | 33 van 33 | 7 | 33 | 3 | Alle 33 teruggezet |
+| Zush 3.19.2, Folder rules | Nee | 33 van 33 | 8, zoals benoemd in de regels | 33 | 3 | Alle 33 teruggezet |
+| RenameClick 4.1.4 | Geen account; AI vraagt je eigen sleutel of een model van 4 GB | 21 van 33 | 7 | 21 | Label op de originelen | Ja; 3 kopieën hielden hun nieuwe naam |
+| AI File Sorter 2.0.0 | Geen account; AI vraagt je eigen sleutel of een lokaal model | 32 van 33 | 22 | 0 | 0 | Alle 33 teruggezet |
+| Sortio 9.1.1, eerste installatie | Niet voor deze sortering; direct daarna inloggen | 17 van 33 | 4 | 0 | 0 | Alle 33 teruggezet |
+| Sortio 9.1.1, inhoudsanalyse aan | Ja | 33 van 33 | 14 | 0 | 0 | Alle 33 teruggezet |
+
+Wat opviel:
+
+- **Zush** hernoemde elk bestand en liet de mappen zien voordat er iets werd verplaatst. Op Auto maakte het 7 brede mappen: Invoices, Receipts, Tickets, Recipes, Spreadsheets, Photos, en Documents voor het huurcontract, het cv, de garantie en zes andere papieren. Een korte Folder rule met acht huishoudmappen (Bills & Invoices, Work & Pay, Home & Insurance, Travel en nog vier) zette 32 van de 33 bestanden op de plek die de regel vroeg; de onkostendeclaratie van een reis ging naar Work & Pay in plaats van Travel. Het vond alle 3 kopieën op inhoud en markeerde ze in de naam.
+- **RenameClick** sorteerde 21 bestanden in 7 mappen, zoals Contracts & Legal en Travel & Tickets. Het sloeg de RAW-foto's over en liet 7 documenten staan waar ze stonden. De loonstrook en een parkeerboete gingen naar Invoices & Receipts. Het duplicaatlabel kwam op de originelen terecht, en 2 bestanden belandden buiten de map.
+- **AI File Sorter** stelde in de standaardmodus, "Use existing folder structure", niets voor in een map zonder submappen. Na het overschakelen naar "Create category folders" analyseerde het de map in 26 seconden en maakte het 22 mappen. De facturen, het cv en de vergadernotities kregen passende mappen. Het huurcontract, het treinkaartje en de loonstrook gingen naar mappen met de namen "Unrestricted", "Unrestricted Category" en "Unrestricted Documents", en de offerte voor de verbouwing naar "Quotes/Inspirational Quotes". Foto's leest het alleen met een gedownload visiemodel, dus de RAW- en HEIC-bestanden gingen naar "Uncategorized".
+- **Sortio** deed de eerste sortering zonder account. Dat plan gebruikte alleen bestandsnamen (inhoudsanalyse staat standaard uit) en omvatte 17 bestanden: de installatie sloeg 12 mediabestanden over met "Images and videos are indexed with Pro", en alle 5 scans gingen naar een map Scans, wat er ook in stond. Na het inloggen, met "Analyze file contents" aan, plande het alle 33 bestanden in minder dan een minuut en gebruikte het 8% van de eenmalige proef. De meeste documentmappen waren naar het formaat genoemd: PDFs, Word, Spreadsheets, Screenshots.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/aifilesorter-review-unrestricted.webp" alt="Het controlevenster van AI File Sorter stelt de mappen Unrestricted en Unrestricted Category voor voor een huurcontract, een recept en een treinkaartje, en Uncategorized voor RAW- en HEIC-foto's." width="1600" height="965" loading="lazy" decoding="async" />
+  <figcaption>AI File Sorter in onze test: een huurcontract en een treinkaartje op weg naar "Unrestricted", RAW- en HEIC-foto's naar "Uncategorized".</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/sortio-content-plan.webp" alt="Plan van Sortio voor 33 bestanden met de mappen Photos en Misc, en de schakelaars Give files clearer names en Set aside duplicate files uitgeschakeld." width="1270" height="1029" loading="lazy" decoding="async" />
+  <figcaption>Sortio met inhoudsanalyse aan: een plan voor alle 33 bestanden, met hernoemen en de omgang met duplicaten standaard uitgeschakeld.</figcaption>
+</figure>
+
+Ongedaan maken zette elk bestand terug in Zush, AI File Sorter en Sortio. Met de standaardinstellingen was Zush de enige die elk bestand hernoemde en de 3 kopieën markeerde.
+
+Test-pc: Windows 11 Pro (ARM64) in een virtuele Parallels-machine op een Mac met Apple Silicon, met 6 GB geheugen. Zush draait native op ARM; de andere drie draaiden in x64-emulatie. RenameClick en AI File Sorter gebruikten onze OpenAI-sleutel, Sortio de gratis gehoste proef en Zush een Pro-licentie (de 50 gratis hernoemingen zijn genoeg voor een map van 33 bestanden). Elk bestand en elke map per app staat in de [gepubliceerde resultaten](/benchmarks/windows-ai-sorters-2026-11-30/README.md). Zie onze [methodologie](/methodology).
 
 ## Hoe AI-bestandssorteerders bepalen waar een bestand heen gaat
 
@@ -82,7 +118,9 @@ Beoordelingen per 17 november 2026: 5,0 uit 8 beoordelingen in de Microsoft Stor
 
 Sortio werkt ook met instructies: beschrijf de indeling in gewone taal (Engels), controleer het plan, en het hernoemt bestanden, maakt mappen en verdeelt de bestanden. Je kunt sorteren beperken tot bestaande mappen en bestanden die nergens passen naar een restmap sturen. Het draait op macOS, Windows en Linux, en recente versies lezen locatiemetadata van foto's en video's.
 
-Het gratis plan heeft onbeperkt sorteren op regels met maximaal vijf regels en drie Spaces, een eenmalige AI-proef, voorbeeldweergave, sorteergeschiedenis en ongedaan maken. Bewaakte mappen en automatiseringen vragen Pro: $14.99 per maand of $99 per jaar met een maandelijks AI-tegoed (de App Store noemt $19.99 per maand). Lokale modellen via Ollama of LM Studio en BYOK zijn op elk plan beschikbaar, ook Free. Je logt in met een e-mailaccount.
+Het gratis plan heeft onbeperkt sorteren op regels met maximaal vijf regels en drie Spaces, een eenmalige AI-proef, voorbeeldweergave, sorteergeschiedenis en ongedaan maken. Bewaakte mappen en automatiseringen vragen Pro: $14.99 per maand of $99 per jaar met een maandelijks AI-tegoed (de App Store noemt $19.99 per maand). Lokale modellen via Ollama of LM Studio en BYOK zijn op elk plan beschikbaar, ook Free. De eerste sortering tijdens de installatie werkt zonder account; daarna log je in met e-mail of Google.
+
+Standaard plant Sortio op basis van bestandsnamen en metadata. In bestanden kijken is een aparte instelling, "Analyze file contents", die per bestand een fragment van ongeveer 4 KB verstuurt en je AI-tegoed gebruikt. In onze test ging het plan daarmee van 17 bestanden naar alle 33.
 
 Kies Sortio als je Linux of teamplaatsen nodig hebt. Zwakte: het gratis plan bewaakt geen mappen meer, en gehoste AI wordt op verbruik afgerekend, tenzij je een eigen sleutel meebrengt of een lokaal model draait. Volledige vergelijking: [Zush vs Sortio](/blog/zush-vs-sortio).
 
@@ -116,9 +154,11 @@ Kies NameQuick voor als-dan-routering na AI-naamgeving. Zwakte: elke bestemming 
 
 ## 6. AI File Sorter: gratis en open source
 
-AI File Sorter is een gratis desktop-app onder AGPL-3.0 voor Windows, macOS en Linux (versie 1.9.2). Het stelt per bestand categorieën en optionele subcategorieën voor, ondersteunt whitelists met toegestane categorieën, leest afbeeldingen met een lokaal visiemodel, haalt tekst uit documenten en kan nieuwe bestandsnamen voorstellen. Het draait op lokale modellen of een externe API, en Edit > Undo last run draait de laatste batch terug.
+AI File Sorter is een gratis desktop-app onder AGPL-3.0 voor Windows, macOS en Linux (versie 1.9.2 op GitHub; 2.0.0 in de Microsoft Store). Het stelt per bestand categorieën en optionele subcategorieën voor, ondersteunt whitelists met toegestane categorieën, haalt tekst uit documenten en kan nieuwe bestandsnamen voorstellen. Het draait op lokale modellen of je eigen API-sleutel, en in het controlevenster kun je de laatste sortering ongedaan maken.
 
-Kies AI File Sorter voor een gratis, eenmalige opruiming als je zelf een lokaal model durft te kiezen. Zwakte: audio en video krijgen alleen een naam op basis van ingesloten metadata, en het project documenteert geen bewaakte map.
+Versie 2.0 sorteert standaard in je bestaande submappen. Bij een platte map zet je de modus eerst op "Create category folders". Foto's leest het alleen met een gedownload lokaal visiemodel (standaard Qwen3.5 4B) of een eigen API-verbinding met ondersteuning voor beeld.
+
+Kies AI File Sorter voor een gratis, eenmalige opruiming als je zelf een model durft te kiezen. Zwakte: in onze test kwamen 7 van de 33 bestanden in nietszeggende mappen zoals "Unrestricted" terecht, audio en video krijgen alleen een naam op basis van ingesloten metadata, en het project documenteert geen bewaakte map.
 
 ## 7. Hazel, File Juggler en DropIt: regels zonder AI
 

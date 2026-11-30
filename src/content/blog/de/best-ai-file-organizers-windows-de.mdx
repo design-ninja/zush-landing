@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "Automation"
 tldr: "Zush verbindet inhaltsbezogene Dateinamen mit KI-Ordnersortierung unter Windows 10 und 11, mit 50 kostenlosen KI-Umbenennungen ohne Konto, Karte oder API-Schlüssel. Sortio passt für Linux und Teams, Wisfile ist für PDFs und Word-Dateien kostenlos, RenameClick liefert ein lokales Modell mit, und File Juggler oder DropIt decken Regeln ohne KI ab. Eine Zush-Lizenz gilt für bis zu 3 Geräte."
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "de"
 translationOf: "best-ai-file-organizers-windows"
 ---
@@ -21,7 +21,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Kurze Antwort: Für die meisten Windows-Nutzer ist [Zush](/windows) der beste KI-Dateiorganisator, denn was einen PC unordentlich macht, sind meist die Dateinamen. `scan_0042.pdf` und `IMG_4382.jpg` bleiben in jedem Ordnerbaum unauffindbar. Zush liest jede Datei, schlägt einen aussagekräftigen Namen vor und kann sie nach Ihrer eigenen Anweisung in Ordner sortieren, und Sie prüfen alles, bevor sich etwas ändert. Nehmen Sie Sortio, wenn Sie auch Linux brauchen, Wisfile für ein kostenloses einmaliges Aufräumen von Dokumenten, RenameClick für ein mitgeliefertes lokales Modell und File Juggler für exakte Regeln ohne KI.
 
-**So haben wir geprüft:** Verfasst vom Entwickler von [Zush](/). Preise, Funktionen und Bewertungen der Mitbewerber haben wir am 17. November 2026 auf den Websites der Anbieter und in den offiziellen Stores geprüft ([Quellen unten](#sources-and-how-we-checked)). Verglichen werden dokumentierte Funktionen, es handelt sich nicht um einen Labortest.
+**So haben wir geprüft:** Verfasst vom Entwickler von [Zush](/). Preise, Funktionen und Bewertungen der Mitbewerber haben wir am 17. November 2026 auf den Websites der Anbieter und in den offiziellen Stores geprüft ([Quellen unten](#sources-and-how-we-checked)). Zush, Sortio und RenameClick haben in unserem [Praxistest](#hands-on-test-zush-sortio-and-renameclick-on-the-same-33-files) außerdem denselben Ordner mit 33 Dateien sortiert.
 
 ## Schneller Vergleich
 
@@ -37,6 +37,26 @@ Kurze Antwort: Für die meisten Windows-Nutzer ist [Zush](/windows) der beste KI
 | DropIt | Regelbasiert sortieren und verschieben, keine KI | Keine KI | Ja, Scans in Intervallen | Nein | Kostenlos, Open Source |
 
 Sie brauchen nur bessere Dateinamen, ohne etwas zu verschieben? Siehe den [Vergleich der KI-Dateiumbenenner für Windows](/blog/best-ai-file-renamer-tools-windows-compared).
+
+<span id="hands-on-test-zush-sortio-and-renameclick-on-the-same-33-files"></span>
+
+## Praxistest: Zush, Sortio und RenameClick mit denselben 33 Dateien
+
+Im November 2026 haben wir drei dieser Apps denselben unsortierten Ordner gegeben: 20 Alltagsdokumente (Rechnungen, ein Mietvertrag, eine Gehaltsabrechnung, eine Zugfahrkarte, 4 Scans ohne Textebene), 10 Fotos inklusive RAW und HEIC sowie 3 exakte Kopien. Jede App bekam eine frische Kopie des Ordners und ihre Standardeinstellungen, sofern die Zeile nichts anderes angibt.
+
+| Durchlauf | In Ordner verschobene Dateien | Ordner | Im selben Durchgang umbenannt | Erkannte Kopien (von 3) | Rückgängig für die ganze Sortierung |
+|---|---|---|---|---|---|
+| **Zush 3.19.2, Auto** | <BlogHighlight>33 von 33</BlogHighlight> | 7 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | Alle 33 wiederhergestellt |
+| **Zush 3.19.2, Folder rules** | <BlogHighlight>33 von 33</BlogHighlight> | 8, wie in den Regeln benannt | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | Alle 33 wiederhergestellt |
+| Sortio 9.1.1, Ersteinrichtung | 17 von 33 | 4 | 0 | 0 | Alle 33 wiederhergestellt |
+| Sortio 9.1.1, angemeldet, Inhaltsanalyse an | 33 von 33 | 14 | 0 | 0 | Alle 33 wiederhergestellt |
+| RenameClick 4.1.4 | 21 von 33 | 7 | 21 | Markierung an den Originalen | Ja; 3 Kopien behielten ihre neuen Namen |
+
+- **Zush** zeigte die Ordner und neuen Namen, bevor etwas verschoben wurde. Auto hielt die Ordner breit: Mietvertrag, Lebenslauf und Garantie teilten sich einen Ordner Documents, die Gehaltsabrechnung kam nach Invoices. Eine kurze Folder rule mit acht Haushaltsordnern (Bills & Invoices, Work & Pay, Home & Insurance, Travel und vier weitere) legte 32 von 33 Dateien dort ab, wo sie es verlangte. Der eine Fehlgriff war eine Reisekostenabrechnung, die in Work & Pay statt in Travel landete.
+- **Sortio** lief bei der ersten Sortierung ohne Konto, nur anhand der Dateinamen, und übersprang 12 Mediendateien („Images and videos are indexed with Pro“). Nach der Anmeldung und mit eingeschaltetem „Analyze file contents“ in den Einstellungen plante es alle 33 Dateien und verbrauchte 8 % des einmaligen Testkontingents. Die meisten Dokumentordner waren nach Format benannt: PDFs, Word, Spreadsheets. Umbenennen und das Beiseitelegen von Duplikaten sind eigene Schalter, standardmäßig aus.
+- **RenameClick** übersprang die 3 RAW-Fotos und ließ 7 Dokumente, wo sie waren. Die Duplikat-Markierung saß an den Originalen, und 2 Dateien verließen den Ordner.
+
+Test-PC: Windows 11 Pro (ARM64) in einer virtuellen Parallels-Maschine auf einem Mac mit Apple Silicon, mit 6 GB Arbeitsspeicher. RenameClick nutzte unseren OpenAI-Schlüssel, Sortio seinen kostenlosen gehosteten Test und Zush eine Pro-Lizenz. Denselben Test mit AI File Sorter finden Sie bei den [besten KI-Dateisortierern](/blog/best-ai-file-sorters#hands-on-test-four-sorters-the-same-33-files), und jede Datei pro App steht in den [veröffentlichten Ergebnissen](/benchmarks/windows-ai-sorters-2026-11-30/README.md).
 
 <BlogProductIntro
   title="Die Dateinamen auf Ihrem Windows-PC sagen nichts aus?"
@@ -84,7 +104,7 @@ Auf der Seite [KI-Dateiorganizer](/ai-file-organizer) sehen Sie, wie Zush Dateie
 
 ## 2. Sortio: Sortieren per Prompt, dazu Linux
 
-Sortio nimmt eine Anweisung in normaler Sprache („Rechnungen nach Jahr, Screenshots nach Projekt“), zeigt einen Plan und benennt dann um, legt Ordner an und verschiebt Dateien. Es läuft unter Windows 10/11, macOS und Linux, angemeldet wird mit einem E-Mail-Konto.
+Sortio nimmt eine Anweisung in normaler Sprache („Rechnungen nach Jahr, Screenshots nach Projekt“), zeigt einen Plan und benennt dann um, legt Ordner an und verschiebt Dateien. Es läuft unter Windows 10/11, macOS und Linux. Die erste Sortierung in der Einrichtung funktioniert ohne Konto, danach melden Sie sich per E-Mail oder Google an.
 
 Der kostenlose Plan umfasst regelbasiertes Sortieren mit bis zu fünf Regeln und drei Spaces, einen einmaligen KI-Test, Vorschau, Sortierverlauf und Rückgängig. Überwachte Ordner und Automatisierungen brauchen jetzt Pro, für 14,99 $ pro Monat oder 99 $ pro Jahr mit monatlichem KI-Kontingent. Mit eigenem Schlüssel umgehen Sie das Kontingent, und mit Ollama bleibt die Verarbeitung lokal (mindestens 8 GB RAM).
 

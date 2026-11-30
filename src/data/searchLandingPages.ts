@@ -778,7 +778,7 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
         {
           tool: 'Sortio',
           bestFor: 'A plain-language prompt that renames and routes files on Mac, Windows, and Linux',
-          gap: 'Watch folders and hosted AI need Pro, a subscription with an AI allowance. The free plan has rule-based sorting and a one-time AI trial, and every plan needs an email account.',
+          gap: 'Watch folders need Pro, a subscription with a hosted AI allowance. The free plan has rule-based sorting and a one-time AI trial; after the first setup sort you sign in with email or Google.',
         },
         {
           tool: 'RenameClick',
@@ -870,7 +870,8 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
       eyebrow: 'File sorters compared',
       title: 'Rules, categories, or a prompt: how file sorters decide',
       intro:
-        `Every sorter needs a way to decide where a file goes. Rule engines match names and dates, category sorters pick from a list you maintain, and prompt-based sorters follow instructions you write. Zush follows your prompt, reads ${SUPPORTED_FORMAT_COUNT} formats including video and audio, and renames each file in the same batch. We checked competitor details on vendor pages, official stores, and the AI File Sorter GitHub repository on November 17, 2026.`,
+        `Every sorter needs a way to decide where a file goes. Rule engines match names and dates, category sorters pick from a list you maintain, and prompt-based sorters follow instructions you write. Zush follows your prompt, reads ${SUPPORTED_FORMAT_COUNT} formats including video and audio, and renames each file in the same batch. We checked competitor details on vendor pages, official stores, and the AI File Sorter GitHub repository on November 17, 2026. In November 2026 we also gave Zush, AI File Sorter, Sortio and RenameClick the same 33-file folder on Windows; the folders, names and undo results are in the`,
+      introLink: { label: 'hands-on sorter test', href: '/blog/best-ai-file-sorters#hands-on-test-four-sorters-the-same-33-files' },
       headers: { tool: 'Sorter', bestFor: 'How it decides', gap: 'Where it stops' },
       rows: [
         {
@@ -881,17 +882,17 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
         {
           tool: 'AI File Sorter (open source)',
           bestFor: 'A free AGPL app for Windows, macOS, and Linux that suggests categories, subcategories, and filenames from file content, with built-in local models or your own API key',
-          gap: 'You pick from category whitelists rather than writing your own folder rules; there are no naming Templates or folder monitoring, so each run starts with Analyze.',
+          gap: 'You pick from category whitelists rather than writing your own folder rules, and the default mode sorts only into subfolders that already exist. In our test, 7 of 33 files went to placeholder folders such as “Unrestricted”. There are no naming Templates or folder monitoring.',
         },
         {
           tool: 'Sortio',
           bestFor: 'A plain-language prompt that renames and routes files on Mac, Windows, and Linux',
-          gap: 'Watch folders and hosted AI need Pro, a subscription with an AI allowance. The free plan has up to five sorting rules and a one-time AI trial, and every plan needs an email account.',
+          gap: 'Watch folders need Pro, a subscription with a hosted AI allowance. The free plan has up to five sorting rules and a one-time AI trial; after the first setup sort you sign in with email or Google. In our test, content analysis, renaming and duplicate handling were all off by default.',
         },
         {
           tool: 'RenameClick',
           bestFor: 'Folder sets you pick, copy, or create, or matching existing subfolders up to three levels deep',
-          gap: 'You maintain the category list rather than describing the grouping. The lifetime license has no hosted AI: it runs a bundled local model or your own API key.',
+          gap: 'You maintain the category list rather than describing the grouping. The lifetime license has no hosted AI: it runs a bundled local model or your own API key. In our test it skipped RAW photos and left 7 of 33 files unsorted.',
         },
         {
           tool: 'Sparkle',

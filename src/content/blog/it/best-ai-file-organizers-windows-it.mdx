@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "Automation"
 tldr: "Zush unisce nomi basati sul contenuto e ordinamento in cartelle con l'IA su Windows 10 e 11, con 50 rinomine gratuite che non richiedono account, carta o chiave API. Sortio è adatto a Linux e ai team, Wisfile è gratuito per PDF e file Word, RenameClick include un modello locale, e File Juggler o DropIt coprono le regole senza IA. Una licenza Zush copre fino a 3 dispositivi."
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "it"
 translationOf: "best-ai-file-organizers-windows"
 ---
@@ -21,7 +21,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Risposta rapida: per la maggior parte di chi usa Windows il miglior organizzatore di file con IA è [Zush](/windows), perché a rendere disordinato un PC di solito sono i nomi dei file. `scan_0042.pdf` e `IMG_4382.jpg` restano introvabili in qualsiasi albero di cartelle. Zush legge ogni file, propone un nome descrittivo e può ordinarlo in cartelle seguendo una tua istruzione, e tu controlli tutto prima che cambi. Scegli Sortio se ti serve anche Linux, Wisfile per una pulizia gratuita e una tantum dei documenti, RenameClick per un modello locale incluso e File Juggler per regole precise senza IA.
 
-**Come abbiamo verificato:** articolo scritto dal produttore di [Zush](/). Prezzi, funzioni e valutazioni dei concorrenti sono stati controllati sui siti dei produttori e sugli store ufficiali il 17 novembre 2026 ([fonti in fondo](#sources-and-how-we-checked)). È un confronto tra funzioni documentate, non un test di laboratorio.
+**Come abbiamo verificato:** articolo scritto dal produttore di [Zush](/). Prezzi, funzioni e valutazioni dei concorrenti sono stati controllati sui siti dei produttori e sugli store ufficiali il 17 novembre 2026 ([fonti in fondo](#sources-and-how-we-checked)). Zush, Sortio e RenameClick hanno anche ordinato la stessa cartella di 33 file nel nostro [test pratico](#hands-on-test-zush-sortio-and-renameclick-on-the-same-33-files).
 
 ## Confronto rapido
 
@@ -37,6 +37,26 @@ Risposta rapida: per la maggior parte di chi usa Windows il miglior organizzator
 | DropIt | Ordinamento e spostamento a regole, senza IA | Niente IA | Sì, scansioni a intervalli | No | Gratuito, open source |
 
 Ti servono solo nomi migliori, senza spostare nulla? Leggi il [confronto dei rinominatori di file con IA per Windows](/blog/best-ai-file-renamer-tools-windows-compared).
+
+<span id="hands-on-test-zush-sortio-and-renameclick-on-the-same-33-files"></span>
+
+## Test pratico: Zush, Sortio e RenameClick sugli stessi 33 file
+
+A novembre 2026 abbiamo dato a tre di queste app la stessa cartella disordinata: 20 documenti di tutti i giorni (fatture, un contratto d'affitto, una busta paga, un biglietto del treno, 4 scansioni senza livello di testo), 10 foto tra cui RAW e HEIC, e 3 copie esatte. Ogni app ha ricevuto una copia nuova della cartella e le impostazioni predefinite, salvo dove la riga indica altro.
+
+| Prova | File spostati in cartelle | Cartelle | Rinominati nello stesso passaggio | Copie segnalate (su 3) | Annullamento dell'intero ordinamento |
+|---|---|---|---|---|---|
+| **Zush 3.19.2, Auto** | <BlogHighlight>33 su 33</BlogHighlight> | 7 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | Tutti i 33 ripristinati |
+| **Zush 3.19.2, Folder rules** | <BlogHighlight>33 su 33</BlogHighlight> | 8, con i nomi delle regole | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | Tutti i 33 ripristinati |
+| Sortio 9.1.1, configurazione iniziale | 17 su 33 | 4 | 0 | 0 | Tutti i 33 ripristinati |
+| Sortio 9.1.1, con accesso e analisi del contenuto attiva | 33 su 33 | 14 | 0 | 0 | Tutti i 33 ripristinati |
+| RenameClick 4.1.4 | 21 su 33 | 7 | 21 | Badge sugli originali | Sì; 3 copie hanno tenuto i nuovi nomi |
+
+- **Zush** ha mostrato le cartelle e i nuovi nomi prima di spostare qualsiasi cosa. Auto ha mantenuto cartelle ampie: contratto d'affitto, CV e garanzia sono finiti nella stessa cartella Documents, e la busta paga in Invoices. Una breve Folder rule con otto cartelle per la casa (Bills & Invoices, Work & Pay, Home & Insurance, Travel e altre quattro) ha messo 32 file su 33 dove chiedeva. L'unico errore è stata una nota spese di viaggio, finita in Work & Pay invece che in Travel.
+- **Sortio** ha eseguito il primo ordinamento senza account, solo in base ai nomi dei file, e ha saltato 12 file multimediali ("Images and videos are indexed with Pro"). Dopo l'accesso, con "Analyze file contents" attivo in Settings, ha pianificato tutti i 33 file e ha usato l'8% della prova una tantum. Quasi tutte le cartelle dei documenti avevano il nome di un formato: PDFs, Word, Spreadsheets. Rinomina e separazione dei duplicati sono interruttori a parte, disattivati di default.
+- **RenameClick** ha saltato le 3 foto RAW e ha lasciato 7 documenti dov'erano. Il suo badge dei duplicati è comparso sugli originali, e 2 file sono usciti dalla cartella.
+
+PC di prova: Windows 11 Pro (ARM64) in una macchina virtuale Parallels su un Mac Apple Silicon, con 6 GB di memoria. RenameClick usava la nostra chiave OpenAI, Sortio la sua prova ospitata gratuita e Zush una licenza Pro. Lo stesso test con AI File Sorter è nei [migliori programmi IA per ordinare file](/blog/best-ai-file-sorters#hands-on-test-four-sorters-the-same-33-files), e ogni file per app è nei [risultati pubblicati](/benchmarks/windows-ai-sorters-2026-11-30/README.md).
 
 <BlogProductIntro
   title="I nomi dei file sul tuo PC Windows non ti dicono nulla?"
@@ -84,7 +104,7 @@ La pagina dell'[organizzatore di file con AI](/ai-file-organizer) mostra come Zu
 
 ## 2. Sortio: ordinamento a istruzioni, con Linux
 
-Sortio accetta un'istruzione in linguaggio naturale ("metti le fatture per anno e gli screenshot per progetto"), mostra un piano e poi rinomina, crea cartelle e sposta i file. Funziona su Windows 10/11, macOS e Linux, e l'accesso avviene con un account email.
+Sortio accetta un'istruzione in linguaggio naturale ("metti le fatture per anno e gli screenshot per progetto"), mostra un piano e poi rinomina, crea cartelle e sposta i file. Funziona su Windows 10/11, macOS e Linux. Il primo ordinamento della configurazione funziona senza account; dopo si accede con email o Google.
 
 Il piano gratuito copre l'ordinamento a regole con un massimo di cinque regole e tre Spaces, una prova IA una tantum, anteprima, cronologia e annullamento. Cartelle monitorate e automazioni ora richiedono Pro, a $14,99 al mese o $99 all'anno con una quota mensile di IA. Con la tua chiave aggiri quella quota, e Ollama mantiene l'elaborazione in locale (minimo 8 GB di RAM).
 

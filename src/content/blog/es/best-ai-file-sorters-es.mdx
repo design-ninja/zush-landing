@@ -11,7 +11,7 @@ tags:
   - "Automation"
 tldr: "Zush es el mejor clasificador de archivos con IA para la mayoría de la gente en Mac y Windows: describe las carpetas en lenguaje natural o usa Auto, y Zush lee cada archivo, le pone nombre y lo mueve a la carpeta correcta después de que lo revises. Entiende el vídeo por la voz y los subtítulos, también funciona con IA local, y el pago único de $48 incluye la IA gestionada en la nube. Sortio es la alternativa más cercana si necesitas Linux. Una licencia de Zush cubre hasta 3 dispositivos."
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "es"
 translationOf: "best-ai-file-sorters"
 ---
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Respuesta rápida: para clasificar archivos en carpetas según lo que contienen, elige el [clasificador de archivos con IA Zush](/ai-file-sorter). Escribes la lógica de las carpetas en lenguaje natural, por ejemplo «Agrupa las facturas por empresa y los recibos por mes», o lo dejas en Auto, y Zush renombra y archiva cada documento, foto, vídeo o archivo de audio después de que revises el lote. Zush también puede clasificar por fecha o tipo de archivo. Elige Sortio si necesitas Linux, RenameClick si tus categorías están fijadas de antemano, y Hazel o File Juggler si tus reglas tienen que ejecutar scripts o comandos.
 
-**Cómo lo comprobamos:** escrito por el creador de [Zush](/). Los precios, funciones y valoraciones de la competencia se revisaron en las webs de los fabricantes y en las tiendas oficiales el 17 de noviembre de 2026 ([fuentes más abajo](#sources-and-how-we-checked)). Esto compara funciones documentadas, no es una prueba de laboratorio.
+**Cómo lo comprobamos:** escrito por el creador de [Zush](/). Los precios, funciones y valoraciones de la competencia se revisaron en las webs de los fabricantes y en las tiendas oficiales el 17 de noviembre de 2026 ([fuentes más abajo](#sources-and-how-we-checked)). En noviembre de 2026 además dimos a cuatro de estos clasificadores la misma carpeta desordenada de 33 archivos en Windows ([resultados de la prueba](#hands-on-test-four-sorters-the-same-33-files)).
 
 ## Comparativa rápida
 
@@ -35,6 +35,42 @@ Respuesta rápida: para clasificar archivos en carpetas según lo que contienen,
 | NameQuick | Rules condicionales después de renombrar | Sí | Mac, Windows | Plan Self-Managed | 30 renombrados gratis; desde $12/mes por uso o $69 Self-Managed |
 | AI File Sorter | Categorías sugeridas y listas permitidas | Sugerencias | Windows, Mac, Linux | Sí | Gratis, código abierto |
 | Hazel | Condiciones que escribes tú | Renombrado por patrones | Mac | Sin IA | $42 |
+
+<span id="hands-on-test-four-sorters-the-same-33-files"></span>
+
+## Prueba práctica: cuatro clasificadores, los mismos 33 archivos
+
+Dimos a Zush, RenameClick, AI File Sorter y Sortio la misma carpeta desordenada: 20 documentos cotidianos (facturas, un contrato de alquiler, una nómina, un billete de tren, recibos, 4 escaneos sin capa de texto), 10 fotos con RAW y HEIC incluidos y 3 copias exactas. Cada app recibió una copia nueva de la carpeta y funcionó con su configuración predeterminada. Anotamos dónde acabó cada archivo y comparamos las sumas SHA-256 antes de clasificar, después y tras deshacer.
+
+| Ejecución | Registro antes de la primera clasificación | Archivos movidos | Carpetas | Renombrados en la misma pasada | Copias detectadas (de 3) | Deshacer toda la clasificación |
+|---|---|---|---|---|---|---|
+| Zush 3.19.2, Auto | No | 33 de 33 | 7 | 33 | 3 | Los 33 restaurados |
+| Zush 3.19.2, Folder rules | No | 33 de 33 | 8, con los nombres de las reglas | 33 | 3 | Los 33 restaurados |
+| RenameClick 4.1.4 | Sin cuenta; la IA necesita tu clave o un modelo de 4 GB | 21 de 33 | 7 | 21 | Marca en los originales | Sí; 3 copias conservaron los nombres nuevos |
+| AI File Sorter 2.0.0 | Sin cuenta; la IA necesita tu clave o un modelo local | 32 de 33 | 22 | 0 | 0 | Los 33 restaurados |
+| Sortio 9.1.1, configuración inicial | No para esta clasificación; inicio de sesión justo después | 17 de 33 | 4 | 0 | 0 | Los 33 restaurados |
+| Sortio 9.1.1, análisis de contenido activado | Sí | 33 de 33 | 14 | 0 | 0 | Los 33 restaurados |
+
+Lo que destacó:
+
+- **Zush** renombró todos los archivos y mostró las carpetas antes de mover nada. En Auto creó 7 carpetas amplias: Invoices, Receipts, Tickets, Recipes, Spreadsheets, Photos y Documents para el contrato de alquiler, el CV, la garantía y otros seis papeles. Una Folder rule breve con ocho carpetas domésticas (Bills & Invoices, Work & Pay, Home & Insurance, Travel y cuatro más) dejó 32 de 33 archivos donde pedía la regla; el informe de gastos del viaje fue a Work & Pay en lugar de Travel. Encontró las 3 copias por su contenido y las marcó en el nombre.
+- **RenameClick** clasificó 21 archivos en 7 carpetas como Contracts & Legal y Travel & Tickets. Se saltó las fotos RAW y dejó 7 documentos donde estaban. La nómina y una multa de aparcamiento fueron a Invoices & Receipts. Su marca de duplicado cayó en los originales, y 2 archivos salieron de la carpeta.
+- **AI File Sorter**, en su modo predeterminado, «Use existing folder structure», no propuso nada para una carpeta sin subcarpetas. Al cambiar a «Create category folders», analizó la carpeta en 26 segundos y creó 22 carpetas. Las facturas, el CV y las notas de reunión recibieron carpetas adecuadas. El contrato de alquiler, el billete de tren y la nómina fueron a carpetas llamadas «Unrestricted», «Unrestricted Category» y «Unrestricted Documents», y el presupuesto de la reforma a «Quotes/Inspirational Quotes». Solo lee fotos con un modelo de visión descargado, así que los archivos RAW y HEIC acabaron en «Uncategorized».
+- **Sortio** hizo su primera clasificación sin cuenta. Ese plan usó solo los nombres de archivo (el análisis de contenido viene desactivado) y abarcó 17 archivos: la configuración se saltó 12 archivos multimedia con «Images and videos are indexed with Pro», y los 5 escaneos fueron a una carpeta Scans fuera cual fuera su contenido. Tras iniciar sesión y con «Analyze file contents» activado, planificó los 33 archivos en menos de un minuto y gastó el 8 % de su prueba única. La mayoría de las carpetas de documentos llevaban el nombre del formato: PDFs, Word, Spreadsheets, Screenshots.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/aifilesorter-review-unrestricted.webp" alt="Ventana de revisión de AI File Sorter que propone las carpetas Unrestricted y Unrestricted Category para un contrato de alquiler, una receta y un billete de tren, y Uncategorized para fotos RAW y HEIC." width="1600" height="965" loading="lazy" decoding="async" />
+  <figcaption>AI File Sorter en nuestra prueba: un contrato de alquiler y un billete de tren camino de «Unrestricted», y las fotos RAW y HEIC de «Uncategorized».</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/sortio-content-plan.webp" alt="Plan de Sortio para 33 archivos con las carpetas Photos y Misc, y los interruptores Give files clearer names y Set aside duplicate files desactivados." width="1270" height="1029" loading="lazy" decoding="async" />
+  <figcaption>Sortio con el análisis de contenido activado: un plan para los 33 archivos, con el renombrado y la gestión de duplicados desactivados por defecto.</figcaption>
+</figure>
+
+Deshacer devolvió todos los archivos en Zush, AI File Sorter y Sortio. Con la configuración predeterminada, solo Zush renombró todos los archivos y marcó las 3 copias.
+
+PC de prueba: Windows 11 Pro (ARM64) en una máquina virtual de Parallels sobre un Mac con Apple Silicon, con 6 GB de memoria. Zush funciona de forma nativa en ARM; los otros tres funcionaron con emulación x64. RenameClick y AI File Sorter usaron nuestra clave de OpenAI, Sortio su prueba gratuita alojada y Zush una licencia Pro (sus 50 renombrados gratis cubren una carpeta de 33 archivos). Cada archivo y carpeta por app está en los [resultados publicados](/benchmarks/windows-ai-sorters-2026-11-30/README.md). Consulta nuestra [metodología](/methodology).
 
 ## Cómo deciden los clasificadores con IA adónde va un archivo
 
@@ -79,7 +115,9 @@ Valoraciones a 17 de noviembre de 2026: 5,0 con 8 valoraciones en Microsoft Stor
 
 Sortio también funciona con instrucciones: describes la organización en lenguaje natural, revisas el plan y renombra archivos, crea carpetas y los encamina. Puede limitar la clasificación a carpetas existentes y enviar los archivos sin coincidencia a una carpeta de reserva. Funciona en macOS, Windows y Linux, y las versiones recientes leen los metadatos de ubicación de fotos y vídeos.
 
-El plan gratuito ofrece clasificación por reglas ilimitada con hasta cinco reglas y tres Spaces, una prueba de IA única, vista previa, historial de clasificación y deshacer. Las carpetas vigiladas y las automatizaciones requieren Pro: $14.99 al mes o $99 al año con un cupo mensual de IA (la App Store indica $19.99 al mes). Los modelos locales mediante Ollama o LM Studio y BYOK están disponibles en todos los planes, incluido Free. Se inicia sesión con una cuenta de correo.
+El plan gratuito ofrece clasificación por reglas ilimitada con hasta cinco reglas y tres Spaces, una prueba de IA única, vista previa, historial de clasificación y deshacer. Las carpetas vigiladas y las automatizaciones requieren Pro: $14.99 al mes o $99 al año con un cupo mensual de IA (la App Store indica $19.99 al mes). Los modelos locales mediante Ollama o LM Studio y BYOK están disponibles en todos los planes, incluido Free. La primera clasificación de la configuración funciona sin cuenta; después inicias sesión con correo o con Google.
+
+Por defecto, Sortio planifica a partir de los nombres de archivo y los metadatos. Leer el interior de los archivos es un ajuste aparte, «Analyze file contents», que envía un extracto de unos 4 KB por archivo y consume tu cupo de IA. En nuestra prueba, activarlo hizo que el plan pasara de 17 archivos a los 33.
 
 Elige Sortio si necesitas Linux o licencias para equipos. Punto débil: el plan gratuito ya no vigila carpetas, y el uso de la IA alojada se mide salvo que aportes una clave o uses un modelo local. Análisis completo: [Zush vs Sortio](/blog/zush-vs-sortio).
 
@@ -113,9 +151,11 @@ Elige NameQuick para encaminar archivos con reglas si/entonces después de nombr
 
 ## 6. AI File Sorter: gratuito y de código abierto
 
-AI File Sorter es una aplicación de escritorio gratuita con licencia AGPL-3.0 para Windows, macOS y Linux (versión 1.9.2). Sugiere categorías y subcategorías opcionales para cada archivo, admite listas de categorías permitidas, lee imágenes con un modelo de visión local, extrae texto de documentos y puede sugerir nombres de archivo nuevos. Funciona con modelos locales o con una API remota, y Edit > Undo last run revierte el último lote.
+AI File Sorter es una aplicación de escritorio gratuita con licencia AGPL-3.0 para Windows, macOS y Linux (versión 1.9.2 en GitHub; 2.0.0 en Microsoft Store). Sugiere categorías y subcategorías opcionales para cada archivo, admite listas de categorías permitidas, extrae texto de documentos y puede sugerir nombres de archivo nuevos. Funciona con modelos locales o con tu propia clave de API, y la ventana de revisión permite deshacer la última clasificación.
 
-Elige AI File Sorter para una limpieza puntual y gratuita si te manejas bien eligiendo un modelo local. Punto débil: el audio y el vídeo se nombran solo a partir de los metadatos incrustados, y el proyecto no documenta ninguna carpeta vigilada.
+La versión 2.0 clasifica por defecto en tus subcarpetas existentes. Con una carpeta sin subcarpetas, cambia antes el modo a «Create category folders». Las fotos solo se leen con un modelo de visión local descargado (Qwen3.5 4B por defecto) o con una conexión de API personalizada que admita visión.
+
+Elige AI File Sorter para una limpieza puntual y gratuita si te manejas bien eligiendo un modelo. Punto débil: en nuestra prueba, 7 de 33 archivos fueron a carpetas comodín como «Unrestricted». Además, el audio y el vídeo se nombran solo a partir de los metadatos incrustados, y el proyecto no documenta ninguna carpeta vigilada.
 
 ## 7. Hazel, File Juggler y DropIt: reglas sin IA
 

@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "Automation"
 tldr: "Zush 在 Windows 10 和 11 上把基于内容的命名与 AI 文件夹分类结合在一起，提供 50 次免费 AI 重命名，无需账号、银行卡或 API 密钥。Sortio 适合 Linux 和团队用户，Wisfile 可免费处理 PDF 和 Word 文件，RenameClick 自带本地模型，File Juggler 或 DropIt 则提供不含 AI 的规则方案。一份 Zush 许可证最多可用于 3 台设备。"
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "zh-cn"
 translationOf: "best-ai-file-organizers-windows"
 ---
@@ -21,7 +21,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 快速结论：对大多数 Windows 用户来说，最好的 AI 文件整理工具是 [Zush](/windows)，因为让电脑变乱的通常是文件名。`scan_0042.pdf` 和 `IMG_4382.jpg` 放在任何文件夹结构里都找不到。Zush 会读取每个文件，给出描述性的名称，还能按你自己的指令把文件分类到文件夹，任何改动之前都由你审阅。如果你还需要 Linux，选 Sortio；想免费一次性清理文档，选 Wisfile；想要自带的本地模型，选 RenameClick；想要不含 AI 的精确规则，选 File Juggler。
 
-**我们如何核查：** 本文由 [Zush](/) 的开发者撰写。竞品的价格、功能和评分均于 2026 年 11 月 17 日在厂商官网和官方应用商店核查（[来源见下文](#sources-and-how-we-checked)）。本文比较的是有文档记载的功能，并非实验室测试。
+**我们如何核查：** 本文由 [Zush](/) 的开发者撰写。竞品的价格、功能和评分均于 2026 年 11 月 17 日在厂商官网和官方应用商店核查（[来源见下文](#sources-and-how-we-checked)）。在我们的[实测](#hands-on-test-zush-sortio-and-renameclick-on-the-same-33-files)中，Zush、Sortio 和 RenameClick 还分类了同一个包含 33 个文件的文件夹。
 
 ## 快速对比
 
@@ -37,6 +37,26 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | DropIt | 基于规则的分类和移动，无 AI | 非 AI | 是，定时扫描 | 否 | 免费，开源 |
 
 只需要更好的文件名、不想移动任何文件？请看 [Windows AI 文件重命名工具对比](/blog/best-ai-file-renamer-tools-windows-compared)。
+
+<span id="hands-on-test-zush-sortio-and-renameclick-on-the-same-33-files"></span>
+
+## 实测：Zush、Sortio 和 RenameClick 处理同一组 33 个文件
+
+2026 年 11 月，我们给其中 3 款应用准备了同一个未整理的文件夹：20 份日常文档（发票、一份租房合同、一份工资单、一张火车票、4 份没有文本层的扫描件）、10 张照片（包括 RAW 和 HEIC），以及 3 个完全相同的副本。除非该行另有说明，每款应用都拿到文件夹的全新副本，并使用默认设置。
+
+| 运行 | 移进文件夹的文件 | 文件夹数 | 同一次处理中重命名 | 标出的副本（共 3 个） | 撤销整次分类 |
+|---|---|---|---|---|---|
+| **Zush 3.19.2，Auto** | <BlogHighlight>33/33</BlogHighlight> | 7 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | 33 个全部还原 |
+| **Zush 3.19.2，Folder rules** | <BlogHighlight>33/33</BlogHighlight> | 8 个，按规则命名 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3</BlogHighlight> | 33 个全部还原 |
+| Sortio 9.1.1，首次运行设置 | 17/33 | 4 | 0 | 0 | 33 个全部还原 |
+| Sortio 9.1.1，已登录，开启内容分析 | 33/33 | 14 | 0 | 0 | 33 个全部还原 |
+| RenameClick 4.1.4 | 21/33 | 7 | 21 | 标记打在原件上 | 可以；3 个副本保留了新名称 |
+
+- **Zush** 在移动任何文件之前，先展示文件夹和新文件名。Auto 把文件夹分得比较宽泛：租房合同、简历和保修单共用一个 Documents 文件夹，工资单进了 Invoices。一条简短的 Folder rule 列出了 8 个家庭文件夹（Bills & Invoices、Work & Pay、Home & Insurance、Travel 等），33 个文件中有 32 个放到了它要求的位置。唯一的失误是一份出差报销单进了 Work & Pay，而不是 Travel。
+- **Sortio** 的第一次分类无需账号，只依据文件名，并跳过了 12 个媒体文件（“Images and videos are indexed with Pro”）。登录并在 Settings 中开启“Analyze file contents”后，它为全部 33 个文件做好了方案，用掉了一次性试用额度的 8%。大多数文档文件夹按格式命名：PDFs、Word、Spreadsheets。重命名和把重复文件放到一边是两个单独的开关，默认关闭。
+- **RenameClick** 跳过了 3 张 RAW 照片，有 7 份文档原地未动。它的重复标记打在了原件上，还有 2 个文件被移出了该文件夹。
+
+测试电脑：Apple Silicon Mac 上 Parallels 虚拟机中的 Windows 11 Pro（ARM64），内存 6 GB。RenameClick 使用我们的 OpenAI 密钥，Sortio 使用其免费的托管试用，Zush 使用 Pro 授权。包含 AI File Sorter 的同一测试见 [最佳 AI 文件分类工具](/blog/best-ai-file-sorters#hands-on-test-four-sorters-the-same-33-files)，每款应用的每个文件都列在[公开的测试结果](/benchmarks/windows-ai-sorters-2026-11-30/README.md)中。
 
 <BlogProductIntro
   title="Windows 电脑上的文件名看不出任何信息？"
@@ -84,7 +104,7 @@ Monitor 会把保存好的 Template 应用到 Downloads 或扫描仪文件夹中
 
 ## 2. Sortio：基于指令的分类，还支持 Linux
 
-Sortio 接受一句日常语言的指令（“发票按年份放，截图按项目放”），展示方案，然后重命名、创建文件夹并移动文件。它支持 Windows 10/11、macOS 和 Linux，使用时需用电子邮件账号登录。
+Sortio 接受一句日常语言的指令（“发票按年份放，截图按项目放”），展示方案，然后重命名、创建文件夹并移动文件。它支持 Windows 10/11、macOS 和 Linux。设置过程中的第一次分类无需账号，之后需要用电子邮件或 Google 登录。
 
 免费版包括最多 5 条规则和 3 个 Spaces 的规则分类、一次性 AI 试用、预览、分类历史和撤销。监控文件夹和自动化现在需要 Pro，价格为每月 $14.99 或每年 $99，含每月 AI 用量。使用你自己的密钥可以绕过该用量限制，Ollama 则让处理留在本地（至少 8 GB 内存）。
 

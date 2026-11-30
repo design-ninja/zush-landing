@@ -11,7 +11,7 @@ tags:
   - "Automation"
 tldr: "Mac ve Windows'ta çoğu kişi için en iyi yapay zekâ dosya sıralayıcı Zush: klasörleri sade bir dille tarif edin ya da Auto'yu kullanın; Zush her dosyayı okur, yeniden adlandırır ve siz gözden geçirdikten sonra doğru klasöre taşır. Videoyu konuşma ve altyazılarla anlar, yerel yapay zekâyla da çalışır; tek seferlik $48 yönetilen bulut yapay zekâsını içerir. Linux gerekiyorsa en yakın alternatif Sortio'dur. Tek bir Zush lisansı en fazla 3 cihazı kapsar."
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 locale: "tr"
 translationOf: "best-ai-file-sorters"
 ---
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Kısa cevap: Dosyaları içerdiklerine göre klasörlere ayırmak için [Zush yapay zekâ dosya sıralayıcısını](/ai-file-sorter) seçin. Klasör mantığını "Faturaları şirkete, fişleri aya göre grupla" gibi sade bir dille yazarsınız ya da Auto'da bırakırsınız; Zush da grubu gözden geçirmenizin ardından her belgeyi, fotoğrafı, videoyu ya da ses dosyasını yeniden adlandırıp dosyalar. Zush tarihe veya dosya türüne göre de ayırabilir. Linux gerekiyorsa Sortio'yu, kategorileriniz önceden belliyse RenameClick'i, kurallarınızın betik ya da komut çalıştırması gerekiyorsa Hazel'i ya da File Juggler'ı seçin.
 
-**Nasıl kontrol ettik:** Bu yazı [Zush](/) geliştiricisi tarafından yazıldı. Rakiplerin fiyatları, özellikleri ve puanları 17 Kasım 2026'da üretici sitelerinde ve resmî mağazalarda kontrol edildi ([kaynaklar aşağıda](#sources-and-how-we-checked)). Bu yazı belgelenmiş özellikleri karşılaştırır; bir laboratuvar testi değildir.
+**Nasıl kontrol ettik:** Bu yazı [Zush](/) geliştiricisi tarafından yazıldı. Rakiplerin fiyatları, özellikleri ve puanları 17 Kasım 2026'da üretici sitelerinde ve resmî mağazalarda kontrol edildi ([kaynaklar aşağıda](#sources-and-how-we-checked)). Kasım 2026'da bu sıralayıcılardan dördüne Windows'ta aynı sıralanmamış 33 dosyalık klasörü de verdik ([test sonuçları](#hands-on-test-four-sorters-the-same-33-files)).
 
 ## Hızlı karşılaştırma
 
@@ -35,6 +35,42 @@ Kısa cevap: Dosyaları içerdiklerine göre klasörlere ayırmak için [Zush ya
 | NameQuick | Yeniden adlandırmadan sonra koşullu Rules | Evet | Mac, Windows | Self-Managed planı | 30 ücretsiz yeniden adlandırma; kullanıma göre aylık $12'den veya Self-Managed $69 |
 | AI File Sorter | Önerilen kategoriler ve izin listeleri | Öneriler | Windows, Mac, Linux | Evet | Ücretsiz, açık kaynak |
 | Hazel | Sizin yazdığınız koşullar | Kalıba göre yeniden adlandırma | Mac | Yapay zekâ yok | $42 |
+
+<span id="hands-on-test-four-sorters-the-same-33-files"></span>
+
+## Uygulamalı test: dört sıralayıcı, aynı 33 dosya
+
+Zush, RenameClick, AI File Sorter ve Sortio'ya aynı sıralanmamış klasörü verdik: 20 gündelik belge (faturalar, bir kira sözleşmesi, bir maaş bordrosu, bir tren bileti, fişler, metin katmanı olmayan 4 tarama), RAW ve HEIC dahil 10 fotoğraf ve 3 birebir kopya. Her uygulama klasörün yeni bir kopyasını aldı ve varsayılan ayarlarıyla çalıştı. Her dosyanın nereye gittiğini kaydettik ve SHA-256 sağlama toplamlarını sıralamadan önce, sonra ve geri almadan sonra karşılaştırdık.
+
+| Çalıştırma | İlk sıralamadan önce kayıt | Taşınan dosyalar | Klasörler | Aynı geçişte yeniden adlandırılan | İşaretlenen kopyalar (3'te) | Tüm sıralamanın geri alınması |
+|---|---|---|---|---|---|---|
+| Zush 3.19.2, Auto | Hayır | 33'te 33 | 7 | 33 | 3 | 33'ü de geri geldi |
+| Zush 3.19.2, Folder rules | Hayır | 33'te 33 | 8, kurallardaki adlarla | 33 | 3 | 33'ü de geri geldi |
+| RenameClick 4.1.4 | Hesap yok; yapay zekâ için kendi anahtarınız ya da 4 GB'lık bir model gerekir | 33'te 21 | 7 | 21 | Rozet asıl dosyalarda | Evet; 3 kopya yeni adlarını korudu |
+| AI File Sorter 2.0.0 | Hesap yok; yapay zekâ için kendi anahtarınız ya da yerel bir model gerekir | 33'te 32 | 22 | 0 | 0 | 33'ü de geri geldi |
+| Sortio 9.1.1, ilk çalıştırma kurulumu | Bu sıralama için hayır; hemen ardından oturum açma | 33'te 17 | 4 | 0 | 0 | 33'ü de geri geldi |
+| Sortio 9.1.1, içerik analizi açık | Evet | 33'te 33 | 14 | 0 | 0 | 33'ü de geri geldi |
+
+Öne çıkanlar:
+
+- **Zush** her dosyayı yeniden adlandırdı ve hiçbir şeyi taşımadan önce klasörleri gösterdi. Auto'da 7 geniş klasör oluşturdu: Invoices, Receipts, Tickets, Recipes, Spreadsheets, Photos ve kira sözleşmesi, özgeçmiş, garanti belgesi ile diğer altı evrak için Documents. Sekiz ev klasörünü adlandıran kısa bir Folder rule (Bills & Invoices, Work & Pay, Home & Insurance, Travel ve dört tane daha), 33 dosyanın 32'sini kuralın istediği yere koydu; seyahat masraf raporu Travel yerine Work & Pay'e gitti. 3 kopyanın üçünü de içerikten buldu ve adlarında işaretledi.
+- **RenameClick** 21 dosyayı Contracts & Legal ve Travel & Tickets gibi 7 klasöre ayırdı. RAW fotoğrafları atladı ve 7 belgeyi yerinde bıraktı. Maaş bordrosu ve bir park cezası Invoices & Receipts'e gitti. Yinelenen rozeti asıl dosyalara düştü ve 2 dosya klasörün dışına çıktı.
+- **AI File Sorter** varsayılan modu "Use existing folder structure" ile alt klasörü olmayan bir klasör için hiçbir şey önermedi. "Create category folders" moduna geçince klasörü 26 saniyede analiz etti ve 22 klasör oluşturdu. Faturalar, özgeçmiş ve toplantı notları uygun klasörlere gitti. Kira sözleşmesi, tren bileti ve maaş bordrosu "Unrestricted", "Unrestricted Category" ve "Unrestricted Documents" adlı klasörlere, tadilat teklifi ise "Quotes/Inspirational Quotes" klasörüne gitti. Fotoğrafları yalnızca indirilmiş bir görme modeliyle okuyor; bu yüzden RAW ve HEIC dosyaları "Uncategorized" klasörüne gitti.
+- **Sortio** ilk sıralamasını hesap olmadan yaptı. Bu plan yalnızca dosya adlarını kullandı (içerik analizi varsayılan olarak kapalı) ve 17 dosyayı kapsadı: kurulum 12 medya dosyasını "Images and videos are indexed with Pro" notuyla atladı ve 5 taramanın hepsi içeriklerinden bağımsız olarak bir Scans klasörüne gitti. Oturum açıp "Analyze file contents" seçeneğini açtıktan sonra 33 dosyanın hepsini bir dakikadan kısa sürede planladı ve bir kerelik denemesinin %8'ini kullandı. Belge klasörlerinin çoğu biçime göre adlandırıldı: PDFs, Word, Spreadsheets, Screenshots.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/aifilesorter-review-unrestricted.webp" alt="AI File Sorter inceleme penceresi; bir kira sözleşmesi, bir tarif ve bir tren bileti için Unrestricted ve Unrestricted Category klasörlerini, RAW ve HEIC fotoğraflar için Uncategorized klasörünü öneriyor." width="1600" height="965" loading="lazy" decoding="async" />
+  <figcaption>Testimizde AI File Sorter: kira sözleşmesi ve tren bileti "Unrestricted" klasörüne, RAW ve HEIC fotoğraflar "Uncategorized" klasörüne gidiyor.</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/sortio-content-plan.webp" alt="Photos ve Misc klasörlerini içeren 33 dosyalık Sortio planı; Give files clearer names ve Set aside duplicate files anahtarları kapalı." width="1270" height="1029" loading="lazy" decoding="async" />
+  <figcaption>İçerik analizi açıkken Sortio: 33 dosyanın tamamı için bir plan; yeniden adlandırma ve kopyaları ayırma varsayılan olarak kapalı.</figcaption>
+</figure>
+
+Geri alma Zush, AI File Sorter ve Sortio'da her dosyayı geri getirdi. Varsayılan ayarlarla her dosyayı yeniden adlandıran ve 3 kopyayı işaretleyen tek uygulama Zush oldu.
+
+Test bilgisayarı: Apple Silicon bir Mac üzerinde Parallels sanal makinesinde Windows 11 Pro (ARM64), 6 GB bellek. Zush ARM'de yerel çalışıyor; diğer üçü x64 öykünmesiyle çalıştı. RenameClick ve AI File Sorter bizim OpenAI anahtarımızı, Sortio ücretsiz barındırılan denemesini, Zush ise bir Pro lisansı kullandı (50 ücretsiz yeniden adlandırması 33 dosyalık bir klasöre yeter). Her uygulama için her dosya ve klasör [yayımlanan sonuçlarda](/benchmarks/windows-ai-sorters-2026-11-30/README.md). Ayrıntılar [metodolojimizde](/methodology).
 
 ## Yapay zekâ dosya sıralayıcıları bir dosyanın nereye gideceğine nasıl karar verir
 
@@ -79,7 +115,9 @@ LM Studio ya da Ollama ile hem analiz hem de klasör planlaması bilgisayarını
 
 Sortio da talimatla çalışır: düzeni sade bir dille tarif edersiniz, planı gözden geçirirsiniz; o da dosyaları yeniden adlandırır, klasörler oluşturur ve dosyaları yönlendirir. Sıralamayı mevcut klasörlerle sınırlayabilir ve eşleşmeyen dosyaları bir yedek klasöre gönderebilir. macOS, Windows ve Linux'ta çalışır; son sürümler fotoğraf ve videoların konum meta verisini de okur.
 
-Ücretsiz plan en fazla beş kural ve üç Space ile sınırsız kural tabanlı sıralama, bir kerelik yapay zekâ denemesi, önizleme, sıralama geçmişi ve geri alma içerir. İzlenen klasörler ve otomasyonlar için Pro gerekir: aylık yapay zekâ kotasıyla aylık $14.99 veya yıllık $99 (App Store'da aylık $19.99 olarak listeleniyor). Ollama ya da LM Studio üzerinden yerel modeller ve BYOK, Free dahil her planda kullanılabilir. Oturumu bir e-posta hesabıyla açarsınız.
+Ücretsiz plan en fazla beş kural ve üç Space ile sınırsız kural tabanlı sıralama, bir kerelik yapay zekâ denemesi, önizleme, sıralama geçmişi ve geri alma içerir. İzlenen klasörler ve otomasyonlar için Pro gerekir: aylık yapay zekâ kotasıyla aylık $14.99 veya yıllık $99 (App Store'da aylık $19.99 olarak listeleniyor). Ollama ya da LM Studio üzerinden yerel modeller ve BYOK, Free dahil her planda kullanılabilir. Kurulumdaki ilk sıralama hesap olmadan çalışır; sonrasında e-posta ya da Google ile oturum açarsınız.
+
+Sortio varsayılan olarak planı dosya adlarından ve meta veriden çıkarır. Dosyaların içini okumak ayrı bir ayardır: "Analyze file contents" her dosyadan yaklaşık 4 KB'lık bir alıntı gönderir ve yapay zekâ kotanızdan düşer. Testimizde bu ayarı açmak planı 17 dosyadan 33 dosyanın tamamına çıkardı.
 
 Linux'a ya da ekip lisanslarına ihtiyacınız varsa Sortio'yu seçin. Zayıf yanı: ücretsiz plan artık klasör izlemiyor ve kendi anahtarınızı getirmediğiniz ya da yerel model çalıştırmadığınız sürece barındırılan yapay zekâ kullanımı ölçülerek ücretlendiriliyor. Ayrıntılı döküm: [Zush ve Sortio](/blog/zush-vs-sortio).
 
@@ -113,9 +151,11 @@ Yapay zekâyla adlandırmadan sonra eğer/ise yönlendirme için NameQuick'i se�
 
 ## 6. AI File Sorter: ücretsiz ve açık kaynak
 
-AI File Sorter, Windows, macOS ve Linux için ücretsiz, AGPL-3.0 lisanslı bir masaüstü uygulamasıdır (sürüm 1.9.2). Her dosya için kategoriler ve isteğe bağlı alt kategoriler önerir, izin verilen kategorilerin listelerini destekler, görselleri yerel bir görme modeliyle okur, belgelerden metin çıkarır ve yeni dosya adları önerebilir. Yerel modellerle ya da uzak bir API ile çalışır; Edit > Undo last run son grubu geri alır.
+AI File Sorter, Windows, macOS ve Linux için ücretsiz, AGPL-3.0 lisanslı bir masaüstü uygulamasıdır (GitHub'da sürüm 1.9.2; Microsoft Store'da 2.0.0). Her dosya için kategoriler ve isteğe bağlı alt kategoriler önerir, izin verilen kategorilerin listelerini destekler, belgelerden metin çıkarır ve yeni dosya adları önerebilir. Yerel modellerle ya da kendi API anahtarınızla çalışır; inceleme penceresi son sıralamayı geri alabilir.
 
-Yerel bir model seçmekten çekinmiyorsanız ücretsiz, bir kerelik bir temizlik için AI File Sorter'ı seçin. Zayıf yanı: ses ve video yalnızca gömülü meta veriden adlandırılır ve proje izlenen klasör özelliği belgelemiyor.
+Sürüm 2.0 varsayılan olarak mevcut alt klasörlerinize ayırır. Düz bir klasörde önce modu "Create category folders" olarak değiştirin. Fotoğrafları yalnızca indirilmiş bir yerel görme modeliyle (varsayılan Qwen3.5 4B) ya da görme destekli özel bir API bağlantısıyla okur.
+
+Bir model seçmekten çekinmiyorsanız ücretsiz, bir kerelik bir temizlik için AI File Sorter'ı seçin. Zayıf yanı: testimizde 33 dosyanın 7'si "Unrestricted" gibi yer tutucu klasörlere gitti, ses ve video yalnızca gömülü meta veriden adlandırılır ve proje izlenen klasör özelliği belgelemiyor.
 
 ## 7. Hazel, File Juggler ve DropIt: yapay zekâsız kurallar
 
