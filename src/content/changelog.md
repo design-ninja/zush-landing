@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.29.0] - 2026-12-01
+### New
+- Templates can write your own text, such as "Unknown", in place of a naming block that has no value.
+- Filter Activity by AI Rename, Monitor, Sort or Duplicates, search it by file name, and scroll through up to 5,000 recent files.
+### Improved
+- Custom AI Block instructions can be up to 1,000 characters, and values listed in an instruction are written exactly as listed.
+- The naming preview shows sample text for every block in the pattern.
+- List thumbnails stay sharp for wide and portrait images.
+- Cloud AI analysis recovers faster after a dropped network connection.
+- Document titles keep full legal company names.
+### Fixed
+- Local Ollama analysis works when the server unloads the model right after loading it.
+
 ## [3.28.0] - 2026-11-29
 ### New
 - Report an unhelpful or inappropriate AI-generated name directly from the file row menu.
