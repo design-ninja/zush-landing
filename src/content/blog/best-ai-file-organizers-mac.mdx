@@ -10,10 +10,10 @@ tags:
   - "Tool Comparisons"
   - "Automation"
 tldr: "Zush is the best overall AI file organizer for Mac: it renames files by content and sorts them into folders using Auto or your own plain-language rules, such as “Group invoices by company and receipts by month.” You get 50 free AI renames with no account, card or API key, and $48 one-time includes the managed cloud AI. Hazel suits rules that run scripts, Sortio suits Linux users, and Floxtop suits on-device sorting on Apple Silicon."
-reviewed: "2026-11-17"
+reviewed: "2026-12-01"
 itemList:
   name: "Best AI file organizers for Mac"
-  description: "Editorial ranking by the maker of Zush, based on documented features checked November 17, 2026."
+  description: "Editorial ranking by the maker of Zush, based on documented features checked November 17, 2026, and hands-on sorting and renaming tests on December 1, 2026."
   items:
     - name: "Zush"
       description: "Renames files by content and sorts them into folders by plain-language rules, with preview, Rename History and a $48 license that includes cloud AI."
@@ -39,7 +39,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Quick answer: if you want AI to organize files for you on a Mac, start with [Zush](/mac). It reads each file, gives it a searchable name, and can sort it into folders from one plain-language instruction, with a preview before anything changes. Names can also use dates, the extension and the original name. Pick Hazel if your rules run scripts or archive files, Sortio if you also need Linux, Floxtop for on-device sorting on a recent Apple Silicon Mac, and Files Magic AI if you want a system cleaner in the same app.
 
-**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). This compares documented features, not a lab test.
+**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). On December 1, 2026 we also gave five of these apps the same 33-file folder to sort on a Mac ([test results](#hands-on-test-five-mac-apps-sort-the-same-33-files)).
 
 ## AI file organizers for Mac: quick comparison
 
@@ -54,6 +54,27 @@ Quick answer: if you want AI to organize files for you on a Mac, start with [Zus
 | Files Magic AI | 25 rename credits and 1 folder organized | $6.99/mo, $34.99/yr, or $49.99 lifetime | Magic Rename plus proposed folder structure | Proposes folders, moves files, can rename | Recent-action undo |
 
 The split that matters: Zush, NameQuick and Floxtop can change the filename itself, while Sparkle is mostly about where files live and Hazel renames only by fixed patterns. Several apps here run AI locally, so that alone is not a reason to pick one. The difference with Zush's $48 license is that it also includes the managed Zush Cloud AI, so you do not need your own API key or a local model to keep renaming.
+
+## Hands-on test: five Mac apps sort the same 33 files
+
+On December 1, 2026 the Zush team gave Zush, Files Magic AI, Floxtop, Sortio and RenameClick the same unsorted folder: 20 everyday documents (invoices, a lease, a payslip, a train ticket, 4 scans with no text layer), 10 photos including RAW and HEIC, and 3 exact copies. Each app got a fresh copy of the folder, its default settings with English output, and the same request where it takes one: sort the files into folders by what they are. We make Zush, so this is not an independent review.
+
+| Run | Files moved into folders | Folders created | Renamed in the same pass | Exact copies flagged (of 3) | Undo of the whole sort |
+|---|---|---|---|---|---|
+| **Zush 3.28.0, Auto** | 33 of 33 | 5 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3, marked in the name</BlogHighlight> | Undo All, all 33 restored |
+| Files Magic AI 2.1, AI Organize | 33 of 33 | 11 | 0 | 0 | One click, all 33 restored |
+| Floxtop 1.25.0 demo | 33 of 33 | 7 | 0 | 0 | Edit > Undo, all 33 restored |
+| Sortio 9.1.1, free trial | 30 of 33, plus 3 copies to `_Duplicates` | 9 | 0 | 3, moved to `_Duplicates` | All 33 restored |
+| RenameClick 4.2.4, Sort on | 26 of 33 | 8 | 26 | 0 | All 33 restored |
+
+- **Zush** showed new names in under 8 seconds and the folder plan in about 21, grouped by target folder before anything moved. Auto kept the folders broad: Financial Documents, Personal Documents, Work Documents, Notes and Lists, and Photos. It found all 3 copies by content and marked them "DUPLICATE" next to the originals. Undo All brought every file back under its original name.
+- **Files Magic AI** proposed a folder tree in 15 to 25 seconds, then a per-file list where you can change each destination. Everything went into a `Magic Library` folder under Media, Finance, Work, Learning and Archive. After the run it switched Auto-organize on for the folder, and "Undo this organize" restored all 33 files in one click.
+- **Floxtop** sorts into 7 ready-made workflows that sit in `~/Documents` by default, so we pointed it at the test folder first. It classified the folder in under a minute and showed a card per file. It moved all 33 without renaming them; the lease, the car insurance notice and the packing list went to Travel & Vacation, and the 3 RAW photos to Technology & Manuals.
+- **Sortio** opened signed in to an existing account and sorted by file format: Images, PDF (all 9 PDFs, scans included), Documents, RAW and Text. Duplicate detection was on by default, and it moved all 3 copies to `_Duplicates`. Renaming is a separate switch, off by default.
+- **RenameClick** skipped the 3 RAW files and put 4 more under "Needs your choice", which the default button leaves in place. It renamed and moved the other 26 into 8 folders. Two copies got the original's new name with a `_1` suffix.
+- **Sparkle** 1.7.2 scanned the folder and found all 33 files, then asked us to choose a paid plan or a free trial before it showed a sort plan. We did not start a trial.
+
+Test Mac: MacBook with Apple M5 and 16 GB of memory, macOS 26.6.2, apps run natively. Zush ran on a Pro license, the other apps on free tiers or demos, and RenameClick with our OpenAI key. Every file per app is in the [published sorter results](/benchmarks/mac-ai-sorters-2026-12-01/README.md). For names alone, the same day's [renamer test of seven Mac apps](/benchmarks/mac-ai-renamers-2026-12-01/README.md) scored Zush 94.1 of 100 and NameQuick 80.0, with NameQuick's names the most accurate (8.7 of 10 against 8.3); NameQuick ran on a second Apple M5 MacBook Pro.
 
 <BlogProductIntro
   title="Want searchable Mac files without changing your folders?"
@@ -128,7 +149,7 @@ NameQuick (version 3.0.57, also on the Mac App Store) combines content-aware nam
 
 Getting started is as easy as Zush: 30 free Managed renames with no email or card. After that, Managed plans run from $12/month for 500 renames to $99/month for 10,000, and rename packs cost $19 for 500 or $39 for 1,500 (valid 12 months). The 14-day Managed trial with 70 renames needs a card. The $69 Self-Managed license is for one computer and needs your own API key or a local model; NameQuick says AI costs are separate.
 
-Choose NameQuick if: you process recurring PDFs, receipts and contracts and want Rules after naming. Weakness: no one-time option includes managed AI, and its undo can fail if a file was moved afterwards. Compare details in [Zush vs NameQuick](/blog/zush-vs-namequick).
+Choose NameQuick if: you process recurring PDFs, receipts and contracts and want Rules after naming. In our December renamer test, NameQuick 3.0.61 wrote the most accurate names of seven apps and renamed straight away by default; a "Review first" setting is available. Weakness: no one-time option includes managed AI, and its undo can fail if a file was moved afterwards. Compare details in [Zush vs NameQuick](/blog/zush-vs-namequick).
 
 ## 5. Sortio: prompt-driven routing, plus Linux
 
@@ -154,7 +175,7 @@ Files Magic AI combines folder organization, Magic Rename, duplicate and unused-
 
 Pricing: a Free tier with 25 rename credits and one folder organized, then $6.99/month (first month $3.49), $34.99/year, or $49.99 lifetime (shown as a sale price). There is a 3-day trial and a 14-day refund. The site shows a Windows download button, but the public releases page lists only a Mac DMG, so we treat it as a Mac app.
 
-Choose Files Magic AI if: you want folder cleanup and system cleaning in one utility. Weakness: undo covers recent actions only, and cleaning plus moving has a bigger blast radius than renaming, so review deletions carefully. Full breakdown: [Zush vs Files Magic AI](/blog/zush-vs-files-magic-ai).
+Choose Files Magic AI if: you want folder cleanup and system cleaning in one utility. In our sorting test, one click undid the whole 33-file sort. Weakness: cleaning plus moving has a bigger blast radius than renaming, so review deletions carefully. Full breakdown: [Zush vs Files Magic AI](/blog/zush-vs-files-magic-ai).
 
 ## Best AI file organizer for Mac: verdict
 

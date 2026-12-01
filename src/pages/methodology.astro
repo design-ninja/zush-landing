@@ -23,7 +23,7 @@ const jsonLd = {
         'Public methodology for AI file renaming on Mac and Windows: scoring rubric, benchmark protocol, decision policy, and published pilot evidence.',
       inLanguage: 'en',
       datePublished: toIsoDateTime('2026-01-15'),
-      dateModified: toIsoDateTime('2026-11-30'),
+      dateModified: toIsoDateTime('2026-12-01'),
       isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
       mainEntity: SOFTWARE_REF,
       breadcrumb: {
@@ -35,6 +35,62 @@ const jsonLd = {
       },
       publisher: ORGANIZATION_REF,
       author: { '@id': `${PRIMARY_AUTHOR.url}#person` },
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${SITE_ORIGIN}/benchmarks/mac-ai-renamers-2026-12-01/#dataset`,
+      name: 'AI file renamers on Mac: seven apps, one 30-file set',
+      description:
+        'Zush, NameQuick, RenameClick, Files Magic AI, FilesDesk, Floxtop and AI Renamer each renamed the same 20 documents and 10 photos natively on Apple Silicon Macs on 1 December 2026. Includes every old and new filename, blind accuracy grades, rubric checks and total scores (Zush 94.1, NameQuick 80.0, RenameClick 73.6, Files Magic AI 70.7, FilesDesk 56.6, Floxtop 53.0, AI Renamer 42.3).',
+      url: `${SITE_ORIGIN}/benchmarks/mac-ai-renamers-2026-12-01/README.md`,
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      isBasedOn: `${pageUrl}#about`,
+      temporalCoverage: '2026-12-01',
+      datePublished: '2026-12-01',
+      creator: ORGANIZATION_REF,
+      publisher: ORGANIZATION_REF,
+      isAccessibleForFree: true,
+      keywords: ['AI file renamer', 'Mac', 'macOS', 'benchmark', 'file renaming'],
+      distribution: [
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'text/csv',
+          contentUrl: `${SITE_ORIGIN}/benchmarks/mac-ai-renamers-2026-12-01/results.csv`,
+        },
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'application/json',
+          contentUrl: `${SITE_ORIGIN}/benchmarks/mac-ai-renamers-2026-12-01/rubric-scores.json`,
+        },
+      ],
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${SITE_ORIGIN}/benchmarks/mac-ai-sorters-2026-12-01/#dataset`,
+      name: 'AI file sorters on Mac: five apps, one 33-file folder',
+      description:
+        'Zush, Files Magic AI, Floxtop, Sortio and RenameClick each sorted a fresh copy of the same folder (20 documents, 10 photos including RAW and HEIC, and 3 exact copies) natively on an Apple Silicon Mac on 1 December 2026. Includes, for every run and file, the folder it ended up in and its name afterwards, plus exact-copy detection and SHA-256 checks before the sort, after it and after undo.',
+      url: `${SITE_ORIGIN}/benchmarks/mac-ai-sorters-2026-12-01/README.md`,
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      isBasedOn: `${pageUrl}#about`,
+      temporalCoverage: '2026-12-01',
+      datePublished: '2026-12-01',
+      creator: ORGANIZATION_REF,
+      publisher: ORGANIZATION_REF,
+      isAccessibleForFree: true,
+      keywords: ['AI file sorter', 'Mac', 'macOS', 'benchmark', 'folder sorting', 'duplicate files'],
+      distribution: [
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'text/csv',
+          contentUrl: `${SITE_ORIGIN}/benchmarks/mac-ai-sorters-2026-12-01/results.csv`,
+        },
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'application/json',
+          contentUrl: `${SITE_ORIGIN}/benchmarks/mac-ai-sorters-2026-12-01/manifest.json`,
+        },
+      ],
     },
     {
       '@type': 'Dataset',

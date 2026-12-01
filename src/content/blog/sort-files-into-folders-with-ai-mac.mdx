@@ -8,8 +8,9 @@ topic: "organization"
 tags: ["AI File Renaming", "Automation", "File Organization"]
 tldr: "Zush can rename files and sort them into folders based on content. Enable **Folder sorting**, choose a destination, and review the proposed groups before applying a batch."
 earlyTaskExample: false
-reviewed: "2026-10-13"
+reviewed: "2026-12-01"
 ---
+import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 
 Zush can rename files and sort them into folders based on content. Enable **Folder sorting**, choose a destination, and review the proposed groups before applying a batch.
 
@@ -35,6 +36,26 @@ Tell Zush how you want files grouped. AI reads their content and follows your in
 5. Review filenames and folder groups, correct anything that needs attention, then apply the batch.
 
 ![Zush for Mac showing proposed filenames grouped into Business Documents, Design Assets, and Photography before applying the batch](/videos/folder-sorting-demo-light.mp4)
+
+## Hands-on test: Auto sorting on a 33-file folder
+
+On December 1, 2026 the Zush team sorted the same unsorted folder with Zush and four other Mac apps: 20 everyday documents (invoices, a lease, a payslip, a train ticket, 4 scans with no text layer), 10 photos including RAW and HEIC, and 3 exact copies. Each app got a fresh copy of the folder and its default settings with English output. We make Zush, so this is not an independent review.
+
+| Run | Files moved into folders | Folders created | Renamed in the same pass | Exact copies flagged (of 3) | Undo of the whole sort |
+|---|---|---|---|---|---|
+| **Zush 3.28.0, Auto** | 33 of 33 | 5 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3, marked in the name</BlogHighlight> | Undo All, all 33 restored |
+| Files Magic AI 2.1 | 33 of 33 | 11 | 0 | 0 | One click, all 33 restored |
+| Floxtop 1.25.0 demo | 33 of 33 | 7 | 0 | 0 | Edit > Undo, all 33 restored |
+| Sortio 9.1.1, free trial | 30 of 33, plus 3 copies to `_Duplicates` | 9 | 0 | 3, moved to `_Duplicates` | All 33 restored |
+| RenameClick 4.2.4, Sort on | 26 of 33 | 8 | 26 | 0 | All 33 restored |
+
+- On Auto, Zush showed the new names in under 8 seconds and the folder plan in about 21, grouped by target folder before anything moved.
+- Auto made 5 broad folders: Financial Documents (11 files), Personal Documents (7), Work Documents (2), Notes and Lists (2) and Photos (11). Bills, the payslip, the warranty and both spreadsheets went to Financial Documents; the lease, the CV and the tickets to Personal Documents.
+- With duplicate detection set to mark copies, Zush found all 3 copies by content and marked them "DUPLICATE" next to the originals.
+- Undo All brought every file back under its original name. The 5 new folders stay behind, empty.
+- Of the other apps, Sortio also found all 3 copies and moved them to `_Duplicates`, and Files Magic AI undid its whole sort in one click.
+
+Test Mac: MacBook with Apple M5 and 16 GB of memory, macOS 26.6.2, apps run natively. Zush ran on a Pro license, the other apps on free tiers or demos, and RenameClick with our OpenAI key. Every file per app is in the [published results](/benchmarks/mac-ai-sorters-2026-12-01/README.md), and the [best AI file organizers for Mac](/blog/best-ai-file-organizers-mac#hands-on-test-five-mac-apps-sort-the-same-33-files) covers what each app did.
 
 ## Write a rule that matches the files
 

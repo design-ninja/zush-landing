@@ -9,7 +9,7 @@ tags:
   - "Automation"
   - "File Organization"
 tldr: "Zush names mixed files by content and can sort them into folders with AI. Preview a manual batch, save the destination and Folder rules in a Template, then assign it to Monitor for new arrivals. Folder rules can also go by date or file type. Smart Folders provide saved views; Automator fits one fixed rule, and Hazel fits rules that run scripts or archive old files."
-reviewed: "2026-11-20"
+reviewed: "2026-12-01"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -110,6 +110,17 @@ The [Zush AI file sorter](/ai-file-sorter) can give supported files descriptive 
 Save the tested destination and rules in the Template. Assign it to **Monitor** to rename and sort new files arriving directly inside the watched folder. This does not retroactively reorganize files already processed. With sorting off and the original destination selected, files keep their current folder.
 
 Follow the [step-by-step Mac sorting guide](/blog/sort-files-into-folders-with-ai-mac) or see the [folder sorting documentation](/docs/folder-sorting) and [30 example Folder rules](/blog/ai-folder-sorting-prompts).
+
+## What our Mac tests showed
+
+On 1 December 2026 the Zush team ran Mac renamers on 30 test files (20 documents, 4 of them scans with no text layer, and 10 photos including RAW and HEIC) and Mac sorters on the same files plus 3 exact copies. It is our own test, not an independent review.
+
+- **Sorting:** Zush, Files Magic AI and Floxtop moved all 33 files into folders, Sortio 30 plus the 3 copies, and RenameClick 26. Zush (33 files) and RenameClick (26) also renamed files in the same pass.
+- **Renaming:** Zush renamed all 30 files and showed every name before changing anything. NameQuick had the highest name accuracy (8.7 of 10, Zush 8.3) and by default renames straight away, with a "Review first" setting available.
+- **Undo:** every sorter restored all 33 files in one step. Zush, NameQuick, RenameClick and Files Magic AI undo a rename batch in one click; FilesDesk and Floxtop revert one file at a time.
+- **Duplicates:** Zush marked all 3 exact copies in the name, and Sortio moved all 3 to a `_Duplicates` folder.
+
+Test Mac: MacBook with Apple M5 and 16 GB of memory, macOS 26.6.2, apps run natively; NameQuick ran on a second Apple M5 MacBook Pro. Zush ran on a Pro license, competitors on free tiers or demos, and RenameClick with our OpenAI key. Full results: [Mac renamers](/benchmarks/mac-ai-renamers-2026-12-01/README.md) and [Mac sorters](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 
 ## Smart Folders: step-by-step setup
 

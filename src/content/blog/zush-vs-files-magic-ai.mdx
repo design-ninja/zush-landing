@@ -10,7 +10,7 @@ tags:
   - "AI File Renaming"
   - "File Organization"
 tldr: "Choose Zush for renaming and content-based sorting of mixed files, including video, RAW and design files, with a $48 one-time license that includes managed cloud AI. Choose Files Magic AI for a Mac system cleaner plus document renaming; its $49.99 lifetime plan lists only local AI renames, and it can't rename video."
-reviewed: "2026-11-17"
+reviewed: "2026-12-01"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
@@ -19,7 +19,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Quick answer: choose [Zush](/) to rename and sort mixed files by content, including video, RAW photos, and design files, with a <BlogHighlight>$48 one-time license that includes managed cloud AI</BlogHighlight> and persistent batch undo. Choose Files Magic AI if you also want a Mac system cleaner (caches, unused apps, developer leftovers) and mostly rename documents and images. Its $49.99 lifetime plan lists only local AI renames, and it can't rename video.
 
-**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). This compares documented features, not a lab test.
+**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). On December 1, 2026 we also ran both apps on the same files on a Mac ([results below](#hands-on-test-the-same-files-in-both-apps)).
 
 ## Zush vs Files Magic AI at a glance
 
@@ -37,9 +37,33 @@ Quick answer: choose [Zush](/) to rename and sort mixed files by content, includ
 | Video | Named from speech, embedded subtitles and metadata, including MKV | Not supported |
 | AI choices | Zush Cloud AI, BYOK, Ollama, LM Studio | On-device (Apple Intelligence or a built-in model) or Cloud AI for renaming |
 | New arrivals | Monitor with saved Templates, including external drives | Magic Folders and background auto-organize |
-| Recovery | <BlogHighlight>Persistent Rename History with batch undo; Undo All flags conflicts</BlogHighlight> | Undo of the last rename and recent moves; Revert to Original; history kept 30 days |
+| Recovery | <BlogHighlight>Persistent Rename History with batch undo; Undo All flags conflicts</BlogHighlight> | One-click revert of a rename batch or an organize run; Revert to Original per file; history kept 30 days |
 | Duplicates | Detected during AI Rename: keep, mark, or move to Trash; copies use no credits | Duplicate finder inside System Cleaner |
 | System cleanup | Not offered | Caches, unused apps, installers, developer leftovers |
+
+## Hands-on test: the same files in both apps
+
+On December 1, 2026 we ran both apps twice on a Mac. The renaming test used 30 files: 20 fictional documents (invoices, a lease, a payslip, a train ticket, 4 scanned PDFs with no text layer) and 10 photos, including 3 RAW and 3 HEIC. The sorting test used a 33-file folder: the same 30 files plus 3 exact copies. Each app got a fresh copy, its default settings with English output.
+
+| Result | Zush 3.28.0 | Files Magic AI 2.1 |
+|---|---|---|
+| Rename: names ready for review | <BlogHighlight>About 5 to 7 seconds</BlogHighlight> | Under a minute |
+| Rename: files renamed in the default run (of 30) | <BlogHighlight>30</BlogHighlight> | 20; 3 RAW skipped, 7 photos left unticked for review |
+| Rename: blind accuracy score (0 to 10) | <BlogHighlight>8.3</BlogHighlight> | 5.2 |
+| Rename: blind grade on the 20 documents | 31 of 40 points | 31 of 40 points |
+| Rename: document names with a date | 6 of 20 (a month) | 15 of 20 |
+| Rename: total under our [methodology](/methodology) | <BlogHighlight>94.1 / 100</BlogHighlight> | 70.7 / 100 |
+| Sort: files moved into folders (of 33) | 33 | 33 |
+| Sort: folders created | 5 | 11, inside "Magic Library" |
+| Sort: renamed in the same pass | <BlogHighlight>33</BlogHighlight> | 0 |
+| Sort: exact copies flagged (of 3) | <BlogHighlight>3, marked in the name</BlogHighlight> | 0 |
+| Undo | Undo All restored all 30 renames and all 33 sorted files | One click restored all 20 renames and all 33 sorted files |
+
+- **Renaming.** Zush named all 30 files, including the scanned PDFs and the RAW and HEIC photos. Files Magic AI skipped the RAW files and marked 7 photos REVIEW at low confidence, so its default run renamed the 20 documents. On those 20 documents the blind grader gave both apps the same points. Files Magic AI's names lead with a date, mostly YYYY-MM-DD, and keep amounts and reference numbers; Zush's default Template (AI Title only) puts the date in fewer names.
+- **Sorting.** Zush showed its folder plan in about 21 seconds, then renamed all 33 files and moved them into 5 folders by content: bills, the payslip, the warranty and both spreadsheets to Financial Documents; the lease, CV and tickets to Personal Documents. Files Magic AI's preselected Power User template proposed a folder tree in 15 to 25 seconds, with a per-file list where each destination can be changed. It put all photos, including a receipt photo and a delivery card, in Media/Photos and the lease and budget in Learning/Notes, renamed nothing, and left the copies next to the originals.
+- **Undo.** Both restores were checked by SHA-256. Zush leaves its 5 created folders behind empty. After the sort, Files Magic AI switched Auto-organize on for the folder; "Undo this organize" paused it again and left two empty helper folders.
+
+Test Mac: MacBook with Apple M5 and 16 GB of memory, macOS 26.6.2, apps run natively. Zush ran on a Pro license (its free tier has the same features) and Files Magic AI on its Free plan. Every file per app is in the published results of the [renaming test](/benchmarks/mac-ai-renamers-2026-12-01/README.md), with seven apps, and the [sorting test](/benchmarks/mac-ai-sorters-2026-12-01/README.md), with five.
 
 ## Why choose Zush?
 
@@ -61,7 +85,7 @@ The following are illustrative naming patterns, not measured test results:
 
 ### Undo a whole batch, weeks later
 
-Zush's [Rename History](/docs/undo-history) persists and can revert a whole batch. Undo All lists any conflicts and offers to restore under a new name. Files Magic AI undoes the last rename and recent moves, can revert a single file to its original name, and keeps rename history for 30 days.
+Zush's [Rename History](/docs/undo-history) persists and can revert a whole batch. Undo All lists any conflicts and offers to restore under a new name. Files Magic AI also reverts a whole batch in one click: in our test, "Revert all 20" restored the renamed documents and "Undo this organize" brought back all 33 sorted files. It can revert a single file to its original name and keeps rename history for 30 days.
 
 ### Build a naming convention you can reuse
 

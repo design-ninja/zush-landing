@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
 tldr: "Sparkle is now a Mac cleaner and AI file organizer that sorts into folders but does not rename files; it costs $119/yr or $179 lifetime and its trial needs a card. Zush names files by content and sorts them, starts with 50 free renames and no account, and costs $48 one-time with managed cloud AI included. Zush does not replace disk cleanup."
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-12-01"
 ---
 
 import BlogCTA from '@/components/blog/BlogCTA.astro';
@@ -19,7 +19,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Quick answer: if you want files **renamed** by their content as well as sorted into folders, choose [Zush](/ai-file-sorter). Sparkle sorts files into folders and cleans your Mac, but it does not rename files. Zush starts with 50 free renames and no account, and its <BlogHighlight>$48 one-time license</BlogHighlight> includes managed cloud AI on up to 3 Mac or Windows devices. Keep Sparkle, or another cleaner, if reclaiming disk space is the main job.
 
-**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). This compares documented features, not a lab test.
+**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). On December 1, 2026 the Zush team also ran Sparkle and five other Mac sorters on the same 33-file folder ([results below](#hands-on-test-sparkle-and-five-mac-sorters-on-the-same-33-files)).
 
 ## Zush vs Sparkle at a glance
 
@@ -36,6 +36,26 @@ Quick answer: if you want files **renamed** by their content as well as sorted i
 | Undo | Persistent Rename History with batch undo; Undo All flags conflicts | Deleted items go to the Trash first; undo details not stated by vendor |
 
 Sparkle's page advertises natural-language requests and custom rules, so plain-language instructions alone are not a unique Zush advantage. The difference is the filename.
+
+## Hands-on test: Sparkle and five Mac sorters on the same 33 files
+
+On 1 December 2026 we gave Sparkle and five other Mac sorters the same unsorted folder: 20 everyday documents (invoices, a lease, a payslip, a train ticket, 4 scans with no text layer), 10 photos including RAW and HEIC, and 3 exact copies. Each app got a fresh copy of the folder, its default settings with English output, and the same request where it takes one: sort the files into folders by what they are.
+
+| Run | Files moved into folders | Folders | Renamed in the same pass | Copies flagged (of 3) | Undo of the whole sort |
+|---|---|---|---|---|---|
+| **Zush 3.28.0, Auto** | 33 of 33 | 5 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3, marked in the name</BlogHighlight> | All 33 restored |
+| Files Magic AI 2.1 | 33 of 33 | 11 | 0 | 0 | All 33 restored in one click |
+| Floxtop 1.25.0 demo | 33 of 33 | 7 | 0 | 0 | All 33 restored |
+| Sortio 9.1.1 | 30 of 33, plus 3 copies to `_Duplicates` | 9 | 0 | 3, moved to `_Duplicates` | All 33 restored |
+| RenameClick 4.2.4 | 26 of 33 | 8 | 26 | 0 | All 33 restored |
+
+- **Sparkle** 1.7.2 scanned the folder in about 40 seconds and reported 33 files to organize. Before showing a sort plan it asked us to choose a plan or start a free trial. We did not start a trial, so the folder stayed as it was.
+- **Zush** showed the folder plan in about 21 seconds, grouped by target folder, before anything moved. It renamed all 33 files into Financial Documents, Personal Documents, Work Documents, Notes and Lists, and Photos, and marked the 3 exact copies "DUPLICATE" next to their originals. Undo All brought every file back with its original name.
+- **Sortio** grouped by file format (Images, PDF, Documents, RAW, Text) and moved all 3 copies to `_Duplicates`. Renaming is a separate switch, off by default.
+- **Files Magic AI** built a folder tree inside `Magic Library` and let us change each file's destination before moving. Its one-click revert restored all 33 files.
+- **Floxtop** sorted into 7 ready-made categories, such as Finance & Invoices and Travel & Vacation, whose parent folder is `~/Documents` by default. **RenameClick** skipped the 3 RAW files, left 4 more under "Needs your choice", and renamed and moved the other 26.
+
+Test Mac: MacBook with Apple M5 and 16 GB of memory, macOS 26.6.2, apps run natively. Zush ran on a Pro license, the other apps on free tiers or demos, and RenameClick with our OpenAI key. Every file per app is in the [published results](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 
 ## When switching to Zush makes sense
 

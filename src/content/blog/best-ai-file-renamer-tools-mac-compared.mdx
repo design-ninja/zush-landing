@@ -9,12 +9,12 @@ tags:
   - "AI File Renaming"
   - "Tool Comparisons"
 tldr: "Best overall for Mac: Zush. It renames 50 files free with no account, card or API key, its $48 one-time license includes managed cloud AI plus BYOK, Ollama and LM Studio on up to 3 Macs or PCs, and every batch is previewed and kept in Rename History with batch undo. Renamer.ai suits document templates with free local mode, AI Renamer suits a $19 local license or Linux, and RenameClick suits a bundled local model."
-reviewed: "2026-11-17"
+reviewed: "2026-12-01"
 featuredOrder: 1
 itemList:
   anchor: "mac-ai-file-renamers"
   name: "Best AI file renamers for Mac"
-  description: "Editorial ranking by the maker of Zush, based on documented features checked November 17, 2026."
+  description: "Editorial ranking by the maker of Zush, based on documented features checked November 17, 2026, and a hands-on renaming test of seven Mac apps on December 1, 2026."
   items:
     - name: "Zush"
       description: "Works on first launch with 50 free AI renames; $48 one-time includes managed cloud AI on 3 devices; persistent Rename History with batch undo."
@@ -42,7 +42,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 **The best AI file renamer for most Mac users is [Zush](/mac).** It renames 50 files free with no account, card or API key, and its $48 one-time license includes managed cloud AI, BYOK and local models on up to 3 devices. Every batch is previewed and kept in Rename History with batch undo. Pick Renamer.ai for document templates with free local mode, AI Renamer for a $19 local-only license, and RenameClick if you want a bundled local model with no Ollama setup.
 
-**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). This compares documented features, not a lab test.
+**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). On December 1, 2026 we also ran seven Mac renamers on the same 30 files ([results below](#hands-on-test-seven-mac-renamers-on-the-same-30-files)).
 
 ## The 7 Mac AI renamers at a glance
 
@@ -66,6 +66,30 @@ For the same comparison on other platforms, see the [Windows AI renamer ranking]
 4. **Local when you need it, cloud when you don't.** With Ollama or LM Studio, file analysis and speech recognition for audio and video run on the Mac (3.20.1 and later). The same $48 license also includes managed Zush Cloud AI, unlimited renames, all future updates and up to 3 devices.
 
 As of November 17, 2026, Zush has 5.0 from 8 ratings in the US Microsoft Store and a 4.5/5 Softpedia editorial score. We don't quote Mac App Store ratings because they can't be read from the web.
+
+## Hands-on test: seven Mac renamers on the same 30 files
+
+On December 1, 2026 we gave seven Mac apps the same 30 files: 20 fictional documents (invoices, a lease, a payslip, a train ticket, spreadsheets, screenshots and 4 scanned PDFs with no text layer) and 10 photos, including 3 RAW and 3 HEIC. Each app got a fresh copy, its default settings with English output, and a score against our [published methodology](/methodology). A separate grader scored every new name from 0 to 2 without knowing which app wrote it.
+
+| App (version) | Renamed (of 30) | Accuracy (35%) | Consistency (20%) | Automation (15%) | Safety (15%) | Operational fit (15%) | Total / 100 |
+|---|---|---|---|---|---|---|---|
+| **Zush 3.28.0** | <BlogHighlight>30</BlogHighlight> | 8.3 | <BlogHighlight>10</BlogHighlight> | <BlogHighlight>10</BlogHighlight> | 10 | 10 | <BlogHighlight>94.1</BlogHighlight> |
+| NameQuick 3.0.61 | 28 | 8.7 | 6 | 5 | 10 | 10 | 80.0 |
+| RenameClick 4.2.4 | 27 | 8.3 | 8 | 5 | 7 | 7 | 73.6 |
+| Files Magic AI 2.1 | 20 | 5.2 | 6 | 9 | 10 | 8 | 70.7 |
+| FilesDesk 1.0.37 | 15 | 4.3 | 8 | 6 | 8 | 3 | 56.6 |
+| Floxtop 1.25.0 (demo) | 18 | 3.3 | 8 | 4 | 5 | 8 | 53.0 |
+| AI Renamer 1.10.0 | 10 | 2.8 | 8 | 3 | 4 | 4 | 42.3 |
+
+Each criterion is scored from 0 to 10. Accuracy is the average blind grade over all 30 files, so a file an app skipped or did not process counts as 0. The other four criteria are five checks each, worth 2 points apiece.
+
+- **Zush** took all 30 files in one drop and showed every name in about 5 to 7 seconds, before anything changed on disk. It named the 4 scanned PDFs and all RAW and HEIC photos. Undo All restored all 30 names in 0.32 seconds. Its default Template (AI Title only) put a month in 6 of the 20 document names and no date in the rest.
+- **NameQuick** had the highest accuracy of the seven, 8.7. By default it renames as soon as names arrive (a "Review first" setting exists). It set both screenshots aside as junk, named the other 28, and wrote dates in four different formats. "Undo last run" restored all 28 names in one click.
+- **RenameClick** skipped the 3 RAW files without a message and named the other 27 in 84 seconds, with a preview first. The toolbar Undo reverted the whole batch in one click.
+- **Files Magic AI** skipped the RAW files and marked 7 photos for review at low confidence, so its default run renamed the 20 documents. 15 of those 20 names start with a date, and amounts and reference numbers are kept. "Revert all 20" restored the batch in one click.
+- **FilesDesk** analyzed the first 15 files on its 15 free credits, with undo one file at a time. **Floxtop** suggests names one file at a time, about 10 seconds each, and had no suggestion for three photos without text. **AI Renamer** named 7 photos, 2 photos of paper and 1 scanned PDF; every text document failed without an error message.
+
+Test Mac: MacBook with Apple M5 and 16 GB of memory, macOS 26.6.2, apps run natively. NameQuick ran the same day on a second Apple M5 MacBook Pro. Zush ran on a Pro license (its free tier has the same features), the other apps on free tiers or demos, and RenameClick with our OpenAI key. Every name, grade and check is in the [published results](/benchmarks/mac-ai-renamers-2026-12-01/README.md).
 
 <BlogProductIntro
   title="Looking for the Mac app?"
@@ -104,7 +128,7 @@ If every file only needs the same prefix or number, Finder's built-in rename is 
 
 [Zush for Mac](/mac) is a native app that names files from their content across 100+ formats: HEIC, AVIF, SVG and camera RAW (CR2, CR3, NEF, ARW, DNG and more), Sketch, Figma .fig, Illustrator .ai and PSD, PDF, Office, iWork, OpenDocument, EPUB and subtitles, MP3, M4A, WAV and FLAC, and video including MP4, MOV and MKV.
 
-**How it works:** choose a ready-made Template (Smart Rename, Screenshots, Movies & TV, Remove Duplicates and others) or build one from 145+ Naming Blocks and Custom AI Blocks. Zush proposes a name for every file; double-click any name to edit it. Nothing changes until you click Rename.
+**How it works:** choose a ready-made Template (Smart Rename, Screenshots, Movies & TV, Remove Duplicates and others) or build one from 145+ Naming Blocks and Custom AI Blocks. Zush proposes a name for every file; double-click any name to edit it. Nothing changes until you click Rename. In our [December 1 test](#hands-on-test-seven-mac-renamers-on-the-same-30-files) it was the only app to rename all 30 files, scans and RAW photos included.
 
 **Strengths:**
 
@@ -146,11 +170,11 @@ Renamer.ai is a document-focused renamer with templates, Magic Folders, OCR, pre
   <Fragment slot="pricing">Local Mode $19 one-time; Cloud Mode $10 per 200 credits; 10 free credits after Google sign-in</Fragment>
 </BlogToolMeta>
 
-AI Renamer (airenamer.app) moved quickly this month. Version 1.9.0 added a Watch Folder (beta) with a History list; it runs only while the app is open and does not cover subfolders. Version 1.10.0 added video, audio, RAW, HEIC, Office and EPUB. Linux builds now exist, and providers include Google AI Studio and OpenRouter alongside Ollama and LM Studio. No refund is stated and credit purchases are final.
+AI Renamer (airenamer.app) moved quickly this month. Version 1.9.0 added a Watch Folder (beta) with a History list; it runs only while the app is open and does not cover subfolders. Version 1.10.0 added video, audio, RAW, HEIC, Office and EPUB. In our December 1 test, 1.10.0 named 10 of 30 files (photos and scans), and every text document failed without an error message. Linux builds now exist, and providers include Google AI Studio and OpenRouter alongside Ollama and LM Studio. No refund is stated and credit purchases are final.
 
 The free GPL-3.0 `ozgrozer/ai-renamer` CLI on GitHub is a separate, unrelated project.
 
-**Choose AI Renamer if** you want the lowest one-time price for local AI or need Linux. **Weakness:** it documents no undo or revert, so test it on copies. See [Zush vs AI Renamer](/blog/zush-vs-airenamer).
+**Choose AI Renamer if** you want the lowest one-time price for local AI or need Linux. **Weakness:** it has no undo (History lists names only), so test it on copies. See [Zush vs AI Renamer](/blog/zush-vs-airenamer).
 
 ### 4. NameQuick
 
@@ -158,7 +182,7 @@ The free GPL-3.0 `ozgrozer/ai-renamer` CLI on GitHub is a separate, unrelated pr
   <Fragment slot="pricing">30 free Managed renames; Managed from $12/mo; packs $19 for 500 or $39 for 1,500 (12 months); Self-Managed $69 one-time</Fragment>
 </BlogToolMeta>
 
-NameQuick (version 3.0.57, now also on the Mac App Store) offers Watch Folders, Rules, Quick Organize, inbox import, content search and undo. MLX and Finder tags/comments are Mac-only. It gives 30 Managed renames with no email or card; the 14-day Managed trial with 70 renames needs a card, while the Self-Managed trial does not. Self-Managed is $69 for one computer, with lifetime updates and a 14-day refund. AI costs are separate, and undo can fail if a file has moved.
+NameQuick (now also on the Mac App Store) offers Watch Folders, Rules, Quick Organize, inbox import, content search and undo. MLX and Finder tags/comments are Mac-only. It gives 30 Managed renames with no email or card; the 14-day Managed trial with 70 renames needs a card, while the Self-Managed trial does not. Self-Managed is $69 for one computer, with lifetime updates and a 14-day refund. AI costs are separate, and undo can fail if a file has moved. In our December 1 test, version 3.0.61 had the highest naming accuracy of seven apps (8.7 of 10), and "Undo last run" restored all 28 renamed files.
 
 **Choose NameQuick if** you want a rules engine on top of AI naming. **Weakness:** the one-time license covers one computer and includes no managed AI. See [Zush vs NameQuick](/blog/zush-vs-namequick).
 
@@ -168,7 +192,7 @@ NameQuick (version 3.0.57, now also on the Mac App Store) offers Watch Folders, 
   <Fragment slot="pricing">15 free credits after sign-in; $8/mo (500 credits) or $20/mo (2,000); $80 or $200 yearly; $40 Self-Managed</Fragment>
 </BlogToolMeta>
 
-FilesDesk has Watch Folders, a Watch Inbox that renames attachments from Gmail, iCloud or IMAP, Organize Flow for conditional moves, templates, and history with undo. Local options include Ollama, LM Studio and vLLM. Managed AI is subscription-only, at 1 credit per AI name suggestion; re-running a file uses another credit. The $40 Self-Managed license uses your own key or a local model, binds to 1 device, includes one year of updates, and has a 3-day refund window.
+FilesDesk has Watch Folders, a Watch Inbox that renames attachments from Gmail, iCloud or IMAP, Organize Flow for conditional moves, templates, and history with undo. Local options include Ollama, LM Studio and vLLM. In our December 1 test the 15 free credits covered 15 of the 30 files, and undo worked one file at a time. Managed AI is subscription-only, at 1 credit per AI name suggestion; re-running a file uses another credit. The $40 Self-Managed license uses your own key or a local model, binds to 1 device, includes one year of updates, and has a 3-day refund window.
 
 **Choose FilesDesk if** you want email attachments renamed automatically. **Weakness:** its one-time license does not include managed AI. See [Zush vs FilesDesk](/blog/zush-vs-filesdesk).
 
@@ -178,7 +202,7 @@ FilesDesk has Watch Folders, a Watch Inbox that renames attachments from Gmail, 
   <Fragment slot="pricing">Free: 100 renames or moves/month, unlimited analysis; Lifetime $36 + VAT, up to 3 devices on direct builds</Fragment>
 </BlogToolMeta>
 
-RenameClick (now at rename.click, version 4.1.2) bundles a local model and also works with Ollama, LM Studio or your own cloud key. Version 4.1.2 added video for MP4, MOV, M4V and 3GP, using frames and local speech transcription. MKV, WebM and AVI are not supported, and neither are camera RAW or design files. Auto Flow watches folders while the app runs, and version 4.0.1 added an MCP server for AI agents. The app must go online once before the first apply.
+RenameClick (now at rename.click; we tested version 4.2.4) bundles a local model and also works with Ollama, LM Studio or your own cloud key. Version 4.1.2 added video for MP4, MOV, M4V and 3GP, using frames and local speech transcription. MKV, WebM and AVI are not supported, and neither are camera RAW or design files. Auto Flow watches folders while the app runs, and version 4.0.1 added an MCP server for AI agents. The app must go online once before the first apply. In our December 1 test it skipped 3 RAW files, named the other 27 in 84 seconds with our OpenAI key, and undid the batch in one click.
 
 **Choose RenameClick if** you want a bundled local model that needs no Ollama setup. **Weakness:** that model is about a 4 GB download with 16 GB RAM recommended, and Undo keeps 10 entries in memory that clear on restart. Its Softpedia editorial score is 3.5/5. See [Zush vs RenameClick](/blog/zush-vs-renameclick).
 
