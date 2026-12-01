@@ -1,5 +1,23 @@
 # Changelog
 
+## [3.20.0.0] - 2026-12-02
+
+### Added
+- Templates can write your own text, such as "Unknown", in place of a naming block that has no value. Choose it under When nothing is found in the template editor.
+- Filter Activity by AI Rename, Monitor, Explorer, Sort or Duplicates, search it by file name, and scroll through up to 5,000 recent files.
+
+### Improved
+- Custom AI Block instructions can be up to 1,000 characters.
+- The naming preview shows sample text for every block in the pattern.
+- Cloud AI analysis retries once when a request fails before it reaches the server.
+- The template editor scrolls at a normal speed with the mouse wheel and touchpad.
+- The subfolder offer's dismiss button now reads Skip subfolders.
+
+### Fixed
+- Cloud AI analysis works behind corporate proxies that require Windows sign-in.
+- Local Ollama analysis fits long text to the model's context when the server unloads the model right after loading it.
+
+
 ## [3.19.9.0] - 2026-11-29
 
 ### Added
