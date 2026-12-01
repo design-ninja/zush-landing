@@ -11,7 +11,7 @@ tags:
   - "Automation"
 tldr: "Zush est le meilleur outil de tri de fichiers IA pour la plupart des gens sur Mac et Windows : décrivez les dossiers en langage courant ou utilisez Auto, et Zush lit chaque fichier, le renomme et le range dans le bon dossier après vérification. Il comprend la vidéo grâce à la parole et aux sous-titres, fonctionne aussi avec une IA locale, et la licence unique à $48 inclut l'IA cloud gérée. Sortio est l'alternative la plus proche si vous avez besoin de Linux. Une licence Zush couvre jusqu'à 3 appareils."
 earlyTaskExample: false
-reviewed: "2026-11-30"
+reviewed: "2026-12-01"
 locale: "fr"
 translationOf: "best-ai-file-sorters"
 ---
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Réponse rapide : pour ranger des fichiers dans des dossiers selon leur contenu, choisissez [Zush, l'outil de tri de fichiers par IA](/ai-file-sorter). Vous écrivez la logique des dossiers en langage courant, par exemple « Regroupe les factures par entreprise et les reçus par mois », ou vous laissez le mode Auto, et Zush renomme et classe chaque document, photo, vidéo ou fichier audio une fois le lot vérifié. Zush peut aussi trier par date ou par type de fichier. Choisissez Sortio si vous avez besoin de Linux, RenameClick si vos catégories sont fixées à l'avance, et Hazel ou File Juggler si vos règles doivent lancer des scripts ou des commandes.
 
-**Notre méthode :** rédigé par l'éditeur de [Zush](/). Les prix, fonctions et notes des concurrents ont été vérifiés sur les sites des éditeurs et les boutiques officielles le 17 novembre 2026 ([sources en bas de page](#sources-and-how-we-checked)). En novembre 2026, nous avons aussi confié à quatre de ces outils de tri le même dossier non trié de 33 fichiers sous Windows ([résultats du test](#hands-on-test-four-sorters-the-same-33-files)).
+**Notre méthode :** rédigé par l'éditeur de [Zush](/). Les prix, fonctions et notes des concurrents ont été vérifiés sur les sites des éditeurs et les boutiques officielles le 17 novembre 2026 ([sources en bas de page](#sources-and-how-we-checked)). En novembre 2026, nous avons aussi confié à quatre de ces outils de tri le même dossier non trié de 33 fichiers sous Windows ([résultats du test](#hands-on-test-four-sorters-the-same-33-files)), puis le 1er décembre 2026 cinq outils ont reçu le même dossier sur un Mac ([résultats sur Mac](#the-same-folder-on-a-mac)).
 
 ## Comparatif rapide
 
@@ -72,6 +72,34 @@ Ce qui ressort :
 L'annulation a remis chaque fichier en place dans Zush, AI File Sorter et Sortio. Avec les réglages par défaut, seul Zush a renommé chaque fichier et marqué les 3 copies. Avec les deux options activées, Sortio a trouvé les 3 copies et les a déplacées dans un dossier _Duplicates, mais il n'a renommé que 4 fichiers sur 33, et un seul nouveau nom décrivait le fichier (`Camping_Packing_List.txt`).
 
 PC de test : Windows 11 Pro (ARM64) dans une machine virtuelle Parallels sur un Mac Apple Silicon, avec 6 Go de mémoire. Zush tourne nativement sur ARM ; les trois autres ont tourné en émulation x64. RenameClick et AI File Sorter utilisaient notre clé OpenAI, Sortio son essai hébergé gratuit, et Zush une licence Pro (ses 50 renommages gratuits suffisent pour un dossier de 33 fichiers). Chaque fichier et chaque dossier par application figurent dans les [résultats publiés](/benchmarks/windows-ai-sorters-2026-11-30/README.md). Voir notre [méthodologie](/methodology).
+
+<span id="the-same-folder-on-a-mac"></span>
+
+### Le même dossier sur un Mac
+
+Le 1er décembre 2026, nous avons donné une copie neuve du même dossier de 33 fichiers à cinq outils de tri sur un Mac, chacun avec ses réglages par défaut et une sortie en anglais.
+
+| Essai | Fichiers déplacés | Dossiers | Renommés dans la même passe | Copies repérées (sur 3) | Annulation du tri complet |
+|---|---|---|---|---|---|
+| Zush 3.28.0, Auto | 33 sur 33 | 5 | <BlogHighlight>33</BlogHighlight> | 3, signalées dans le nom | Les 33 restaurés |
+| Files Magic AI 2.1 | 33 sur 33 | 11, dans « Magic Library » | 0 | 0 | Les 33 restaurés |
+| Floxtop 1.25.0 démo | 33 sur 33 | 7 | 0 | 0 | Les 33 restaurés |
+| Sortio 9.1.1 | 30 sur 33, plus 3 copies dans _Duplicates | 9 | 0 | 3, déplacées dans _Duplicates | Les 33 restaurés |
+| RenameClick 4.2.4 | 26 sur 33 | 8 | 26 | 0 | Les 33 restaurés |
+
+- **Zush** a renommé les 33 fichiers et affiché le plan de dossiers, regroupé par dossier cible, environ 21 secondes après le dépôt. Auto a créé 5 dossiers : Financial Documents (11), Personal Documents (7), Work Documents (2), Notes and Lists (2) et Photos (11). Il a trouvé les 3 copies d'après leur contenu et les a marquées « DUPLICATE » à côté des originaux.
+- **Files Magic AI** a placé les 33 fichiers dans une arborescence « Magic Library » répartie entre Media, Finance, Work, Learning et Archive, et permet de changer la destination de chaque fichier avant le déplacement. Le bail et la note de frais sont allés dans Learning/Notes, le bulletin de salaire et la garantie dans Archive/Scans. Après l'essai, il a activé Auto-organize sur le dossier ; son annulation en un clic a rétabli les fichiers et mis la fonction en pause.
+- **Floxtop** trie dans 7 workflows prédéfinis dont le dossier parent est `~/Documents` par défaut. Il a déplacé les 33 fichiers sans les renommer ; le bail et l'avis d'assurance auto ont atterri dans Travel & Vacation, les photos RAW dans Technology & Manuals.
+- **Sortio** a trié par format de fichier (Images, PDF, Documents, RAW, Text), avec les 9 PDF dans un seul dossier, scans compris. « Set aside duplicate files » était activé par défaut dans cette version Mac, et il a repéré les 3 copies.
+- **RenameClick** a ignoré les 3 fichiers RAW et laissé 4 fichiers sous « Needs your choice ». Les 26 autres ont été renommés et rangés dans 8 dossiers comme Contracts & Legal et Travel & Tickets.
+- **Sparkle** 1.7.2 a analysé le dossier (« We found 33 files to organize »), puis nous a demandé de choisir une offre ou un essai gratuit avant d'afficher un plan de tri. Nous n'avons pas lancé d'essai.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Aperçu du tri dans Zush pour Mac, avec un groupe Financial Documents et des copies exactes marquées DUPLICATE à côté de leurs originaux." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Zush sur un Mac : l'aperçu regroupe les fichiers par dossier cible et signale les copies avant tout déplacement.</figcaption>
+</figure>
+
+Mac de test : MacBook avec puce Apple M5 et 16 Go de mémoire, macOS 26.6.2, apps exécutées en natif. Zush tournait avec une licence Pro, Files Magic AI avec son offre Free, Floxtop en démo, Sortio avec son essai d'IA hébergée gratuit et RenameClick avec notre clé OpenAI. Chaque fichier et chaque dossier par application figurent dans les [résultats sur Mac](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 
 ## Comment un outil de tri IA décide où va un fichier
 

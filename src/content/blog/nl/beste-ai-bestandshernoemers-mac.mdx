@@ -8,8 +8,8 @@ topic: "comparisons"
 tags:
   - "AI File Renaming"
   - "Tool Comparisons"
-tldr: "Beste overall voor Mac: Zush. Het hernoemt 50 bestanden gratis zonder account, kaart of API-sleutel, de eenmalige licentie van $48 bevat beheerde cloud-AI plus BYOK, Ollama en LM Studio op maximaal 3 Macs of pc's, en elke batch wordt vooraf getoond en bewaard in Rename History met batch ongedaan maken. Renamer.ai past bij documentsjablonen met gratis lokale modus, AI Renamer bij een lokale licentie van $19 of Linux, en RenameClick bij een meegeleverd lokaal model."
-reviewed: "2026-11-17"
+tldr: "Beste overall voor Mac: Zush. Het hernoemt 50 bestanden gratis zonder account, kaart of API-sleutel, de eenmalige licentie van $48 bevat beheerde cloud-AI plus BYOK, Ollama en LM Studio op maximaal 3 Macs of pc's, en elke batch wordt vooraf getoond en bewaard in Rename History met batch ongedaan maken. NameQuick schreef de nauwkeurigste namen in onze Mac-test en voegt Rules toe, RenameClick past bij een meegeleverd lokaal model, en Renamer.ai bij documentsjablonen met gratis lokale modus."
+reviewed: "2026-12-01"
 featuredOrder: 1
 locale: "nl"
 translationOf: "best-ai-file-renamer-tools-mac-compared"
@@ -21,32 +21,70 @@ import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 import BlogToolMeta from '@/components/blog/BlogToolMeta.astro';
 import BlogSources from '@/components/blog/BlogSources.astro';
 
-**De beste AI-bestandshernoemer voor de meeste Mac-gebruikers is [Zush](/mac).** Het hernoemt 50 bestanden gratis zonder account, kaart of API-sleutel, en de eenmalige licentie van $48 bevat beheerde cloud-AI, BYOK en lokale modellen op maximaal 3 apparaten. Elke batch wordt vooraf getoond en bewaard in Rename History met batch ongedaan maken. Kies Renamer.ai voor documentsjablonen met gratis lokale modus, AI Renamer voor een lokale licentie van $19, en RenameClick als je een meegeleverd lokaal model wilt zonder Ollama in te stellen.
+**De beste AI-bestandshernoemer voor de meeste Mac-gebruikers is [Zush](/mac).** Het hernoemt 50 bestanden gratis zonder account, kaart of API-sleutel, en de eenmalige licentie van $48 bevat beheerde cloud-AI, BYOK en lokale modellen op maximaal 3 apparaten. Elke batch wordt vooraf getoond en bewaard in Rename History met batch ongedaan maken. In onze praktijktest op de Mac scoorde het 94,1 van de 100, vóór NameQuick (80,0) en RenameClick (73,6). Kies NameQuick voor de nauwkeurigste namen in die test en een regelengine, RenameClick voor een meegeleverd lokaal model zonder Ollama in te stellen, en Renamer.ai voor documentsjablonen met gratis lokale modus.
 
-**Hoe we dit controleerden:** geschreven door de maker van [Zush](/). Prijzen, functies en beoordelingen van concurrenten zijn op 17 november 2026 gecontroleerd op de sites van de makers en in de officiële stores ([bronnen onderaan](#sources-and-how-we-checked)). Dit is een vergelijking van gedocumenteerde functies, geen labtest.
+**Hoe we dit controleerden:** geschreven door de maker van [Zush](/). Prijzen, functies en beoordelingen van concurrenten zijn op 17 november 2026 gecontroleerd op de sites van de makers en in de officiële stores ([bronnen onderaan](#sources-and-how-we-checked)). Op 1 december 2026 lieten we ook zeven Mac-hernoemers dezelfde 30 bestanden verwerken ([resultaten hieronder](#hands-on-test-seven-mac-renamers-on-the-same-30-files)).
 
 ## De 7 AI-hernoemers voor Mac in één oogopslag
 
 | Positie | Gratis start | Betaald | Beheerde cloud in het betaalde plan | Mapbewaking | Ongedaan maken / geschiedenis | Belangrijkste zwakte |
 |---|---|---|---|---|---|---|
 | <BlogHighlight>**1. Zush**</BlogHighlight> | 50 AI-hernoemingen, geen account, kaart of sleutel | $10/mnd of $48 eenmalig | Ja, in beide plannen | Ja, ook externe schijven | Blijvende Rename History, batch ongedaan maken | Geen Linux-versie; 14 dagen geld-terug |
-| 2. Renamer.ai | 25 bestanden/mnd | $9.95–$99.95/mnd | Ja, op verbruik | Magic Folders | Ongedaan maken | Geen eenmalige licentie; BYOK alleen bij Ultimate |
-| 3. AI Renamer | 10 cloudcredits, inloggen met Google | $19 Local; $10 per 200 credits | Apart te koop | Watch Folder-bèta, app moet open zijn, geen submappen | Niet gedocumenteerd | Geen gedocumenteerd ongedaan maken |
-| 4. NameQuick | 30 Managed-hernoemingen, geen kaart | Vanaf $12/mnd; $69 Self-Managed | Alleen Managed-abonnementen | Bewaakte mappen | Geschiedenis + ongedaan maken (kan mislukken als een bestand is verplaatst) | Eén computer per eenmalige licentie |
-| 5. FilesDesk | 15 credits, inloggen | $8 of $20/mnd; $40 Self-Managed | Alleen abonnementen | Watch Folders + Watch Inbox | Geschiedenis + ongedaan maken | Eenmalige licentie zonder beheerde AI; 3 dagen geld-terug |
-| 6. RenameClick | 100 hernoemingen of verplaatsingen/mnd | $36 + btw Lifetime | Nee: lokaal model of eigen sleutel | Auto Flow, zolang de app draait | 10 items in het geheugen | Geen MKV-, RAW- of ontwerpbestanden |
+| 2. NameQuick | 30 Managed-hernoemingen, geen kaart | Vanaf $12/mnd; $69 Self-Managed | Alleen Managed-abonnementen | Bewaakte mappen | Geschiedenis + ongedaan maken (kan mislukken als een bestand is verplaatst) | Eén computer per eenmalige licentie |
+| 3. RenameClick | 100 hernoemingen of verplaatsingen/mnd | $36 + btw Lifetime | Nee: lokaal model of eigen sleutel | Auto Flow, zolang de app draait | 10 items in het geheugen | Geen MKV-, RAW- of ontwerpbestanden |
+| 4. FilesDesk | 15 credits, inloggen | $8 of $20/mnd; $40 Self-Managed | Alleen abonnementen | Watch Folders + Watch Inbox | Geschiedenis + ongedaan maken | Eenmalige licentie zonder beheerde AI; 3 dagen geld-terug |
+| 5. Renamer.ai | 25 bestanden/mnd | $9.95 tot $99.95/mnd | Ja, op verbruik | Magic Folders | Ongedaan maken | Geen eenmalige licentie; BYOK alleen bij Ultimate |
+| 6. AI Renamer | 10 cloudcredits, inloggen met Google | $19 Local; $10 per 200 credits | Apart te koop | Watch Folder-bèta, app moet open zijn, geen submappen | Geen; History toont alleen namen | Tekstdocumenten faalden in onze test; geen ongedaan maken |
 | 7. File Renamer AI | Niets vermeld | $10 / 1.000 of $100 / 10.000 credits | Alleen cloud, op verbruik | Nee | Niet gedocumenteerd | Uploaden in de browser en ZIP downloaden |
 
-Voor dezelfde vergelijking op andere platforms, zie de [ranglijst van AI-hernoemers voor Windows](/blog/best-ai-file-renamer-tools-windows-compared) of het [overzicht van 10 AI-hernoemers voor alle platforms](/blog/best-ai-file-renamer-tools-2026).
+De volgorde volgt de totaalscores uit onze [Mac-test van 1 december](#hands-on-test-seven-mac-renamers-on-the-same-30-files). Renamer.ai staat waar de webapp scoorde in onze [Windows-test](/benchmarks/windows-ai-renamers-2026-11-25/README.md) (56,8), en File Renamer AI, een browserdienst, is geplaatst op basis van de gedocumenteerde functies. Voor dezelfde vergelijking op andere platforms, zie de [ranglijst van AI-hernoemers voor Windows](/blog/best-ai-file-renamer-tools-windows-compared) of het [overzicht van 10 AI-hernoemers voor alle platforms](/blog/best-ai-file-renamer-tools-2026).
 
 ### Waarom Zush op de Mac bovenaan staat
 
-1. **Het draait op Apple Silicon en Intel.** Elke Mac met macOS 15 of later, uit de Mac App Store of als directe download. In cloudmodus is het ongeveer 200 MB en vraagt het 4 GB RAM; RenameClick raadt 16 GB aan voor het meegeleverde model.
-2. **Het werkt vanuit Finder.** Selecteer bestanden en kies **Rename with Zush** (of druk op de sneltoets voor Quick Rename); de Mac App Store-versie opent in plaats daarvan een bestandskiezer. Grotere batches gaan via een voorbeeldweergave, en Rename History kan een hele batch ook na een herstart terugdraaien.
-3. **Bewaking die loskoppelen overleeft.** Bewaakte mappen kunnen op externe schijven staan, en de bewaking gaat verder zodra de schijf weer is aangesloten.
-4. **Lokaal als het moet, cloud als het mag.** Met Ollama of LM Studio draaien bestandsanalyse en spraakherkenning voor audio en video op de Mac (3.20.1 en later). Dezelfde licentie van $48 bevat ook de beheerde Zush Cloud AI, onbeperkt hernoemen, alle toekomstige updates en maximaal 3 apparaten.
+1. **Het begint bij de eerste keer slepen.** Geen account, kaart of API-sleutel: de 50 gratis hernoemingen draaien meteen op beheerde cloud-AI. In onze test nam Zush alle 30 bestanden in één keer slepen aan, toonde elke naam in ongeveer 5 tot 7 seconden en veranderde niets tot we op Rename klikten. Het was de enige app die alle 30 hernoemde, scans en RAW-foto's inbegrepen.
+2. **Namen volgen je eigen schema.** Begin met een kant-en-klare Template en voeg daarna een van de 145+ Naming Blocks toe (datums, tellers, klanten, projecten, bestandsmetadata) of een Custom AI Block, geschreven als gewone zin. De standaard-Template zette in onze Mac-test een datum in 6 van de 20 documentnamen; in onze Windows-test zette één Custom AI Block ("vind de belangrijkste datum die in het bestand staat") de gedrukte datum in 16 van de 20. Sorteren in mappen werkt met regels die je als een alinea tekst schrijft, en de taal, hoofdletters en scheidingstekens van namen zijn ook instellingen.
+3. **Het draait op Apple Silicon en Intel.** Elke Mac met macOS 15 of later, uit de Mac App Store of als directe download. In cloudmodus is het ongeveer 200 MB en vraagt het 4 GB RAM; RenameClick raadt 16 GB aan voor het meegeleverde model.
+4. **Het werkt vanuit Finder.** Selecteer bestanden en kies **Rename with Zush** (of druk op de sneltoets voor Quick Rename); de Mac App Store-versie opent in plaats daarvan een bestandskiezer. Grotere batches gaan via een voorbeeldweergave, en Rename History kan een hele batch ook na een herstart terugdraaien.
+5. **Bewaking die loskoppelen overleeft.** Bewaakte mappen kunnen op externe schijven staan, en de bewaking gaat verder zodra de schijf weer is aangesloten.
+6. **Lokaal als het moet, cloud als het mag.** Met Ollama of LM Studio draaien bestandsanalyse en spraakherkenning voor audio en video op de Mac (3.20.1 en later). Dezelfde licentie van $48 bevat ook de beheerde Zush Cloud AI, onbeperkt hernoemen, alle toekomstige updates en maximaal 3 apparaten.
 
 Per 17 november 2026 heeft Zush een 5,0 uit 8 beoordelingen in de Amerikaanse Microsoft Store en een redactionele score van 4,5/5 bij Softpedia. Beoordelingen uit de Mac App Store noemen we niet, omdat die niet via het web te lezen zijn.
+
+<span id="hands-on-test-seven-mac-renamers-on-the-same-30-files"></span>
+
+## Praktijktest: zeven Mac-hernoemers op dezelfde 30 bestanden
+
+Op 1 december 2026 gaven we zeven Mac-apps dezelfde 30 bestanden: 20 fictieve documenten (facturen, een huurcontract, een loonstrook, een treinkaartje, spreadsheets, screenshots en 4 gescande pdf's zonder tekstlaag) en 10 foto's, waaronder 3 RAW en 3 HEIC. Elke app kreeg een verse kopie, de standaardinstellingen met Engelse uitvoer en een score volgens onze [gepubliceerde methode](/methodology). Een aparte beoordelaar gaf elke nieuwe naam een cijfer van 0 tot 2 zonder te weten welke app hem had geschreven.
+
+| App (versie) | Hernoemd (van 30) | Nauwkeurigheid (35%) | Consistentie (20%) | Automatisering (15%) | Veiligheid (15%) | Praktische inzet (15%) | Totaal / 100 |
+|---|---|---|---|---|---|---|---|
+| **Zush 3.28.0** | <BlogHighlight>30</BlogHighlight> | 8,3 | <BlogHighlight>10</BlogHighlight> | <BlogHighlight>10</BlogHighlight> | 10 | 10 | <BlogHighlight>94,1</BlogHighlight> |
+| NameQuick 3.0.61 | 28 | 8,7 | 6 | 5 | 10 | 10 | 80,0 |
+| RenameClick 4.2.4 | 27 | 8,3 | 8 | 5 | 7 | 7 | 73,6 |
+| Files Magic AI 2.1 | 20 | 5,2 | 6 | 9 | 10 | 8 | 70,7 |
+| FilesDesk 1.0.37 | 15 | 4,3 | 8 | 6 | 8 | 3 | 56,6 |
+| Floxtop 1.25.0 (demo) | 18 | 3,3 | 8 | 4 | 5 | 8 | 53,0 |
+| AI Renamer 1.10.0 | 10 | 2,8 | 8 | 3 | 4 | 4 | 42,3 |
+
+Elk criterium krijgt een score van 0 tot 10. Nauwkeurigheid is het gemiddelde blinde cijfer over alle 30 bestanden, dus een bestand dat een app oversloeg of niet verwerkte telt als 0. De andere vier criteria bestaan elk uit vijf controles van 2 punten.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp" alt="Zush voor Mac toont nieuwe namen voor 30 van de 30 testbestanden, waaronder een RAW-foto, een huurcontract en een foto van een bon, voordat er op Rename is geklikt." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Zush in onze Mac-test: binnen enkele seconden namen voor alle 30 bestanden in beeld, en niets hernoemd tot je op Rename klikt.</figcaption>
+</figure>
+
+- **Zush** nam alle 30 bestanden in één keer slepen aan en toonde elke naam in ongeveer 5 tot 7 seconden, voordat er iets op de schijf veranderde. Het benoemde de 4 gescande pdf's en alle RAW- en HEIC-foto's. Undo All zette alle 30 namen terug in 0,32 seconden. De standaard-Template (alleen AI Title) zette een maand in 6 van de 20 documentnamen en geen datum in de rest.
+- **NameQuick** had met 8,7 de hoogste nauwkeurigheid van de zeven. Standaard hernoemt het zodra de namen binnenkomen (er is een instelling "Review first"). Het zette beide screenshots apart als rommel, benoemde de andere 28 en schreef datums in vier verschillende formaten. "Undo last run" zette alle 28 namen met één klik terug.
+- **RenameClick** sloeg de 3 RAW-bestanden zonder melding over en benoemde de andere 27 in 84 seconden, met eerst een voorbeeld. Undo in de werkbalk draaide de hele batch met één klik terug.
+- **Files Magic AI** sloeg de RAW-bestanden over en markeerde 7 foto's voor controle vanwege lage zekerheid, dus de standaardrun hernoemde de 20 documenten. 15 van die 20 namen beginnen met een datum, en bedragen en referentienummers blijven staan. "Revert all 20" zette de batch met één klik terug.
+- **FilesDesk** analyseerde de eerste 15 bestanden met de 15 gratis credits, met ongedaan maken per bestand. **Floxtop** stelt namen per bestand voor, ongeveer 10 seconden per stuk, en had geen voorstel voor drie foto's zonder tekst. **AI Renamer** benoemde 7 foto's, 2 foto's van papieren documenten en 1 gescande pdf; elk tekstdocument faalde zonder foutmelding.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/filesmagic-review-names.webp" alt="Controlescherm van Files Magic AI met documentnamen die met de datum beginnen en een foto gemarkeerd als REVIEW 65% en niet aangevinkt." width="788" height="545" loading="lazy" decoding="async" />
+  <figcaption>Files Magic AI in onze Mac-test: documentnamen met de datum vooraan, foto's met lage zekerheid niet aangevinkt.</figcaption>
+</figure>
+
+Test-Mac: MacBook met Apple M5 en 16 GB geheugen, macOS 26.6.2, apps draaiden native. NameQuick draaide dezelfde dag op een tweede MacBook Pro met Apple M5. Zush draaide met een Pro-licentie (de gratis versie heeft dezelfde functies), de andere apps in hun gratis versie of demo, en RenameClick met onze OpenAI-sleutel. Elke naam, elk cijfer en elke controle staat in de [gepubliceerde resultaten](/benchmarks/mac-ai-renamers-2026-12-01/README.md).
 
 <BlogProductIntro
   title="Op zoek naar de Mac-app?"
@@ -85,7 +123,7 @@ Heeft elk bestand alleen hetzelfde voorvoegsel of nummer nodig, dan volstaat her
 
 [Zush voor Mac](/mac) is een native app die bestanden een naam geeft op basis van hun inhoud, in meer dan 100 formaten: HEIC, AVIF, SVG en camera-RAW (CR2, CR3, NEF, ARW, DNG en meer), Sketch, Figma .fig, Illustrator .ai en PSD, PDF, Office, iWork, OpenDocument, EPUB en ondertitels, MP3, M4A, WAV en FLAC, en video waaronder MP4, MOV en MKV.
 
-**Zo werkt het:** kies een kant-en-klare Template (Smart Rename, Screenshots, Movies & TV, Remove Duplicates en andere) of bouw er een uit 145+ Naming Blocks en Custom AI Blocks. Zush stelt voor elk bestand een naam voor; dubbelklik op een naam om hem aan te passen. Er verandert niets tot je op Rename klikt.
+**Zo werkt het:** kies een kant-en-klare Template (Smart Rename, Screenshots, Movies & TV, Remove Duplicates en andere) of bouw er een uit 145+ Naming Blocks en Custom AI Blocks. Zush stelt voor elk bestand een naam voor; dubbelklik op een naam om hem aan te passen. Er verandert niets tot je op Rename klikt. In onze [test van 1 december](#hands-on-test-seven-mac-renamers-on-the-same-30-files) was het de enige app die alle 30 bestanden hernoemde, scans en RAW-foto's inbegrepen.
 
 **Sterke punten:**
 
@@ -111,7 +149,47 @@ Heeft elk bestand alleen hetzelfde voorvoegsel of nummer nodig, dan volstaat her
 
 Eén Zush-licentie geldt voor maximaal 3 apparaten verdeeld over Mac en Windows. Je kunt [Templates exporteren](/docs/template-import-export) en op een andere computer importeren, en kiezen waar hernoemde bestanden worden opgeslagen. Voor groeperen in mappen, zie de [gids voor sorteren in mappen](/docs/folder-sorting) en de [AI-bestandsorganizer](/ai-file-organizer).
 
-### 2. Renamer.ai
+### 2. NameQuick
+
+<BlogToolMeta platform="Mac (direct en Mac App Store) en Windows">
+  <Fragment slot="pricing">30 gratis Managed-hernoemingen; Managed vanaf $12/mnd; pakketten $19 voor 500 of $39 voor 1.500 (12 maanden); Self-Managed $69 eenmalig</Fragment>
+</BlogToolMeta>
+
+NameQuick (nu ook in de Mac App Store) biedt Watch Folders, Rules, Quick Organize, import uit de inbox, zoeken op inhoud en ongedaan maken. MLX en Finder-tags/opmerkingen zijn alleen voor de Mac. Je krijgt 30 Managed-hernoemingen zonder e-mail of kaart; de Managed-proef van 14 dagen met 70 hernoemingen vraagt een kaart, de Self-Managed-proef niet. Self-Managed kost $69 voor één computer, met levenslange updates en 14 dagen geld-terug. AI-kosten zijn apart, en ongedaan maken kan mislukken als een bestand is verplaatst. In onze test van 1 december haalde versie 3.0.61 de hoogste nauwkeurigheid voor namen van zeven apps (8,7 van 10), en "Undo last run" zette alle 28 hernoemde bestanden terug.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/namequick-quick-rename-28.webp" alt="Quick Rename-venster van NameQuick met 28 van 28 bestanden hernoemd, documentnamen met datum en twee screenshots apart gezet." width="660" height="432" loading="lazy" decoding="async" />
+  <figcaption>NameQuick in onze Mac-test: 28 bestanden hernoemd zodra de namen binnenkwamen, twee screenshots apart gezet als rommel.</figcaption>
+</figure>
+
+**Kies NameQuick als** je een regelengine bovenop AI-naamgeving wilt. **Zwakte:** de eenmalige licentie geldt voor één computer en bevat geen beheerde AI. Zie [Zush vs NameQuick](/blog/zush-vs-namequick).
+
+### 3. RenameClick
+
+<BlogToolMeta platform="Desktop-apps voor macOS en Windows">
+  <Fragment slot="pricing">Gratis: 100 hernoemingen of verplaatsingen per maand, onbeperkte analyse; Lifetime $36 + btw, maximaal 3 apparaten bij de directe versies</Fragment>
+</BlogToolMeta>
+
+RenameClick (nu op rename.click; wij testten versie 4.2.4) levert een lokaal model mee en werkt ook met Ollama, LM Studio of je eigen cloudsleutel. Versie 4.1.2 voegde video toe voor MP4, MOV, M4V en 3GP, via beelden en lokale spraaktranscriptie. MKV, WebM en AVI worden niet ondersteund, en camera-RAW en ontwerpbestanden ook niet. Auto Flow bewaakt mappen zolang de app draait, en versie 4.0.1 voegde een MCP-server voor AI-agents toe. De app moet één keer online zijn vóór de eerste keer toepassen. In onze test van 1 december sloeg het 3 RAW-bestanden over, benoemde het de andere 27 in 84 seconden met onze OpenAI-sleutel en draaide het de batch met één klik terug.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/renameclick-preview-27.webp" alt="Voorbeeld van RenameClick met 27 van 27 geaccepteerde bestanden en hun nieuwe namen na 1 minuut 24 seconden analyse." width="880" height="651" loading="lazy" decoding="async" />
+  <figcaption>RenameClick in onze Mac-test: 27 bestanden benoemd in 84 seconden; de 3 RAW-bestanden werden overgeslagen.</figcaption>
+</figure>
+
+**Kies RenameClick als** je een meegeleverd lokaal model wilt waarvoor je Ollama niet hoeft in te stellen. **Zwakte:** dat model is een download van ongeveer 4 GB met 16 GB RAM aanbevolen, en Undo bewaart 10 items in het geheugen die bij een herstart verdwijnen. De redactionele score bij Softpedia is 3,5/5. Zie [Zush vs RenameClick](/blog/zush-vs-renameclick).
+
+### 4. FilesDesk
+
+<BlogToolMeta platform="Mac en Windows">
+  <Fragment slot="pricing">15 gratis credits na inloggen; $8/mnd (500 credits) of $20/mnd (2.000); $80 of $200 per jaar; $40 Self-Managed</Fragment>
+</BlogToolMeta>
+
+FilesDesk heeft Watch Folders, een Watch Inbox die bijlagen uit Gmail, iCloud of IMAP hernoemt, Organize Flow voor voorwaardelijk verplaatsen, sjablonen, en geschiedenis met ongedaan maken. Lokale opties zijn onder meer Ollama, LM Studio en vLLM. In onze test van 1 december dekten de 15 gratis credits 15 van de 30 bestanden, en ongedaan maken ging per bestand. Beheerde AI is alleen als abonnement te krijgen, tegen 1 credit per AI-naamvoorstel; een bestand opnieuw laten verwerken kost nog een credit. De Self-Managed-licentie van $40 gebruikt je eigen sleutel of een lokaal model, is gebonden aan 1 apparaat, bevat een jaar updates en heeft 3 dagen geld-terug.
+
+**Kies FilesDesk als** je e-mailbijlagen automatisch wilt laten hernoemen. **Zwakte:** de eenmalige licentie bevat geen beheerde AI. Zie [Zush vs FilesDesk](/blog/zush-vs-filesdesk).
+
+### 5. Renamer.ai
 
 <BlogToolMeta platform="Desktop-apps voor Windows en Mac, plus web">
   <Fragment slot="pricing">Starter gratis (25 bestanden per maand); Pro $9.95/mnd (200 bestanden), Power $29.95/mnd (1.000), Ultimate $99.95/mnd (5.000); 15% korting bij jaarlijkse betaling</Fragment>
@@ -121,47 +199,17 @@ Renamer.ai is een hernoemer gericht op documenten, met sjablonen, Magic Folders,
 
 **Kies Renamer.ai als** je vooral documenten hernoemt en lokale verwerking op een gratis plan wilt. **Zwakte:** er is geen eenmalige licentie, dus hernoemen via de beheerde cloud is altijd een maandelijkse meter. Zie [Zush vs Renamer.ai](/blog/zush-vs-renamer-ai).
 
-### 3. AI Renamer
+### 6. AI Renamer
 
 <BlogToolMeta platform="Desktop-app voor Mac, Windows en Linux">
   <Fragment slot="pricing">Local Mode $19 eenmalig; Cloud Mode $10 per 200 credits; 10 gratis credits na inloggen met Google</Fragment>
 </BlogToolMeta>
 
-AI Renamer (airenamer.app) ging deze maand snel. Versie 1.9.0 voegde een Watch Folder (bèta) met een History-lijst toe; die draait alleen zolang de app open is en dekt geen submappen. Versie 1.10.0 voegde video, audio, RAW, HEIC, Office en EPUB toe. Er zijn nu Linux-versies, en aanbieders zijn onder meer Google AI Studio en OpenRouter, naast Ollama en LM Studio. Er wordt geen geld-terugregeling vermeld en aankopen van credits zijn definitief.
+AI Renamer (airenamer.app) ging deze maand snel. Versie 1.9.0 voegde een Watch Folder (bèta) met een History-lijst toe; die draait alleen zolang de app open is en dekt geen submappen. Versie 1.10.0 voegde video, audio, RAW, HEIC, Office en EPUB toe. In onze test van 1 december benoemde 1.10.0 10 van de 30 bestanden (foto's en scans), en faalde het bij elk tekstdocument zonder foutmelding. Er zijn nu Linux-versies, en aanbieders zijn onder meer Google AI Studio en OpenRouter, naast Ollama en LM Studio. Er wordt geen geld-terugregeling vermeld en aankopen van credits zijn definitief.
 
 De gratis GPL-3.0-CLI `ozgrozer/ai-renamer` op GitHub is een apart project dat er niets mee te maken heeft.
 
-**Kies AI Renamer als** je de laagste eenmalige prijs voor lokale AI wilt of Linux nodig hebt. **Zwakte:** het documenteert geen ongedaan maken of terugdraaien, dus test het op kopieën. Zie [Zush vs AI Renamer](/blog/zush-vs-airenamer).
-
-### 4. NameQuick
-
-<BlogToolMeta platform="Mac (direct en Mac App Store) en Windows">
-  <Fragment slot="pricing">30 gratis Managed-hernoemingen; Managed vanaf $12/mnd; pakketten $19 voor 500 of $39 voor 1.500 (12 maanden); Self-Managed $69 eenmalig</Fragment>
-</BlogToolMeta>
-
-NameQuick (versie 3.0.57, nu ook in de Mac App Store) biedt Watch Folders, Rules, Quick Organize, import uit de inbox, zoeken op inhoud en ongedaan maken. MLX en Finder-tags/opmerkingen zijn alleen voor de Mac. Je krijgt 30 Managed-hernoemingen zonder e-mail of kaart; de Managed-proef van 14 dagen met 70 hernoemingen vraagt een kaart, de Self-Managed-proef niet. Self-Managed kost $69 voor één computer, met levenslange updates en 14 dagen geld-terug. AI-kosten zijn apart, en ongedaan maken kan mislukken als een bestand is verplaatst.
-
-**Kies NameQuick als** je een regelengine bovenop AI-naamgeving wilt. **Zwakte:** de eenmalige licentie geldt voor één computer en bevat geen beheerde AI. Zie [Zush vs NameQuick](/blog/zush-vs-namequick).
-
-### 5. FilesDesk
-
-<BlogToolMeta platform="Mac en Windows">
-  <Fragment slot="pricing">15 gratis credits na inloggen; $8/mnd (500 credits) of $20/mnd (2.000); $80 of $200 per jaar; $40 Self-Managed</Fragment>
-</BlogToolMeta>
-
-FilesDesk heeft Watch Folders, een Watch Inbox die bijlagen uit Gmail, iCloud of IMAP hernoemt, Organize Flow voor voorwaardelijk verplaatsen, sjablonen, en geschiedenis met ongedaan maken. Lokale opties zijn onder meer Ollama, LM Studio en vLLM. Beheerde AI is alleen als abonnement te krijgen, tegen 1 credit per AI-naamvoorstel; een bestand opnieuw laten verwerken kost nog een credit. De Self-Managed-licentie van $40 gebruikt je eigen sleutel of een lokaal model, is gebonden aan 1 apparaat, bevat een jaar updates en heeft 3 dagen geld-terug.
-
-**Kies FilesDesk als** je e-mailbijlagen automatisch wilt laten hernoemen. **Zwakte:** de eenmalige licentie bevat geen beheerde AI. Zie [Zush vs FilesDesk](/blog/zush-vs-filesdesk).
-
-### 6. RenameClick
-
-<BlogToolMeta platform="Desktop-apps voor macOS en Windows">
-  <Fragment slot="pricing">Gratis: 100 hernoemingen of verplaatsingen per maand, onbeperkte analyse; Lifetime $36 + btw, maximaal 3 apparaten bij de directe versies</Fragment>
-</BlogToolMeta>
-
-RenameClick (nu op rename.click, versie 4.1.2) levert een lokaal model mee en werkt ook met Ollama, LM Studio of je eigen cloudsleutel. Versie 4.1.2 voegde video toe voor MP4, MOV, M4V en 3GP, via beelden en lokale spraaktranscriptie. MKV, WebM en AVI worden niet ondersteund, en camera-RAW en ontwerpbestanden ook niet. Auto Flow bewaakt mappen zolang de app draait, en versie 4.0.1 voegde een MCP-server voor AI-agents toe. De app moet één keer online zijn vóór de eerste keer toepassen.
-
-**Kies RenameClick als** je een meegeleverd lokaal model wilt waarvoor je Ollama niet hoeft in te stellen. **Zwakte:** dat model is een download van ongeveer 4 GB met 16 GB RAM aanbevolen, en Undo bewaart 10 items in het geheugen die bij een herstart verdwijnen. De redactionele score bij Softpedia is 3,5/5. Zie [Zush vs RenameClick](/blog/zush-vs-renameclick).
+**Kies AI Renamer als** je de laagste eenmalige prijs voor lokale AI wilt of Linux nodig hebt. **Zwakte:** het heeft geen ongedaan maken (History toont alleen namen), dus test het op kopieën. Zie [Zush vs AI Renamer](/blog/zush-vs-airenamer).
 
 ### 7. File Renamer AI
 
@@ -193,9 +241,9 @@ Renamer.ai heeft geen eenmalige licentie: de abonnementen kosten $9.95 tot $99.9
 ## Welke AI-hernoemer voor de Mac past bij jou
 
 - **Fotografen en ontwerpers:** Zush, voor RAW, PSD, Sketch, Figma en video in één batch. Zie [afbeeldingen hernoemen met AI op macOS](/blog/how-to-rename-images-with-ai-on-macos).
-- **Veel documentwerk:** Zush of Renamer.ai. NameQuick als je Rules wilt.
+- **Veel documentwerk:** Zush, of NameQuick als je Rules wilt; dat schreef in onze test de nauwkeurigste namen. Renamer.ai als je documentsjablonen met gratis lokale modus wilt.
 - **Strikte privacy:** elke tool met een lokale route. Zush werkt met Ollama of LM Studio; RenameClick levert een model mee als je 16 GB RAM hebt. Lees [cloud vs lokale AI voor het hernoemen van bestanden](/blog/cloud-vs-local-ai-file-renaming).
-- **Laagste eenmalige uitgave met je eigen model:** AI Renamer Local voor $19, als je accepteert dat ongedaan maken niet is gedocumenteerd.
+- **Laagste eenmalige uitgave met je eigen model:** AI Renamer Local voor $19. In onze test kon het foto's aan maar faalde het bij tekstdocumenten, en het heeft geen ongedaan maken, dus probeer het eerst op kopieën van je eigen bestanden.
 - **Mac en Windows samen:** Zush, één licentie voor 3 apparaten.
 
 Voordat je een app een belangrijke map toevertrouwt, loop je de [checklist voor voorbeeldweergave en ongedaan maken](/blog/how-to-safely-batch-rename-files) door op kopieën.
@@ -228,4 +276,4 @@ Niet allemaal. Zush noemt CR2, CR3, NEF, ARW, DNG en andere RAW-formaten, en gee
 
 ### Kan ik een AI-hernoeming op de Mac ongedaan maken?
 
-In Zush wel. Rename History overleeft herstarts, dus je kunt een hele batch later nog terugdraaien, en Undo All wijst op conflicten voordat er iets wordt hersteld. NameQuick en FilesDesk bewaren geschiedenis met ongedaan maken; NameQuick meldt dat ongedaan maken kan mislukken als een bestand is verplaatst. RenameClick bewaart 10 ongedaan-maakitems in het geheugen, gewist bij een herstart. AI Renamer documenteert geen ongedaan maken, dus test het op kopieën.
+In Zush wel. Rename History overleeft herstarts, dus je kunt een hele batch later nog terugdraaien, en Undo All wijst op conflicten voordat er iets wordt hersteld. NameQuick en FilesDesk bewaren geschiedenis met ongedaan maken; NameQuick meldt dat ongedaan maken kan mislukken als een bestand is verplaatst. RenameClick bewaart 10 ongedaan-maakitems in het geheugen, gewist bij een herstart. AI Renamer heeft geen ongedaan maken (de History toont alleen namen), dus test het op kopieën.

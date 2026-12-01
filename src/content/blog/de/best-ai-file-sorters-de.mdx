@@ -11,7 +11,7 @@ tags:
   - "Automation"
 tldr: "Zush ist für die meisten der beste KI-Dateisortierer auf Mac und Windows: Ordner in normaler Sprache beschreiben oder Auto nutzen, und Zush liest jede Datei, benennt sie um und verschiebt sie nach Ihrer Prüfung in den richtigen Ordner. Videos versteht es über Sprache und Untertitel, es läuft auch mit lokaler KI, und $48 einmalig enthalten die verwaltete Cloud-KI. Sortio ist die engste Alternative, wenn Sie Linux brauchen. Eine Zush-Lizenz gilt für bis zu 3 Geräte."
 earlyTaskExample: false
-reviewed: "2026-11-30"
+reviewed: "2026-12-01"
 locale: "de"
 translationOf: "best-ai-file-sorters"
 ---
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Kurze Antwort: Um Dateien nach ihrem Inhalt in Ordner zu sortieren, nehmen Sie den [KI-Dateisortierer Zush](/ai-file-sorter). Sie beschreiben die Ordnerlogik in normaler Sprache, etwa „Rechnungen nach Firma und Belege nach Monat gruppieren“, oder lassen es auf Auto, und Zush benennt und legt jedes Dokument, Foto, Video und jede Audiodatei ab, nachdem Sie den Stapel geprüft haben. Zush kann auch nach Datum oder Dateityp sortieren. Nehmen Sie Sortio, wenn Sie Linux brauchen, RenameClick, wenn Ihre Kategorien vorab feststehen, und Hazel oder File Juggler, wenn Ihre Regeln Skripte oder Befehle ausführen müssen.
 
-**So haben wir geprüft:** Verfasst vom Entwickler von [Zush](/). Preise, Funktionen und Bewertungen der Mitbewerber haben wir am 17. November 2026 auf den Websites der Anbieter und in den offiziellen Stores geprüft ([Quellen unten](#sources-and-how-we-checked)). Im November 2026 haben wir außerdem vier dieser Sortierer unter Windows denselben unsortierten Ordner mit 33 Dateien gegeben ([Testergebnisse](#hands-on-test-four-sorters-the-same-33-files)).
+**So haben wir geprüft:** Verfasst vom Entwickler von [Zush](/). Preise, Funktionen und Bewertungen der Mitbewerber haben wir am 17. November 2026 auf den Websites der Anbieter und in den offiziellen Stores geprüft ([Quellen unten](#sources-and-how-we-checked)). Im November 2026 haben wir außerdem vier dieser Sortierer unter Windows denselben unsortierten Ordner mit 33 Dateien gegeben ([Testergebnisse](#hands-on-test-four-sorters-the-same-33-files)), und am 1. Dezember 2026 bekamen fünf Sortierer denselben Ordner auf einem Mac ([Mac-Ergebnisse](#the-same-folder-on-a-mac)).
 
 ## Schneller Vergleich
 
@@ -72,6 +72,34 @@ Das fiel auf:
 Bei Zush, AI File Sorter und Sortio brachte Rückgängig jede Datei zurück. Mit Standardeinstellungen hat nur Zush jede Datei umbenannt und die 3 Kopien markiert. Mit beiden Schaltern an fand Sortio alle 3 Kopien und verschob sie in einen Ordner _Duplicates, benannte aber nur 4 von 33 Dateien um, und nur ein einziger neuer Name beschrieb die Datei (`Camping_Packing_List.txt`).
 
 Test-PC: Windows 11 Pro (ARM64) in einer virtuellen Parallels-Maschine auf einem Mac mit Apple Silicon, mit 6 GB Arbeitsspeicher. Zush läuft nativ auf ARM, die anderen drei liefen in x64-Emulation. RenameClick und AI File Sorter nutzten unseren OpenAI-Schlüssel, Sortio seinen kostenlosen gehosteten Test und Zush eine Pro-Lizenz (die 50 kostenlosen Umbenennungen reichen für einen Ordner mit 33 Dateien). Jede Datei und jeden Ordner pro App finden Sie in den [veröffentlichten Ergebnissen](/benchmarks/windows-ai-sorters-2026-11-30/README.md). Siehe auch unsere [Methodik](/methodology).
+
+<span id="the-same-folder-on-a-mac"></span>
+
+### Derselbe Ordner auf einem Mac
+
+Am 1. Dezember 2026 haben wir eine frische Kopie desselben Ordners mit 33 Dateien an fünf Sortierer auf einem Mac gegeben, jeweils mit Standardeinstellungen und englischer Ausgabe.
+
+| Durchlauf | Verschobene Dateien | Ordner | Im selben Durchgang umbenannt | Erkannte Kopien (von 3) | Rückgängig für die ganze Sortierung |
+|---|---|---|---|---|---|
+| Zush 3.28.0, Auto | 33 von 33 | 5 | <BlogHighlight>33</BlogHighlight> | 3, im Namen markiert | Alle 33 wiederhergestellt |
+| Files Magic AI 2.1 | 33 von 33 | 11, in „Magic Library“ | 0 | 0 | Alle 33 wiederhergestellt |
+| Floxtop 1.25.0 Demo | 33 von 33 | 7 | 0 | 0 | Alle 33 wiederhergestellt |
+| Sortio 9.1.1 | 30 von 33, dazu 3 Kopien nach _Duplicates | 9 | 0 | 3, nach _Duplicates verschoben | Alle 33 wiederhergestellt |
+| RenameClick 4.2.4 | 26 von 33 | 8 | 26 | 0 | Alle 33 wiederhergestellt |
+
+- **Zush** benannte alle 33 Dateien um und zeigte etwa 21 Sekunden nach dem Ablegen den Ordnerplan, gruppiert nach Zielordner. Auto legte 5 Ordner an: Financial Documents (11), Personal Documents (7), Work Documents (2), Notes and Lists (2) und Photos (11). Die 3 Kopien erkannte es am Inhalt und markierte sie neben den Originalen mit „DUPLICATE“.
+- **Files Magic AI** legte alle 33 Dateien in einen Baum „Magic Library“ mit Media, Finance, Work, Learning und Archive und lässt Sie das Ziel jeder Datei ändern, bevor sie verschoben wird. Mietvertrag und Reisekostenabrechnung kamen nach Learning/Notes, Gehaltsabrechnung und Garantie nach Archive/Scans. Nach dem Durchlauf schaltete es Auto-organize für den Ordner ein; sein Rückgängig per Klick holte die Dateien zurück und pausierte die Funktion.
+- **Floxtop** sortiert in 7 vorgefertigte Workflows, deren übergeordneter Ordner standardmäßig `~/Documents` ist. Es verschob alle 33 Dateien, ohne sie umzubenennen; Mietvertrag und Kfz-Versicherungsschreiben landeten in Travel & Vacation, die RAW-Fotos in Technology & Manuals.
+- **Sortio** sortierte nach Dateiformat (Images, PDF, Documents, RAW, Text), alle 9 PDFs samt Scans in einem Ordner. „Set aside duplicate files“ war in diesem Mac-Build standardmäßig an und erwischte alle 3 Kopien.
+- **RenameClick** übersprang die 3 RAW-Dateien und ließ 4 Dateien unter „Needs your choice“ liegen. Die anderen 26 wurden umbenannt und auf 8 Ordner wie Contracts & Legal und Travel & Tickets verteilt.
+- **Sparkle** 1.7.2 durchsuchte den Ordner („We found 33 files to organize“) und verlangte dann die Wahl eines Plans oder einer kostenlosen Testphase, bevor es einen Sortierplan zeigte. Eine Testphase haben wir nicht gestartet.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Sortiervorschau von Zush für Mac mit einer Gruppe Financial Documents und exakten Kopien, die neben ihren Originalen als DUPLICATE markiert sind." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Zush auf einem Mac: Die Sortiervorschau gruppiert Dateien nach Zielordner und markiert die Kopien, bevor sich etwas bewegt.</figcaption>
+</figure>
+
+Test-Mac: MacBook mit Apple M5 und 16 GB Arbeitsspeicher, macOS 26.6.2, alle Apps nativ. Zush lief mit einer Pro-Lizenz, Files Magic AI im Free-Plan, Floxtop als Demo, Sortio mit seinem kostenlosen gehosteten KI-Test und RenameClick mit unserem OpenAI-Schlüssel. Jede Datei und jeden Ordner pro App finden Sie in den [Mac-Ergebnissen](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 
 ## Wie KI-Dateisortierer entscheiden, wohin eine Datei gehört
 

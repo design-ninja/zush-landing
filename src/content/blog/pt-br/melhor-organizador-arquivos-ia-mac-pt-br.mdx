@@ -10,7 +10,7 @@ tags:
   - "Comparativos de ferramentas"
   - "Automação"
 tldr: "O Zush é o melhor organizador de arquivos com IA para Mac no geral: renomeia arquivos pelo conteúdo e os organiza em pastas com o Auto ou com suas próprias regras em linguagem natural, como “Agrupe faturas por empresa e recibos por mês”. Você ganha 50 renomeações com IA grátis sem conta, cartão nem chave de API, e os $48 em pagamento único incluem a IA na nuvem gerenciada. O Hazel serve para regras que executam scripts, o Sortio para quem usa Linux e o Floxtop para organização no dispositivo em Macs com Apple Silicon."
-reviewed: "2026-11-17"
+reviewed: "2026-12-01"
 locale: "pt-br"
 translationOf: "best-ai-file-organizers-mac"
 ---
@@ -21,7 +21,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Resposta rápida: se você quer que a IA organize seus arquivos no Mac, comece pelo [Zush](/mac). Ele lê cada arquivo, dá um nome fácil de pesquisar e pode organizá-lo em pastas a partir de uma única instrução em linguagem natural, com uma prévia antes de qualquer alteração. Os nomes também podem usar datas, a extensão e o nome original. Escolha o Hazel se suas regras executam scripts ou arquivam arquivos, o Sortio se também precisa de Linux, o Floxtop para organização no dispositivo em um Mac recente com Apple Silicon e o Files Magic AI se quer um limpador de sistema no mesmo app.
 
-**Como verificamos:** escrito pelo criador do [Zush](/). Preços, recursos e avaliações dos concorrentes foram conferidos nos sites dos fornecedores e nas lojas oficiais em 17 de novembro de 2026 ([fontes abaixo](#sources-and-how-we-checked)). Esta é uma comparação de recursos documentados, não um teste de laboratório.
+**Como verificamos:** escrito pelo criador do [Zush](/). Preços, recursos e avaliações dos concorrentes foram conferidos nos sites dos fornecedores e nas lojas oficiais em 17 de novembro de 2026 ([fontes abaixo](#sources-and-how-we-checked)). Em 1º de dezembro de 2026, também demos a cinco desses apps a mesma pasta de 33 arquivos para organizar num Mac ([resultados do teste](#hands-on-test-five-mac-apps-sort-the-same-33-files)).
 
 ## Organizadores de arquivos com IA para Mac: comparação rápida
 
@@ -36,6 +36,44 @@ Resposta rápida: se você quer que a IA organize seus arquivos no Mac, comece p
 | Files Magic AI | 25 créditos de renomeação e 1 pasta organizada | $6.99/mês, $34.99/ano ou $49.99 vitalício | Magic Rename mais estrutura de pastas proposta | Propõe pastas, move arquivos, pode renomear | Desfazer ações recentes |
 
 A divisão que importa: Zush, NameQuick e Floxtop podem mudar o próprio nome do arquivo, enquanto o Sparkle cuida principalmente de onde os arquivos ficam e o Hazel só renomeia por padrões fixos. Vários apps desta lista rodam IA localmente, então isso, sozinho, não é motivo para escolher um deles. A diferença da licença de $48 do Zush é que ela também inclui o Zush Cloud AI gerenciado, então você não precisa da sua própria chave de API nem de um modelo local para continuar renomeando.
+
+<span id="hands-on-test-five-mac-apps-sort-the-same-33-files"></span>
+
+## Teste prático: cinco apps para Mac organizam os mesmos 33 arquivos
+
+Em 1º de dezembro de 2026, a equipe do Zush deu ao Zush, Files Magic AI, Floxtop, Sortio e RenameClick a mesma pasta bagunçada: 20 documentos do dia a dia (faturas, um contrato de aluguel, um holerite, uma passagem de trem, 4 digitalizações sem camada de texto), 10 fotos, incluindo RAW e HEIC, e 3 cópias exatas. Cada app recebeu uma cópia nova da pasta, suas configurações padrão com saída em inglês e, quando aceita instruções, o mesmo pedido: organizar os arquivos em pastas de acordo com o que eles são. Nós fazemos o Zush, então esta não é uma análise independente.
+
+| Execução | Arquivos movidos para pastas | Pastas criadas | Renomeados na mesma passada | Cópias exatas sinalizadas (de 3) | Desfazer a organização inteira |
+|---|---|---|---|---|---|
+| **Zush 3.28.0, Auto** | 33 de 33 | 5 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3, marcadas no nome</BlogHighlight> | Undo All, todos os 33 restaurados |
+| Files Magic AI 2.1, AI Organize | 33 de 33 | 11 | 0 | 0 | Um clique, todos os 33 restaurados |
+| Floxtop 1.25.0 demo | 33 de 33 | 7 | 0 | 0 | Edit > Undo, todos os 33 restaurados |
+| Sortio 9.1.1, teste gratuito | 30 de 33, mais 3 cópias em `_Duplicates` | 9 | 0 | 3, movidas para `_Duplicates` | Todos os 33 restaurados |
+| RenameClick 4.2.4, Sort ativado | 26 de 33 | 8 | 26 | 0 | Todos os 33 restaurados |
+
+- O **Zush** mostrou os novos nomes em menos de 8 segundos e o plano de pastas em cerca de 21, agrupado por pasta de destino antes de mover qualquer coisa. O Auto manteve pastas amplas: Financial Documents, Personal Documents, Work Documents, Notes and Lists e Photos. Ele encontrou as 3 cópias pelo conteúdo e as marcou como "DUPLICATE" ao lado dos originais. O Undo All trouxe cada arquivo de volta com o nome original.
+- O **Files Magic AI** propôs uma árvore de pastas em 15 a 25 segundos e depois uma lista por arquivo, em que dá para mudar cada destino. Tudo foi para uma pasta `Magic Library`, dividido entre Media, Finance, Work, Learning e Archive. Depois da execução, ele ativou o Auto-organize na pasta, e o "Undo this organize" restaurou os 33 arquivos com um clique.
+- O **Floxtop** organiza em 7 fluxos de trabalho prontos que ficam em `~/Documents` por padrão, então primeiro apontamos o app para a pasta de teste. Ele classificou a pasta em menos de um minuto e mostrou um cartão por arquivo. Moveu os 33 sem renomeá-los; o contrato de aluguel, o aviso do seguro do carro e a lista de bagagem foram para Travel & Vacation, e as 3 fotos RAW para Technology & Manuals.
+- O **Sortio** abriu já conectado a uma conta existente e organizou por formato de arquivo: Images, PDF (os 9 PDFs, digitalizações incluídas), Documents, RAW e Text. A detecção de duplicatas vinha ativada, e ele moveu as 3 cópias para `_Duplicates`. A renomeação é uma chave separada, desligada por padrão.
+- O **RenameClick** pulou os 3 arquivos RAW e deixou outros 4 em "Needs your choice", que o botão padrão deixa onde estão. Renomeou e moveu os outros 26 para 8 pastas. Duas cópias receberam o novo nome do original com o sufixo `_1`.
+- O **Sparkle** 1.7.2 analisou a pasta e encontrou os 33 arquivos, mas pediu que escolhêssemos um plano pago ou um teste gratuito antes de mostrar um plano de organização. Não iniciamos o teste.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Prévia de organização do Zush para Mac agrupando 33 arquivos em Financial Documents e outras pastas, com cópias marcadas DUPLICATE e o botão Rename & sort." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>O Zush no nosso teste no Mac: cada novo nome e cada pasta de destino aparecem antes de qualquer arquivo ser movido, com as cópias exatas marcadas DUPLICATE.</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/sortio-plan-by-format.webp" alt="Plano do Sortio para a pasta de teste com as pastas Images, PDF, Documents, RAW e Text e a chave Set aside 3 duplicate files ativada." width="840" height="525" loading="lazy" decoding="async" />
+  <figcaption>O Sortio no nosso teste no Mac: pastas por formato de arquivo, com 3 duplicatas separadas.</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/filesmagic-organize-preview.webp" alt="Prévia de organização do Files Magic AI enviando cada arquivo de teste para uma pasta dentro de Magic Library, como Finance / Invoices e Learning / Notes." width="788" height="545" loading="lazy" decoding="async" />
+  <figcaption>O Files Magic AI no nosso teste no Mac: um destino por arquivo dentro de Magic Library, que você pode mudar antes de clicar em Organize Now.</figcaption>
+</figure>
+
+Mac de teste: MacBook com Apple M5 e 16 GB de memória, macOS 26.6.2, apps rodando nativamente. O Zush rodou com uma licença Pro, os outros apps em planos gratuitos ou demos, e o RenameClick com nossa chave da OpenAI. Cada arquivo por app está nos [resultados publicados da organização](/benchmarks/mac-ai-sorters-2026-12-01/README.md). Se o que importa são só os nomes, o [teste de renomeação com sete apps para Mac](/benchmarks/mac-ai-renamers-2026-12-01/README.md) do mesmo dia deu ao Zush 94,1 de 100 e ao NameQuick 80,0, com os nomes mais precisos para o NameQuick (8,7 de 10 contra 8,3); o NameQuick rodou num segundo MacBook Pro com Apple M5.
 
 <BlogProductIntro
   title="Quer arquivos fáceis de pesquisar no Mac sem mudar suas pastas?"
@@ -110,7 +148,7 @@ O NameQuick (versão 3.0.57, também na Mac App Store) combina nomes pelo conte�
 
 Começar é tão fácil quanto no Zush: 30 renomeações Managed grátis, sem e-mail nem cartão. Depois disso, os planos Managed vão de $12/mês para 500 renomeações a $99/mês para 10.000, e os pacotes de renomeação custam $19 por 500 ou $39 por 1.500 (válidos por 12 meses). O teste Managed de 14 dias com 70 renomeações pede cartão. A licença Self-Managed de $69 é para um computador e exige sua própria chave de API ou um modelo local; o NameQuick diz que os custos de IA são à parte.
 
-Escolha o NameQuick se: você processa PDFs, recibos e contratos recorrentes e quer Rules depois da nomeação. Ponto fraco: nenhuma opção de pagamento único inclui IA gerenciada, e o desfazer pode falhar se o arquivo tiver sido movido depois. Compare os detalhes em [Zush vs NameQuick](/blog/zush-vs-namequick).
+Escolha o NameQuick se: você processa PDFs, recibos e contratos recorrentes e quer Rules depois da nomeação. No nosso teste de renomeação de dezembro, o NameQuick 3.0.61 escreveu os nomes mais precisos entre sete apps e, por padrão, renomeou direto; existe a opção "Review first". Ponto fraco: nenhuma opção de pagamento único inclui IA gerenciada, e o desfazer pode falhar se o arquivo tiver sido movido depois. Compare os detalhes em [Zush vs NameQuick](/blog/zush-vs-namequick).
 
 ## 5. Sortio: encaminhamento por instrução, e também no Linux
 
@@ -136,7 +174,7 @@ O Files Magic AI combina organização de pastas, Magic Rename, limpeza de dupli
 
 Preços: um plano Free com 25 créditos de renomeação e uma pasta organizada, depois $6.99/mês (primeiro mês $3.49), $34.99/ano ou $49.99 vitalício (mostrado como preço promocional). Há um teste de 3 dias e reembolso em 14 dias. O site mostra um botão de download para Windows, mas a página pública de versões lista só um DMG para Mac, então o tratamos como um app para Mac.
 
-Escolha o Files Magic AI se: você quer limpeza de pastas e limpeza do sistema em um só utilitário. Ponto fraco: o desfazer cobre só ações recentes, e limpar e mover tem um raio de impacto maior do que renomear, então revise as exclusões com cuidado. Análise completa: [Zush vs Files Magic AI](/blog/zush-vs-files-magic-ai).
+Escolha o Files Magic AI se: você quer limpeza de pastas e limpeza do sistema em um só utilitário. No nosso teste de organização, um único clique desfez a organização inteira dos 33 arquivos. Ponto fraco: limpar e mover tem um raio de impacto maior do que renomear, então revise as exclusões com cuidado. Análise completa: [Zush vs Files Magic AI](/blog/zush-vs-files-magic-ai).
 
 ## Melhor organizador de arquivos com IA para Mac: veredito
 

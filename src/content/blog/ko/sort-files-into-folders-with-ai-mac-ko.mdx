@@ -8,10 +8,11 @@ topic: "organization"
 tags: ["AI File Renaming", "Automation", "File Organization"]
 tldr: "Zush는 내용에 따라 파일 이름을 변경하고 폴더별로 분류할 수 있습니다. 분류를 켜고 저장 위치를 선택한 뒤 적용 전에 그룹을 검토하세요."
 earlyTaskExample: false
-reviewed: "2026-09-28"
+reviewed: "2026-12-01"
 locale: "ko"
 translationOf: "sort-files-into-folders-with-ai-mac"
 ---
+import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 
 Zush는 내용에 따라 파일 이름을 변경하고 폴더별로 분류할 수 있습니다. 분류를 켜고 저장 위치를 선택한 뒤 적용 전에 그룹을 검토하세요.
 
@@ -33,6 +34,31 @@ Zush는 내용에 따라 파일 이름을 변경하고 폴더별로 분류할 �
 5. 이름과 그룹을 확인하고 필요한 내용을 수정한 뒤 적용합니다.
 
 ![Mac용 Zush에서 Rename & sort 적용 전 제안된 파일 이름과 내용별 폴더 그룹을 표시](/videos/folder-sorting-demo-light.mp4)
+
+## 직접 해 본 테스트: 33개 파일 폴더를 Auto로 분류
+
+2026년 12월 1일, Zush 팀은 정리되지 않은 같은 폴더를 Zush와 다른 Mac 앱 4개로 분류했습니다. 폴더에는 일상 문서 20개(청구서, 임대차 계약서, 급여 명세서, 기차표, 텍스트 레이어가 없는 스캔 4개 등), RAW와 HEIC를 포함한 사진 10장, 내용이 똑같은 사본 3개가 들어 있습니다. 앱마다 폴더의 새 사본을 주고 기본 설정 그대로 영어로 출력하게 했습니다. Zush는 저희가 만든 앱이므로 독립적인 리뷰는 아닙니다.
+
+| 실행 | 폴더로 옮긴 파일 | 만든 폴더 | 같은 과정에서 이름 변경 | 찾아낸 사본(3개 중) | 분류 전체 되돌리기 |
+|---|---|---|---|---|---|
+| **Zush 3.28.0, Auto** | 33개 중 33개 | 5 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3개, 이름에 표시</BlogHighlight> | Undo All, 33개 모두 복원 |
+| Files Magic AI 2.1 | 33개 중 33개 | 11 | 0 | 0 | 클릭 한 번, 33개 모두 복원 |
+| Floxtop 1.25.0 데모 | 33개 중 33개 | 7 | 0 | 0 | Edit > Undo, 33개 모두 복원 |
+| Sortio 9.1.1 무료 체험 | 33개 중 30개, 사본 3개는 `_Duplicates`로 | 9 | 0 | 3개, `_Duplicates`로 이동 | 33개 모두 복원 |
+| RenameClick 4.2.4, Sort 켬 | 33개 중 26개 | 8 | 26 | 0 | 33개 모두 복원 |
+
+- Auto 모드의 Zush는 8초 안에 새 이름을, 약 21초 만에 폴더 계획을 보여 줬습니다. 파일이 옮겨지기 전에 대상 폴더별로 묶어서 확인할 수 있습니다.
+- Auto는 넓은 범위의 폴더 5개를 만들었습니다. Financial Documents(11개), Personal Documents(7개), Work Documents(2개), Notes and Lists(2개), Photos(11개)입니다. 각종 요금 청구서, 급여 명세서, 보증서, 스프레드시트 2개는 Financial Documents로, 임대차 계약서, 이력서, 티켓은 Personal Documents로 갔습니다.
+- 중복 감지를 사본에 표시하는 설정으로 두자 Zush는 내용으로 사본 3개를 모두 찾아 원본 옆에서 이름에 "DUPLICATE"를 붙였습니다.
+- Undo All을 누르자 모든 파일이 원래 이름으로 돌아왔습니다. 새로 만든 폴더 5개는 빈 채로 남습니다.
+- 다른 앱 중에서는 Sortio도 사본 3개를 모두 찾아 `_Duplicates`로 옮겼고, Files Magic AI는 클릭 한 번으로 분류 전체를 되돌렸습니다.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac용 Zush 분류 미리보기. 33개 파일을 Financial Documents 등 폴더별로 묶고 사본에 DUPLICATE 표시, 아래에 Rename & sort 버튼." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Mac 테스트의 Zush: 파일이 옮겨지기 전에 새 이름과 대상 폴더를 모두 보여 주고, 똑같은 사본에는 DUPLICATE를 표시합니다.</figcaption>
+</figure>
+
+테스트 Mac: Apple M5와 16GB 메모리를 갖춘 MacBook, macOS 26.6.2, 모든 앱은 네이티브로 실행했습니다. Zush는 Pro 라이선스로, 다른 앱은 무료 요금제나 데모로, RenameClick은 저희 OpenAI 키로 실행했습니다. 앱별 모든 파일의 결과는 [공개된 결과(영어)](/benchmarks/mac-ai-sorters-2026-12-01/README.md)에, 각 앱이 한 일은 [Mac용 AI 파일 정리 도구 추천](/blog/best-ai-file-organizers-mac#hands-on-test-five-mac-apps-sort-the-same-33-files)에 정리했습니다.
 
 ## 구체적인 규칙 작성하기
 

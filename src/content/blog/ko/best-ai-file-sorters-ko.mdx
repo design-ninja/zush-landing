@@ -11,7 +11,7 @@ tags:
   - "Automation"
 tldr: "Mac과 Windows 사용자 대부분에게는 Zush가 가장 좋은 AI 파일 분류 도구입니다. 폴더 구성을 평범한 문장으로 쓰거나 Auto를 쓰면, Zush가 파일을 하나씩 읽고 이름을 바꾼 뒤 검토를 거쳐 맞는 폴더로 옮깁니다. 동영상은 음성과 자막으로 이해하고, 로컬 AI로도 동작하며, $48 1회 결제에 관리형 클라우드 AI가 포함됩니다. Linux가 필요하면 Sortio가 가장 가까운 대안입니다. Zush 라이선스 하나로 최대 3대에서 쓸 수 있습니다."
 earlyTaskExample: false
-reviewed: "2026-11-30"
+reviewed: "2026-12-01"
 locale: "ko"
 translationOf: "best-ai-file-sorters"
 ---
@@ -23,7 +23,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 짧은 답: 파일을 내용에 따라 폴더로 나누고 싶다면 [Zush AI 파일 분류](/ai-file-sorter)를 고르세요. "청구서는 회사별로, 영수증은 월별로 묶어 줘"처럼 폴더 규칙을 평범한 문장으로 쓰거나 Auto에 맡기면, 묶음을 검토한 뒤 Zush가 문서, 사진, 동영상, 오디오 파일마다 이름을 붙이고 폴더에 넣습니다. Zush는 날짜나 파일 형식으로도 분류할 수 있습니다. Linux가 필요하면 Sortio, 카테고리가 미리 정해져 있으면 RenameClick, 규칙이 스크립트나 명령을 실행해야 한다면 Hazel이나 File Juggler가 맞습니다.
 
-**확인 방법:** 이 글은 [Zush](/) 제작사가 썼습니다. 경쟁 제품의 가격, 기능, 평점은 2026년 11월 17일에 각 제조사 사이트와 공식 스토어에서 확인했습니다([아래 출처](#sources-and-how-we-checked)). 또한 2026년 11월에는 이 중 4개 분류 도구에 Windows에서 정리되지 않은 같은 33개 파일 폴더를 맡겼습니다([테스트 결과](#hands-on-test-four-sorters-the-same-33-files)).
+**확인 방법:** 이 글은 [Zush](/) 제작사가 썼습니다. 경쟁 제품의 가격, 기능, 평점은 2026년 11월 17일에 각 제조사 사이트와 공식 스토어에서 확인했습니다([아래 출처](#sources-and-how-we-checked)). 또한 2026년 11월에는 이 중 4개 분류 도구에 Windows에서 정리되지 않은 같은 33개 파일 폴더를 맡겼고([테스트 결과](#hands-on-test-four-sorters-the-same-33-files)), 2026년 12월 1일에는 Mac에서 분류 도구 5개에 같은 폴더를 맡겼습니다([Mac 결과](#the-same-folder-on-a-mac)).
 
 ## 빠른 비교
 
@@ -73,6 +73,34 @@ Zush, RenameClick, AI File Sorter, Sortio에 정리되지 않은 같은 폴더�
 Zush, AI File Sorter, Sortio에서는 실행 취소로 모든 파일이 돌아왔습니다. 기본 설정에서 모든 파일의 이름을 바꾸고 사본 3개를 표시한 앱은 Zush뿐이었습니다. 두 스위치를 모두 켜자 Sortio는 사본 3개를 모두 찾아 _Duplicates 폴더로 옮겼지만, 이름을 바꾼 파일은 33개 중 4개뿐이었고 파일 내용을 설명하는 새 이름은 하나(`Camping_Packing_List.txt`)뿐이었습니다.
 
 테스트 PC: Apple Silicon Mac의 Parallels 가상 머신에서 실행한 Windows 11 Pro(ARM64), 메모리 6GB. Zush는 ARM에서 네이티브로 실행되고 나머지 셋은 x64 에뮬레이션으로 실행했습니다. RenameClick과 AI File Sorter는 저희 OpenAI 키를, Sortio는 무료 호스팅 체험을 썼고, Zush는 Pro 라이선스로 썼습니다(무료 50회로도 33개 파일 폴더는 충분합니다). 앱별 모든 파일과 폴더는 [공개한 결과](/benchmarks/windows-ai-sorters-2026-11-30/README.md)에 있습니다. [테스트 방법](/methodology)도 참고하세요.
+
+<span id="the-same-folder-on-a-mac"></span>
+
+### 같은 폴더를 Mac에서
+
+2026년 12월 1일, 같은 33개 파일 폴더의 새 사본을 Mac의 분류 도구 5개에 맡겼습니다. 모두 기본 설정 그대로 영어로 출력하게 했습니다.
+
+| 실행 | 옮긴 파일 | 폴더 | 같은 과정에서 이름 변경 | 찾아낸 사본(3개 중) | 분류 전체 되돌리기 |
+|---|---|---|---|---|---|
+| Zush 3.28.0, Auto | 33개 중 33개 | 5 | <BlogHighlight>33</BlogHighlight> | 3개, 이름에 표시 | 33개 모두 복원 |
+| Files Magic AI 2.1 | 33개 중 33개 | 11개, "Magic Library" 안 | 0 | 0 | 33개 모두 복원 |
+| Floxtop 1.25.0 데모 | 33개 중 33개 | 7 | 0 | 0 | 33개 모두 복원 |
+| Sortio 9.1.1 | 33개 중 30개, 사본 3개는 _Duplicates로 | 9 | 0 | 3개, _Duplicates로 이동 | 33개 모두 복원 |
+| RenameClick 4.2.4 | 33개 중 26개 | 8 | 26 | 0 | 33개 모두 복원 |
+
+- **Zush**는 33개 파일의 이름을 모두 바꾸고, 파일을 넣은 지 약 21초 만에 대상 폴더별로 묶은 폴더 계획을 보여 줬습니다. Auto가 만든 폴더는 5개입니다. Financial Documents(11개), Personal Documents(7개), Work Documents(2개), Notes and Lists(2개), Photos(11개). 사본 3개는 내용으로 찾아내 원본 옆에서 이름에 "DUPLICATE"를 붙였습니다.
+- **Files Magic AI**는 33개 파일을 모두 Media, Finance, Work, Learning, Archive로 나뉜 "Magic Library" 트리에 넣었고, 파일이 옮겨지기 전에 파일마다 목적지를 바꿀 수 있습니다. 임대차 계약서와 경비 보고서는 Learning/Notes로, 급여 명세서와 보증서는 Archive/Scans로 갔습니다. 실행이 끝나자 해당 폴더에 Auto-organize가 켜졌고, 클릭 한 번으로 되돌리자 파일이 복원되면서 Auto-organize도 일시 중지됐습니다.
+- **Floxtop**은 미리 만들어진 워크플로 7개로 분류하며, 상위 폴더는 기본값이 `~/Documents`입니다. 33개 파일을 이름을 바꾸지 않고 모두 옮겼고, 임대차 계약서와 자동차 보험 안내문은 Travel & Vacation으로, RAW 사진은 Technology & Manuals로 갔습니다.
+- **Sortio**는 파일 형식(Images, PDF, Documents, RAW, Text)으로 분류했고, 스캔을 포함한 PDF 9개를 모두 한 폴더에 넣었습니다. 이 Mac 버전에서는 "Set aside duplicate files"가 기본으로 켜져 있었고, 사본 3개를 모두 찾아냈습니다.
+- **RenameClick**은 RAW 파일 3개를 건너뛰고 4개를 "Needs your choice"에 남겼습니다. 나머지 26개는 이름을 바꿔 Contracts & Legal, Travel & Tickets 같은 폴더 8개로 옮겼습니다.
+- **Sparkle** 1.7.2는 폴더를 스캔한 뒤("We found 33 files to organize") 분류 계획을 보여 주기 전에 요금제나 무료 체험을 고르라고 했습니다. 저희는 체험을 시작하지 않았습니다.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac용 Zush 분류 미리보기. Financial Documents 그룹이 있고, 똑같은 사본은 원본 옆에 DUPLICATE로 표시됨." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Mac의 Zush: 분류 미리보기가 파일을 대상 폴더별로 묶고, 파일이 옮겨지기 전에 사본을 표시합니다.</figcaption>
+</figure>
+
+테스트 Mac: Apple M5와 16GB 메모리를 갖춘 MacBook, macOS 26.6.2, 모든 앱은 네이티브로 실행했습니다. Zush는 Pro 라이선스, Files Magic AI는 Free 요금제, Floxtop은 데모, Sortio는 무료 호스팅 AI 체험, RenameClick은 저희 OpenAI 키로 실행했습니다. 앱별 모든 파일과 폴더는 [Mac 결과](/benchmarks/mac-ai-sorters-2026-12-01/README.md)에 있습니다.
 
 ## AI 파일 분류 도구가 파일 위치를 정하는 방법
 

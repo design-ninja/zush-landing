@@ -11,7 +11,7 @@ tags:
   - "Automation"
 tldr: "对大多数 Mac 和 Windows 用户来说，Zush 是最好的 AI 文件分类工具：用日常语言描述文件夹或使用 Auto，Zush 会读取每个文件、重命名，并在你审阅后把它移进正确的文件夹。它能根据语音和字幕处理视频，也能使用本地 AI，$48 一次性买断就包含托管云端 AI。如果你需要 Linux，Sortio 是最接近的替代品。一份 Zush 许可证最多可用于 3 台设备。"
 earlyTaskExample: false
-reviewed: "2026-11-30"
+reviewed: "2026-12-01"
 locale: "zh-cn"
 translationOf: "best-ai-file-sorters"
 ---
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 快速结论：如果要按内容把文件分类到文件夹，请选择 [Zush AI 文件分类工具](/ai-file-sorter)。你用日常语言写下文件夹逻辑，例如“发票按公司分组，收据按月份分组”，或者交给 Auto，Zush 会在你审阅整批结果后，为每份文档、照片、视频或音频文件重命名并归档。Zush 也能按日期或文件类型分类。如果你需要 Linux，选 Sortio；如果你的类别事先就固定好了，选 RenameClick；如果你的规则需要运行脚本或命令，选 Hazel 或 File Juggler。
 
-**我们如何核查：** 本文由 [Zush](/) 的开发者撰写。竞品的价格、功能和评分均于 2026 年 11 月 17 日在厂商官网和官方应用商店核查（[来源见下文](#sources-and-how-we-checked)）。2026 年 11 月，我们还在 Windows 上让其中 4 款分类工具处理同一个包含 33 个文件的未整理文件夹（[测试结果](#hands-on-test-four-sorters-the-same-33-files)）。
+**我们如何核查：** 本文由 [Zush](/) 的开发者撰写。竞品的价格、功能和评分均于 2026 年 11 月 17 日在厂商官网和官方应用商店核查（[来源见下文](#sources-and-how-we-checked)）。2026 年 11 月，我们还在 Windows 上让其中 4 款分类工具处理同一个包含 33 个文件的未整理文件夹（[测试结果](#hands-on-test-four-sorters-the-same-33-files)）；2026 年 12 月 1 日，又在 Mac 上让 5 款分类工具处理了同一个文件夹（[Mac 测试结果](#the-same-folder-on-a-mac)）。
 
 ## 快速对比
 
@@ -72,6 +72,34 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 在 Zush、AI File Sorter 和 Sortio 中，撤销都还原了每一个文件。在默认设置下，只有 Zush 为每个文件重命名并标出了 3 个副本。两个开关都打开后，Sortio 找到了全部 3 个副本并移到 _Duplicates 文件夹，但只重命名了 33 个文件中的 4 个，其中只有一个新名称描述了文件内容（`Camping_Packing_List.txt`）。
 
 测试电脑：Apple Silicon Mac 上 Parallels 虚拟机中的 Windows 11 Pro（ARM64），内存 6 GB。Zush 在 ARM 上原生运行，其余 3 款通过 x64 模拟运行。RenameClick 和 AI File Sorter 使用我们的 OpenAI 密钥，Sortio 使用其免费的托管试用，Zush 使用 Pro 授权（免费的 50 次重命名足够处理 33 个文件的文件夹）。每款应用的每个文件和文件夹都列在[公开的测试结果](/benchmarks/windows-ai-sorters-2026-11-30/README.md)中。详见我们的[测试方法](/methodology)。
+
+<span id="the-same-folder-on-a-mac"></span>
+
+### 同一个文件夹，在 Mac 上
+
+2026 年 12 月 1 日，我们在一台 Mac 上把同一个 33 个文件的文件夹（每次都是全新副本）交给 5 款分类工具，全部使用默认设置并输出英文。
+
+| 运行 | 移动的文件 | 文件夹数 | 同一次处理中重命名 | 标出的副本（共 3 个） | 撤销整次分类 |
+|---|---|---|---|---|---|
+| Zush 3.28.0，Auto | 33/33 | 5 | <BlogHighlight>33</BlogHighlight> | 3 个，标注在文件名中 | 33 个全部还原 |
+| Files Magic AI 2.1 | 33/33 | 11 个，位于“Magic Library”内 | 0 | 0 | 33 个全部还原 |
+| Floxtop 1.25.0 demo | 33/33 | 7 | 0 | 0 | 33 个全部还原 |
+| Sortio 9.1.1 | 30/33，另有 3 个副本移至 _Duplicates | 9 | 0 | 3 个，移至 _Duplicates | 33 个全部还原 |
+| RenameClick 4.2.4 | 26/33 | 8 | 26 | 0 | 33 个全部还原 |
+
+- **Zush** 为全部 33 个文件重命名，并在拖入文件约 21 秒后给出按目标文件夹分组的文件夹方案。Auto 建了 5 个文件夹：Financial Documents（11 个）、Personal Documents（7 个）、Work Documents（2 个）、Notes and Lists（2 个）和 Photos（11 个）。它按内容找出了 3 个副本，并在原件旁边标为“DUPLICATE”。
+- **Files Magic AI** 把 33 个文件全部放进“Magic Library”目录树，分到 Media、Finance、Work、Learning 和 Archive 下，并且允许你在移动前修改每个文件的目标位置。租房合同和报销单进了 Learning/Notes，工资单和保修单进了 Archive/Scans。运行结束后，它为该文件夹打开了 Auto-organize；一键撤销还原了文件，也暂停了这一功能。
+- **Floxtop** 按 7 个现成的工作流分类，父文件夹默认是 `~/Documents`。它移动了全部 33 个文件，但没有重命名；租房合同和车险通知进了 Travel & Vacation，RAW 照片进了 Technology & Manuals。
+- **Sortio** 按文件格式分类（Images、PDF、Documents、RAW、Text），9 份 PDF 全在一个文件夹里，扫描件也在其中。这个 Mac 版本默认开启了“Set aside duplicate files”，3 个副本都被找了出来。
+- **RenameClick** 跳过了 3 个 RAW 文件，并把 4 个文件留在“Needs your choice”中。其余 26 个文件被重命名，并移进 Contracts & Legal、Travel & Tickets 等 8 个文件夹。
+- **Sparkle** 1.7.2 扫描了文件夹（“We found 33 files to organize”），随后要求我们先选择付费方案或免费试用，才会展示分类方案。我们没有开启试用。
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac 版 Zush 的分类预览，包含 Financial Documents 分组，完全相同的副本在原件旁边标为 DUPLICATE。" width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Mac 上的 Zush：分类预览按目标文件夹分组，并在移动任何文件之前标出副本。</figcaption>
+</figure>
+
+测试 Mac：搭载 Apple M5 芯片、16 GB 内存的 MacBook，macOS 26.6.2，所有应用原生运行。Zush 使用 Pro 授权，Files Magic AI 使用 Free 方案，Floxtop 使用 demo，Sortio 使用其免费的托管 AI 试用，RenameClick 使用我们的 OpenAI 密钥。每款应用的每个文件和文件夹都列在 [Mac 测试结果](/benchmarks/mac-ai-sorters-2026-12-01/README.md)中。
 
 ## AI 文件分类工具如何决定文件放在哪里
 

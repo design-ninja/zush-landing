@@ -11,7 +11,7 @@ tags:
   - "Otomasyon"
   - "Dosya Organizasyonu"
 tldr: "Zush karışık dosyaları içeriklerine göre adlandırır ve yapay zekâyla klasörlere ayırabilir. Önce elle eklediğiniz bir grubu önizleyin, hedefi ve Folder rules ayarlarını bir Template'e kaydedin, sonra yeni gelen dosyalar için Template'i Monitor'e atayın. Klasör kuralları tarihe veya dosya türüne göre de çalışabilir. Smart Folders kayıtlı görünümler sunar; Automator tek bir sabit kurala, Hazel ise betik çalıştıran veya eski dosyaları arşivleyen kurallara uygundur."
-reviewed: "2026-11-20"
+reviewed: "2026-12-01"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -112,6 +112,22 @@ Zush'u temel araç olarak öneriyoruz, çünkü iyi adlar sonraki her aramayı v
 Test ettiğiniz hedefi ve kuralları Template'e kaydedin. İzlenen klasöre doğrudan gelen yeni dosyaları adlandırıp sıralamak için Template'i **Monitor**'e atayın. Bu, daha önce işlenmiş dosyaları geriye dönük olarak yeniden düzenlemez. Sıralama kapalıyken ve özgün hedef seçiliyken dosyalar bulundukları klasörde kalır.
 
 Adım adım ilerlemek için [Mac'te klasör sıralama rehberine](/blog/sort-files-into-folders-with-ai-mac) bakın; ayrıca [klasör sıralama belgeleri](/docs/folder-sorting) ve [30 örnek Folder rules](/blog/ai-folder-sorting-prompts) yazısı da işinize yarayabilir.
+
+## Mac testlerimiz ne gösterdi
+
+1 Aralık 2026'da Zush ekibi Mac'teki yeniden adlandırma uygulamalarını 30 test dosyasında (metin katmanı olmayan 4 tarama dahil 20 belge ve RAW ile HEIC dahil 10 fotoğraf), sıralama uygulamalarını ise aynı dosyalar artı 3 birebir kopya üzerinde çalıştırdı. Bu bizim kendi testimiz, bağımsız bir inceleme değil.
+
+- **Sıralama:** Zush, Files Magic AI ve Floxtop 33 dosyanın hepsini klasörlere taşıdı, Sortio 30 dosyayı artı 3 kopyayı, RenameClick ise 26 dosyayı. Zush (33 dosya) ve RenameClick (26) aynı geçişte dosyaları yeniden de adlandırdı.
+- **Yeniden adlandırma:** Zush 30 dosyanın hepsini yeniden adlandırdı ve hiçbir şeyi değiştirmeden önce her adı gösterdi. En yüksek ad isabetini NameQuick aldı (10 üzerinden 8,7, Zush 8,3); NameQuick varsayılan olarak doğrudan yeniden adlandırıyor, isterseniz "Review first" ayarı da var.
+- **Geri alma:** her sıralayıcı 33 dosyanın hepsini tek adımda geri getirdi. Zush, NameQuick, RenameClick ve Files Magic AI bir yeniden adlandırma grubunu tek tıkla geri alıyor; FilesDesk ve Floxtop ise dosyaları tek tek geri döndürüyor.
+- **Kopyalar:** Zush 3 birebir kopyanın üçünü de adında işaretledi, Sortio da üçünü `_Duplicates` klasörüne taşıdı.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac için Zush sıralama önizlemesi: 33 dosya Financial Documents ve diğer klasörler altında gruplanmış, kopyalar DUPLICATE olarak işaretli ve Rename & sort düğmesi görünüyor." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Mac testimizde Zush: hiçbir şey taşınmadan önce her yeni ad ve hedef klasör görünüyor, birebir kopyalar DUPLICATE olarak işaretli.</figcaption>
+</figure>
+
+Test Mac'i: Apple M5 ve 16 GB belleğe sahip bir MacBook, macOS 26.6.2, uygulamalar yerel olarak çalıştı; NameQuick ikinci bir Apple M5 MacBook Pro'da çalıştı. Zush bir Pro lisansla, rakipler ücretsiz katmanlar veya demolarla, RenameClick ise bizim OpenAI anahtarımızla çalıştı. Tüm sonuçlar: [Mac yeniden adlandırıcıları](/benchmarks/mac-ai-renamers-2026-12-01/README.md) ve [Mac sıralayıcıları](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 
 ## Smart Folders: adım adım kurulum
 

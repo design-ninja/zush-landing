@@ -11,7 +11,7 @@ tags:
   - "Automation"
 tldr: "Zush es el mejor clasificador de archivos con IA para la mayoría de la gente en Mac y Windows: describe las carpetas en lenguaje natural o usa Auto, y Zush lee cada archivo, le pone nombre y lo mueve a la carpeta correcta después de que lo revises. Entiende el vídeo por la voz y los subtítulos, también funciona con IA local, y el pago único de $48 incluye la IA gestionada en la nube. Sortio es la alternativa más cercana si necesitas Linux. Una licencia de Zush cubre hasta 3 dispositivos."
 earlyTaskExample: false
-reviewed: "2026-11-30"
+reviewed: "2026-12-01"
 locale: "es"
 translationOf: "best-ai-file-sorters"
 ---
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Respuesta rápida: para clasificar archivos en carpetas según lo que contienen, elige el [clasificador de archivos con IA Zush](/ai-file-sorter). Escribes la lógica de las carpetas en lenguaje natural, por ejemplo «Agrupa las facturas por empresa y los recibos por mes», o lo dejas en Auto, y Zush renombra y archiva cada documento, foto, vídeo o archivo de audio después de que revises el lote. Zush también puede clasificar por fecha o tipo de archivo. Elige Sortio si necesitas Linux, RenameClick si tus categorías están fijadas de antemano, y Hazel o File Juggler si tus reglas tienen que ejecutar scripts o comandos.
 
-**Cómo lo comprobamos:** escrito por el creador de [Zush](/). Los precios, funciones y valoraciones de la competencia se revisaron en las webs de los fabricantes y en las tiendas oficiales el 17 de noviembre de 2026 ([fuentes más abajo](#sources-and-how-we-checked)). En noviembre de 2026 además dimos a cuatro de estos clasificadores la misma carpeta desordenada de 33 archivos en Windows ([resultados de la prueba](#hands-on-test-four-sorters-the-same-33-files)).
+**Cómo lo comprobamos:** escrito por el creador de [Zush](/). Los precios, funciones y valoraciones de la competencia se revisaron en las webs de los fabricantes y en las tiendas oficiales el 17 de noviembre de 2026 ([fuentes más abajo](#sources-and-how-we-checked)). En noviembre de 2026 además dimos a cuatro de estos clasificadores la misma carpeta desordenada de 33 archivos en Windows ([resultados de la prueba](#hands-on-test-four-sorters-the-same-33-files)), y el 1 de diciembre de 2026 cinco clasificadores recibieron la misma carpeta en un Mac ([resultados en Mac](#the-same-folder-on-a-mac)).
 
 ## Comparativa rápida
 
@@ -72,6 +72,34 @@ Lo que destacó:
 Deshacer devolvió todos los archivos en Zush, AI File Sorter y Sortio. Con la configuración predeterminada, solo Zush renombró todos los archivos y marcó las 3 copias. Con ambos interruptores activados, Sortio encontró las 3 copias y las movió a una carpeta _Duplicates, pero solo renombró 4 de 33 archivos, y solo un nombre nuevo describía el archivo (`Camping_Packing_List.txt`).
 
 PC de prueba: Windows 11 Pro (ARM64) en una máquina virtual de Parallels sobre un Mac con Apple Silicon, con 6 GB de memoria. Zush funciona de forma nativa en ARM; los otros tres funcionaron con emulación x64. RenameClick y AI File Sorter usaron nuestra clave de OpenAI, Sortio su prueba gratuita alojada y Zush una licencia Pro (sus 50 renombrados gratis cubren una carpeta de 33 archivos). Cada archivo y carpeta por app está en los [resultados publicados](/benchmarks/windows-ai-sorters-2026-11-30/README.md). Consulta nuestra [metodología](/methodology).
+
+<span id="the-same-folder-on-a-mac"></span>
+
+### La misma carpeta en un Mac
+
+El 1 de diciembre de 2026 dimos una copia nueva de la misma carpeta de 33 archivos a cinco clasificadores en un Mac, cada uno con su configuración predeterminada y resultados en inglés.
+
+| Ejecución | Archivos movidos | Carpetas | Renombrados en la misma pasada | Copias detectadas (de 3) | Deshacer toda la clasificación |
+|---|---|---|---|---|---|
+| Zush 3.28.0, Auto | 33 de 33 | 5 | <BlogHighlight>33</BlogHighlight> | 3, marcadas en el nombre | Los 33 restaurados |
+| Files Magic AI 2.1 | 33 de 33 | 11, dentro de «Magic Library» | 0 | 0 | Los 33 restaurados |
+| Floxtop 1.25.0 demo | 33 de 33 | 7 | 0 | 0 | Los 33 restaurados |
+| Sortio 9.1.1 | 30 de 33, más 3 copias a _Duplicates | 9 | 0 | 3, movidas a _Duplicates | Los 33 restaurados |
+| RenameClick 4.2.4 | 26 de 33 | 8 | 26 | 0 | Los 33 restaurados |
+
+- **Zush** renombró los 33 archivos y mostró el plan de carpetas, agrupado por carpeta de destino, unos 21 segundos después de soltarlos en la app. Auto creó 5 carpetas: Financial Documents (11), Personal Documents (7), Work Documents (2), Notes and Lists (2) y Photos (11). Encontró las 3 copias por su contenido y las marcó como «DUPLICATE» junto a los originales.
+- **Files Magic AI** colocó los 33 archivos en un árbol «Magic Library» con Media, Finance, Work, Learning y Archive, y te deja cambiar el destino de cada archivo antes de moverlo. El contrato de alquiler y el informe de gastos fueron a Learning/Notes; la nómina y la garantía, a Archive/Scans. Después de la ejecución activó Auto-organize en la carpeta; su deshacer de un clic restauró los archivos y lo pausó.
+- **Floxtop** clasifica en 7 flujos de trabajo predefinidos cuya carpeta principal es `~/Documents` por defecto. Movió los 33 archivos sin renombrarlos; el contrato de alquiler y el aviso del seguro del coche fueron a Travel & Vacation, y las fotos RAW a Technology & Manuals.
+- **Sortio** clasificó por formato de archivo (Images, PDF, Documents, RAW, Text), con los 9 PDF en una sola carpeta, escaneos incluidos. «Set aside duplicate files» venía activado por defecto en esta versión para Mac y detectó las 3 copias.
+- **RenameClick** se saltó los 3 archivos RAW y dejó 4 archivos en «Needs your choice». Los otros 26 se renombraron y se movieron a 8 carpetas como Contracts & Legal y Travel & Tickets.
+- **Sparkle** 1.7.2 analizó la carpeta («We found 33 files to organize») y luego nos pidió elegir un plan o una prueba gratuita antes de mostrar un plan de clasificación. No iniciamos ninguna prueba.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Vista previa de clasificación de Zush para Mac con un grupo Financial Documents y copias exactas marcadas DUPLICATE junto a sus originales." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Zush en un Mac: la vista previa agrupa los archivos por carpeta de destino y marca las copias antes de mover nada.</figcaption>
+</figure>
+
+Mac de prueba: MacBook con Apple M5 y 16 GB de memoria, macOS 26.6.2, apps ejecutadas de forma nativa. Zush funcionó con una licencia Pro, Files Magic AI con su plan Free, Floxtop en versión demo, Sortio con su prueba gratuita de IA alojada y RenameClick con nuestra clave de OpenAI. Cada archivo y carpeta por app está en los [resultados en Mac](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 
 ## Cómo deciden los clasificadores con IA adónde va un archivo
 

@@ -11,7 +11,7 @@ tags:
   - "AI文件重命名"
   - "工具比较"
 tldr: "综合最佳：Zush。它开箱即用（50 次免费 AI 重命名，无需账号、银行卡或 API 密钥），$48 一次性许可证包含托管云端 AI 以及 BYOK、Ollama 和 LM Studio，最多可用于 3 台 Mac 和 Windows 设备，每一批都会先预览，并保存在支持批量撤销的 Rename History 中。AI Renamer 是 Linux 选项；Wisfile 在 Mac 和 Windows 上免费且本地运行。想要自带本地模型选 RenameClick 或 RenamerX，处理云存储和 API 工作选 Renamed.to。"
-reviewed: "2026-11-17"
+reviewed: "2026-12-01"
 featuredOrder: 1
 ---
 
@@ -23,7 +23,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 **对大多数 Mac 或 Windows 用户来说，[Zush](/) 是最好的 AI 文件重命名工具**：50 次免费重命名，无需账号、银行卡或 API 密钥，$48 一次性许可证包含托管云端 AI，最多可用于 3 台设备。AI Renamer 是 Linux 选项，Wisfile 在 Mac 和 Windows 上免费且本地运行。RenameClick 和 RenamerX 自带本地模型；Renamed.to 适合云存储。
 
-**我们如何核查：** 本文由 [Zush](/) 的开发者撰写。竞品的价格、功能和评分均于 2026 年 11 月 17 日在厂商官网和官方应用商店核查（[来源见下文](#sources-and-how-we-checked)）。本文比较的是有文档记载的功能，并非实验室测试；Zush 在真实文件上的输出已发布在 [8 个文件的试点测试](/benchmarks/ai-file-renamer-pilot-2026-09-05/README.md) 中。
+**我们如何核查：** 本文由 [Zush](/) 的开发者撰写。竞品的价格、功能和评分均于 2026 年 11 月 17 日在厂商官网和官方应用商店核查（[来源见下文](#sources-and-how-we-checked)）。我们还让其中几款应用处理了同样的 30 个文件，分别在 Windows（2026 年 11 月 25 日）和 Mac（2026 年 12 月 1 日）上运行；[实测结果](#hands-on-tests-the-same-30-files-on-windows-and-mac)见下文。
 
 本页是跨平台概览。分平台的推荐，请看 [Mac 最佳 AI 文件重命名工具](/blog/best-ai-file-renamer-tools-mac-compared) 和 [Windows 最佳 AI 文件重命名工具](/blog/best-ai-file-renamer-tools-windows-compared)。
 
@@ -32,11 +32,11 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | 工具 | 运行平台 | 免费起步 | 付费 | 付费方案是否含托管云端 AI | 文件夹监控 | 撤销 / 历史 |
 |---|---|---|---|---|---|---|
 | <BlogHighlight>**1. Zush**</BlogHighlight> | Mac、Windows | 50 次 AI 重命名，无需账号、银行卡或密钥 | $10/月或 $48 一次性买断 | 是，两种方案都含 | 是，Mac 上包括外置硬盘 | 持久保存的 Rename History，支持批量撤销 |
-| 2. FilesDesk | Mac、Windows | 15 个额度，需登录 | $8 或 $20/月；Self-Managed $40 | 仅订阅 | Watch Folders + Watch Inbox | 历史 + 撤销 |
+| 2. NameQuick | Mac、Windows | 30 次 Managed 重命名，无需银行卡 | Managed $12/月起；Self-Managed $69 | 仅 Managed 方案 | 监控文件夹 | 历史 + 撤销（文件被移动后可能失败） |
 | 3. RenameClick | Mac、Windows | 每月 100 次重命名或移动 | 终身版 $36 + 增值税 | 否：内置本地模型、Ollama/LM Studio 或自有密钥 | Auto Flow，应用运行时 | 内存中 10 条记录，重启后清空 |
-| 4. AI Renamer | Mac、Windows、Linux | 10 个云端额度，需 Google 登录 | Local 版 $19；每 200 个云端额度 $10 | 以额度形式单独出售 | Watch Folder 测试版，需应用打开，不含子文件夹 | 未记载 |
-| 5. Renamer.ai | Windows、Mac、网页 | 每月 25 个文件 | $9.95–$99.95/月 | 是，按文件数计量 | Magic Folders | 撤销 |
-| 6. NameQuick | Mac、Windows | 30 次 Managed 重命名，无需银行卡 | Managed $12/月起；Self-Managed $69 | 仅 Managed 方案 | 监控文件夹 | 历史 + 撤销（文件被移动后可能失败） |
+| 4. Renamer.ai | Windows、Mac、网页 | 每月 25 个文件 | $9.95 到 $99.95/月 | 是，按文件数计量 | Magic Folders | 撤销 |
+| 5. FilesDesk | Mac、Windows | 15 个额度，需登录 | $8 或 $20/月；Self-Managed $40 | 仅订阅 | Watch Folders + Watch Inbox | 历史 + 撤销 |
+| 6. AI Renamer | Mac、Windows、Linux | 10 个云端额度，需 Google 登录 | Local 版 $19；每 200 个云端额度 $10 | 以额度形式单独出售 | Watch Folder 测试版，需应用打开，不含子文件夹 | 未记载 |
 | 7. RenamerX | Mac、Windows | 每月 50 个额度 | 终身版 $36 | 否：内置本地模型、Ollama/LM Studio 或自有密钥 | Watch Folders | 撤销；未描述历史日志 |
 | 8. Wisfile | Mac、Windows | 免费 | 无 | 否，仅本地 | 厂商未说明 | 无撤销 |
 | 9. Renamed.to | 网页、API、CLI | 50 个额度 | $9 / 1,000 或 $49 / 10,000 个额度（12 个月） | 仅云端，按量计费 | 云存储集成 | 厂商未说明 |
@@ -52,6 +52,31 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 4. **覆盖面广。** 根据语音、内嵌字幕和元数据为视频命名，包括 MKV；还支持 RAW 照片、设计文件、音频、Office、iWork 和 EPUB。AI Rename 中的重复文件检测不消耗额度。
 
 Zush 不适合的情况：它没有 Linux 版（AI Renamer 有），没有纯浏览器或云存储 API 工作流（Renamed.to 有），退款期为 14 天。评分（截至 2026 年 11 月 17 日）：美国区 Microsoft Store 5.0 分（8 个评分），Softpedia 编辑评测 4.5/5。
+
+<span id="hands-on-tests-the-same-30-files-on-windows-and-mac"></span>
+
+## 实测：同样的 30 个文件，在 Windows 和 Mac 上
+
+我们给每款应用同样的 30 个文件：20 份日常文档（其中 4 份是没有文字层的扫描 PDF），以及 10 张照片（含 3 张 RAW 和 3 张 HEIC）。每款应用都使用默认设置，另有一位独立评分者在不知道名称出自哪款应用的情况下为每个名称打分。总分按照我们[公开的测试方法](/methodology)计算。
+
+| 应用 | Windows，11 月 25 日：已重命名（共 30 个） | Windows 得分 | Mac，12 月 1 日：已重命名（共 30 个） | Mac 得分 |
+|---|---|---|---|---|
+| Zush | <BlogHighlight>30</BlogHighlight> | <BlogHighlight>94.8</BlogHighlight> | <BlogHighlight>30</BlogHighlight> | <BlogHighlight>94.1</BlogHighlight> |
+| NameQuick | 30 | 73.0 | 28 | 80.0 |
+| RenameClick | 27 | 70.2 | 27 | 73.6 |
+| Files Magic AI |  |  | 20 | 70.7 |
+| Renamer.ai（网页应用） | 25 | 56.8 |  |  |
+| FilesDesk | 15 | 52.5 | 15 | 56.6 |
+| Floxtop（demo） |  |  | 18 | 53.0 |
+| AI Renamer | 10 | 37.2 | 10 | 42.3 |
+
+- **Zush** 在两个系统上都重命名了全部 30 个文件，扫描件、RAW 和 HEIC 都包括在内，并且在任何改动之前先展示每个名称。Undo All 还原了整批文件，我们用 SHA-256 做了核对。它的默认模板只有 AI Title，所以大多数文档名称中没有日期。
+- **NameQuick** 在两个系统上的命名准确度都最高（Windows 上 9.3/10，Mac 上 8.7/10），无需设置就会加上日期，只是格式不统一。在 Mac 上，它默认直接重命名，把两张截图放到一边，“Undo last run”一键恢复了全部 28 个名称。
+- **RenameClick** 在两个系统上都跳过了 3 个 RAW 文件，其余文件用我们的 OpenAI 密钥命名。工具栏的 Undo 撤销了整批操作。
+- **Files Magic AI** 重命名了默认勾选的 20 份文档，名称中保留了日期、金额和编号。“Revert all 20”一键恢复了它们。
+- **FilesDesk** 重命名了 15 个文件，正好是免费额度的数量。**AI Renamer** 命名了 10 个文件，大多是照片，在两个系统上处理每一份文本文档都失败了，而且没有错误提示；它没有撤销功能。
+
+Windows：Apple Silicon Mac 上 Parallels 虚拟机中的 Windows 11 Pro（ARM64），内存 6 GB。测试 Mac：搭载 Apple M5 芯片、16 GB 内存的 MacBook，macOS 26.6.2，应用原生运行；NameQuick 在另一台 Apple M5 MacBook Pro 上运行。Zush 使用 Pro 授权，竞品使用免费版或 demo，RenameClick 使用我们的 OpenAI 密钥。每个名称和得分都列在公开的测试结果中：[Windows](/benchmarks/windows-ai-renamers-2026-11-25/README.md) 和 [Mac](/benchmarks/mac-ai-renamers-2026-12-01/README.md)。基于这些测试的分平台排名：[Mac](/blog/best-ai-file-renamer-tools-mac-compared) 和 [Windows](/blog/best-ai-file-renamer-tools-windows-compared)。
 
 <BlogProductIntro
   title="准备好用 Zush 重命名文件了吗？"
@@ -120,11 +145,11 @@ Zush 不适合的情况：它没有 Linux 版（AI Renamer 有），没有纯浏
 
 Zush 还能把文件分类到文件夹。选择 **Auto**，或者写下 **Folder rules**，例如“发票按公司分组，收据按月份分组”。规则可以创建嵌套文件夹，也可以使用日期、页数等文件信息（Mac 应用还能使用大小、相机和时长）。你可以只分类不重命名，选择目标文件夹，并复用现有文件夹。把设置保存为 Template 并分配给受监控的文件夹，即可处理新到达的文件。请看 [文件夹分类指南](/docs/folder-sorting) 和 [AI 文件整理工具](/ai-file-organizer) 页面。
 
-### 2. FilesDesk
+### 2. NameQuick
 
-FilesDesk 支持 Mac 和 Windows，提供 Watch Folders、可重命名 Gmail、iCloud 或 IMAP 电子邮件附件的 Watch Inbox、模板，以及带撤销的历史记录。登录后赠送 15 个免费额度。托管 AI 仅通过订阅提供：每月 $8 含 500 个额度，或每月 $20 含 2,000 个（按年 $80 或 $200），每条 AI 名称建议消耗 1 个额度；重新处理某个文件会再消耗一个额度。$40 的 Self-Managed 许可证使用你自己的密钥或本地模型（Ollama、LM Studio、vLLM），绑定 1 台设备，含一年更新，退款期为 3 天。
+NameQuick（3.0.57 版，现已上架 Mac App Store）支持 Mac 和 Windows，提供 Watch Folders、Rules、Quick Organize 和撤销。它提供 30 次免费 Managed 重命名，无需电子邮件或银行卡；14 天 Managed 试用（70 次重命名）需要绑定银行卡。Managed 方案每月 $12 起，重命名包为 $19 购 500 次或 $39 购 1,500 次，12 个月内有效。Self-Managed 一台电脑 $69 一次性买断，含终身更新和 14 天退款；AI 费用另计。
 
-**适合选择 FilesDesk 的情况**：你希望电子邮件附件一到就被重命名。**不足**：其一次性许可证不含托管 AI。请看 [Zush 与 FilesDesk 对比](/blog/zush-vs-filesdesk)。
+**适合选择 NameQuick 的情况**：你想在 AI 命名之上再加一个规则引擎。**不足**：一次性许可证限一台电脑，且不含托管 AI。请看 [Zush 与 NameQuick 对比](/blog/zush-vs-namequick)。
 
 ### 3. RenameClick
 
@@ -132,23 +157,23 @@ RenameClick（官网现为 rename.click）支持 Mac 和 Windows。4.1.2 版新�
 
 **适合选择 RenameClick 的情况**：你想要一个无需配置 Ollama 的自带本地模型。**不足**：该模型下载约 4 GB，建议 16 GB 内存，撤销只在内存中保存 10 条记录，重启后清空。请看 [Zush 与 RenameClick 对比](/blog/zush-vs-renameclick)。
 
-### 4. AI Renamer
-
-AI Renamer（airenamer.app）是一款支持 Mac、Windows 和现在也支持 Linux 的桌面应用。1.9 版新增了 Watch Folder（测试版），只在应用打开时运行，并跳过子文件夹；1.10 版新增了视频、音频、RAW、HEIC、Office 和 EPUB 支持。Local Mode 一次性 $19，使用你自己的密钥或 Ollama/LM Studio；云端额度每 200 个 $10，Google 登录后赠送 10 个。未说明退款政策，额度购买一经完成不可退。GitHub 上免费的 GPL-3.0 `ozgrozer/ai-renamer` 命令行工具是一个毫不相关的项目。
-
-**适合选择 AI Renamer 的情况**：你需要 Linux，或者想以最低的一次性价格使用本地 AI。**不足**：它没有记载撤销功能。请看 [Zush 与 AI Renamer 对比](/blog/zush-vs-airenamer)。
-
-### 5. Renamer.ai
+### 4. Renamer.ai
 
 Renamer.ai 提供 Windows 和 Mac 应用以及网页界面，包含 Magic Folders、模板、预览和撤销。所有档位都提供本地模式，包括免费的 Starter 方案（每月 25 个文件）。付费云端方案为 Pro 每月 $9.95（200 个文件）、Power $29.95（1,000 个）和 Ultimate $99.95（5,000 个），按年付费便宜 15%。BYOK 仅限 Ultimate。它的 Softpedia 编辑评分为 4.5/5。
 
 **适合选择 Renamer.ai 的情况**：你想要文档模板和免费的本地处理。**不足**：没有一次性许可证，所以托管 AI 按月计量。请看 [Zush 与 Renamer.ai 对比](/blog/zush-vs-renamer-ai)。
 
-### 6. NameQuick
+### 5. FilesDesk
 
-NameQuick（3.0.57 版，现已上架 Mac App Store）支持 Mac 和 Windows，提供 Watch Folders、Rules、Quick Organize 和撤销。它提供 30 次免费 Managed 重命名，无需电子邮件或银行卡；14 天 Managed 试用（70 次重命名）需要绑定银行卡。Managed 方案每月 $12 起，重命名包为 $19 购 500 次或 $39 购 1,500 次，12 个月内有效。Self-Managed 一台电脑 $69 一次性买断，含终身更新和 14 天退款；AI 费用另计。
+FilesDesk 支持 Mac 和 Windows，提供 Watch Folders、可重命名 Gmail、iCloud 或 IMAP 电子邮件附件的 Watch Inbox、模板，以及带撤销的历史记录。登录后赠送 15 个免费额度。托管 AI 仅通过订阅提供：每月 $8 含 500 个额度，或每月 $20 含 2,000 个（按年 $80 或 $200），每条 AI 名称建议消耗 1 个额度；重新处理某个文件会再消耗一个额度。$40 的 Self-Managed 许可证使用你自己的密钥或本地模型（Ollama、LM Studio、vLLM），绑定 1 台设备，含一年更新，退款期为 3 天。
 
-**适合选择 NameQuick 的情况**：你想在 AI 命名之上再加一个规则引擎。**不足**：一次性许可证限一台电脑，且不含托管 AI。请看 [Zush 与 NameQuick 对比](/blog/zush-vs-namequick)。
+**适合选择 FilesDesk 的情况**：你希望电子邮件附件一到就被重命名。**不足**：其一次性许可证不含托管 AI。请看 [Zush 与 FilesDesk 对比](/blog/zush-vs-filesdesk)。
+
+### 6. AI Renamer
+
+AI Renamer（airenamer.app）是一款支持 Mac、Windows 和现在也支持 Linux 的桌面应用。1.9 版新增了 Watch Folder（测试版），只在应用打开时运行，并跳过子文件夹；1.10 版新增了视频、音频、RAW、HEIC、Office 和 EPUB 支持。Local Mode 一次性 $19，使用你自己的密钥或 Ollama/LM Studio；云端额度每 200 个 $10，Google 登录后赠送 10 个。未说明退款政策，额度购买一经完成不可退。GitHub 上免费的 GPL-3.0 `ozgrozer/ai-renamer` 命令行工具是一个毫不相关的项目。
+
+**适合选择 AI Renamer 的情况**：你需要 Linux，或者想以最低的一次性价格使用本地 AI。**不足**：它没有记载撤销功能。请看 [Zush 与 AI Renamer 对比](/blog/zush-vs-airenamer)。
 
 ### 7. RenamerX
 

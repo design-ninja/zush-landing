@@ -9,7 +9,7 @@ tags:
   - "Automation"
   - "File Organization"
 tldr: "Zush nomme des fichiers de toutes sortes d'après leur contenu et peut les ranger dans des dossiers grâce à l'IA. Vérifiez d'abord un lot à la main, enregistrez la destination et les Folder rules dans un Template, puis associez-le à Monitor pour les nouveaux fichiers. Les Folder rules peuvent aussi trier par date ou par type de fichier. Les Smart Folders servent de vues enregistrées ; Automator convient à une règle fixe, et Hazel aux règles qui lancent des scripts ou archivent les anciens fichiers."
-reviewed: "2026-11-20"
+reviewed: "2026-12-01"
 locale: "fr"
 translationOf: "automate-file-organization-macos"
 ---
@@ -112,6 +112,22 @@ L'[outil de tri de fichiers IA Zush](/ai-file-sorter) peut, dans un même lot, d
 Enregistrez la destination et les règles testées dans le Template. Associez-le à **Monitor** pour renommer et trier les nouveaux fichiers qui arrivent directement dans le dossier surveillé. Les fichiers déjà traités ne sont pas réorganisés après coup. Si le tri est désactivé et que la destination d'origine est sélectionnée, les fichiers restent dans leur dossier actuel.
 
 Suivez le [guide pas à pas du tri sur Mac](/blog/sort-files-into-folders-with-ai-mac), ou consultez la [documentation du tri dans des dossiers](/docs/folder-sorting) et les [30 exemples de Folder rules](/blog/ai-folder-sorting-prompts).
+
+## Ce qu'ont montré nos tests sur Mac
+
+Le 1er décembre 2026, l'équipe Zush a fait tourner des outils de renommage pour Mac sur 30 fichiers de test (20 documents, dont 4 scans sans couche texte, et 10 photos, dont des RAW et des HEIC) et des outils de tri pour Mac sur les mêmes fichiers plus 3 copies exactes. C'est notre propre test, pas une évaluation indépendante.
+
+- **Tri :** Zush, Files Magic AI et Floxtop ont rangé les 33 fichiers dans des dossiers, Sortio 30 plus les 3 copies, et RenameClick 26. Zush (33 fichiers) et RenameClick (26) ont aussi renommé les fichiers dans la même passe.
+- **Renommage :** Zush a renommé les 30 fichiers et affiché chaque nom avant toute modification. NameQuick a obtenu la meilleure précision des noms (8,7 sur 10, contre 8,3 pour Zush) et renomme directement par défaut, avec un réglage « Review first » disponible.
+- **Annulation :** chaque outil de tri a restauré les 33 fichiers en une seule étape. Zush, NameQuick, RenameClick et Files Magic AI annulent un lot de renommage en un clic ; FilesDesk et Floxtop reviennent en arrière fichier par fichier.
+- **Doublons :** Zush a signalé les 3 copies exactes dans le nom, et Sortio les a déplacées toutes les 3 dans un dossier `_Duplicates`.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Aperçu du tri dans Zush pour Mac : 33 fichiers regroupés sous Financial Documents et d'autres dossiers, copies marquées DUPLICATE, avec le bouton Rename & sort." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Zush dans notre test sur Mac : chaque nouveau nom et chaque dossier cible s'affichent avant que quoi que ce soit ne bouge, et les copies exactes sont marquées DUPLICATE.</figcaption>
+</figure>
+
+Mac de test : MacBook avec puce Apple M5 et 16 Go de mémoire, macOS 26.6.2, applications exécutées en natif ; NameQuick a tourné sur un second MacBook Pro Apple M5. Zush utilisait une licence Pro, les concurrents leur version gratuite ou de démo, et RenameClick notre clé OpenAI. Résultats complets : [outils de renommage sur Mac](/benchmarks/mac-ai-renamers-2026-12-01/README.md) et [outils de tri sur Mac](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 
 ## Smart Folders : la configuration pas à pas
 

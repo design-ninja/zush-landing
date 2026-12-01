@@ -11,7 +11,7 @@ tags:
   - "AI 파일 이름 바꾸기"
   - "도구 비교"
 tldr: "종합 1위는 Zush입니다. 바로 쓸 수 있고(계정, 카드, API 키 없이 AI 이름 변경 50회 무료), $48 1회 결제 라이선스에 관리형 클라우드 AI와 BYOK, Ollama, LM Studio가 Mac과 Windows 최대 3대용으로 포함되며, 모든 묶음은 미리 보고 묶음 단위 실행 취소가 되는 Rename History에 남습니다. Linux에는 AI Renamer, Mac과 Windows에서 무료 로컬 도구로는 Wisfile이 있습니다. 내장 로컬 모델에는 RenameClick이나 RenamerX, 클라우드 저장소와 API 작업에는 Renamed.to를 고르세요."
-reviewed: "2026-11-17"
+reviewed: "2026-12-01"
 featuredOrder: 1
 ---
 
@@ -23,7 +23,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 **Mac이나 Windows를 쓰는 대부분의 사람에게 가장 좋은 AI 파일 이름 변경 도구는 [Zush](/)입니다.** 계정, 카드, API 키 없이 이름 변경 50회가 무료이고, $48 1회 결제 라이선스에 최대 3대용 관리형 클라우드 AI가 포함됩니다. Linux에는 AI Renamer, Mac과 Windows에서 무료 로컬 도구로는 Wisfile이 있습니다. RenameClick과 RenamerX는 로컬 모델을 내장하고, Renamed.to는 클라우드 저장소에 맞습니다.
 
-**확인 방법:** 이 글은 [Zush](/) 제작사가 썼습니다. 경쟁 제품의 가격, 기능, 평점은 2026년 11월 17일에 각 제조사 사이트와 공식 스토어에서 확인했습니다([아래 출처](#sources-and-how-we-checked)). 실험실 테스트가 아니라 문서로 확인된 기능을 비교한 글이며, 실제 파일에 대한 Zush의 결과는 [8개 파일 파일럿 테스트](/benchmarks/ai-file-renamer-pilot-2026-09-05/README.md)에 공개했습니다.
+**확인 방법:** 이 글은 [Zush](/) 제작사가 썼습니다. 경쟁 제품의 가격, 기능, 평점은 2026년 11월 17일에 각 제조사 사이트와 공식 스토어에서 확인했습니다([아래 출처](#sources-and-how-we-checked)). 이 중 여러 앱을 Windows(2026년 11월 25일)와 Mac(2026년 12월 1일)에서 같은 파일 30개로 직접 실행해 보기도 했습니다. [직접 테스트한 결과](#hands-on-tests-the-same-30-files-on-windows-and-mac)는 아래에 있습니다.
 
 이 페이지는 크로스플랫폼 개요입니다. 플랫폼별 추천은 [Mac용 AI 파일 이름 변경 도구 추천](/blog/best-ai-file-renamer-tools-mac-compared)과 [Windows용 AI 파일 이름 변경 도구 추천](/blog/best-ai-file-renamer-tools-windows-compared)을 보세요.
 
@@ -32,11 +32,11 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | 도구 | 플랫폼 | 무료 시작 | 유료 | 유료 요금제의 관리형 클라우드 AI | 폴더 감시 | 실행 취소 / 기록 |
 |---|---|---|---|---|---|---|
 | <BlogHighlight>**1. Zush**</BlogHighlight> | Mac, Windows | AI 이름 변경 50회, 계정·카드·키 불필요 | 월 $10 또는 1회 $48 | 예, 두 요금제 모두 | 예, Mac에서는 외장 드라이브 포함 | 영구 Rename History, 묶음 단위 실행 취소 |
-| 2. FilesDesk | Mac, Windows | 크레딧 15개, 로그인 필요 | 월 $8 또는 $20, Self-Managed $40 | 구독에만 | Watch Folders + Watch Inbox | 기록 + 실행 취소 |
+| 2. NameQuick | Mac, Windows | Managed 이름 변경 30회, 카드 불필요 | Managed 월 $12부터, Self-Managed $69 | Managed 요금제에만 | 감시 폴더 | 기록 + 실행 취소(파일을 옮긴 경우 실패할 수 있음) |
 | 3. RenameClick | Mac, Windows | 월 100회 이름 변경 또는 이동 | 평생 $36 + VAT | 아니요: 내장 로컬 모델, Ollama/LM Studio 또는 본인 키 | Auto Flow, 앱 실행 중에만 | 메모리에 10개 항목, 재시작 시 삭제 |
-| 4. AI Renamer | Mac, Windows, Linux | 클라우드 크레딧 10개, Google 로그인 | Local $19, 클라우드 크레딧 200개당 $10 | 크레딧으로 별도 판매 | Watch Folder 베타, 앱 실행 중, 하위 폴더 제외 | 문서화되지 않음 |
-| 5. Renamer.ai | Windows, Mac, 웹 | 월 25개 파일 | 월 $9.95~$99.95 | 예, 파일 수 기준 사용량제 | Magic Folders | 실행 취소 |
-| 6. NameQuick | Mac, Windows | Managed 이름 변경 30회, 카드 불필요 | Managed 월 $12부터, Self-Managed $69 | Managed 요금제에만 | 감시 폴더 | 기록 + 실행 취소(파일을 옮긴 경우 실패할 수 있음) |
+| 4. Renamer.ai | Windows, Mac, 웹 | 월 25개 파일 | 월 $9.95~$99.95 | 예, 파일 수 기준 사용량제 | Magic Folders | 실행 취소 |
+| 5. FilesDesk | Mac, Windows | 크레딧 15개, 로그인 필요 | 월 $8 또는 $20, Self-Managed $40 | 구독에만 | Watch Folders + Watch Inbox | 기록 + 실행 취소 |
+| 6. AI Renamer | Mac, Windows, Linux | 클라우드 크레딧 10개, Google 로그인 | Local $19, 클라우드 크레딧 200개당 $10 | 크레딧으로 별도 판매 | Watch Folder 베타, 앱 실행 중, 하위 폴더 제외 | 문서화되지 않음 |
 | 7. RenamerX | Mac, Windows | 월 50 크레딧 | 평생 $36 | 아니요: 내장 로컬 모델, Ollama/LM Studio 또는 본인 키 | Watch Folders | 실행 취소, 기록 로그 설명 없음 |
 | 8. Wisfile | Mac, Windows | 무료 | 없음 | 아니요, 로컬 전용 | 제조사 미기재 | 실행 취소 없음 |
 | 9. Renamed.to | 웹, API, CLI | 50 크레딧 | 1,000 크레딧 $9 또는 10,000 크레딧 $49(12개월) | 클라우드 전용, 사용량제 | 클라우드 저장소 연동 | 제조사 미기재 |
@@ -52,6 +52,32 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 4. **폭넓은 지원.** MKV를 포함한 동영상을 음성, 내장 자막, 메타데이터로 이름 짓고, RAW 사진, 디자인 파일, 오디오, Office, iWork, EPUB을 처리합니다. AI Rename 안의 중복 감지에는 크레딧이 들지 않습니다.
 
 Zush가 답이 아닌 경우: Linux 빌드가 없고(AI Renamer에는 있음), 브라우저 전용이나 클라우드 저장소 API 작업 흐름이 없으며(Renamed.to에는 있음), 환불 기간은 14일입니다. 평점(2026년 11월 17일 기준): 미국 Microsoft Store 평가 8개 기준 5.0, Softpedia 편집자 리뷰 4.5/5.
+
+
+<span id="hands-on-tests-the-same-30-files-on-windows-and-mac"></span>
+
+## 직접 테스트: Windows와 Mac에서 같은 파일 30개
+
+모든 앱에 같은 파일 30개를 넣었습니다. 일상 문서 20개(그중 4개는 텍스트 레이어가 없는 스캔 PDF)와 RAW 3장, HEIC 3장을 포함한 사진 10장입니다. 앱은 모두 기본 설정으로 실행했고, 어느 앱이 만든 이름인지 모르는 별도 채점자가 이름을 하나씩 채점했습니다. 합계는 [공개한 테스트 방법](/methodology)을 따릅니다.
+
+| 앱 | Windows, 11월 25일: 30개 중 이름 변경 | Windows 점수 | Mac, 12월 1일: 30개 중 이름 변경 | Mac 점수 |
+|---|---|---|---|---|
+| Zush | <BlogHighlight>30</BlogHighlight> | <BlogHighlight>94.8</BlogHighlight> | <BlogHighlight>30</BlogHighlight> | <BlogHighlight>94.1</BlogHighlight> |
+| NameQuick | 30 | 73.0 | 28 | 80.0 |
+| RenameClick | 27 | 70.2 | 27 | 73.6 |
+| Files Magic AI |  |  | 20 | 70.7 |
+| Renamer.ai(웹 앱) | 25 | 56.8 |  |  |
+| FilesDesk | 15 | 52.5 | 15 | 56.6 |
+| Floxtop(데모) |  |  | 18 | 53.0 |
+| AI Renamer | 10 | 37.2 | 10 | 42.3 |
+
+- **Zush**는 두 시스템 모두에서 스캔, RAW, HEIC를 포함한 파일 30개의 이름을 모두 바꿨고, 무엇이든 바뀌기 전에 모든 이름을 보여 줬습니다. Undo All은 묶음 전체를 복원했고, SHA-256으로 확인했습니다. 기본 템플릿이 AI Title만 쓰기 때문에 문서 이름 대부분에는 날짜가 붙지 않았습니다.
+- **NameQuick**은 두 시스템 모두에서 이름 정확도가 가장 높았고(Windows 10점 만점에 9.3, Mac 8.7), 설정 없이 날짜를 넣었지만 형식은 제각각이었습니다. Mac에서는 기본값으로 바로 이름을 바꿨고, 스크린샷 2개는 따로 남겼으며, "Undo last run"이 클릭 한 번으로 이름 28개를 모두 되돌렸습니다.
+- **RenameClick**은 두 시스템 모두에서 RAW 파일 3개를 건너뛰고 나머지는 저희 OpenAI 키로 이름을 지었습니다. 툴바의 Undo가 묶음 전체를 되돌렸습니다.
+- **Files Magic AI**는 기본으로 선택된 문서 20개의 이름을 바꿨고, 이름에 날짜, 금액, 참조 번호를 남겼습니다. "Revert all 20"이 클릭 한 번으로 모두 복원했습니다.
+- **FilesDesk**는 무료 요금제 한도만큼인 파일 15개의 이름을 바꿨습니다. **AI Renamer**는 주로 사진인 파일 10개에 이름을 붙였고, 두 시스템 모두에서 텍스트 문서는 오류 메시지 없이 전부 실패했습니다. 실행 취소 기능은 없습니다.
+
+Windows: Apple Silicon Mac의 Parallels 가상 머신에서 실행한 Windows 11 Pro(ARM64), 메모리 6GB. 테스트 Mac: Apple M5와 16GB 메모리를 갖춘 MacBook, macOS 26.6.2, 앱은 네이티브로 실행했고 NameQuick은 Apple M5 MacBook Pro 한 대에서 따로 실행했습니다. Zush는 Pro 라이선스로, 경쟁 앱은 무료 요금제나 데모로, RenameClick은 저희 OpenAI 키로 실행했습니다. 모든 이름과 점수는 [Windows](/benchmarks/windows-ai-renamers-2026-11-25/README.md)와 [Mac](/benchmarks/mac-ai-renamers-2026-12-01/README.md) 공개 결과에 있습니다. 이 테스트를 바탕으로 한 플랫폼별 순위: [Mac](/blog/best-ai-file-renamer-tools-mac-compared), [Windows](/blog/best-ai-file-renamer-tools-windows-compared).
 
 <BlogProductIntro
   title="Zush로 파일 이름을 바꿀 준비가 되셨나요?"
@@ -120,11 +146,11 @@ Zush 라이선스 하나로 Mac과 Windows를 합쳐 최대 3대에서 쓸 수 �
 
 Zush는 파일을 폴더로 분류할 수도 있습니다. **Auto**를 고르거나 "청구서는 회사별로, 영수증은 월별로 묶기" 같은 **Folder rules**를 쓰세요. 규칙으로 중첩 폴더를 만들고 날짜나 페이지 수 같은 파일 정보를 쓸 수 있습니다(Mac 앱은 크기, 카메라, 재생 시간도 씁니다). 이름을 바꾸지 않고 분류만 하거나, 대상 폴더를 고르거나, 기존 폴더를 다시 쓸 수 있습니다. 설정을 Template에 저장해 감시 폴더에 연결하면 새로 들어오는 파일에도 적용됩니다. [폴더 분류 가이드](/docs/folder-sorting)와 [AI 파일 정리](/ai-file-organizer) 페이지를 참고하세요.
 
-### 2. FilesDesk
+### 2. NameQuick
 
-FilesDesk는 Mac과 Windows에서 동작하며 Watch Folders, Gmail·iCloud·IMAP 이메일 첨부 파일 이름을 바꾸는 Watch Inbox, 템플릿, 실행 취소가 되는 기록이 있습니다. 로그인하면 무료 크레딧 15개로 시작합니다. 관리형 AI는 구독 전용입니다. 500 크레딧 월 $8 또는 2,000 크레딧 월 $20(연 $80 또는 $200)이며, AI 이름 제안 1개당 1 크레딧이고 같은 파일을 다시 실행하면 크레딧을 또 씁니다. $40 Self-Managed 라이선스는 본인 키나 로컬 모델(Ollama, LM Studio, vLLM)을 쓰고, 기기 1대에 묶이며, 1년 업데이트가 포함되고, 환불 기간은 3일입니다.
+NameQuick(3.0.57 버전, 이제 Mac App Store에도 있음)은 Mac과 Windows에서 동작하며 Watch Folders, Rules, Quick Organize, 실행 취소를 제공합니다. 이메일이나 카드 없이 Managed 이름 변경 30회를 무료로 주고, 14일 Managed 체험(70회)에는 카드가 필요합니다. Managed 요금제는 월 $12부터이고, 이름 변경 팩은 500회 $19 또는 1,500회 $39이며 12개월 유효합니다. Self-Managed는 컴퓨터 1대용 1회 $69로 평생 업데이트와 14일 환불이 있고, AI 비용은 별도입니다.
 
-**FilesDesk를 고를 때:** 이메일 첨부 파일이 도착하는 대로 이름을 바꾸고 싶을 때. **약점:** 1회 결제 라이선스에 관리형 AI가 포함되지 않습니다. [Zush vs FilesDesk](/blog/zush-vs-filesdesk)를 참고하세요.
+**NameQuick을 고를 때:** AI 이름 짓기 위에 규칙 엔진을 원할 때. **약점:** 1회 결제 라이선스는 컴퓨터 1대용이고 관리형 AI가 없습니다. [Zush vs NameQuick](/blog/zush-vs-namequick)을 참고하세요.
 
 ### 3. RenameClick
 
@@ -132,23 +158,23 @@ RenameClick(현재 rename.click)은 Mac과 Windows에서 동작합니다. 4.1.2 
 
 **RenameClick을 고를 때:** Ollama 설정이 필요 없는 내장 로컬 모델을 원할 때. **약점:** 모델 다운로드가 약 4 GB이고 RAM 16 GB를 권장하며, Undo는 메모리에 10개 항목만 보관하고 재시작하면 지워집니다. [Zush vs RenameClick](/blog/zush-vs-renameclick)을 참고하세요.
 
-### 4. AI Renamer
-
-AI Renamer(airenamer.app)는 Mac, Windows, 그리고 이제 Linux용 데스크톱 앱입니다. 1.9 버전에서 앱이 열려 있을 때만 동작하고 하위 폴더를 건너뛰는 Watch Folder(베타)가 추가됐고, 1.10 버전에서 동영상, 오디오, RAW, HEIC, Office, EPUB이 추가됐습니다. Local Mode는 본인 키나 Ollama/LM Studio로 쓰는 1회 $19이고, 클라우드 크레딧은 200개당 $10이며 Google 로그인 후 10개가 무료입니다. 환불 규정은 없고 크레딧 구매는 환불되지 않습니다. GitHub의 무료 GPL-3.0 `ozgrozer/ai-renamer` CLI는 무관한 프로젝트입니다.
-
-**AI Renamer를 고를 때:** Linux가 필요하거나 로컬 AI용으로 가장 낮은 1회 결제 가격을 원할 때. **약점:** 실행 취소가 문서화돼 있지 않습니다. [Zush vs AI Renamer](/blog/zush-vs-airenamer)를 참고하세요.
-
-### 5. Renamer.ai
+### 4. Renamer.ai
 
 Renamer.ai는 Windows와 Mac 앱, 웹 인터페이스를 제공하며 Magic Folders, 템플릿, 미리 보기, 실행 취소가 있습니다. 무료 Starter 요금제(월 25개 파일)를 포함한 모든 요금제에서 로컬 모드를 쓸 수 있습니다. 유료 클라우드 요금제는 Pro 월 $9.95(200개), Power $29.95(1,000개), Ultimate $99.95(5,000개)이며 연간 결제 시 15% 저렴합니다. BYOK는 Ultimate에만 있습니다. Softpedia 편집자 점수는 4.5/5입니다.
 
 **Renamer.ai를 고를 때:** 문서 템플릿과 무료 로컬 처리를 원할 때. **약점:** 1회 결제 라이선스가 없어서 관리형 AI는 월간 사용량제입니다. [Zush vs Renamer.ai](/blog/zush-vs-renamer-ai)를 참고하세요.
 
-### 6. NameQuick
+### 5. FilesDesk
 
-NameQuick(3.0.57 버전, 이제 Mac App Store에도 있음)은 Mac과 Windows에서 동작하며 Watch Folders, Rules, Quick Organize, 실행 취소를 제공합니다. 이메일이나 카드 없이 Managed 이름 변경 30회를 무료로 주고, 14일 Managed 체험(70회)에는 카드가 필요합니다. Managed 요금제는 월 $12부터이고, 이름 변경 팩은 500회 $19 또는 1,500회 $39이며 12개월 유효합니다. Self-Managed는 컴퓨터 1대용 1회 $69로 평생 업데이트와 14일 환불이 있고, AI 비용은 별도입니다.
+FilesDesk는 Mac과 Windows에서 동작하며 Watch Folders, Gmail·iCloud·IMAP 이메일 첨부 파일 이름을 바꾸는 Watch Inbox, 템플릿, 실행 취소가 되는 기록이 있습니다. 로그인하면 무료 크레딧 15개로 시작합니다. 관리형 AI는 구독 전용입니다. 500 크레딧 월 $8 또는 2,000 크레딧 월 $20(연 $80 또는 $200)이며, AI 이름 제안 1개당 1 크레딧이고 같은 파일을 다시 실행하면 크레딧을 또 씁니다. $40 Self-Managed 라이선스는 본인 키나 로컬 모델(Ollama, LM Studio, vLLM)을 쓰고, 기기 1대에 묶이며, 1년 업데이트가 포함되고, 환불 기간은 3일입니다.
 
-**NameQuick을 고를 때:** AI 이름 짓기 위에 규칙 엔진을 원할 때. **약점:** 1회 결제 라이선스는 컴퓨터 1대용이고 관리형 AI가 없습니다. [Zush vs NameQuick](/blog/zush-vs-namequick)을 참고하세요.
+**FilesDesk를 고를 때:** 이메일 첨부 파일이 도착하는 대로 이름을 바꾸고 싶을 때. **약점:** 1회 결제 라이선스에 관리형 AI가 포함되지 않습니다. [Zush vs FilesDesk](/blog/zush-vs-filesdesk)를 참고하세요.
+
+### 6. AI Renamer
+
+AI Renamer(airenamer.app)는 Mac, Windows, 그리고 이제 Linux용 데스크톱 앱입니다. 1.9 버전에서 앱이 열려 있을 때만 동작하고 하위 폴더를 건너뛰는 Watch Folder(베타)가 추가됐고, 1.10 버전에서 동영상, 오디오, RAW, HEIC, Office, EPUB이 추가됐습니다. Local Mode는 본인 키나 Ollama/LM Studio로 쓰는 1회 $19이고, 클라우드 크레딧은 200개당 $10이며 Google 로그인 후 10개가 무료입니다. 환불 규정은 없고 크레딧 구매는 환불되지 않습니다. GitHub의 무료 GPL-3.0 `ozgrozer/ai-renamer` CLI는 무관한 프로젝트입니다.
+
+**AI Renamer를 고를 때:** Linux가 필요하거나 로컬 AI용으로 가장 낮은 1회 결제 가격을 원할 때. **약점:** 실행 취소가 문서화돼 있지 않습니다. [Zush vs AI Renamer](/blog/zush-vs-airenamer)를 참고하세요.
 
 ### 7. RenamerX
 

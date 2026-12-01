@@ -10,8 +10,8 @@ topic: "comparisons"
 tags:
   - "AI 파일 이름 바꾸기"
   - "도구 비교"
-tldr: "Mac 종합 1위는 Zush입니다. 계정, 카드, API 키 없이 파일 50개를 무료로 이름 바꿀 수 있고, $48 1회 결제 라이선스에 관리형 클라우드 AI와 BYOK, Ollama, LM Studio가 Mac이나 PC 최대 3대용으로 포함됩니다. 모든 묶음은 미리 보고, 묶음 단위 실행 취소가 되는 Rename History에 남습니다. 무료 로컬 모드와 문서 템플릿에는 Renamer.ai, $19 로컬 라이선스나 Linux에는 AI Renamer, 내장 로컬 모델에는 RenameClick이 맞습니다."
-reviewed: "2026-11-17"
+tldr: "Mac 종합 1위는 Zush입니다. 계정, 카드, API 키 없이 파일 50개를 무료로 이름 바꿀 수 있고, $48 1회 결제 라이선스에 관리형 클라우드 AI와 BYOK, Ollama, LM Studio가 Mac이나 PC 최대 3대용으로 포함됩니다. 모든 묶음은 미리 보고, 묶음 단위 실행 취소가 되는 Rename History에 남습니다. NameQuick은 저희 Mac 테스트에서 가장 정확한 이름을 썼고 Rules를 더해 주며, 내장 로컬 모델에는 RenameClick, 무료 로컬 모드와 문서 템플릿에는 Renamer.ai가 맞습니다."
+reviewed: "2026-12-01"
 featuredOrder: 1
 ---
 
@@ -21,32 +21,70 @@ import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 import BlogToolMeta from '@/components/blog/BlogToolMeta.astro';
 import BlogSources from '@/components/blog/BlogSources.astro';
 
-**대부분의 Mac 사용자에게 가장 좋은 AI 파일 이름 변경 도구는 [Zush](/mac)입니다.** 계정, 카드, API 키 없이 파일 50개를 무료로 이름 바꿀 수 있고, $48 1회 결제 라이선스에 관리형 클라우드 AI, BYOK, 로컬 모델이 최대 3대용으로 포함됩니다. 모든 묶음은 미리 보고, 묶음 단위 실행 취소가 되는 Rename History에 남습니다. 무료 로컬 모드와 문서 템플릿에는 Renamer.ai, $19 로컬 전용 라이선스에는 AI Renamer, Ollama 설정 없는 내장 로컬 모델을 원하면 RenameClick을 고르세요.
+**대부분의 Mac 사용자에게 가장 좋은 AI 파일 이름 변경 도구는 [Zush](/mac)입니다.** 계정, 카드, API 키 없이 파일 50개를 무료로 이름 바꿀 수 있고, $48 1회 결제 라이선스에 관리형 클라우드 AI, BYOK, 로컬 모델이 최대 3대용으로 포함됩니다. 모든 묶음은 미리 보고, 묶음 단위 실행 취소가 되는 Rename History에 남습니다. 직접 해 본 Mac 테스트에서 100점 만점에 94.1점을 받아 NameQuick(80.0)과 RenameClick(73.6)을 앞섰습니다. 그 테스트에서 가장 정확한 이름과 규칙 엔진을 원하면 NameQuick, Ollama 설정 없는 내장 로컬 모델을 원하면 RenameClick, 무료 로컬 모드와 문서 템플릿에는 Renamer.ai를 고르세요.
 
-**확인 방법:** 이 글은 [Zush](/) 제작사가 썼습니다. 경쟁 제품의 가격, 기능, 평점은 2026년 11월 17일에 각 제조사 사이트와 공식 스토어에서 확인했습니다([아래 출처](#sources-and-how-we-checked)). 실험실 테스트가 아니라 문서로 확인된 기능을 비교한 글입니다.
+**확인 방법:** 이 글은 [Zush](/) 제작사가 썼습니다. 경쟁 제품의 가격, 기능, 평점은 2026년 11월 17일에 각 제조사 사이트와 공식 스토어에서 확인했습니다([아래 출처](#sources-and-how-we-checked)). 또한 2026년 12월 1일에는 Mac 이름 변경 앱 7개를 같은 파일 30개로 직접 실행해 봤습니다([아래 결과](#hands-on-test-seven-mac-renamers-on-the-same-30-files)).
 
 ## Mac AI 이름 변경 도구 7종 한눈에 보기
 
 | 순위 | 무료 시작 | 유료 | 유료 요금제의 관리형 클라우드 | 폴더 감시 | 실행 취소 / 기록 | 주요 약점 |
 |---|---|---|---|---|---|---|
 | <BlogHighlight>**1. Zush**</BlogHighlight> | AI 이름 변경 50회, 계정·카드·키 불필요 | 월 $10 또는 1회 $48 | 예, 두 요금제 모두 | 예, 외장 드라이브 포함 | 영구 Rename History, 묶음 단위 실행 취소 | Linux 빌드 없음, 14일 환불 |
-| 2. Renamer.ai | 월 25개 파일 | 월 $9.95~$99.95 | 예, 사용량제 | Magic Folders | 실행 취소 | 1회 결제 라이선스 없음, BYOK는 Ultimate에만 |
-| 3. AI Renamer | 클라우드 크레딧 10개, Google 로그인 | Local $19, 200 크레딧당 $10 | 별도 판매 | Watch Folder 베타, 앱 실행 중, 하위 폴더 제외 | 문서화되지 않음 | 실행 취소 문서 없음 |
-| 4. NameQuick | Managed 이름 변경 30회, 카드 불필요 | 월 $12부터, Self-Managed $69 | Managed 요금제에만 | 감시 폴더 | 기록 + 실행 취소(파일을 옮긴 경우 실패할 수 있음) | 1회 결제 라이선스당 컴퓨터 1대 |
-| 5. FilesDesk | 크레딧 15개, 로그인 필요 | 월 $8 또는 $20, Self-Managed $40 | 구독에만 | Watch Folders + Watch Inbox | 기록 + 실행 취소 | 1회 결제 라이선스에 관리형 AI 없음, 3일 환불 |
-| 6. RenameClick | 월 100회 이름 변경 또는 이동 | 평생 $36 + VAT | 아니요: 로컬 모델 또는 본인 키 | Auto Flow, 앱 실행 중에만 | 메모리에 10개 항목 | MKV, RAW, 디자인 파일 미지원 |
+| 2. NameQuick | Managed 이름 변경 30회, 카드 불필요 | 월 $12부터, Self-Managed $69 | Managed 요금제에만 | 감시 폴더 | 기록 + 실행 취소(파일을 옮긴 경우 실패할 수 있음) | 1회 결제 라이선스당 컴퓨터 1대 |
+| 3. RenameClick | 월 100회 이름 변경 또는 이동 | 평생 $36 + VAT | 아니요: 로컬 모델 또는 본인 키 | Auto Flow, 앱 실행 중에만 | 메모리에 10개 항목 | MKV, RAW, 디자인 파일 미지원 |
+| 4. FilesDesk | 크레딧 15개, 로그인 필요 | 월 $8 또는 $20, Self-Managed $40 | 구독에만 | Watch Folders + Watch Inbox | 기록 + 실행 취소 | 1회 결제 라이선스에 관리형 AI 없음, 3일 환불 |
+| 5. Renamer.ai | 월 25개 파일 | 월 $9.95부터 $99.95까지 | 예, 사용량제 | Magic Folders | 실행 취소 | 1회 결제 라이선스 없음, BYOK는 Ultimate에만 |
+| 6. AI Renamer | 클라우드 크레딧 10개, Google 로그인 | Local $19, 200 크레딧당 $10 | 별도 판매 | Watch Folder 베타, 앱 실행 중, 하위 폴더 제외 | 없음, History에는 이름만 표시 | 테스트에서 텍스트 문서 실패, 실행 취소 없음 |
 | 7. File Renamer AI | 미기재 | 1,000 크레딧 $10 또는 10,000 크레딧 $100 | 클라우드 전용, 사용량제 | 아니요 | 문서화되지 않음 | 브라우저 업로드와 ZIP 다운로드 |
 
-다른 플랫폼의 같은 비교는 [Windows AI 이름 변경 도구 순위](/blog/best-ai-file-renamer-tools-windows-compared)나 [AI 이름 변경 도구 10종 크로스플랫폼 개요](/blog/best-ai-file-renamer-tools-2026)를 보세요.
+순서는 [12월 1일 Mac 테스트](#hands-on-test-seven-mac-renamers-on-the-same-30-files)의 합계 점수를 따릅니다. Renamer.ai는 [Windows 테스트](/benchmarks/windows-ai-renamers-2026-11-25/README.md)에서 웹 앱이 받은 점수(56.8)에 맞춰 배치했고, 브라우저 서비스인 File Renamer AI는 문서화된 기능으로 배치했습니다. 다른 플랫폼의 같은 비교는 [Windows AI 이름 변경 도구 순위](/blog/best-ai-file-renamer-tools-windows-compared)나 [AI 이름 변경 도구 10종 크로스플랫폼 개요](/blog/best-ai-file-renamer-tools-2026)를 보세요.
 
 ### Mac에서 Zush가 1위인 이유
 
-1. **Apple Silicon과 Intel 모두에서 동작합니다.** macOS 15 이상의 모든 Mac에서 Mac App Store나 직접 다운로드로 쓸 수 있습니다. 클라우드 모드에서는 약 200 MB이고 RAM 4 GB면 됩니다. RenameClick은 내장 모델에 16 GB를 권장합니다.
-2. **Finder에서 바로 씁니다.** 파일을 선택하고 **Rename with Zush**를 고르거나 Quick Rename 단축키를 누르세요. Mac App Store 빌드에서는 대신 파일 선택 창이 열립니다. 큰 묶음은 미리 보기를 거치고, Rename History로 재시작 후에도 묶음 전체를 되돌릴 수 있습니다.
-3. **연결을 끊어도 살아남는 감시.** 감시 폴더를 외장 드라이브에 둘 수 있고, 드라이브를 다시 연결하면 감시가 재개됩니다.
-4. **필요할 땐 로컬, 아니면 클라우드.** Ollama나 LM Studio를 쓰면 파일 분석과 오디오·동영상 음성 인식이 Mac에서 실행됩니다(3.20.1 이상). 같은 $48 라이선스에 관리형 Zush Cloud AI, 무제한 이름 변경, 이후 모든 업데이트, 최대 3대도 포함됩니다.
+1. **처음 끌어다 놓는 순간 시작됩니다.** 계정, 카드, API 키가 필요 없습니다. 무료 이름 변경 50회가 관리형 클라우드 AI로 바로 실행됩니다. 테스트에서 Zush는 파일 30개를 한 번에 받아 약 5~7초 만에 모든 이름을 보여 줬고, Rename을 누를 때까지 아무것도 바꾸지 않았습니다. 스캔과 RAW 사진까지 30개 전부의 이름을 바꾼 앱은 Zush뿐이었습니다.
+2. **이름이 내 규칙을 따릅니다.** 준비된 Template에서 시작해 145개 이상의 Naming Blocks(날짜, 일련번호, 고객, 프로젝트, 파일 메타데이터)나 평범한 문장으로 쓰는 Custom AI Block을 더하세요. Mac 테스트에서 기본 Template은 문서 이름 20개 중 6개에 날짜를 넣었고, Windows 테스트에서는 Custom AI Block 하나("파일에 인쇄된 주요 날짜 찾기")로 20개 중 16개에 인쇄된 날짜가 들어갔습니다. 폴더 분류는 한 문단의 글로 쓴 규칙을 받고, 이름 언어, 대소문자, 구분자도 설정할 수 있습니다.
+3. **Apple Silicon과 Intel 모두에서 동작합니다.** macOS 15 이상의 모든 Mac에서 Mac App Store나 직접 다운로드로 쓸 수 있습니다. 클라우드 모드에서는 약 200 MB이고 RAM 4 GB면 됩니다. RenameClick은 내장 모델에 16 GB를 권장합니다.
+4. **Finder에서 바로 씁니다.** 파일을 선택하고 **Rename with Zush**를 고르거나 Quick Rename 단축키를 누르세요. Mac App Store 빌드에서는 대신 파일 선택 창이 열립니다. 큰 묶음은 미리 보기를 거치고, Rename History로 재시작 후에도 묶음 전체를 되돌릴 수 있습니다.
+5. **연결을 끊어도 살아남는 감시.** 감시 폴더를 외장 드라이브에 둘 수 있고, 드라이브를 다시 연결하면 감시가 재개됩니다.
+6. **필요할 땐 로컬, 아니면 클라우드.** Ollama나 LM Studio를 쓰면 파일 분석과 오디오·동영상 음성 인식이 Mac에서 실행됩니다(3.20.1 이상). 같은 $48 라이선스에 관리형 Zush Cloud AI, 무제한 이름 변경, 이후 모든 업데이트, 최대 3대도 포함됩니다.
 
 2026년 11월 17일 기준 Zush는 미국 Microsoft Store에서 평가 8개 기준 5.0, Softpedia 편집자 점수 4.5/5입니다. Mac App Store 평점은 웹에서 읽을 수 없으므로 인용하지 않습니다.
+
+<span id="hands-on-test-seven-mac-renamers-on-the-same-30-files"></span>
+
+## 직접 해 본 테스트: Mac 이름 변경 앱 7개, 같은 파일 30개
+
+2026년 12월 1일, Mac 앱 7개에 같은 파일 30개를 맡겼습니다. 가상의 문서 20개(청구서, 임대차 계약서, 급여 명세서, 기차표, 스프레드시트, 스크린샷, 텍스트 레이어가 없는 스캔 PDF 4개)와 RAW 3장, HEIC 3장을 포함한 사진 10장입니다. 앱마다 새 사본을 주고 기본 설정 그대로 영어로 출력하게 했으며, [공개한 테스트 방법](/methodology)으로 점수를 매겼습니다. 어느 앱이 만든 이름인지 모르는 별도 채점자가 새 이름마다 0~2점을 줬습니다.
+
+| 앱(버전) | 이름 변경(30개 중) | 정확도(35%) | 일관성(20%) | 자동화(15%) | 안전성(15%) | 운영 적합성(15%) | 합계 / 100 |
+|---|---|---|---|---|---|---|---|
+| **Zush 3.28.0** | <BlogHighlight>30</BlogHighlight> | 8.3 | <BlogHighlight>10</BlogHighlight> | <BlogHighlight>10</BlogHighlight> | 10 | 10 | <BlogHighlight>94.1</BlogHighlight> |
+| NameQuick 3.0.61 | 28 | 8.7 | 6 | 5 | 10 | 10 | 80.0 |
+| RenameClick 4.2.4 | 27 | 8.3 | 8 | 5 | 7 | 7 | 73.6 |
+| Files Magic AI 2.1 | 20 | 5.2 | 6 | 9 | 10 | 8 | 70.7 |
+| FilesDesk 1.0.37 | 15 | 4.3 | 8 | 6 | 8 | 3 | 56.6 |
+| Floxtop 1.25.0(데모) | 18 | 3.3 | 8 | 4 | 5 | 8 | 53.0 |
+| AI Renamer 1.10.0 | 10 | 2.8 | 8 | 3 | 4 | 4 | 42.3 |
+
+각 기준은 0~10점입니다. 정확도는 파일 30개 전체에 대한 블라인드 채점 평균이라서, 앱이 건너뛰거나 처리하지 않은 파일은 0점으로 셉니다. 나머지 네 기준은 각각 2점짜리 확인 항목 5개로 이뤄집니다.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp" alt="Rename 버튼을 누르기 전, RAW 사진, 임대차 계약서, 영수증 사진을 포함한 테스트 파일 30개 전부의 새 이름을 미리 보여 주는 Mac용 Zush." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Mac 테스트의 Zush: 몇 초 만에 파일 30개 전부의 이름이 화면에 나오고, Rename을 누르기 전에는 아무것도 바뀌지 않습니다.</figcaption>
+</figure>
+
+- **Zush**는 파일 30개를 한 번에 받아 디스크의 어떤 것도 바꾸기 전에 약 5~7초 만에 모든 이름을 보여 줬습니다. 스캔 PDF 4개와 RAW, HEIC 사진 모두에 이름을 붙였습니다. Undo All은 0.32초 만에 이름 30개를 모두 복원했습니다. 기본 Template(AI Title만 사용)은 문서 이름 20개 중 6개에 월을 넣었고 나머지에는 날짜가 없었습니다.
+- **NameQuick**은 7개 앱 중 정확도가 가장 높았습니다(8.7). 기본값으로 이름이 나오는 즉시 바꿉니다("Review first" 설정이 있습니다). 스크린샷 2개는 불필요한 파일로 분류해 남겨 두고 나머지 28개에 이름을 붙였으며, 날짜는 네 가지 다른 형식으로 썼습니다. "Undo last run"이 클릭 한 번으로 이름 28개를 모두 복원했습니다.
+- **RenameClick**은 RAW 파일 3개를 아무 메시지 없이 건너뛰었고, 나머지 27개는 미리 보기를 거쳐 84초 만에 이름을 지었습니다. 툴바의 Undo가 클릭 한 번으로 묶음 전체를 되돌렸습니다.
+- **Files Magic AI**는 RAW 파일을 건너뛰고 사진 7장을 신뢰도가 낮다며 검토 대상으로 표시했기 때문에, 기본 실행에서는 문서 20개의 이름을 바꿨습니다. 그중 15개는 날짜로 시작하고 금액과 참조 번호가 남아 있습니다. "Revert all 20"이 클릭 한 번으로 묶음을 복원했습니다.
+- **FilesDesk**는 무료 크레딧 15개로 처음 15개 파일을 분석했고, 실행 취소는 파일 하나씩입니다. **Floxtop**은 파일 하나씩 약 10초마다 이름을 제안하며, 텍스트가 없는 사진 3장에는 제안이 없었습니다. **AI Renamer**는 사진 7장, 종이를 찍은 사진 2장, 스캔 PDF 1개에 이름을 붙였고, 텍스트 문서는 오류 메시지 없이 전부 실패했습니다.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/filesmagic-review-names.webp" alt="날짜로 시작하는 문서 이름과, REVIEW 65%로 표시되고 체크가 해제된 사진이 있는 Files Magic AI 검토 화면." width="788" height="545" loading="lazy" decoding="async" />
+  <figcaption>Mac 테스트의 Files Magic AI: 날짜로 시작하는 문서 이름, 신뢰도가 낮은 사진은 체크 해제 상태로 남김.</figcaption>
+</figure>
+
+테스트 Mac: Apple M5와 16GB 메모리를 갖춘 MacBook, macOS 26.6.2, 앱은 네이티브로 실행했습니다. NameQuick은 같은 날 두 번째 Apple M5 MacBook Pro에서 실행했습니다. Zush는 Pro 라이선스로(무료 요금제도 기능은 같습니다), 다른 앱은 무료 요금제나 데모로, RenameClick은 저희 OpenAI 키로 실행했습니다. 모든 이름, 채점, 확인 항목은 [공개한 결과](/benchmarks/mac-ai-renamers-2026-12-01/README.md)에 있습니다.
 
 <BlogProductIntro
   title="Mac 앱을 찾고 계신가요?"
@@ -85,7 +123,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 [Mac용 Zush](/mac)는 100개 이상의 형식에서 내용으로 파일 이름을 짓는 네이티브 앱입니다. HEIC, AVIF, SVG와 카메라 RAW(CR2, CR3, NEF, ARW, DNG 등), Sketch, Figma .fig, Illustrator .ai와 PSD, PDF, Office, iWork, OpenDocument, EPUB과 자막, MP3, M4A, WAV, FLAC, 그리고 MP4, MOV, MKV를 포함한 동영상을 지원합니다.
 
-**작동 방식:** 준비된 Template(Smart Rename, Screenshots, Movies & TV, Remove Duplicates 등)을 고르거나 145개 이상의 Naming Blocks와 Custom AI Blocks로 직접 만드세요. Zush가 파일마다 이름을 제안하고, 이름을 더블클릭해 수정할 수 있습니다. Rename을 누르기 전에는 아무것도 바뀌지 않습니다.
+**작동 방식:** 준비된 Template(Smart Rename, Screenshots, Movies & TV, Remove Duplicates 등)을 고르거나 145개 이상의 Naming Blocks와 Custom AI Blocks로 직접 만드세요. Zush가 파일마다 이름을 제안하고, 이름을 더블클릭해 수정할 수 있습니다. Rename을 누르기 전에는 아무것도 바뀌지 않습니다. [12월 1일 테스트](#hands-on-test-seven-mac-renamers-on-the-same-30-files)에서 스캔과 RAW 사진까지 파일 30개 전부의 이름을 바꾼 앱은 Zush뿐이었습니다.
 
 **장점:**
 
@@ -111,7 +149,47 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Zush 라이선스 하나로 Mac과 Windows를 합쳐 최대 3대에서 쓸 수 있습니다. [Templates를 내보내](/docs/template-import-export) 다른 컴퓨터에서 가져올 수 있고, 이름을 바꾼 파일을 저장할 위치도 고를 수 있습니다. 폴더 묶기는 [폴더 분류 가이드](/docs/folder-sorting)와 [AI 파일 정리](/ai-file-organizer)를 참고하세요.
 
-### 2. Renamer.ai
+### 2. NameQuick
+
+<BlogToolMeta platform="Mac(직접 배포와 Mac App Store), Windows">
+  <Fragment slot="pricing">Managed 이름 변경 30회 무료, Managed 월 $12부터, 팩 500회 $19 또는 1,500회 $39(12개월), Self-Managed 1회 $69</Fragment>
+</BlogToolMeta>
+
+NameQuick(이제 Mac App Store에도 있음)은 Watch Folders, Rules, Quick Organize, 받은 편지함 가져오기, 내용 검색, 실행 취소를 제공합니다. MLX와 Finder 태그/코멘트는 Mac 전용입니다. 이메일이나 카드 없이 Managed 이름 변경 30회를 주고, 70회가 포함된 14일 Managed 체험에는 카드가 필요하지만 Self-Managed 체험에는 필요 없습니다. Self-Managed는 컴퓨터 1대에 $69이며 평생 업데이트와 14일 환불이 있습니다. AI 비용은 별도이고, 파일을 옮긴 경우 실행 취소가 실패할 수 있습니다. 12월 1일 테스트에서 3.0.61 버전은 앱 7개 중 이름 정확도가 가장 높았고(10점 만점에 8.7), "Undo last run"이 이름을 바꾼 파일 28개를 모두 복원했습니다.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/namequick-quick-rename-28.webp" alt="날짜가 붙은 문서 이름과 따로 남긴 스크린샷 2개와 함께 파일 28개 중 28개의 이름을 바꿨다고 표시한 NameQuick Quick Rename 시트." width="660" height="432" loading="lazy" decoding="async" />
+  <figcaption>Mac 테스트의 NameQuick: 이름이 나오는 즉시 파일 28개의 이름을 바꾸고, 스크린샷 2개는 불필요한 파일로 남겨 둠.</figcaption>
+</figure>
+
+**NameQuick을 고를 때:** AI 이름 짓기 위에 규칙 엔진을 원할 때. **약점:** 1회 결제 라이선스는 컴퓨터 1대용이고 관리형 AI가 포함되지 않습니다. [Zush vs NameQuick](/blog/zush-vs-namequick)을 참고하세요.
+
+### 3. RenameClick
+
+<BlogToolMeta platform="macOS와 Windows용 데스크톱 앱">
+  <Fragment slot="pricing">무료: 월 100회 이름 변경 또는 이동, 무제한 분석, 평생 $36 + VAT, 직접 배포 빌드 기준 최대 3대</Fragment>
+</BlogToolMeta>
+
+RenameClick(현재 rename.click, 저희가 테스트한 버전은 4.2.4)은 로컬 모델을 내장하고 Ollama, LM Studio, 본인의 클라우드 키로도 동작합니다. 4.1.2 버전에서 프레임과 로컬 음성 받아쓰기를 이용한 MP4, MOV, M4V, 3GP 동영상 지원이 추가됐습니다. MKV, WebM, AVI는 지원하지 않고 카메라 RAW나 디자인 파일도 지원하지 않습니다. Auto Flow는 앱이 실행 중일 때 폴더를 감시하고, 4.0.1 버전에서 AI 에이전트용 MCP 서버가 추가됐습니다. 처음 적용하기 전에 한 번 온라인에 연결해야 합니다. 12월 1일 테스트에서는 RAW 파일 3개를 건너뛰고, 저희 OpenAI 키로 나머지 27개의 이름을 84초 만에 지었으며, 클릭 한 번으로 묶음을 되돌렸습니다.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/renameclick-preview-27.webp" alt="1분 24초 동안 분석한 뒤 받아들인 파일 27개 중 27개의 새 이름을 나열한 RenameClick 미리보기." width="880" height="651" loading="lazy" decoding="async" />
+  <figcaption>Mac 테스트의 RenameClick: 84초 만에 파일 27개에 이름을 붙였고, RAW 파일 3개는 건너뜀.</figcaption>
+</figure>
+
+**RenameClick을 고를 때:** Ollama 설정이 필요 없는 내장 로컬 모델을 원할 때. **약점:** 모델 다운로드가 약 4 GB이고 RAM 16 GB를 권장하며, Undo는 메모리에 10개 항목만 보관하고 재시작하면 지워집니다. Softpedia 편집자 점수는 3.5/5입니다. [Zush vs RenameClick](/blog/zush-vs-renameclick)을 참고하세요.
+
+### 4. FilesDesk
+
+<BlogToolMeta platform="Mac, Windows">
+  <Fragment slot="pricing">로그인 후 무료 크레딧 15개, 월 $8(500 크레딧) 또는 월 $20(2,000), 연 $80 또는 $200, Self-Managed $40</Fragment>
+</BlogToolMeta>
+
+FilesDesk에는 Watch Folders, Gmail·iCloud·IMAP 첨부 파일 이름을 바꾸는 Watch Inbox, 조건부 이동을 위한 Organize Flow, 템플릿, 실행 취소가 되는 기록이 있습니다. 로컬 옵션으로 Ollama, LM Studio, vLLM이 있습니다. 12월 1일 테스트에서 무료 크레딧 15개로 파일 30개 중 15개를 처리했고, 실행 취소는 파일 하나씩 됐습니다. 관리형 AI는 구독 전용이며 AI 이름 제안 1개당 1 크레딧이고, 같은 파일을 다시 실행하면 크레딧을 또 씁니다. $40 Self-Managed 라이선스는 본인 키나 로컬 모델을 쓰고, 기기 1대에 묶이며, 1년 업데이트가 포함되고, 환불 기간은 3일입니다.
+
+**FilesDesk를 고를 때:** 이메일 첨부 파일 이름을 자동으로 바꾸고 싶을 때. **약점:** 1회 결제 라이선스에 관리형 AI가 포함되지 않습니다. [Zush vs FilesDesk](/blog/zush-vs-filesdesk)를 참고하세요.
+
+### 5. Renamer.ai
 
 <BlogToolMeta platform="Windows와 Mac용 데스크톱 앱, 웹">
   <Fragment slot="pricing">Starter 무료(월 25개 파일), Pro 월 $9.95(200개), Power 월 $29.95(1,000개), Ultimate 월 $99.95(5,000개), 연간 결제 시 15% 할인</Fragment>
@@ -121,47 +199,17 @@ Renamer.ai는 템플릿, Magic Folders, OCR, 미리 보기, 실행 취소를 갖
 
 **Renamer.ai를 고를 때:** 주로 문서 이름을 바꾸고 무료 요금제에서 로컬 처리를 원할 때. **약점:** 1회 결제 라이선스가 없어서 관리형 클라우드 이름 변경은 항상 월간 사용량제입니다. [Zush vs Renamer.ai](/blog/zush-vs-renamer-ai)를 참고하세요.
 
-### 3. AI Renamer
+### 6. AI Renamer
 
 <BlogToolMeta platform="Mac, Windows, Linux용 데스크톱 앱">
   <Fragment slot="pricing">Local Mode 1회 $19, Cloud Mode 200 크레딧당 $10, Google 로그인 후 무료 크레딧 10개</Fragment>
 </BlogToolMeta>
 
-AI Renamer(airenamer.app)는 이번 달 빠르게 바뀌었습니다. 1.9.0 버전에서 History 목록이 있는 Watch Folder(베타)가 추가됐는데, 앱이 열려 있을 때만 동작하고 하위 폴더는 다루지 않습니다. 1.10.0 버전에서 동영상, 오디오, RAW, HEIC, Office, EPUB이 추가됐습니다. 이제 Linux 빌드도 있고, 제공자는 Ollama와 LM Studio 외에 Google AI Studio와 OpenRouter도 있습니다. 환불 규정은 없고 크레딧 구매는 환불되지 않습니다.
+AI Renamer(airenamer.app)는 이번 달 빠르게 바뀌었습니다. 1.9.0 버전에서 History 목록이 있는 Watch Folder(베타)가 추가됐는데, 앱이 열려 있을 때만 동작하고 하위 폴더는 다루지 않습니다. 1.10.0 버전에서 동영상, 오디오, RAW, HEIC, Office, EPUB이 추가됐습니다. 12월 1일 테스트에서 1.10.0은 파일 30개 중 10개(사진과 스캔)에 이름을 붙였고, 텍스트 문서는 오류 메시지 없이 전부 실패했습니다. 이제 Linux 빌드도 있고, 제공자는 Ollama와 LM Studio 외에 Google AI Studio와 OpenRouter도 있습니다. 환불 규정은 없고 크레딧 구매는 환불되지 않습니다.
 
 GitHub의 무료 GPL-3.0 `ozgrozer/ai-renamer` CLI는 별개의 무관한 프로젝트입니다.
 
-**AI Renamer를 고를 때:** 로컬 AI용으로 가장 낮은 1회 결제 가격을 원하거나 Linux가 필요할 때. **약점:** 실행 취소나 되돌리기가 문서화돼 있지 않으니 사본으로 시험하세요. [Zush vs AI Renamer](/blog/zush-vs-airenamer)를 참고하세요.
-
-### 4. NameQuick
-
-<BlogToolMeta platform="Mac(직접 배포와 Mac App Store), Windows">
-  <Fragment slot="pricing">Managed 이름 변경 30회 무료, Managed 월 $12부터, 팩 500회 $19 또는 1,500회 $39(12개월), Self-Managed 1회 $69</Fragment>
-</BlogToolMeta>
-
-NameQuick(3.0.57 버전, 이제 Mac App Store에도 있음)은 Watch Folders, Rules, Quick Organize, 받은 편지함 가져오기, 내용 검색, 실행 취소를 제공합니다. MLX와 Finder 태그/코멘트는 Mac 전용입니다. 이메일이나 카드 없이 Managed 이름 변경 30회를 주고, 70회가 포함된 14일 Managed 체험에는 카드가 필요하지만 Self-Managed 체험에는 필요 없습니다. Self-Managed는 컴퓨터 1대에 $69이며 평생 업데이트와 14일 환불이 있습니다. AI 비용은 별도이고, 파일을 옮긴 경우 실행 취소가 실패할 수 있습니다.
-
-**NameQuick을 고를 때:** AI 이름 짓기 위에 규칙 엔진을 원할 때. **약점:** 1회 결제 라이선스는 컴퓨터 1대용이고 관리형 AI가 포함되지 않습니다. [Zush vs NameQuick](/blog/zush-vs-namequick)을 참고하세요.
-
-### 5. FilesDesk
-
-<BlogToolMeta platform="Mac, Windows">
-  <Fragment slot="pricing">로그인 후 무료 크레딧 15개, 월 $8(500 크레딧) 또는 월 $20(2,000), 연 $80 또는 $200, Self-Managed $40</Fragment>
-</BlogToolMeta>
-
-FilesDesk에는 Watch Folders, Gmail·iCloud·IMAP 첨부 파일 이름을 바꾸는 Watch Inbox, 조건부 이동을 위한 Organize Flow, 템플릿, 실행 취소가 되는 기록이 있습니다. 로컬 옵션으로 Ollama, LM Studio, vLLM이 있습니다. 관리형 AI는 구독 전용이며 AI 이름 제안 1개당 1 크레딧이고, 같은 파일을 다시 실행하면 크레딧을 또 씁니다. $40 Self-Managed 라이선스는 본인 키나 로컬 모델을 쓰고, 기기 1대에 묶이며, 1년 업데이트가 포함되고, 환불 기간은 3일입니다.
-
-**FilesDesk를 고를 때:** 이메일 첨부 파일 이름을 자동으로 바꾸고 싶을 때. **약점:** 1회 결제 라이선스에 관리형 AI가 포함되지 않습니다. [Zush vs FilesDesk](/blog/zush-vs-filesdesk)를 참고하세요.
-
-### 6. RenameClick
-
-<BlogToolMeta platform="macOS와 Windows용 데스크톱 앱">
-  <Fragment slot="pricing">무료: 월 100회 이름 변경 또는 이동, 무제한 분석, 평생 $36 + VAT, 직접 배포 빌드 기준 최대 3대</Fragment>
-</BlogToolMeta>
-
-RenameClick(현재 rename.click, 4.1.2 버전)은 로컬 모델을 내장하고 Ollama, LM Studio, 본인의 클라우드 키로도 동작합니다. 4.1.2 버전에서 프레임과 로컬 음성 받아쓰기를 이용한 MP4, MOV, M4V, 3GP 동영상 지원이 추가됐습니다. MKV, WebM, AVI는 지원하지 않고 카메라 RAW나 디자인 파일도 지원하지 않습니다. Auto Flow는 앱이 실행 중일 때 폴더를 감시하고, 4.0.1 버전에서 AI 에이전트용 MCP 서버가 추가됐습니다. 처음 적용하기 전에 한 번 온라인에 연결해야 합니다.
-
-**RenameClick을 고를 때:** Ollama 설정이 필요 없는 내장 로컬 모델을 원할 때. **약점:** 모델 다운로드가 약 4 GB이고 RAM 16 GB를 권장하며, Undo는 메모리에 10개 항목만 보관하고 재시작하면 지워집니다. Softpedia 편집자 점수는 3.5/5입니다. [Zush vs RenameClick](/blog/zush-vs-renameclick)을 참고하세요.
+**AI Renamer를 고를 때:** 로컬 AI용으로 가장 낮은 1회 결제 가격을 원하거나 Linux가 필요할 때. **약점:** 실행 취소가 없으니(History에는 이름만 나옵니다) 사본으로 시험하세요. [Zush vs AI Renamer](/blog/zush-vs-airenamer)를 참고하세요.
 
 ### 7. File Renamer AI
 
@@ -193,9 +241,9 @@ Renamer.ai에는 1회 결제 라이선스가 없습니다. 요금제는 월 $9.9
 ## 나에게 맞는 Mac AI 이름 변경 도구
 
 - **사진가와 디자이너:** RAW, PSD, Sketch, Figma, 동영상을 한 묶음에서 처리하는 Zush. [macOS에서 AI로 이미지 이름 바꾸기](/blog/how-to-rename-images-with-ai-on-macos)를 참고하세요.
-- **문서가 많은 작업:** Zush나 Renamer.ai. Rules가 필요하면 NameQuick.
+- **문서가 많은 작업:** Zush, 또는 Rules가 필요하면 NameQuick. NameQuick은 저희 테스트에서 가장 정확한 이름을 썼습니다. 무료 로컬 모드와 문서 템플릿을 원하면 Renamer.ai.
 - **엄격한 개인정보 보호:** 로컬 경로가 있는 도구라면 어느 것이든. Zush는 Ollama나 LM Studio로, RenameClick은 RAM 16 GB가 있다면 내장 모델로 동작합니다. [클라우드 vs 로컬 AI 파일 이름 변경](/blog/cloud-vs-local-ai-file-renaming)을 읽어 보세요.
-- **본인 모델로 1회 결제 비용을 최소화:** 실행 취소 문서가 없다는 점을 감수한다면 $19의 AI Renamer Local.
+- **본인 모델로 1회 결제 비용을 최소화:** $19의 AI Renamer Local. 저희 테스트에서 사진은 처리했지만 텍스트 문서는 실패했고 실행 취소가 없으니, 먼저 내 파일의 사본으로 시험해 보세요.
 - **Mac과 Windows를 함께:** 라이선스 하나로 3대를 쓰는 Zush.
 
 중요한 폴더를 어떤 앱에 맡기기 전에 사본으로 [미리 보기와 실행 취소 체크리스트](/blog/how-to-safely-batch-rename-files)를 확인하세요.
@@ -228,4 +276,4 @@ Zush는 계정이나 카드 없이 AI 이름 변경 50회를 제공하며, 유�
 
 ### Mac에서 AI 이름 변경을 되돌릴 수 있나요?
 
-Zush에서는 됩니다. Rename History가 재시작 후에도 남으므로 나중에 묶음 전체를 되돌릴 수 있고, Undo All은 복원 전에 충돌을 표시합니다. NameQuick과 FilesDesk는 실행 취소가 되는 기록을 남기며, NameQuick은 파일을 옮긴 경우 실행 취소가 실패할 수 있다고 밝힙니다. RenameClick은 실행 취소 항목 10개를 메모리에 보관하고 재시작하면 지웁니다. AI Renamer는 실행 취소를 문서화하지 않았으니 사본으로 시험하세요.
+Zush에서는 됩니다. Rename History가 재시작 후에도 남으므로 나중에 묶음 전체를 되돌릴 수 있고, Undo All은 복원 전에 충돌을 표시합니다. NameQuick과 FilesDesk는 실행 취소가 되는 기록을 남기며, NameQuick은 파일을 옮긴 경우 실행 취소가 실패할 수 있다고 밝힙니다. RenameClick은 실행 취소 항목 10개를 메모리에 보관하고 재시작하면 지웁니다. AI Renamer는 실행 취소가 없으니(History에는 이름만 나옵니다) 사본으로 시험하세요.

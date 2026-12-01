@@ -9,7 +9,7 @@ tags:
   - "Renombrado de archivos con IA"
   - "Comparativas de herramientas"
 tldr: "Las dos apps renombran por contenido en Mac y Windows, y desde la v4.1.2 RenameClick maneja vídeo MP4, MOV, M4V y 3GP. Elige Zush para MKV y subtítulos incrustados, archivos RAW y de diseño, un Rename History persistente con deshacer por lotes, y una licencia de pago único de $48 que incluye IA gestionada en la nube en hasta 3 dispositivos. Elige RenameClick por su modelo local incluido, su espacio de trabajo AI Search o su servidor MCP para agentes de IA."
-reviewed: "2026-11-25"
+reviewed: "2026-12-01"
 featuredOrder: 5
 locale: "es"
 translationOf: "zush-vs-renameclick"
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Respuesta rápida: elige [Zush](/) si tus carpetas mezclan fotos RAW, archivos de diseño, vídeos MKV y documentos, o si quieres que cada lote siga siendo reversible después de reiniciar. Su licencia de pago único de $48 incluye IA gestionada en la nube, así que funciona desde el primer día sin descargar ningún modelo. Elige RenameClick si quieres un modelo local incluido, búsqueda por contenido de archivo o un servidor MCP que permita a los agentes de IA ejecutar renombrados. RenameClick ya maneja también los formatos de vídeo habituales, así que el vídeo por sí solo ya no es el factor decisivo.
 
-**Cómo lo comprobamos:** escrito por el creador de [Zush](/). El 25 de noviembre de 2026 probamos Zush y RenameClick en Windows 11 con los mismos 30 archivos ([resultados más abajo](#probados-lado-a-lado-en-windows)). Los precios, funciones y valoraciones se revisaron en las webs de los fabricantes y en las tiendas oficiales el 17 de noviembre de 2026 ([fuentes más abajo](#sources-and-how-we-checked)).
+**Cómo lo comprobamos:** escrito por el creador de [Zush](/). El 25 de noviembre de 2026 probamos Zush y RenameClick en Windows 11 con los mismos 30 archivos, y el 1 de diciembre de 2026 en un Mac ([resultados más abajo](#probados-lado-a-lado-en-windows)). Los precios, funciones y valoraciones se revisaron en las webs de los fabricantes y en las tiendas oficiales el 17 de noviembre de 2026 ([fuentes más abajo](#sources-and-how-we-checked)).
 
 ¿Quieres ver varias herramientas en lugar de solo estas dos? Consulta las [alternativas a RenameClick](/blog/renameclick-alternatives).
 
@@ -75,6 +75,28 @@ El 25 de noviembre de 2026 dimos a Zush, RenameClick y otros cuatro renombradore
   <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/renameclick-sort-preview.webp" alt="Vista previa de clasificación de RenameClick con etiquetas DUPLICATE en varios archivos y algunos documentos todavía marcados como Needs your choice." width="1600" height="756" loading="lazy" decoding="async" />
   <figcaption>RenameClick en nuestra prueba: algunos documentos quedaron para que los colocaras a mano.</figcaption>
 </figure>
+
+### En Mac, 1 de diciembre de 2026
+
+Repetimos en un Mac, de forma nativa y con resultados en inglés, la prueba de renombrado con los mismos 30 archivos y la de clasificación con los mismos 33. Los [resultados de renombradores para Mac](/benchmarks/mac-ai-renamers-2026-12-01/README.md) y los [resultados de clasificadores para Mac](/benchmarks/mac-ai-sorters-2026-12-01/README.md) recogen cada archivo.
+
+| Mac | Zush 3.28.0 | RenameClick 4.2.4 |
+|---|---|---|
+| Archivos renombrados (de 30) | <BlogHighlight>30</BlogHighlight> | 27; se saltó los 3 archivos RAW sin avisar |
+| Tiempo para nombrar el conjunto | <BlogHighlight>De 5 a 7 segundos</BlogHighlight> | 84 segundos, con una vista previa antes |
+| Precisión (de 10) | 8,3 | 8,3 |
+| Deshacer el lote | Undo All, los 30 restaurados | Undo de la barra de herramientas, el lote entero con un clic |
+| Clasificar 33 archivos con 3 copias | <BlogHighlight>33 renombrados y movidos a 5 carpetas, las 3 copias marcadas</BlogHighlight> | 26 renombrados y movidos a 8 carpetas, 4 en «Needs your choice», 3 RAW omitidos; ninguna copia detectada |
+| Puntuación de renombrado sobre 100 | <BlogHighlight>94,1</BlogHighlight> | 73,6 |
+
+En Mac, los nombres de RenameClick lograron la misma precisión que los de Zush, y sus dos opciones de deshacer devolvieron la carpeta entera con un clic. Dos de las copias de la clasificación recibieron el nombre nuevo del original con el sufijo `_1`.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/renameclick-preview-27.webp" alt="Vista previa de RenameClick en Mac con 27 de 27 archivos aceptados ya nombrados y un temporizador que marca 1 minuto 24 segundos." width="880" height="651" loading="lazy" decoding="async" />
+  <figcaption>RenameClick en Mac: 27 archivos nombrados en 1 minuto 24 segundos, sin los archivos RAW.</figcaption>
+</figure>
+
+Mac de prueba: MacBook con Apple M5 y 16 GB de memoria, macOS 26.6.2, apps ejecutadas de forma nativa. Zush funcionó con una licencia Pro; RenameClick, con nuestra clave de OpenAI.
 
 ## Zush
 

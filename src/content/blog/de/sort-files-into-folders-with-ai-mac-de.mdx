@@ -8,10 +8,11 @@ topic: "organization"
 tags: ["AI File Renaming", "Automation", "File Organization"]
 tldr: "Zush kann Dateien nach ihrem Inhalt umbenennen und in Ordner einsortieren. Aktivieren Sie die Ordnersortierung, wählen Sie ein Ziel und prüfen Sie die vorgeschlagenen Gruppen vor dem Anwenden."
 earlyTaskExample: false
-reviewed: "2026-09-28"
+reviewed: "2026-12-01"
 locale: "de"
 translationOf: "sort-files-into-folders-with-ai-mac"
 ---
+import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 
 Zush kann Dateien nach ihrem Inhalt umbenennen und in Ordner einsortieren. Aktivieren Sie die Ordnersortierung, wählen Sie ein Ziel und prüfen Sie die vorgeschlagenen Gruppen vor dem Anwenden.
 
@@ -33,6 +34,31 @@ Beschreibe, wie Zush Dateien gruppieren soll. Die KI liest ihren Inhalt und folg
 5. Prüfen Sie Namen und Gruppen, korrigieren Sie sie bei Bedarf und wenden Sie den Stapel an.
 
 ![Zush für Mac mit vorgeschlagenen Dateinamen und inhaltsbezogenen Ordnergruppen vor Rename & sort](/videos/folder-sorting-demo-light.mp4)
+
+## Praxistest: Auto-Sortierung mit einem Ordner aus 33 Dateien
+
+Am 1. Dezember 2026 hat das Zush-Team denselben unsortierten Ordner mit Zush und vier weiteren Mac-Apps sortiert: 20 Alltagsdokumente (Rechnungen, ein Mietvertrag, eine Gehaltsabrechnung, ein Zugticket, 4 Scans ohne Textebene), 10 Fotos, darunter RAW und HEIC, sowie 3 exakte Kopien. Jede App bekam eine frische Kopie des Ordners, ihre Standardeinstellungen und englische Ausgabe. Zush ist unser eigenes Produkt, das hier ist also kein unabhängiger Test.
+
+| Lauf | In Ordner verschoben | Neue Ordner | Im selben Durchgang umbenannt | Exakte Kopien erkannt (von 3) | Ganze Sortierung rückgängig |
+|---|---|---|---|---|---|
+| **Zush 3.28.0, Auto** | 33 von 33 | 5 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3, im Namen markiert</BlogHighlight> | Undo All, alle 33 zurück |
+| Files Magic AI 2.1 | 33 von 33 | 11 | 0 | 0 | Ein Klick, alle 33 zurück |
+| Floxtop 1.25.0 Demo | 33 von 33 | 7 | 0 | 0 | Edit > Undo, alle 33 zurück |
+| Sortio 9.1.1, kostenlose Testphase | 30 von 33, dazu 3 Kopien in `_Duplicates` | 9 | 0 | 3, nach `_Duplicates` verschoben | Alle 33 zurück |
+| RenameClick 4.2.4, Sort aktiv | 26 von 33 | 8 | 26 | 0 | Alle 33 zurück |
+
+- Im Auto-Modus zeigte Zush die neuen Namen nach weniger als 8 Sekunden und den Ordnerplan nach etwa 21 Sekunden, nach Zielordner gruppiert, bevor auch nur eine Datei verschoben wurde.
+- Auto legte 5 breite Ordner an: Financial Documents (11 Dateien), Personal Documents (7), Work Documents (2), Notes and Lists (2) und Photos (11). Rechnungen, Gehaltsabrechnung, Garantieschein und beide Tabellen kamen in Financial Documents, Mietvertrag, Lebenslauf und Tickets in Personal Documents.
+- Mit der Duplikaterkennung auf Markieren fand Zush alle 3 Kopien anhand des Inhalts und kennzeichnete sie neben den Originalen mit „DUPLICATE“.
+- Undo All brachte jede Datei unter ihrem ursprünglichen Namen zurück. Die 5 neuen Ordner bleiben leer stehen.
+- Unter den anderen Apps fand auch Sortio alle 3 Kopien und verschob sie nach `_Duplicates`, und Files Magic AI nahm die ganze Sortierung mit einem Klick zurück.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Sortiervorschau von Zush für Mac: 33 Dateien unter Financial Documents und weiteren Ordnern gruppiert, Kopien als DUPLICATE markiert, mit der Schaltfläche Rename & sort." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Zush in unserem Mac-Test: Jeder neue Name und jeder Zielordner steht fest, bevor sich etwas bewegt, exakte Kopien sind als DUPLICATE markiert.</figcaption>
+</figure>
+
+Test-Mac: MacBook mit Apple M5 und 16 GB Arbeitsspeicher, macOS 26.6.2, alle Apps nativ. Zush lief mit einer Pro-Lizenz, die anderen Apps in kostenlosen Versionen oder als Demo, RenameClick mit unserem OpenAI-Schlüssel. Jede Datei pro App steht in den [veröffentlichten Ergebnissen](/benchmarks/mac-ai-sorters-2026-12-01/README.md), und unser Vergleich der [besten KI-Dateiorganisatoren für Mac](/de/blog/beste-ki-dateiorganisatoren-mac#praxistest-5-mac-apps-sortieren-dieselben-33-dateien) beschreibt, was jede App gemacht hat.
 
 ## Konkrete Ordnerregeln schreiben
 

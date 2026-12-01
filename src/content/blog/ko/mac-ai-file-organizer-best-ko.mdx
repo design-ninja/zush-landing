@@ -12,7 +12,7 @@ tags:
   - "도구 비교"
   - "자동화"
 tldr: "Zush는 Mac에서 종합적으로 가장 좋은 AI 파일 정리 도구입니다. 내용에 따라 파일 이름을 바꾸고, Auto나 \"청구서는 회사별로, 영수증은 월별로 묶기\" 같은 평범한 문장 규칙으로 폴더에 분류합니다. 계정, 카드, API 키 없이 AI 이름 변경 50회가 무료이고, $48 1회 결제에 관리형 클라우드 AI가 포함됩니다. 스크립트를 실행하는 규칙에는 Hazel, Linux 사용자에게는 Sortio, Apple Silicon에서 기기 내 분류를 원하면 Floxtop이 맞습니다."
-reviewed: "2026-11-17"
+reviewed: "2026-12-01"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
@@ -21,7 +21,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 짧은 답: Mac에서 AI가 파일을 정리해 주길 원한다면 [Zush](/mac)로 시작하세요. 파일을 하나씩 읽고 검색하기 쉬운 이름을 붙이며, 평범한 문장 지시 하나로 폴더에 분류할 수 있고, 무엇이든 바뀌기 전에 미리 보여 줍니다. 이름에는 날짜, 확장자, 원래 이름도 쓸 수 있습니다. 규칙으로 스크립트를 실행하거나 파일을 보관해야 한다면 Hazel, Linux도 필요하면 Sortio, 최신 Apple Silicon Mac에서 기기 내 분류를 원하면 Floxtop, 같은 앱에서 시스템 정리까지 원하면 Files Magic AI를 고르세요.
 
-**확인 방법:** 이 글은 [Zush](/) 제작사가 썼습니다. 경쟁 제품의 가격, 기능, 평점은 2026년 11월 17일에 각 제조사 사이트와 공식 스토어에서 확인했습니다([아래 출처](#sources-and-how-we-checked)). 실험실 테스트가 아니라 문서로 확인된 기능을 비교한 글입니다.
+**확인 방법:** 이 글은 [Zush](/) 제작사가 썼습니다. 경쟁 제품의 가격, 기능, 평점은 2026년 11월 17일에 각 제조사 사이트와 공식 스토어에서 확인했습니다([아래 출처](#sources-and-how-we-checked)). 또한 2026년 12월 1일에는 이 중 앱 5개에 Mac에서 같은 33개 파일 폴더를 분류하게 했습니다([테스트 결과](#hands-on-test-five-mac-apps-sort-the-same-33-files)).
 
 ## Mac용 AI 파일 정리 도구: 빠른 비교
 
@@ -36,6 +36,44 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | Files Magic AI | 이름 변경 크레딧 25개와 폴더 1개 정리 | 월 $6.99, 연 $34.99, 평생 $49.99 | Magic Rename과 제안 폴더 구조 | 폴더 제안, 파일 이동, 이름 변경 가능 | 최근 작업 실행 취소 |
 
 중요한 구분은 이것입니다. Zush, NameQuick, Floxtop은 파일 이름 자체를 바꿀 수 있고, Sparkle은 주로 파일이 어디에 있는지를 다루고 Hazel은 고정된 패턴으로만 이름을 바꿉니다. 여기 나온 여러 앱이 AI를 로컬에서 실행하므로 그것만으로는 선택 이유가 되지 않습니다. Zush의 $48 라이선스가 다른 점은 관리형 Zush Cloud AI도 포함한다는 것이므로, 계속 이름을 바꾸는 데 본인의 API 키나 로컬 모델이 필요하지 않습니다.
+
+<span id="hands-on-test-five-mac-apps-sort-the-same-33-files"></span>
+
+## 직접 해 본 테스트: Mac 앱 5개로 같은 33개 파일 분류
+
+2026년 12월 1일, Zush 팀은 Zush, Files Magic AI, Floxtop, Sortio, RenameClick에 정리되지 않은 같은 폴더를 맡겼습니다. 폴더에는 일상 문서 20개(청구서, 임대차 계약서, 급여 명세서, 기차표, 텍스트 레이어가 없는 스캔 4개 등), RAW와 HEIC를 포함한 사진 10장, 내용이 똑같은 사본 3개가 들어 있습니다. 앱마다 폴더의 새 사본을 주고 기본 설정 그대로 영어로 출력하게 했으며, 요청을 받는 앱에는 모두 같은 요청을 넣었습니다. 파일을 종류별로 폴더에 나눠 달라는 것입니다. Zush는 저희가 만든 앱이므로 독립적인 리뷰는 아닙니다.
+
+| 실행 | 폴더로 옮긴 파일 | 만든 폴더 | 같은 과정에서 이름 변경 | 찾아낸 사본(3개 중) | 분류 전체 되돌리기 |
+|---|---|---|---|---|---|
+| **Zush 3.28.0, Auto** | 33개 중 33개 | 5 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3개, 이름에 표시</BlogHighlight> | Undo All, 33개 모두 복원 |
+| Files Magic AI 2.1, AI Organize | 33개 중 33개 | 11 | 0 | 0 | 클릭 한 번, 33개 모두 복원 |
+| Floxtop 1.25.0 데모 | 33개 중 33개 | 7 | 0 | 0 | Edit > Undo, 33개 모두 복원 |
+| Sortio 9.1.1 무료 체험 | 33개 중 30개, 사본 3개는 `_Duplicates`로 | 9 | 0 | 3개, `_Duplicates`로 이동 | 33개 모두 복원 |
+| RenameClick 4.2.4, Sort 켬 | 33개 중 26개 | 8 | 26 | 0 | 33개 모두 복원 |
+
+- **Zush**는 8초 안에 새 이름을, 약 21초 만에 폴더 계획을 보여 줬고, 파일이 옮겨지기 전에 대상 폴더별로 묶어 보여 줬습니다. Auto는 폴더를 넓게 잡았습니다. Financial Documents, Personal Documents, Work Documents, Notes and Lists, Photos입니다. 사본 3개를 내용으로 모두 찾아 원본 옆에서 이름에 "DUPLICATE"를 붙였습니다. Undo All을 누르자 모든 파일이 원래 이름으로 돌아왔습니다.
+- **Files Magic AI**는 15~25초 만에 폴더 구조를 제안한 뒤, 파일마다 대상을 바꿀 수 있는 목록을 보여 줬습니다. 모든 파일은 `Magic Library` 폴더 안의 Media, Finance, Work, Learning, Archive로 갔습니다. 실행 후에는 이 폴더의 Auto-organize를 켰고, "Undo this organize"가 클릭 한 번으로 33개 파일을 모두 복원했습니다.
+- **Floxtop**은 기본적으로 `~/Documents`에 있는 준비된 워크플로 7개로 분류하므로, 먼저 테스트 폴더를 지정했습니다. 1분이 안 돼 폴더를 분류했고 파일마다 카드를 보여 줬습니다. 33개를 모두 이름 변경 없이 옮겼는데, 임대차 계약서, 자동차 보험 안내문, 짐 목록은 Travel & Vacation으로, RAW 사진 3장은 Technology & Manuals로 갔습니다.
+- **Sortio**는 기존 계정에 로그인된 상태로 열렸고 파일 형식별로 분류했습니다. Images, PDF(스캔을 포함한 PDF 9개 전부), Documents, RAW, Text입니다. 중복 감지가 기본으로 켜져 있어 사본 3개를 모두 `_Duplicates`로 옮겼습니다. 이름 변경은 별도 스위치이고 기본값은 꺼짐입니다.
+- **RenameClick**은 RAW 파일 3개를 건너뛰고, 4개는 "Needs your choice"에 넣었는데 기본 버튼은 이 파일들을 그대로 둡니다. 나머지 26개는 이름을 바꿔 폴더 8개로 옮겼습니다. 사본 2개는 원본의 새 이름에 `_1`이 붙은 이름을 받았습니다.
+- **Sparkle** 1.7.2는 폴더를 스캔해 33개 파일을 모두 찾은 뒤, 분류 계획을 보여 주기 전에 유료 요금제나 무료 체험을 고르라고 했습니다. 체험은 시작하지 않았습니다.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac용 Zush 분류 미리보기. 33개 파일을 Financial Documents 등 폴더별로 묶고 사본에 DUPLICATE 표시, 아래에 Rename & sort 버튼." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Mac 테스트의 Zush: 파일이 옮겨지기 전에 새 이름과 대상 폴더를 모두 보여 주고, 똑같은 사본에는 DUPLICATE를 표시합니다.</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/sortio-plan-by-format.webp" alt="테스트 폴더에 대한 Sortio 계획. Images, PDF, Documents, RAW, Text 폴더가 있고 Set aside 3 duplicate files 스위치가 켜져 있음." width="840" height="525" loading="lazy" decoding="async" />
+  <figcaption>Mac 테스트의 Sortio: 파일 형식별 폴더, 사본 3개는 따로 분리.</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/filesmagic-organize-preview.webp" alt="Files Magic AI 정리 미리보기. 테스트 파일마다 Finance / Invoices, Learning / Notes 같은 Magic Library 안의 폴더를 지정함." width="788" height="545" loading="lazy" decoding="async" />
+  <figcaption>Mac 테스트의 Files Magic AI: Magic Library 안에서 파일마다 대상 폴더를 정하고, Organize Now 전에 하나씩 바꿀 수 있습니다.</figcaption>
+</figure>
+
+테스트 Mac: Apple M5와 16GB 메모리를 갖춘 MacBook, macOS 26.6.2, 모든 앱은 네이티브로 실행했습니다. Zush는 Pro 라이선스로, 다른 앱은 무료 요금제나 데모로, RenameClick은 저희 OpenAI 키로 실행했습니다. 앱별 모든 파일의 결과는 [공개한 분류 테스트 결과](/benchmarks/mac-ai-sorters-2026-12-01/README.md)에 있습니다. 이름만 보면, 같은 날 진행한 [Mac 이름 변경 앱 7개 테스트](/benchmarks/mac-ai-renamers-2026-12-01/README.md)에서 Zush는 100점 만점에 94.1점, NameQuick은 80.0점을 받았고, 이름 정확도는 NameQuick이 가장 높았습니다(10점 만점에 8.7, Zush 8.3). NameQuick은 두 번째 Apple M5 MacBook Pro에서 실행했습니다.
 
 <BlogProductIntro
   title="폴더는 그대로 두고 Mac 파일을 검색하기 쉽게 만들고 싶나요?"
@@ -110,7 +148,7 @@ NameQuick(3.0.57 버전, Mac App Store에도 있음)은 내용 기반 이름 짓
 
 시작은 Zush만큼 쉽습니다. 이메일이나 카드 없이 Managed 이름 변경 30회가 무료입니다. 그 뒤 Managed 요금제는 500회에 월 $12부터 10,000회에 월 $99까지이고, 이름 변경 팩은 500회 $19 또는 1,500회 $39입니다(12개월 유효). 70회가 포함된 14일 Managed 체험에는 카드가 필요합니다. $69 Self-Managed 라이선스는 컴퓨터 1대용이며 본인의 API 키나 로컬 모델이 필요하고, NameQuick은 AI 비용이 별도라고 밝힙니다.
 
-NameQuick을 고를 때: 반복되는 PDF, 영수증, 계약서를 처리하고 이름을 붙인 뒤 Rules를 적용하고 싶을 때. 약점: 관리형 AI가 포함된 1회 결제 선택지가 없고, 파일을 나중에 옮기면 실행 취소가 실패할 수 있습니다. 자세한 비교는 [Zush vs NameQuick](/blog/zush-vs-namequick)에 있습니다.
+NameQuick을 고를 때: 반복되는 PDF, 영수증, 계약서를 처리하고 이름을 붙인 뒤 Rules를 적용하고 싶을 때. 12월 이름 변경 테스트에서 NameQuick 3.0.61은 앱 7개 중 가장 정확한 이름을 썼고, 기본값으로 곧바로 이름을 바꿨습니다. "Review first" 설정도 있습니다. 약점: 관리형 AI가 포함된 1회 결제 선택지가 없고, 파일을 나중에 옮기면 실행 취소가 실패할 수 있습니다. 자세한 비교는 [Zush vs NameQuick](/blog/zush-vs-namequick)에 있습니다.
 
 ## 5. Sortio: 프롬프트 기반 분류, Linux도 지원
 
@@ -136,7 +174,7 @@ Files Magic AI는 폴더 정리, Magic Rename, 중복과 사용하지 않는 앱
 
 가격: 이름 변경 크레딧 25개와 폴더 1개 정리가 되는 Free 요금제, 이후 월 $6.99(첫 달 $3.49), 연 $34.99, 평생 $49.99(할인가로 표시). 3일 체험과 14일 환불이 있습니다. 사이트에 Windows 다운로드 버튼이 있지만 공개 릴리스 페이지에는 Mac DMG만 있으므로 Mac 앱으로 봅니다.
 
-Files Magic AI를 고를 때: 폴더 정리와 시스템 정리를 하나의 유틸리티로 하고 싶을 때. 약점: 실행 취소는 최근 작업만 다루고, 정리와 이동은 이름 변경보다 영향 범위가 크므로 삭제 항목을 꼼꼼히 검토하세요. 자세한 비교: [Zush vs Files Magic AI](/blog/zush-vs-files-magic-ai).
+Files Magic AI를 고를 때: 폴더 정리와 시스템 정리를 하나의 유틸리티로 하고 싶을 때. 분류 테스트에서는 클릭 한 번으로 33개 파일 분류 전체를 되돌렸습니다. 약점: 정리와 이동은 이름 변경보다 영향 범위가 크므로 삭제 항목을 꼼꼼히 검토하세요. 자세한 비교: [Zush vs Files Magic AI](/blog/zush-vs-files-magic-ai).
 
 ## Mac용 최고의 AI 파일 정리 도구: 결론
 

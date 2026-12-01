@@ -11,7 +11,7 @@ tags:
   - "AI ファイルの名前変更"
   - "ツールの比較"
 tldr: "どちらもMacとWindowsで中身に応じてリネームするアプリで、RenameClickもv4.1.2からMP4、MOV、M4V、3GPの動画に対応しました。MKVと埋め込み字幕、RAWとデザインファイル、再起動後も残るRename Historyと一括の取り消し、最大3台で管理型クラウドAIが使える買い切り$48のライセンスを求めるならZushです。同梱のローカルモデル、AI Searchのワークスペース、AIエージェント向けのMCPサーバーが欲しいならRenameClickです。"
-reviewed: "2026-11-25"
+reviewed: "2026-12-01"
 featuredOrder: 5
 ---
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 結論から言うと、フォルダにRAW写真、デザインファイル、MKV動画、書類が混ざっているなら、あるいはどのバッチも再起動後まで元に戻せるようにしておきたいなら、[Zush](/)を選びましょう。買い切り$48のライセンスに管理型のクラウドAIが含まれているので、モデルをダウンロードしなくても初日から使えます。同梱のローカルモデル、ファイルの中身による検索、AIエージェントにリネームを実行させるMCPサーバーが欲しいなら、RenameClickが向いています。RenameClickも一般的な動画形式に対応したので、動画だけでは決め手になりません。
 
-**確認方法：** 執筆は[Zush](/)の開発元です。2026年11月25日に、ZushとRenameClickを同じ30ファイルでWindows 11上で動かしました（[結果は下記](#windowsで2つを並べてテスト)）。価格、機能、評価は2026年11月17日に各社の公式サイトと公式ストアで確認しました（[出典は記事末尾](#sources-and-how-we-checked)）。
+**確認方法：** 執筆は[Zush](/)の開発元です。2026年11月25日にWindows 11上で、2026年12月1日にMac上で、ZushとRenameClickを同じ30ファイルで動かしました（[結果は下記](#windowsで2つを並べてテスト)）。価格、機能、評価は2026年11月17日に各社の公式サイトと公式ストアで確認しました（[出典は記事末尾](#sources-and-how-we-checked)）。
 
 この2つだけでなく、ほかのツールも見たい場合は[RenameClickの代替](/blog/renameclick-alternatives)をご覧ください。
 
@@ -75,6 +75,28 @@ import BlogSources from '@/components/blog/BlogSources.astro';
   <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/renameclick-sort-preview.webp" alt="RenameClickの仕分けプレビュー。ファイルにDUPLICATEのバッジが付き、一部の書類はまだNeeds your choiceと表示されている。" width="1600" height="756" loading="lazy" decoding="async" />
   <figcaption>テストでのRenameClick：一部の書類は手作業で振り分けるよう残されました。</figcaption>
 </figure>
+
+### Macでのテスト（2026年12月1日）
+
+同じ30ファイルでのリネームテストと、同じ33ファイルでの仕分けテストを、Mac上のネイティブ環境で英語出力のまま繰り返しました。すべてのファイルの結果は[Macのリネーム結果](/benchmarks/mac-ai-renamers-2026-12-01/README.md)と[Macの仕分け結果](/benchmarks/mac-ai-sorters-2026-12-01/README.md)にあります。
+
+| Mac | Zush 3.28.0 | RenameClick 4.2.4 |
+|---|---|---|
+| リネームできたファイル（30件中） | <BlogHighlight>30</BlogHighlight> | 27。RAWファイル3件はメッセージなしでスキップ |
+| 全ファイルの命名にかかった時間 | <BlogHighlight>5〜7秒</BlogHighlight> | 84秒（先にプレビューを表示） |
+| 正確さ（10点満点） | 8.3 | 8.3 |
+| バッチの取り消し | Undo Allで30件すべて復元 | ツールバーのUndoでバッチ全体を1クリックで復元 |
+| 重複3件を含む33ファイルの仕分け | <BlogHighlight>33件をリネームして5フォルダへ移動、重複3件すべてに印</BlogHighlight> | 26件をリネームして8フォルダへ移動、4件は「Needs your choice」に残り、RAW 3件はスキップ。重複の検出なし |
+| リネームのスコア（100点満点） | <BlogHighlight>94.1</BlogHighlight> | 73.6 |
+
+Macでは、RenameClickの名前の正確さはZushと同じ点数でした。2種類の取り消しは、どちらもフォルダ全体を1クリックで元に戻しました。仕分けでは、コピーのうち2件が、元のファイルの新しい名前に `_1` を付けた名前になりました。
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/renameclick-preview-27.webp" alt="MacでのRenameClickのプレビュー。受け付けた27件すべてに名前が付き、タイマーは1分24秒を表示している。" width="880" height="651" loading="lazy" decoding="async" />
+  <figcaption>MacのRenameClick：27件の命名に1分24秒。RAWファイルは対象外になりました。</figcaption>
+</figure>
+
+テスト用Mac：Apple M5とメモリ16 GBのMacBook、macOS 26.6.2、各アプリはネイティブで動作。ZushはProライセンスで、RenameClickは私たちのOpenAIキーで動かしました。
 
 ## Zush
 

@@ -11,7 +11,7 @@ tags:
   - "AI Dosyasını Yeniden Adlandırma"
   - "Takım Karşılaştırmaları"
 tldr: "Genel olarak en iyisi: Zush. Hemen çalışır (hesap, kart ya da API anahtarı olmadan 50 ücretsiz yapay zekâ yeniden adlandırması), tek seferlik $48'lık lisansı en fazla 3 Mac ve Windows cihazında yönetilen bulut yapay zekâsının yanı sıra BYOK, Ollama ve LM Studio'yu içerir; her grup önizlenir ve toplu geri almalı Rename History'de saklanır. Linux seçeneği AI Renamer'dır; Wisfile Mac ve Windows'ta ücretsiz ve yereldir. Pakete dahil yerel model için RenameClick'i ya da RenamerX'i, bulut depolama ve API işleri için Renamed.to'yu seçin."
-reviewed: "2026-11-17"
+reviewed: "2026-12-01"
 featuredOrder: 1
 ---
 
@@ -23,7 +23,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 **Mac ya da Windows kullanan çoğu kişi için en iyi yapay zekâ dosya yeniden adlandırıcı [Zush](/)**: hesap, kart ya da API anahtarı olmadan 50 ücretsiz yeniden adlandırma ve en fazla 3 cihazda yönetilen bulut yapay zekâsını içeren tek seferlik $48'lık lisans. Linux seçeneği AI Renamer'dır; Wisfile Mac ve Windows'ta ücretsiz ve yereldir. RenameClick ve RenamerX pakete yerel bir model ekler; Renamed.to bulut depolamaya uyar.
 
-**Nasıl kontrol ettik:** Bu yazı [Zush](/) geliştiricisi tarafından yazıldı. Rakiplerin fiyatları, özellikleri ve puanları 17 Kasım 2026'da üretici sitelerinde ve resmî mağazalarda kontrol edildi ([kaynaklar aşağıda](#sources-and-how-we-checked)). Bu yazı belgelenmiş özellikleri karşılaştırır, bir laboratuvar testi değildir; Zush'un gerçek dosyalardaki kendi çıktısı [8 dosyalık bir pilot testte](/benchmarks/ai-file-renamer-pilot-2026-09-05/README.md) yayımlandı.
+**Nasıl kontrol ettik:** Bu yazı [Zush](/) geliştiricisi tarafından yazıldı. Rakiplerin fiyatları, özellikleri ve puanları 17 Kasım 2026'da üretici sitelerinde ve resmî mağazalarda kontrol edildi ([kaynaklar aşağıda](#sources-and-how-we-checked)). Bu uygulamaların birçoğunu aynı 30 dosyayla Windows'ta (25 Kasım 2026) ve bir Mac'te (1 Aralık 2026) de çalıştırdık; [uygulamalı test sonuçları](#hands-on-tests-the-same-30-files-on-windows-and-mac) aşağıda.
 
 Bu sayfa platformlar arası özettir. Platforma özel seçimler için [Mac için en iyi yapay zekâ dosya yeniden adlandırıcıları](/blog/best-ai-file-renamer-tools-mac-compared) ve [Windows için en iyi yapay zekâ dosya yeniden adlandırıcıları](/blog/best-ai-file-renamer-tools-windows-compared) yazılarına bakın.
 
@@ -32,11 +32,11 @@ Bu sayfa platformlar arası özettir. Platforma özel seçimler için [Mac için
 | Araç | Çalıştığı yer | Ücretsiz başlangıç | Ücretli | Ücretli planda yönetilen bulut yapay zekâsı | Klasör izleme | Geri alma / geçmiş |
 |---|---|---|---|---|---|---|
 | <BlogHighlight>**1. Zush**</BlogHighlight> | Mac, Windows | 50 yapay zekâ yeniden adlandırması; hesap, kart ya da anahtar yok | Aylık $10 veya tek seferlik $48 | Evet, iki planda da | Evet, Mac'te harici diskler dahil | Kalıcı Rename History, toplu geri alma |
-| 2. FilesDesk | Mac, Windows | 15 kredi, oturum açma gerekli | Aylık $8 veya $20; Self-Managed $40 | Yalnızca abonelikler | Watch Folders + Watch Inbox | Geçmiş + geri alma |
+| 2. NameQuick | Mac, Windows | 30 Managed yeniden adlandırma, kart yok | Managed aylık $12'den; Self-Managed $69 | Yalnızca Managed planlar | İzlenen klasörler | Geçmiş + geri alma (dosya taşındıysa başarısız olabilir) |
 | 3. RenameClick | Mac, Windows | Ayda 100 yeniden adlandırma ya da taşıma | Lifetime $36 + KDV | Hayır: yerleşik yerel model, Ollama/LM Studio ya da kendi anahtarınız | Auto Flow, uygulama açıkken | Bellekte 10 kayıt, yeniden başlatınca silinir |
-| 4. AI Renamer | Mac, Windows, Linux | 10 bulut kredisi, Google ile oturum açma | Local $19; 200 bulut kredisi başına $10 | Kredi olarak ayrı satılıyor | Watch Folder beta, uygulama açıkken, alt klasörler yok | Belgelenmemiş |
-| 5. Renamer.ai | Windows, Mac, web | Ayda 25 dosya | Aylık $9.95–$99.95 | Evet, dosya sayısına göre | Magic Folders | Geri alma |
-| 6. NameQuick | Mac, Windows | 30 Managed yeniden adlandırma, kart yok | Managed aylık $12'den; Self-Managed $69 | Yalnızca Managed planlar | İzlenen klasörler | Geçmiş + geri alma (dosya taşındıysa başarısız olabilir) |
+| 4. Renamer.ai | Windows, Mac, web | Ayda 25 dosya | Aylık $9.95 ile $99.95 | Evet, dosya sayısına göre | Magic Folders | Geri alma |
+| 5. FilesDesk | Mac, Windows | 15 kredi, oturum açma gerekli | Aylık $8 veya $20; Self-Managed $40 | Yalnızca abonelikler | Watch Folders + Watch Inbox | Geçmiş + geri alma |
+| 6. AI Renamer | Mac, Windows, Linux | 10 bulut kredisi, Google ile oturum açma | Local $19; 200 bulut kredisi başına $10 | Kredi olarak ayrı satılıyor | Watch Folder beta, uygulama açıkken, alt klasörler yok | Belgelenmemiş |
 | 7. RenamerX | Mac, Windows | Ayda 50 kredi | Lifetime $36 | Hayır: yerleşik yerel model, Ollama/LM Studio ya da kendi anahtarınız | Watch Folders | Geri alma; geçmiş kaydı anlatılmıyor |
 | 8. Wisfile | Mac, Windows | Ücretsiz | Yok | Hayır, yalnızca yerel | Üretici belirtmiyor | Geri alma yok |
 | 9. Renamed.to | Web, API, CLI | 50 kredi | 1.000 kredi $9 veya 10.000 kredi $49 (12 ay) | Yalnızca bulut, kullanıma göre | Bulut depolama entegrasyonları | Üretici belirtmiyor |
@@ -52,6 +52,31 @@ Bunlar izlenim değil, doğrulanabilir gerçekler:
 4. **Kapsam.** MKV dahil videoyu konuşmadan, gömülü altyazılardan ve meta veriden adlandırır; RAW fotoğraflar, tasarım dosyaları, ses, Office, iWork ve EPUB. AI Rename içindeki yinelenen algılama kredi harcamaz.
 
 Zush'un yanıt olmadığı durumlar: Linux sürümü yok (AI Renamer'da var), yalnızca tarayıcıda çalışan ya da bulut depolama API'si kullanan bir iş akışı yok (Renamed.to'da var) ve iade süresi 14 gün. 17 Kasım 2026 itibarıyla puanlar: ABD Microsoft Store'da 8 değerlendirmeden 5,0 ve Softpedia'nın editör incelemesinde 4,5/5.
+
+<span id="hands-on-tests-the-same-30-files-on-windows-and-mac"></span>
+
+## Uygulamalı testler: Windows ve Mac'te aynı 30 dosya
+
+Her uygulamaya aynı 30 dosyayı verdik: 20 gündelik belge (4'ü metin katmanı olmayan taranmış PDF) ve 3'ü RAW, 3'ü HEIC olmak üzere 10 fotoğraf. Her uygulama varsayılan ayarlarıyla çalıştı; ayrı bir değerlendirici de her adı hangi uygulamanın ürettiğini bilmeden puanladı. Toplamlar [yayımladığımız metodolojiye](/methodology) dayanıyor.
+
+| Uygulama | Windows, 25 Kas: 30'dan yeniden adlandırılan | Windows puanı | Mac, 1 Ara: 30'dan yeniden adlandırılan | Mac puanı |
+|---|---|---|---|---|
+| Zush | <BlogHighlight>30</BlogHighlight> | <BlogHighlight>94,8</BlogHighlight> | <BlogHighlight>30</BlogHighlight> | <BlogHighlight>94,1</BlogHighlight> |
+| NameQuick | 30 | 73,0 | 28 | 80,0 |
+| RenameClick | 27 | 70,2 | 27 | 73,6 |
+| Files Magic AI |  |  | 20 | 70,7 |
+| Renamer.ai (web uygulaması) | 25 | 56,8 |  |  |
+| FilesDesk | 15 | 52,5 | 15 | 56,6 |
+| Floxtop (demo) |  |  | 18 | 53,0 |
+| AI Renamer | 10 | 37,2 | 10 | 42,3 |
+
+- **Zush** iki sistemde de taramalar, RAW ve HEIC dahil 30 dosyanın hepsini yeniden adlandırdı ve hiçbir şey değişmeden önce her adı gösterdi. Undo All tüm grubu geri getirdi; bunu SHA-256 ile doğruladık. Varsayılan Template yalnızca AI Title kullandığı için belge adlarının çoğunda tarih yoktu.
+- **NameQuick** iki sistemde de en yüksek ad isabetini aldı (Windows'ta 10 üzerinden 9,3, Mac'te 8,7) ve hiçbir ayar gerekmeden, farklı biçimlerde tarih ekledi. Mac'te varsayılan olarak doğrudan yeniden adlandırdı, iki ekran görüntüsünü kenara ayırdı ve "Undo last run" 28 adın hepsini tek tıkla geri getirdi.
+- **RenameClick** iki sistemde de 3 RAW dosyasını atladı ve kalanları bizim OpenAI anahtarımızla adlandırdı. Araç çubuğundaki Undo tüm grubu geri aldı.
+- **Files Magic AI** varsayılan olarak işaretlediği 20 belgeyi yeniden adlandırdı ve adlarda tarihleri, tutarları ve referans numaralarını korudu. "Revert all 20" hepsini tek tıkla geri getirdi.
+- **FilesDesk** ücretsiz katmanının sınırı olan 15 dosyayı yeniden adlandırdı. **AI Renamer** çoğu fotoğraf olmak üzere 10 dosyayı adlandırdı, iki sistemde de her metin belgesinde hata metni göstermeden başarısız oldu; geri alma özelliği yok.
+
+Windows: Apple Silicon bir Mac üzerinde Parallels sanal makinesinde Windows 11 Pro (ARM64), 6 GB bellek. Test Mac'i: Apple M5 ve 16 GB belleğe sahip bir MacBook, macOS 26.6.2, uygulamalar yerel olarak çalıştı; NameQuick ikinci bir Apple M5 MacBook Pro'da çalıştı. Zush bir Pro lisansla, rakipler ücretsiz katmanlar veya demolarla, RenameClick ise bizim OpenAI anahtarımızla çalıştı. Her ad ve puan [Windows](/benchmarks/windows-ai-renamers-2026-11-25/README.md) ve [Mac](/benchmarks/mac-ai-renamers-2026-12-01/README.md) için yayımlanan sonuçlarda. Bu çalıştırmalara dayanan platform sıralamaları: [Mac](/blog/best-ai-file-renamer-tools-mac-compared) ve [Windows](/blog/best-ai-file-renamer-tools-windows-compared).
 
 <BlogProductIntro
   title="Dosyalarınızı Zush ile yeniden adlandırmaya hazır mısınız?"
@@ -120,11 +145,11 @@ Tek bir Zush lisansı Mac ve Windows arasında en fazla 3 cihazı kapsar. [Templ
 
 Zush dosyaları klasörlere de ayırabilir. **Auto**'yu seçin ya da "Faturaları şirkete, fişleri aya göre grupla" gibi **Folder rules** yazın. Kurallar iç içe klasörler oluşturabilir ve tarih, sayfa sayısı gibi dosya ayrıntılarını kullanabilir (Mac uygulaması boyut, kamera ve süreyi de kullanır). Dosyaları yeniden adlandırmadan ayırabilir, bir hedef klasör seçebilir ve mevcut klasörleri yeniden kullanabilirsiniz. Yeni gelenler için kurulumu bir Template'e kaydedip izlenen bir klasöre atayın. [Klasörlere ayırma rehberine](/docs/folder-sorting) ve [yapay zekâ dosya düzenleyici](/ai-file-organizer) sayfasına bakın.
 
-### 2. FilesDesk
+### 2. NameQuick
 
-FilesDesk; Watch Folders, Gmail, iCloud ya da IMAP'ten gelen e-posta eklerini yeniden adlandıran bir Watch Inbox, şablonlar ve geri almalı geçmişle Mac ve Windows'ta çalışır. Oturum açtıktan sonra 15 ücretsiz krediyle başlar. Yönetilen yapay zekâ yalnızca abonelikle sunulur: 500 kredi için aylık $8 ya da 2.000 kredi için aylık $20 (yıllık $80 veya $200); her yapay zekâ ad önerisi 1 kredi harcar, bir dosyayı yeniden çalıştırmak bir kredi daha harcar. $40'lık Self-Managed lisansı kendi anahtarınızı ya da yerel bir modeli (Ollama, LM Studio, vLLM) kullanır, 1 cihaza bağlanır, bir yıllık güncelleme içerir ve 3 günlük iade süresi vardır.
+NameQuick (sürüm 3.0.57, artık Mac App Store'da da var) Watch Folders, Rules, Quick Organize ve geri almayla Mac ve Windows'ta çalışır. E-posta ya da kart olmadan 30 ücretsiz Managed yeniden adlandırma verir; 14 günlük Managed deneme (70 yeniden adlandırma) kart ister. Managed planlar aylık $12'den başlar; yeniden adlandırma paketleri 500 adet için $19, 1.500 adet için $39'dır ve 12 ay geçerlidir. Self-Managed tek bir bilgisayar için tek seferlik $69'dur; ömür boyu güncellemeler ve 14 günlük iade içerir; yapay zekâ maliyetleri ayrıdır.
 
-**Şu durumda FilesDesk'i seçin:** e-posta eklerinin geldikçe yeniden adlandırılmasını istiyorsanız. **Zayıf yanı:** tek seferlik lisansı yönetilen yapay zekâyı içermez. [Zush ve FilesDesk](/blog/zush-vs-filesdesk) yazısına bakın.
+**Şu durumda NameQuick'i seçin:** yapay zekâ adlandırmanın üzerine bir kural motoru istiyorsanız. **Zayıf yanı:** tek seferlik lisans tek bir bilgisayarı kapsar ve yönetilen yapay zekâ içermez. [Zush ve NameQuick](/blog/zush-vs-namequick) yazısına bakın.
 
 ### 3. RenameClick
 
@@ -132,23 +157,23 @@ RenameClick (artık rename.click adresinde) Mac ve Windows'ta çalışır. Sür�
 
 **Şu durumda RenameClick'i seçin:** Ollama kurulumu gerektirmeyen, pakete dahil bir yerel model istiyorsanız. **Zayıf yanı:** bu model yaklaşık 4 GB'lık bir indirme ve 16 GB RAM öneriliyor; Undo ise bellekte yalnızca 10 kayıt tutuyor ve yeniden başlatınca siliniyor. [Zush ve RenameClick](/blog/zush-vs-renameclick) yazısına bakın.
 
-### 4. AI Renamer
-
-AI Renamer (airenamer.app); Mac, Windows ve artık Linux için bir masaüstü uygulamasıdır. Sürüm 1.9, yalnızca uygulama açıkken çalışan ve alt klasörleri atlayan bir Watch Folder (beta) ekledi; sürüm 1.10 video, ses, RAW, HEIC, Office ve EPUB ekledi. Local Mode, kendi anahtarınız ya da Ollama/LM Studio ile tek seferlik $19'dur; bulut kredileri 200 kredi başına $10'dır ve Google ile oturum açtıktan sonra 10 kredi ücretsiz gelir. İade belirtilmemiş ve kredi satın alımları kesin. GitHub'daki ücretsiz, GPL-3.0 lisanslı `ozgrozer/ai-renamer` CLI aracı ilgisiz bir projedir.
-
-**Şu durumda AI Renamer'ı seçin:** Linux'a ya da yerel yapay zekâ için en düşük tek seferlik fiyata ihtiyacınız varsa. **Zayıf yanı:** hiçbir geri alma belgelemiyor. [Zush ve AI Renamer](/blog/zush-vs-airenamer) yazısına bakın.
-
-### 5. Renamer.ai
+### 4. Renamer.ai
 
 Renamer.ai; Magic Folders, şablonlar, önizleme ve geri almayla Windows ve Mac uygulamaları ile bir web arayüzü sunar. Yerel mod, ücretsiz Starter planı (ayda 25 dosya) dahil her katmanda mevcut. Ücretli bulut planları Pro aylık $9.95 (200 dosya), Power $29.95 (1.000) ve Ultimate $99.95'tir (5.000); yıllık faturalandırmada %15 daha ucuz. BYOK yalnızca Ultimate'ta. Softpedia editör puanı 4,5/5.
 
 **Şu durumda Renamer.ai'ı seçin:** belge şablonları ve ücretsiz yerel işleme istiyorsanız. **Zayıf yanı:** tek seferlik lisans yok; yani yönetilen yapay zekâ aylık bir sayaçtır. [Zush ve Renamer.ai](/blog/zush-vs-renamer-ai) yazısına bakın.
 
-### 6. NameQuick
+### 5. FilesDesk
 
-NameQuick (sürüm 3.0.57, artık Mac App Store'da da var) Watch Folders, Rules, Quick Organize ve geri almayla Mac ve Windows'ta çalışır. E-posta ya da kart olmadan 30 ücretsiz Managed yeniden adlandırma verir; 14 günlük Managed deneme (70 yeniden adlandırma) kart ister. Managed planlar aylık $12'den başlar; yeniden adlandırma paketleri 500 adet için $19, 1.500 adet için $39'dır ve 12 ay geçerlidir. Self-Managed tek bir bilgisayar için tek seferlik $69'dur; ömür boyu güncellemeler ve 14 günlük iade içerir; yapay zekâ maliyetleri ayrıdır.
+FilesDesk; Watch Folders, Gmail, iCloud ya da IMAP'ten gelen e-posta eklerini yeniden adlandıran bir Watch Inbox, şablonlar ve geri almalı geçmişle Mac ve Windows'ta çalışır. Oturum açtıktan sonra 15 ücretsiz krediyle başlar. Yönetilen yapay zekâ yalnızca abonelikle sunulur: 500 kredi için aylık $8 ya da 2.000 kredi için aylık $20 (yıllık $80 veya $200); her yapay zekâ ad önerisi 1 kredi harcar, bir dosyayı yeniden çalıştırmak bir kredi daha harcar. $40'lık Self-Managed lisansı kendi anahtarınızı ya da yerel bir modeli (Ollama, LM Studio, vLLM) kullanır, 1 cihaza bağlanır, bir yıllık güncelleme içerir ve 3 günlük iade süresi vardır.
 
-**Şu durumda NameQuick'i seçin:** yapay zekâ adlandırmanın üzerine bir kural motoru istiyorsanız. **Zayıf yanı:** tek seferlik lisans tek bir bilgisayarı kapsar ve yönetilen yapay zekâ içermez. [Zush ve NameQuick](/blog/zush-vs-namequick) yazısına bakın.
+**Şu durumda FilesDesk'i seçin:** e-posta eklerinin geldikçe yeniden adlandırılmasını istiyorsanız. **Zayıf yanı:** tek seferlik lisansı yönetilen yapay zekâyı içermez. [Zush ve FilesDesk](/blog/zush-vs-filesdesk) yazısına bakın.
+
+### 6. AI Renamer
+
+AI Renamer (airenamer.app); Mac, Windows ve artık Linux için bir masaüstü uygulamasıdır. Sürüm 1.9, yalnızca uygulama açıkken çalışan ve alt klasörleri atlayan bir Watch Folder (beta) ekledi; sürüm 1.10 video, ses, RAW, HEIC, Office ve EPUB ekledi. Local Mode, kendi anahtarınız ya da Ollama/LM Studio ile tek seferlik $19'dur; bulut kredileri 200 kredi başına $10'dır ve Google ile oturum açtıktan sonra 10 kredi ücretsiz gelir. İade belirtilmemiş ve kredi satın alımları kesin. GitHub'daki ücretsiz, GPL-3.0 lisanslı `ozgrozer/ai-renamer` CLI aracı ilgisiz bir projedir.
+
+**Şu durumda AI Renamer'ı seçin:** Linux'a ya da yerel yapay zekâ için en düşük tek seferlik fiyata ihtiyacınız varsa. **Zayıf yanı:** hiçbir geri alma belgelemiyor. [Zush ve AI Renamer](/blog/zush-vs-airenamer) yazısına bakın.
 
 ### 7. RenamerX
 

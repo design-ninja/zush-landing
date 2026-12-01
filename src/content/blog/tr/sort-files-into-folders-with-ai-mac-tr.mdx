@@ -8,10 +8,11 @@ topic: "organization"
 tags: ["AI File Renaming", "Automation", "File Organization"]
 tldr: "Zush, dosyaları içeriklerine göre yeniden adlandırabilir ve klasörlere ayırabilir. Klasöre ayırmayı açın, hedefi seçin ve uygulamadan önce grupları inceleyin."
 earlyTaskExample: false
-reviewed: "2026-09-28"
+reviewed: "2026-12-01"
 locale: "tr"
 translationOf: "sort-files-into-folders-with-ai-mac"
 ---
+import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 
 Zush, dosyaları içeriklerine göre yeniden adlandırabilir ve klasörlere ayırabilir. Klasöre ayırmayı açın, hedefi seçin ve uygulamadan önce grupları inceleyin.
 
@@ -33,6 +34,31 @@ Zush’a dosyaları nasıl gruplamak istediğinizi söyleyin. AI içeriği okuyu
 5. Adları ve grupları inceleyin, gerekirse düzeltin ve işlemi uygulayın.
 
 ![Mac'te Zush, Rename & sort öncesinde önerilen dosya adlarını ve içerik tabanlı klasör gruplarını gösteriyor](/videos/folder-sorting-demo-light.mp4)
+
+## Uygulamalı test: 33 dosyalık bir klasörde Auto
+
+1 Aralık 2026'da Zush ekibi aynı dağınık klasörü Zush ve dört Mac uygulamasıyla daha sıraladı: 20 gündelik belge (faturalar, bir kira sözleşmesi, bir maaş bordrosu, bir tren bileti, metin katmanı olmayan 4 tarama), RAW ve HEIC dahil 10 fotoğraf ve 3 birebir kopya. Her uygulama klasörün yeni bir kopyasını aldı ve İngilizce çıktıyla varsayılan ayarlarında çalıştı. Zush'u biz geliştiriyoruz, bu yüzden bu bağımsız bir inceleme değil.
+
+| Çalıştırma | Klasörlere taşınan dosyalar | Oluşturulan klasörler | Aynı geçişte yeniden adlandırılan | İşaretlenen birebir kopyalar (3'te) | Tüm sıralamanın geri alınması |
+|---|---|---|---|---|---|
+| **Zush 3.28.0, Auto** | 33'te 33 | 5 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3, adında işaretli</BlogHighlight> | Undo All, 33'ü de geri geldi |
+| Files Magic AI 2.1 | 33'te 33 | 11 | 0 | 0 | Tek tık, 33'ü de geri geldi |
+| Floxtop 1.25.0 demo | 33'te 33 | 7 | 0 | 0 | Edit > Undo, 33'ü de geri geldi |
+| Sortio 9.1.1, ücretsiz deneme | 33'te 30, ayrıca 3 kopya `_Duplicates` klasörüne | 9 | 0 | 3, `_Duplicates` klasörüne taşındı | 33'ü de geri geldi |
+| RenameClick 4.2.4, Sort açık | 33'te 26 | 8 | 26 | 0 | 33'ü de geri geldi |
+
+- Zush, Auto modunda yeni adları 8 saniyeden kısa sürede, klasör planını da yaklaşık 21 saniyede gösterdi; plan, hiçbir şey taşınmadan önce hedef klasöre göre gruplanmıştı.
+- Auto 5 geniş klasör oluşturdu: Financial Documents (11 dosya), Personal Documents (7), Work Documents (2), Notes and Lists (2) ve Photos (11). Faturalar, maaş bordrosu, garanti belgesi ve iki elektronik tablo Financial Documents'a; kira sözleşmesi, özgeçmiş ve biletler Personal Documents'a gitti.
+- Yinelenen dosya algılama kopyaları işaretleyecek şekilde ayarlıyken Zush 3 kopyanın üçünü de içeriğinden buldu ve orijinallerin yanında "DUPLICATE" olarak işaretledi.
+- Undo All her dosyayı özgün adıyla geri getirdi. Oluşturulan 5 klasör boş olarak yerinde kalıyor.
+- Diğer uygulamalardan Sortio da 3 kopyayı buldu ve `_Duplicates` klasörüne taşıdı; Files Magic AI ise tüm sıralamayı tek tıkla geri aldı.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac için Zush sıralama önizlemesi: 33 dosya Financial Documents ve diğer klasörler altında gruplanmış, kopyalar DUPLICATE olarak işaretli ve Rename & sort düğmesi görünüyor." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Mac testimizde Zush: hiçbir şey taşınmadan önce her yeni ad ve hedef klasör görünüyor, birebir kopyalar DUPLICATE olarak işaretli.</figcaption>
+</figure>
+
+Test Mac'i: Apple M5 ve 16 GB belleğe sahip bir MacBook, macOS 26.6.2, uygulamalar yerel olarak çalıştı. Zush bir Pro lisansla, diğer uygulamalar ücretsiz katmanlar veya demolarla, RenameClick ise bizim OpenAI anahtarımızla çalıştı. Her uygulama için her dosya [yayımlanan sonuçlarda](/benchmarks/mac-ai-sorters-2026-12-01/README.md); her uygulamanın ne yaptığını [Mac için en iyi yapay zekâ dosya düzenleyicileri](/tr/blog/mac-icin-en-iyi-yapay-zeka-dosya-duzenleyicileri#hands-on-test-five-mac-apps-sort-the-same-33-files) yazımızda bulabilirsiniz.
 
 ## Açık kurallar yazın
 

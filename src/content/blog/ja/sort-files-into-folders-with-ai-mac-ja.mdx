@@ -8,10 +8,11 @@ topic: "organization"
 tags: ["AI File Renaming", "Automation", "File Organization"]
 tldr: "Zushでは、内容に基づくリネームとフォルダへの振り分けを行えます。振り分けを有効にし、保存先を選び、適用前にグループを確認します。"
 earlyTaskExample: false
-reviewed: "2026-09-28"
+reviewed: "2026-12-01"
 locale: "ja"
 translationOf: "sort-files-into-folders-with-ai-mac"
 ---
+import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 
 Zushでは、内容に基づくリネームとフォルダへの振り分けを行えます。振り分けを有効にし、保存先を選び、適用前にグループを確認します。
 
@@ -33,6 +34,31 @@ Zushでは、内容に基づくリネームとフォルダへの振り分けを�
 5. 名前とグループを確認し、必要な修正をしてから適用します。
 
 ![Mac版ZushでRename & sortを実行する前に、提案されたファイル名と内容別のフォルダグループを表示](/videos/folder-sorting-demo-light.mp4)
+
+## 実機テスト：33ファイルのフォルダをAutoで振り分け
+
+2026年12月1日、Zushチームは同じ未整理フォルダを Zush とほかの Mac アプリ4本で振り分けました。中身は日常的な書類20件（請求書、賃貸契約書、給与明細、列車の乗車券、テキストレイヤーのないスキャン4件など）、RAW と HEIC を含む写真10枚、完全に同じ内容のコピー3件です。各アプリには毎回新しいフォルダのコピーを渡し、初期設定のまま英語で出力させました。Zush は私たちの製品なので、独立したレビューではありません。
+
+| 実行 | フォルダに移動 | 作成フォルダ数 | 同時にリネーム | 検出したコピー（3件中） | 振り分け全体の取り消し |
+|---|---|---|---|---|---|
+| **Zush 3.28.0, Auto** | 33件中33件 | 5 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3件、名前に表示</BlogHighlight> | Undo All で33件すべて復元 |
+| Files Magic AI 2.1 | 33件中33件 | 11 | 0 | 0 | ワンクリックで33件すべて復元 |
+| Floxtop 1.25.0 デモ版 | 33件中33件 | 7 | 0 | 0 | Edit > Undo で33件すべて復元 |
+| Sortio 9.1.1 無料トライアル | 33件中30件、コピー3件は `_Duplicates` へ | 9 | 0 | 3件、`_Duplicates` へ移動 | 33件すべて復元 |
+| RenameClick 4.2.4, Sort オン | 33件中26件 | 8 | 26 | 0 | 33件すべて復元 |
+
+- Auto の Zush は8秒以内に新しい名前を、約21秒でフォルダ計画を表示しました。ファイルが動く前に、移動先フォルダごとにまとめて確認できます。
+- Auto が作ったのは大まかな5フォルダです。Financial Documents（11件）、Personal Documents（7件）、Work Documents（2件）、Notes and Lists（2件）、Photos（11件）。公共料金の請求書、給与明細、保証書、スプレッドシート2件は Financial Documents に、賃貸契約書、履歴書、チケット類は Personal Documents に入りました。
+- 重複検出をコピーに印を付ける設定にすると、Zush は内容から3件のコピーをすべて見つけ、元ファイルの隣で名前に「DUPLICATE」と付けました。
+- Undo All で、すべてのファイルが元の名前に戻りました。新しく作られた5つのフォルダは空のまま残ります。
+- ほかのアプリでは、Sortio も3件のコピーをすべて見つけて `_Duplicates` に移し、Files Magic AI はワンクリックで振り分け全体を取り消せました。
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac版Zushの振り分けプレビュー。33ファイルを Financial Documents などのフォルダ別に表示し、コピーには DUPLICATE の印、下に Rename & sort ボタン。" width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Mac でのテストの Zush：ファイルが動く前に新しい名前と移動先フォルダをすべて表示し、完全なコピーには DUPLICATE と表示。</figcaption>
+</figure>
+
+テスト環境：Apple M5 と16 GBメモリの MacBook、macOS 26.6.2、各アプリはネイティブで実行。Zush は Pro ライセンス、ほかのアプリは無料プランかデモ版、RenameClick は私たちの OpenAI キーで動かしました。アプリごとの全ファイルの結果は[公開データ（英語）](/benchmarks/mac-ai-sorters-2026-12-01/README.md)に、各アプリの動作は[Mac向けAIファイル整理アプリの比較](/ja/blog/mac-ai-file-organizer-best#hands-on-test-five-mac-apps-sort-the-same-33-files)にまとめています。
 
 ## 具体的なルールを書く
 

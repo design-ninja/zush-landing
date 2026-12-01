@@ -11,7 +11,7 @@ tags:
   - "Automation"
 tldr: "Mac ve Windows'ta çoğu kişi için en iyi yapay zekâ dosya sıralayıcı Zush: klasörleri sade bir dille tarif edin ya da Auto'yu kullanın; Zush her dosyayı okur, yeniden adlandırır ve siz gözden geçirdikten sonra doğru klasöre taşır. Videoyu konuşma ve altyazılarla anlar, yerel yapay zekâyla da çalışır; tek seferlik $48 yönetilen bulut yapay zekâsını içerir. Linux gerekiyorsa en yakın alternatif Sortio'dur. Tek bir Zush lisansı en fazla 3 cihazı kapsar."
 earlyTaskExample: false
-reviewed: "2026-11-30"
+reviewed: "2026-12-01"
 locale: "tr"
 translationOf: "best-ai-file-sorters"
 ---
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Kısa cevap: Dosyaları içerdiklerine göre klasörlere ayırmak için [Zush yapay zekâ dosya sıralayıcısını](/ai-file-sorter) seçin. Klasör mantığını "Faturaları şirkete, fişleri aya göre grupla" gibi sade bir dille yazarsınız ya da Auto'da bırakırsınız; Zush da grubu gözden geçirmenizin ardından her belgeyi, fotoğrafı, videoyu ya da ses dosyasını yeniden adlandırıp dosyalar. Zush tarihe veya dosya türüne göre de ayırabilir. Linux gerekiyorsa Sortio'yu, kategorileriniz önceden belliyse RenameClick'i, kurallarınızın betik ya da komut çalıştırması gerekiyorsa Hazel'i ya da File Juggler'ı seçin.
 
-**Nasıl kontrol ettik:** Bu yazı [Zush](/) geliştiricisi tarafından yazıldı. Rakiplerin fiyatları, özellikleri ve puanları 17 Kasım 2026'da üretici sitelerinde ve resmî mağazalarda kontrol edildi ([kaynaklar aşağıda](#sources-and-how-we-checked)). Kasım 2026'da bu sıralayıcılardan dördüne Windows'ta aynı sıralanmamış 33 dosyalık klasörü de verdik ([test sonuçları](#hands-on-test-four-sorters-the-same-33-files)).
+**Nasıl kontrol ettik:** Bu yazı [Zush](/) geliştiricisi tarafından yazıldı. Rakiplerin fiyatları, özellikleri ve puanları 17 Kasım 2026'da üretici sitelerinde ve resmî mağazalarda kontrol edildi ([kaynaklar aşağıda](#sources-and-how-we-checked)). Kasım 2026'da bu sıralayıcılardan dördüne Windows'ta aynı sıralanmamış 33 dosyalık klasörü de verdik ([test sonuçları](#hands-on-test-four-sorters-the-same-33-files)); 1 Aralık 2026'da da beş sıralayıcı aynı klasörü bir Mac'te aldı ([Mac sonuçları](#the-same-folder-on-a-mac)).
 
 ## Hızlı karşılaştırma
 
@@ -72,6 +72,34 @@ Zush, RenameClick, AI File Sorter ve Sortio'ya aynı sıralanmamış klasörü v
 Geri alma Zush, AI File Sorter ve Sortio'da her dosyayı geri getirdi. Varsayılan ayarlarla her dosyayı yeniden adlandıran ve 3 kopyayı işaretleyen tek uygulama Zush oldu. İki anahtar da açıkken Sortio 3 kopyanın hepsini buldu ve bir _Duplicates klasörüne taşıdı, ama 33 dosyadan yalnızca 4'ünü yeniden adlandırdı ve dosyayı anlatan tek yeni ad `Camping_Packing_List.txt` oldu.
 
 Test bilgisayarı: Apple Silicon bir Mac üzerinde Parallels sanal makinesinde Windows 11 Pro (ARM64), 6 GB bellek. Zush ARM'de yerel çalışıyor; diğer üçü x64 öykünmesiyle çalıştı. RenameClick ve AI File Sorter bizim OpenAI anahtarımızı, Sortio ücretsiz barındırılan denemesini, Zush ise bir Pro lisansı kullandı (50 ücretsiz yeniden adlandırması 33 dosyalık bir klasöre yeter). Her uygulama için her dosya ve klasör [yayımlanan sonuçlarda](/benchmarks/windows-ai-sorters-2026-11-30/README.md). Ayrıntılar [metodolojimizde](/methodology).
+
+<span id="the-same-folder-on-a-mac"></span>
+
+### Aynı klasör bir Mac'te
+
+1 Aralık 2026'da aynı 33 dosyalık klasörün yeni bir kopyasını bir Mac'te beş sıralayıcıya verdik; her biri varsayılan ayarlarında ve İngilizce çıktıyla çalıştı.
+
+| Çalıştırma | Taşınan dosyalar | Klasörler | Aynı geçişte yeniden adlandırılan | İşaretlenen kopyalar (3'te) | Tüm sıralamanın geri alınması |
+|---|---|---|---|---|---|
+| Zush 3.28.0, Auto | 33'te 33 | 5 | <BlogHighlight>33</BlogHighlight> | 3, adında işaretli | 33'ü de geri geldi |
+| Files Magic AI 2.1 | 33'te 33 | 11, "Magic Library" içinde | 0 | 0 | 33'ü de geri geldi |
+| Floxtop 1.25.0 demo | 33'te 33 | 7 | 0 | 0 | 33'ü de geri geldi |
+| Sortio 9.1.1 | 33'te 30, ayrıca 3 kopya _Duplicates klasörüne | 9 | 0 | 3, _Duplicates klasörüne taşındı | 33'ü de geri geldi |
+| RenameClick 4.2.4 | 33'te 26 | 8 | 26 | 0 | 33'ü de geri geldi |
+
+- **Zush** 33 dosyanın hepsini yeniden adlandırdı ve dosyalar bırakıldıktan yaklaşık 21 saniye sonra hedef klasöre göre gruplanmış klasör planını gösterdi. Auto 5 klasör oluşturdu: Financial Documents (11), Personal Documents (7), Work Documents (2), Notes and Lists (2) ve Photos (11). 3 kopyayı içeriğinden buldu ve orijinallerin yanında "DUPLICATE" olarak işaretledi.
+- **Files Magic AI** 33 dosyanın hepsini Media, Finance, Work, Learning ve Archive altında bir "Magic Library" ağacına yerleştirdi ve her dosyanın hedefini taşımadan önce değiştirmenize izin veriyor. Kira sözleşmesi ve gider raporu Learning/Notes'a, maaş bordrosu ve garanti belgesi Archive/Scans'e gitti. Çalıştırmadan sonra klasör için Auto-organize'ı açtı; tek tıkla geri alma dosyaları geri getirdi ve bu özelliği duraklattı.
+- **Floxtop** dosyaları üst klasörü varsayılan olarak `~/Documents` olan 7 hazır iş akışına ayırıyor. 33 dosyanın hepsini yeniden adlandırmadan taşıdı; kira sözleşmesi ve araç sigortası bildirimi Travel & Vacation'a, RAW fotoğraflar Technology & Manuals'a gitti.
+- **Sortio** dosya biçimine göre sıraladı (Images, PDF, Documents, RAW, Text); taramalar dahil 9 PDF'in hepsi tek klasörde toplandı. Bu Mac sürümünde "Set aside duplicate files" varsayılan olarak açıktı ve 3 kopyanın üçünü de yakaladı.
+- **RenameClick** 3 RAW dosyasını atladı ve 4 dosyayı "Needs your choice" altında bıraktı. Kalan 26 dosya yeniden adlandırılıp Contracts & Legal ve Travel & Tickets gibi 8 klasöre taşındı.
+- **Sparkle** 1.7.2 klasörü taradı ("We found 33 files to organize"), ardından bir sıralama planı göstermeden önce bir abonelik planı ya da ücretsiz deneme seçmemizi istedi. Deneme başlatmadık.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac için Zush sıralama önizlemesi: Financial Documents grubu ve orijinallerinin yanında DUPLICATE olarak işaretlenmiş birebir kopyalar." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Mac'te Zush: önizleme dosyaları hedef klasöre göre grupluyor ve hiçbir şey taşınmadan önce kopyaları işaretliyor.</figcaption>
+</figure>
+
+Test Mac'i: Apple M5 ve 16 GB belleğe sahip bir MacBook, macOS 26.6.2, uygulamalar yerel olarak çalıştı. Zush bir Pro lisansla, Files Magic AI Free planıyla, Floxtop demo sürümüyle, Sortio ücretsiz barındırılan yapay zekâ denemesiyle, RenameClick ise bizim OpenAI anahtarımızla çalıştı. Her uygulama için her dosya ve klasör [Mac sonuçlarında](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 
 ## Yapay zekâ dosya sıralayıcıları bir dosyanın nereye gideceğine nasıl karar verir
 

@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "Automation"
 tldr: "Zush is de beste AI-bestandsorganizer voor Mac: het hernoemt bestanden op inhoud en sorteert ze in mappen met Auto of met je eigen regels in gewone taal, zoals ‘Groepeer facturen per bedrijf en bonnetjes per maand’. Je krijgt 50 gratis AI-hernoemingen zonder account, kaart of API-sleutel, en $48 eenmalig is inclusief de beheerde cloud-AI. Hazel past bij regels die scripts uitvoeren, Sortio bij Linux-gebruikers, en Floxtop bij sorteren op het apparaat met Apple Silicon."
-reviewed: "2026-11-17"
+reviewed: "2026-12-01"
 locale: "nl"
 translationOf: "best-ai-file-organizers-mac"
 ---
@@ -21,7 +21,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Kort antwoord: wil je dat AI je bestanden op een Mac organiseert, begin dan met [Zush](/mac). Het leest elk bestand, geeft het een doorzoekbare naam en kan het met één instructie in gewone taal in mappen sorteren, met een voorbeeld voordat er iets verandert. Namen kunnen ook datums, de extensie en de oorspronkelijke naam gebruiken. Kies Hazel als je regels scripts uitvoeren of bestanden archiveren, Sortio als je ook Linux nodig hebt, Floxtop voor sorteren op het apparaat op een recente Mac met Apple Silicon, en Files Magic AI als je een systeemopruimer in dezelfde app wilt.
 
-**Hoe we dit controleerden:** geschreven door de maker van [Zush](/). Prijzen, functies en beoordelingen van concurrenten zijn op 17 november 2026 gecontroleerd op de sites van de makers en in de officiële stores ([bronnen onderaan](#sources-and-how-we-checked)). Dit is een vergelijking van gedocumenteerde functies, geen labtest.
+**Hoe we dit controleerden:** geschreven door de maker van [Zush](/). Prijzen, functies en beoordelingen van concurrenten zijn op 17 november 2026 gecontroleerd op de sites van de makers en in de officiële stores ([bronnen onderaan](#sources-and-how-we-checked)). Op 1 december 2026 gaven we vijf van deze apps ook dezelfde map met 33 bestanden om op een Mac te sorteren ([testresultaten](#praktijktest-vijf-mac-apps-sorteren-dezelfde-33-bestanden)).
 
 ## AI-bestandsorganizers voor Mac: snelle vergelijking
 
@@ -36,6 +36,44 @@ Kort antwoord: wil je dat AI je bestanden op een Mac organiseert, begin dan met 
 | Files Magic AI | 25 hernoemcredits en 1 georganiseerde map | $6.99/mnd, $34.99/jaar of $49.99 Lifetime | Magic Rename plus voorgestelde mappenstructuur | Stelt mappen voor, verplaatst bestanden, kan hernoemen | Recente acties ongedaan maken |
 
 Het verschil dat telt: Zush, NameQuick en Floxtop kunnen de bestandsnaam zelf veranderen, terwijl Sparkle vooral gaat over waar bestanden staan en Hazel alleen op vaste patronen hernoemt. Meerdere apps hier draaien AI lokaal, dus dat alleen is geen reden om er een te kiezen. Het verschil met de licentie van $48 van Zush is dat die ook de beheerde Zush Cloud AI bevat, zodat je geen eigen API-sleutel of lokaal model nodig hebt om te blijven hernoemen.
+
+<span id="hands-on-test-five-mac-apps-sort-the-same-33-files"></span>
+
+## Praktijktest: vijf Mac-apps sorteren dezelfde 33 bestanden
+
+Op 1 december 2026 gaf het Zush-team Zush, Files Magic AI, Floxtop, Sortio en RenameClick dezelfde ongesorteerde map: 20 alledaagse documenten (facturen, een huurcontract, een loonstrook, een treinkaartje, 4 scans zonder tekstlaag), 10 foto's waaronder RAW en HEIC, en 3 exacte kopieën. Elke app kreeg een verse kopie van de map, de standaardinstellingen met Engelse uitvoer en, waar de app om een opdracht vraagt, dezelfde opdracht: sorteer de bestanden in mappen naar wat ze zijn. Wij maken Zush, dus dit is geen onafhankelijke test.
+
+| Run | Bestanden in mappen gezet | Nieuwe mappen | Hernoemd in dezelfde ronde | Exacte kopieën herkend (van 3) | Hele indeling ongedaan maken |
+|---|---|---|---|---|---|
+| **Zush 3.28.0, Auto** | 33 van 33 | 5 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3, gemarkeerd in de naam</BlogHighlight> | Undo All, alle 33 terug |
+| Files Magic AI 2.1, AI Organize | 33 van 33 | 11 | 0 | 0 | Eén klik, alle 33 terug |
+| Floxtop 1.25.0 demo | 33 van 33 | 7 | 0 | 0 | Edit > Undo, alle 33 terug |
+| Sortio 9.1.1, gratis proefperiode | 30 van 33, plus 3 kopieën naar `_Duplicates` | 9 | 0 | 3, verplaatst naar `_Duplicates` | Alle 33 terug |
+| RenameClick 4.2.4, Sort aan | 26 van 33 | 8 | 26 | 0 | Alle 33 terug |
+
+- **Zush** toonde de nieuwe namen binnen 8 seconden en het mapplan na ongeveer 21 seconden, gegroepeerd per doelmap voordat er ook maar één bestand verhuisde. Auto hield de mappen breed: Financial Documents, Personal Documents, Work Documents, Notes and Lists en Photos. Het vond alle 3 kopieën op inhoud en zette er "DUPLICATE" bij, naast de originelen. Undo All zette elk bestand terug onder de oorspronkelijke naam.
+- **Files Magic AI** stelde binnen 15 tot 25 seconden een mappenstructuur voor en daarna een lijst per bestand, waarin je elke bestemming kunt aanpassen. Alles ging naar een map `Magic Library`, verdeeld over Media, Finance, Work, Learning en Archive. Na de run zette de app Auto-organize aan voor de map, en "Undo this organize" haalde alle 33 bestanden met één klik terug.
+- **Floxtop** sorteert in 7 kant-en-klare workflows die standaard in `~/Documents` staan, dus we richtten de app eerst op de testmap. Het classificeerde de map in minder dan een minuut en toonde een kaart per bestand. Het verplaatste alle 33 bestanden zonder ze te hernoemen; het huurcontract, de brief van de autoverzekering en de paklijst kwamen in Travel & Vacation terecht, en de 3 RAW-foto's in Technology & Manuals.
+- **Sortio** opende al ingelogd op een bestaand account en sorteerde op bestandsformaat: Images, PDF (alle 9 pdf's, scans inbegrepen), Documents, RAW en Text. Duplicaatdetectie stond standaard aan, en het verplaatste alle 3 kopieën naar `_Duplicates`. Hernoemen is een aparte schakelaar die standaard uit staat.
+- **RenameClick** sloeg de 3 RAW-bestanden over en zette er nog 4 onder "Needs your choice", die de standaardknop laat staan waar ze staan. De andere 26 hernoemde en verplaatste het naar 8 mappen. Twee kopieën kregen de nieuwe naam van het origineel met het achtervoegsel `_1`.
+- **Sparkle** 1.7.2 scande de map en vond alle 33 bestanden, en vroeg ons daarna een betaald abonnement of een gratis proefperiode te kiezen voordat het een sorteerplan liet zien. We zijn geen proefperiode gestart.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Sorteervoorbeeld in Zush voor Mac: 33 bestanden gegroepeerd onder Financial Documents en andere mappen, kopieën gemarkeerd als DUPLICATE, met de knop Rename & sort." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Zush in onze Mac-test: elke nieuwe naam en doelmap staat in beeld voordat er iets verhuist, exacte kopieën zijn gemarkeerd als DUPLICATE.</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/sortio-plan-by-format.webp" alt="Sortio-plan voor de testmap met de mappen Images, PDF, Documents, RAW en Text en de schakelaar Set aside 3 duplicate files aan." width="840" height="525" loading="lazy" decoding="async" />
+  <figcaption>Sortio in onze Mac-test: mappen per bestandsformaat, met 3 duplicaten apart gezet.</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/filesmagic-organize-preview.webp" alt="Voorbeeld van Files Magic AI dat elk testbestand naar een map binnen Magic Library stuurt, zoals Finance / Invoices en Learning / Notes." width="788" height="545" loading="lazy" decoding="async" />
+  <figcaption>Files Magic AI in onze Mac-test: een bestemming per bestand binnen Magic Library, die je vóór Organize Now nog kunt wijzigen.</figcaption>
+</figure>
+
+Test-Mac: MacBook met Apple M5 en 16 GB geheugen, macOS 26.6.2, apps draaiden native. Zush draaide met een Pro-licentie, de andere apps in hun gratis versie of demo, en RenameClick met onze OpenAI-sleutel. Elk bestand per app staat in de [gepubliceerde sorteerresultaten](/benchmarks/mac-ai-sorters-2026-12-01/README.md). Alleen voor namen gaf de [hernoemtest met zeven Mac-apps](/benchmarks/mac-ai-renamers-2026-12-01/README.md) van dezelfde dag Zush 94,1 van de 100 punten en NameQuick 80,0, waarbij de namen van NameQuick het nauwkeurigst waren (8,7 van 10 tegen 8,3); NameQuick draaide op een tweede MacBook Pro met Apple M5.
 
 <BlogProductIntro
   title="Doorzoekbare Mac-bestanden zonder je mappen te veranderen?"
@@ -110,7 +148,7 @@ NameQuick (versie 3.0.57, ook in de Mac App Store) combineert naamgeving op inho
 
 Beginnen is net zo makkelijk als bij Zush: 30 gratis Managed-hernoemingen zonder e-mail of kaart. Daarna lopen Managed-abonnementen van $12 per maand voor 500 hernoemingen tot $99 per maand voor 10.000, en hernoempakketten kosten $19 voor 500 of $39 voor 1.500 (12 maanden geldig). De Managed-proef van 14 dagen met 70 hernoemingen vraagt een kaart. De Self-Managed-licentie van $69 geldt voor één computer en vraagt je eigen API-sleutel of een lokaal model; volgens NameQuick zijn de AI-kosten apart.
 
-Kies NameQuick als: je terugkerende pdf's, bonnetjes en contracten verwerkt en Rules na de naamgeving wilt. Zwakte: geen enkele eenmalige optie bevat beheerde AI, en ongedaan maken kan mislukken als een bestand daarna is verplaatst. Vergelijk de details in [Zush vs NameQuick](/blog/zush-vs-namequick).
+Kies NameQuick als: je terugkerende pdf's, bonnetjes en contracten verwerkt en Rules na de naamgeving wilt. In onze hernoemtest van december schreef NameQuick 3.0.61 de nauwkeurigste namen van zeven apps en hernoemde het standaard meteen; er is een instelling "Review first". Zwakte: geen enkele eenmalige optie bevat beheerde AI, en ongedaan maken kan mislukken als een bestand daarna is verplaatst. Vergelijk de details in [Zush vs NameQuick](/blog/zush-vs-namequick).
 
 ## 5. Sortio: doorsturen met instructies, plus Linux
 
@@ -136,7 +174,7 @@ Files Magic AI combineert mappen organiseren, Magic Rename, het opruimen van dup
 
 Prijs: een Free-versie met 25 hernoemcredits en één georganiseerde map, daarna $6.99 per maand (eerste maand $3.49), $34.99 per jaar of $49.99 Lifetime (getoond als actieprijs). Er is een proefperiode van 3 dagen en 14 dagen geld-terug. De site toont een downloadknop voor Windows, maar de openbare releasepagina noemt alleen een Mac-DMG, dus we behandelen het als een Mac-app.
 
-Kies Files Magic AI als: je mappen opruimen en het systeem schoonmaken in één hulpprogramma wilt. Zwakte: ongedaan maken dekt alleen recente acties, en opruimen plus verplaatsen heeft een grotere impact dan hernoemen, dus controleer verwijderingen zorgvuldig. Volledige vergelijking: [Zush vs Files Magic AI](/blog/zush-vs-files-magic-ai).
+Kies Files Magic AI als: je mappen opruimen en het systeem schoonmaken in één hulpprogramma wilt. In onze sorteertest maakte één klik de hele indeling van 33 bestanden ongedaan. Zwakte: opruimen plus verplaatsen heeft een grotere impact dan hernoemen, dus controleer verwijderingen zorgvuldig. Volledige vergelijking: [Zush vs Files Magic AI](/blog/zush-vs-files-magic-ai).
 
 ## Beste AI-bestandsorganizer voor Mac: conclusie
 

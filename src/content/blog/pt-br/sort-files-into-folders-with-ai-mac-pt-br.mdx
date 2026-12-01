@@ -8,10 +8,11 @@ topic: "organization"
 tags: ["AI File Renaming", "Automation", "File Organization"]
 tldr: "O Zush pode renomear arquivos e distribuí-los em pastas conforme o conteúdo. Ative a organização, escolha o destino e revise os grupos antes de aplicar o lote."
 earlyTaskExample: false
-reviewed: "2026-09-28"
+reviewed: "2026-12-01"
 locale: "pt-br"
 translationOf: "sort-files-into-folders-with-ai-mac"
 ---
+import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 
 O Zush pode renomear arquivos e distribuí-los em pastas conforme o conteúdo. Ative a organização, escolha o destino e revise os grupos antes de aplicar o lote.
 
@@ -33,6 +34,31 @@ Diga ao Zush como agrupar os arquivos. A IA lê o conteúdo e segue suas instru�
 5. Revise nomes e grupos, corrija o necessário e aplique o lote.
 
 ![Zush no Mac mostrando nomes propostos e grupos de pastas por conteúdo antes de Rename & sort](/videos/folder-sorting-demo-light.mp4)
+
+## Teste prático: Auto numa pasta de 33 arquivos
+
+Em 1º de dezembro de 2026, a equipe do Zush organizou a mesma pasta bagunçada com o Zush e outros quatro apps para Mac: 20 documentos do dia a dia (faturas, um contrato de aluguel, um holerite, uma passagem de trem, 4 digitalizações sem camada de texto), 10 fotos, incluindo RAW e HEIC, e 3 cópias exatas. Cada app recebeu uma cópia nova da pasta e suas configurações padrão, com saída em inglês. Nós fazemos o Zush, então esta não é uma análise independente.
+
+| Execução | Arquivos movidos para pastas | Pastas criadas | Renomeados na mesma passada | Cópias exatas sinalizadas (de 3) | Desfazer a organização inteira |
+|---|---|---|---|---|---|
+| **Zush 3.28.0, Auto** | 33 de 33 | 5 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3, marcadas no nome</BlogHighlight> | Undo All, todos os 33 restaurados |
+| Files Magic AI 2.1 | 33 de 33 | 11 | 0 | 0 | Um clique, todos os 33 restaurados |
+| Floxtop 1.25.0 demo | 33 de 33 | 7 | 0 | 0 | Edit > Undo, todos os 33 restaurados |
+| Sortio 9.1.1, teste gratuito | 30 de 33, mais 3 cópias em `_Duplicates` | 9 | 0 | 3, movidas para `_Duplicates` | Todos os 33 restaurados |
+| RenameClick 4.2.4, Sort ativado | 26 de 33 | 8 | 26 | 0 | Todos os 33 restaurados |
+
+- No Auto, o Zush mostrou os novos nomes em menos de 8 segundos e o plano de pastas em cerca de 21, agrupado por pasta de destino antes de mover qualquer coisa.
+- O Auto criou 5 pastas amplas: Financial Documents (11 arquivos), Personal Documents (7), Work Documents (2), Notes and Lists (2) e Photos (11). Contas, o holerite, a garantia e as duas planilhas foram para Financial Documents; o contrato de aluguel, o currículo e as passagens, para Personal Documents.
+- Com a detecção de duplicatas configurada para marcar as cópias, o Zush encontrou as 3 cópias pelo conteúdo e as marcou como "DUPLICATE" ao lado dos originais.
+- O Undo All trouxe cada arquivo de volta com o nome original. As 5 pastas novas continuam lá, vazias.
+- Entre os outros apps, o Sortio também encontrou as 3 cópias e as moveu para `_Duplicates`, e o Files Magic AI desfez a organização inteira com um clique.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Prévia de organização do Zush para Mac agrupando 33 arquivos em Financial Documents e outras pastas, com cópias marcadas DUPLICATE e o botão Rename & sort." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>O Zush no nosso teste no Mac: cada novo nome e cada pasta de destino aparecem antes de qualquer arquivo ser movido, com as cópias exatas marcadas DUPLICATE.</figcaption>
+</figure>
+
+Mac de teste: MacBook com Apple M5 e 16 GB de memória, macOS 26.6.2, apps rodando nativamente. O Zush rodou com uma licença Pro, os outros apps em planos gratuitos ou demos, e o RenameClick com nossa chave da OpenAI. Cada arquivo por app está nos [resultados publicados](/benchmarks/mac-ai-sorters-2026-12-01/README.md), e o guia dos [melhores organizadores de arquivos com IA para Mac](/pt-br/blog/melhor-organizador-arquivos-ia-mac-pt-br#hands-on-test-five-mac-apps-sort-the-same-33-files) mostra o que cada app fez.
 
 ## Escrever regras específicas
 

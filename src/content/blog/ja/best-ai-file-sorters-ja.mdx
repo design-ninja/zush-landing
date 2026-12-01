@@ -11,7 +11,7 @@ tags:
   - "Automation"
 tldr: "MacとWindowsで、ほとんどの人にとって最適なAIファイル仕分けソフトはZushです。フォルダの分け方を普通の言葉で書くかAutoにすると、Zushが各ファイルを読み取り、名前を付け、確認後に適切なフォルダへ移動します。動画は音声と字幕から理解し、ローカルAIでも動き、買い切り$48に管理型のクラウドAIが含まれます。Linuxが必要ならSortioが最も近い代替です。Zushのライセンス1つで最大3台のデバイスで使えます。"
 earlyTaskExample: false
-reviewed: "2026-11-30"
+reviewed: "2026-12-01"
 locale: "ja"
 translationOf: "best-ai-file-sorters"
 ---
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 結論から言うと、ファイルを中身に応じてフォルダへ仕分けたいなら、[ZushのAIファイル仕分け](/ai-file-sorter)を選びましょう。「請求書は会社ごと、領収書は月ごとにまとめる」のようにフォルダの考え方を普通の言葉で書くか、Autoのままにしておけば、バッチを確認したあとで、Zushが書類、写真、動画、音声ファイルを1つずつリネームしてフォルダに入れます。Zushは日付やファイルの種類でも仕分けられます。Linuxが必要ならSortio、カテゴリがあらかじめ決まっているならRenameClick、ルールでスクリプトやコマンドを実行する必要があるならHazelやFile Jugglerが向いています。
 
-**確認方法：** 執筆は[Zush](/)の開発元です。競合ツールの価格、機能、評価は2026年11月17日に各社の公式サイトと公式ストアで確認しました（[出典は記事末尾](#sources-and-how-we-checked)）。さらに2026年11月には、このうち4本の仕分けソフトに、Windows上で同じ未整理の33ファイルのフォルダを渡しました（[テスト結果](#hands-on-test-four-sorters-the-same-33-files)）。
+**確認方法：** 執筆は[Zush](/)の開発元です。競合ツールの価格、機能、評価は2026年11月17日に各社の公式サイトと公式ストアで確認しました（[出典は記事末尾](#sources-and-how-we-checked)）。さらに2026年11月には、このうち4本の仕分けソフトに、Windows上で同じ未整理の33ファイルのフォルダを渡し（[テスト結果](#hands-on-test-four-sorters-the-same-33-files)）、2026年12月1日にはMacで5本の仕分けソフトに同じフォルダを渡しました（[Macでの結果](#the-same-folder-on-a-mac)）。
 
 ## 早見表
 
@@ -72,6 +72,34 @@ Zush、RenameClick、AI File Sorter、Sortioに、同じ未整理のフォルダ
 Zush、AI File Sorter、Sortioでは、元に戻すとすべてのファイルが戻りました。既定の設定で、すべてのファイルをリネームし、3つのコピーに印を付けたのはZushだけでした。両方のスイッチをオンにすると、Sortioは3つのコピーをすべて見つけて_Duplicatesフォルダに移しましたが、リネームしたのは33件中4件だけで、内容を表す名前になったのは1件（`Camping_Packing_List.txt`）だけでした。
 
 テスト環境：Apple SiliconのMac上のParallels仮想マシンで動くWindows 11 Pro（ARM64）、メモリ6 GB。ZushはARMでネイティブに動き、ほかの3本はx64エミュレーションで動作しました。RenameClickとAI File Sorterには私たちのOpenAIキーを、Sortioには無料のホスト型お試しを使い、ZushはProライセンスで使いました（無料の50回で33ファイルのフォルダは足ります）。アプリごとのすべてのファイルとフォルダは[公開した結果](/benchmarks/windows-ai-sorters-2026-11-30/README.md)にあります。[テスト方法](/methodology)もご覧ください。
+
+<span id="the-same-folder-on-a-mac"></span>
+
+### 同じフォルダをMacで
+
+2026年12月1日、同じ33ファイルのフォルダの新しいコピーを、Mac上の5本の仕分けソフトに渡しました。どれも既定の設定のまま、英語で出力させています。
+
+| 実行 | 移動したファイル | フォルダ | 同じ処理でリネーム | 検出したコピー（3つ中） | 仕分け全体の取り消し |
+|---|---|---|---|---|---|
+| Zush 3.28.0、Auto | 33件中33件 | 5 | <BlogHighlight>33</BlogHighlight> | 3、名前に印 | 33件すべて復元 |
+| Files Magic AI 2.1 | 33件中33件 | 11（「Magic Library」の中） | 0 | 0 | 33件すべて復元 |
+| Floxtop 1.25.0 デモ版 | 33件中33件 | 7 | 0 | 0 | 33件すべて復元 |
+| Sortio 9.1.1 | 33件中30件、コピー3つは_Duplicatesへ | 9 | 0 | 3（_Duplicatesに移動） | 33件すべて復元 |
+| RenameClick 4.2.4 | 33件中26件 | 8 | 26 | 0 | 33件すべて復元 |
+
+- **Zush**は33件すべてをリネームし、ドロップから約21秒で、移動先フォルダごとにまとめたフォルダ計画を表示しました。Autoで作ったフォルダは5つです。Financial Documents（11件）、Personal Documents（7件）、Work Documents（2件）、Notes and Lists（2件）、Photos（11件）。3つのコピーは中身から見つけ、元のファイルの隣で名前に「DUPLICATE」と印を付けました。
+- **Files Magic AI**は33件すべてを、Media、Finance、Work、Learning、Archiveの下に分かれた「Magic Library」のツリーに入れました。ファイルが動く前に、1件ずつ行き先を変えられます。賃貸契約書と経費精算書はLearning/Notesへ、給与明細と保証書はArchive/Scansへ入りました。実行後、そのフォルダのAuto-organizeが自動でオンになり、ワンクリックの取り消しでファイルが戻ると同時に一時停止しました。
+- **Floxtop**は7つの既製ワークフローに仕分けます。親フォルダは既定で`~/Documents`です。33件すべてをリネームせずに移動し、賃貸契約書と自動車保険の通知はTravel & Vacationへ、RAW写真はTechnology & Manualsへ入りました。
+- **Sortio**はファイル形式（Images、PDF、Documents、RAW、Text）で仕分け、スキャンも含めて9件のPDFをすべて1つのフォルダに入れました。このMac版では「Set aside duplicate files」が既定でオンで、3つのコピーをすべて見つけました。
+- **RenameClick**は3件のRAWファイルを飛ばし、4件を「Needs your choice」に残しました。残りの26件はリネームされ、Contracts & LegalやTravel & Ticketsなど8つのフォルダに移りました。
+- **Sparkle** 1.7.2はフォルダをスキャンし（「We found 33 files to organize」）、仕分けプランを見せる前に、有料プランか無料トライアルを選ぶよう求めました。トライアルは開始していません。
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac版Zushの仕分けプレビュー。Financial Documentsのグループがあり、完全なコピーには元のファイルの隣でDUPLICATEの印が付いている。" width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>MacのZush：仕分けプレビューは移動先フォルダごとにファイルをまとめ、何かが動く前にコピーに印を付けます。</figcaption>
+</figure>
+
+テスト用Mac：Apple M5とメモリ16 GBのMacBook、macOS 26.6.2、各アプリはネイティブで動作。ZushはProライセンス、Files Magic AIはFreeプラン、Floxtopはデモ版、Sortioは無料のホスト型AIお試し、RenameClickは私たちのOpenAIキーで使いました。アプリごとのすべてのファイルとフォルダは[Macでの結果](/benchmarks/mac-ai-sorters-2026-12-01/README.md)にあります。
 
 ## AIファイル仕分けソフトは振り分け先をどう決めるのか
 

@@ -218,16 +218,16 @@ const sourceLinks = [
 
 const BENCHMARK_LINE: Record<Locale, { text: string; link: string }> = {
   en: { text: "In our 30-file tests of AI renamers, Zush scored 94.8 out of 100 on Windows and 94.1 on Mac.", link: "See the tests" },
-  fr: { text: "Dans un test de six outils IA de renommage sur 30 fichiers sous Windows, Zush a obtenu 94,8 sur 100.", link: "Voir le test" },
-  de: { text: "In einem Test von sechs KI-Umbenennern mit 30 Dateien unter Windows erreichte Zush 94,8 von 100 Punkten.", link: "Zum Test" },
-  es: { text: "En una prueba de seis renombradores con IA con 30 archivos en Windows, Zush obtuvo 94,8 de 100.", link: "Ver la prueba" },
-  'pt-br': { text: "Em um teste de seis renomeadores com IA com 30 arquivos no Windows, o Zush fez 94,8 de 100.", link: "Ver o teste" },
-  it: { text: "In un test di sei strumenti IA su 30 file in Windows, Zush ha ottenuto 94,8 su 100.", link: "Vedi il test" },
-  nl: { text: "In een test van zes AI-hernoemers met 30 bestanden op Windows scoorde Zush 94,8 van de 100.", link: "Bekijk de test" },
-  tr: { text: "Windows’ta altı yapay zeka adlandırıcının 30 dosyayla test edildiği karşılaştırmada Zush 100 üzerinden 94,8 aldı.", link: "Testi gör" },
-  ja: { text: "Windows で6つの AI リネームツールを30ファイルで比較したテストで、Zush は100点中94.8点でした。", link: "テストを見る" },
-  ko: { text: "Windows에서 6개 AI 이름 변경 도구를 30개 파일로 비교한 테스트에서 Zush는 100점 만점에 94.8점을 받았습니다.", link: "테스트 보기" },
-  'zh-cn': { text: "在 Windows 上用 30 个文件对比六款 AI 重命名工具的测试中，Zush 得分 94.8（满分 100）。", link: "查看测试" },
+  fr: { text: "Dans nos tests de 30 fichiers d’outils IA de renommage, Zush a obtenu 94,8 sur 100 sous Windows et 94,1 sur Mac.", link: "Voir les tests" },
+  de: { text: "In unseren Tests von KI-Umbenennern mit 30 Dateien erreichte Zush 94,8 von 100 Punkten unter Windows und 94,1 auf dem Mac.", link: "Zu den Tests" },
+  es: { text: "En nuestras pruebas de renombradores con IA con 30 archivos, Zush obtuvo 94,8 de 100 en Windows y 94,1 en Mac.", link: "Ver las pruebas" },
+  'pt-br': { text: "Nos nossos testes de renomeadores com IA com 30 arquivos, o Zush fez 94,8 de 100 no Windows e 94,1 no Mac.", link: "Ver os testes" },
+  it: { text: "Nei nostri test di strumenti IA su 30 file, Zush ha ottenuto 94,8 su 100 su Windows e 94,1 su Mac.", link: "Vedi i test" },
+  nl: { text: "In onze tests van AI-hernoemers met 30 bestanden scoorde Zush 94,8 van de 100 op Windows en 94,1 op de Mac.", link: "Bekijk de tests" },
+  tr: { text: "Yapay zeka adlandırıcılarını 30 dosyayla karşılaştırdığımız testlerde Zush, Windows’ta 100 üzerinden 94,8, Mac’te 94,1 aldı.", link: "Testleri gör" },
+  ja: { text: "AI リネームツールを30ファイルで比較したテストで、Zush は100点中 Windows で94.8点、Mac で94.1点でした。", link: "テストを見る" },
+  ko: { text: "AI 이름 변경 도구를 30개 파일로 비교한 테스트에서 Zush는 100점 만점에 Windows에서 94.8점, Mac에서 94.1점을 받았습니다.", link: "테스트 보기" },
+  'zh-cn': { text: "在用 30 个文件对比 AI 重命名工具的测试中，Zush 在 Windows 上得分 94.8，在 Mac 上得分 94.1（满分 100）。", link: "查看测试" },
 };
 const benchmark = BENCHMARK_LINE[locale] ?? BENCHMARK_LINE.en;
 const visibleFacts = variant === 'control' ? controlFacts : facts;

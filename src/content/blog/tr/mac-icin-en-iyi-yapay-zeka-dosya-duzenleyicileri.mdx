@@ -12,7 +12,7 @@ tags:
   - "Takım Karşılaştırmaları"
   - "Otomasyon"
 tldr: "Zush, Mac için genel olarak en iyi yapay zekâ dosya düzenleyicidir: dosyaları içeriğe göre yeniden adlandırır ve Auto ya da “Faturaları şirkete, fişleri aya göre grupla” gibi sade dilli kendi kurallarınızla klasörlere ayırır. Hesap, kart ya da API anahtarı olmadan 50 ücretsiz yapay zekâ yeniden adlandırması alırsınız; tek seferlik $48 yönetilen bulut yapay zekâsını içerir. Betik çalıştıran kurallar için Hazel, Linux kullanıcıları için Sortio, Apple Silicon'da cihaz üzerinde ayırma için Floxtop uygundur."
-reviewed: "2026-11-17"
+reviewed: "2026-12-01"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
@@ -21,7 +21,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Kısa cevap: Mac'te dosyalarınızı yapay zekânın düzenlemesini istiyorsanız [Zush](/mac) ile başlayın. Her dosyayı okur, ona aranabilir bir ad verir ve sade dilli tek bir talimatla klasörlere ayırabilir; hiçbir şey değişmeden önce bir önizleme gösterir. Adlarda tarih, uzantı ve özgün ad da kullanılabilir. Kurallarınız betik çalıştırıyor ya da dosya arşivliyorsa Hazel'i, Linux da gerekiyorsa Sortio'yu, yeni bir Apple Silicon Mac'te cihaz üzerinde ayırma için Floxtop'u, aynı uygulamada bir sistem temizleyici istiyorsanız Files Magic AI'ı seçin.
 
-**Nasıl kontrol ettik:** Bu yazı [Zush](/) geliştiricisi tarafından yazıldı. Rakiplerin fiyatları, özellikleri ve puanları 17 Kasım 2026'da üretici sitelerinde ve resmî mağazalarda kontrol edildi ([kaynaklar aşağıda](#sources-and-how-we-checked)). Bu yazı belgelenmiş özellikleri karşılaştırır; bir laboratuvar testi değildir.
+**Nasıl kontrol ettik:** Bu yazı [Zush](/) geliştiricisi tarafından yazıldı. Rakiplerin fiyatları, özellikleri ve puanları 17 Kasım 2026'da üretici sitelerinde ve resmî mağazalarda kontrol edildi ([kaynaklar aşağıda](#sources-and-how-we-checked)). 1 Aralık 2026'da bu uygulamalardan beşine bir Mac'te aynı 33 dosyalık klasörü sıralattık ([test sonuçları](#hands-on-test-five-mac-apps-sort-the-same-33-files)).
 
 ## Mac için yapay zekâ dosya düzenleyicileri: hızlı karşılaştırma
 
@@ -36,6 +36,44 @@ Kısa cevap: Mac'te dosyalarınızı yapay zekânın düzenlemesini istiyorsanı
 | Files Magic AI | 25 yeniden adlandırma kredisi ve 1 klasör düzenleme | Aylık $6.99, yıllık $34.99 veya Lifetime $49.99 | Magic Rename ve önerilen klasör yapısı | Klasör önerir, dosyaları taşır, yeniden adlandırabilir | Son işlemleri geri alma |
 
 Önemli olan ayrım şu: Zush, NameQuick ve Floxtop dosya adının kendisini değiştirebilir; Sparkle daha çok dosyaların nerede durduğuyla ilgilenir, Hazel ise yalnızca sabit kalıplara göre yeniden adlandırır. Buradaki birkaç uygulama yapay zekâyı yerelde çalıştırıyor; yani tek başına bu bir seçim nedeni değil. Zush'un $48'lık lisansındaki fark, yönetilen Zush Cloud AI'ı da içermesidir; böylece yeniden adlandırmaya devam etmek için kendi API anahtarınıza ya da yerel bir modele ihtiyacınız olmaz.
+
+<span id="hands-on-test-five-mac-apps-sort-the-same-33-files"></span>
+
+## Uygulamalı test: beş Mac uygulaması aynı 33 dosyayı sıralıyor
+
+1 Aralık 2026'da Zush ekibi Zush, Files Magic AI, Floxtop, Sortio ve RenameClick'e aynı dağınık klasörü verdi: 20 gündelik belge (faturalar, bir kira sözleşmesi, bir maaş bordrosu, bir tren bileti, metin katmanı olmayan 4 tarama), RAW ve HEIC dahil 10 fotoğraf ve 3 birebir kopya. Her uygulama klasörün yeni bir kopyasını aldı, İngilizce çıktıyla varsayılan ayarlarında çalıştı ve talimat alan uygulamalara aynı istek verildi: dosyaları ne olduklarına göre klasörlere ayır. Zush'u biz geliştiriyoruz, bu yüzden bu bağımsız bir inceleme değil.
+
+| Çalıştırma | Klasörlere taşınan dosyalar | Oluşturulan klasörler | Aynı geçişte yeniden adlandırılan | İşaretlenen birebir kopyalar (3'te) | Tüm sıralamanın geri alınması |
+|---|---|---|---|---|---|
+| **Zush 3.28.0, Auto** | 33'te 33 | 5 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3, adında işaretli</BlogHighlight> | Undo All, 33'ü de geri geldi |
+| Files Magic AI 2.1, AI Organize | 33'te 33 | 11 | 0 | 0 | Tek tık, 33'ü de geri geldi |
+| Floxtop 1.25.0 demo | 33'te 33 | 7 | 0 | 0 | Edit > Undo, 33'ü de geri geldi |
+| Sortio 9.1.1, ücretsiz deneme | 33'te 30, ayrıca 3 kopya `_Duplicates` klasörüne | 9 | 0 | 3, `_Duplicates` klasörüne taşındı | 33'ü de geri geldi |
+| RenameClick 4.2.4, Sort açık | 33'te 26 | 8 | 26 | 0 | 33'ü de geri geldi |
+
+- **Zush** yeni adları 8 saniyeden kısa sürede, klasör planını da yaklaşık 21 saniyede gösterdi; hiçbir şey taşınmadan önce dosyalar hedef klasöre göre gruplanmıştı. Auto klasörleri geniş tuttu: Financial Documents, Personal Documents, Work Documents, Notes and Lists ve Photos. 3 kopyanın üçünü de içeriğinden buldu ve orijinallerin yanında "DUPLICATE" olarak işaretledi. Undo All her dosyayı özgün adıyla geri getirdi.
+- **Files Magic AI** 15 ila 25 saniyede bir klasör ağacı önerdi, ardından her dosyanın hedefini değiştirebileceğiniz dosya dosya bir liste gösterdi. Her şey Media, Finance, Work, Learning ve Archive altında bir `Magic Library` klasörüne gitti. Çalıştırmadan sonra klasör için Auto-organize'ı açtı; "Undo this organize" 33 dosyanın hepsini tek tıkla geri getirdi.
+- **Floxtop** dosyaları varsayılan olarak `~/Documents` içinde duran 7 hazır iş akışına ayırıyor, bu yüzden önce onu test klasörüne yönlendirdik. Klasörü bir dakikadan kısa sürede sınıflandırdı ve her dosya için bir kart gösterdi. 33 dosyanın hepsini yeniden adlandırmadan taşıdı; kira sözleşmesi, araç sigortası bildirimi ve eşya listesi Travel & Vacation'a, 3 RAW fotoğraf ise Technology & Manuals'a gitti.
+- **Sortio** var olan bir hesapta oturum açık halde açıldı ve dosya biçimine göre sıraladı: Images, PDF (taramalar dahil 9 PDF'in hepsi), Documents, RAW ve Text. Yinelenen dosya algılama varsayılan olarak açıktı ve 3 kopyanın hepsini `_Duplicates` klasörüne taşıdı. Yeniden adlandırma ayrı bir anahtar ve varsayılan olarak kapalı.
+- **RenameClick** 3 RAW dosyasını atladı, 4 dosyayı da varsayılan düğmenin yerinde bıraktığı "Needs your choice" altına koydu. Kalan 26 dosyayı yeniden adlandırıp 8 klasöre taşıdı. İki kopya, orijinalin yeni adını `_1` ekiyle aldı.
+- **Sparkle** 1.7.2 klasörü taradı ve 33 dosyanın hepsini buldu, ardından bir sıralama planı göstermeden önce ücretli bir plan ya da ücretsiz deneme seçmemizi istedi. Deneme başlatmadık.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac için Zush sıralama önizlemesi: 33 dosya Financial Documents ve diğer klasörler altında gruplanmış, kopyalar DUPLICATE olarak işaretli ve Rename & sort düğmesi görünüyor." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Mac testimizde Zush: hiçbir şey taşınmadan önce her yeni ad ve hedef klasör görünüyor, birebir kopyalar DUPLICATE olarak işaretli.</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/sortio-plan-by-format.webp" alt="Test klasörü için Images, PDF, Documents, RAW ve Text klasörlerini içeren, Set aside 3 duplicate files anahtarı açık Sortio planı." width="840" height="525" loading="lazy" decoding="async" />
+  <figcaption>Mac testimizde Sortio: dosya biçimine göre klasörler, 3 kopya kenara ayrılmış.</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/filesmagic-organize-preview.webp" alt="Her test dosyasını Magic Library içinde Finance / Invoices ve Learning / Notes gibi bir klasöre gönderen Files Magic AI düzenleme önizlemesi." width="788" height="545" loading="lazy" decoding="async" />
+  <figcaption>Mac testimizde Files Magic AI: Magic Library içinde her dosya için bir hedef; her biri Organize Now'dan önce değiştirilebiliyor.</figcaption>
+</figure>
+
+Test Mac'i: Apple M5 ve 16 GB belleğe sahip bir MacBook, macOS 26.6.2, uygulamalar yerel olarak çalıştı. Zush bir Pro lisansla, diğer uygulamalar ücretsiz katmanlar veya demolarla, RenameClick ise bizim OpenAI anahtarımızla çalıştı. Her uygulama için her dosya [yayımlanan sıralama sonuçlarında](/benchmarks/mac-ai-sorters-2026-12-01/README.md). Yalnızca adlar söz konusu olduğunda, aynı gün yapılan [yedi Mac uygulamasıyla yeniden adlandırma testi](/benchmarks/mac-ai-renamers-2026-12-01/README.md) Zush'a 100 üzerinden 94,1, NameQuick'e 80,0 verdi; en isabetli adları ise NameQuick yazdı (10 üzerinden 8,7'ye karşı 8,3). NameQuick ikinci bir Apple M5 MacBook Pro'da çalıştı.
 
 <BlogProductIntro
   title="Klasörlerinizi değiştirmeden aranabilir Mac dosyaları mı istiyorsunuz?"
@@ -110,7 +148,7 @@ NameQuick (sürüm 3.0.57, Mac App Store'da da var), içeriğe dayalı adlandır
 
 Başlamak Zush kadar kolay: e-posta ya da kart olmadan 30 ücretsiz Managed yeniden adlandırma. Sonrasında Managed planlar 500 yeniden adlandırma için aylık $12'den 10.000 için aylık $99'a kadar uzanır; yeniden adlandırma paketleri 500 adet için $19, 1.500 adet için $39'dır (12 ay geçerli). 70 yeniden adlandırmalı 14 günlük Managed deneme kart ister. $69'lık Self-Managed lisansı tek bir bilgisayar içindir ve kendi API anahtarınızı ya da yerel bir model gerektirir; NameQuick yapay zekâ maliyetlerinin ayrı olduğunu söylüyor.
 
-Şu durumda NameQuick'i seçin: düzenli gelen PDF'leri, fişleri ve sözleşmeleri işliyorsanız ve adlandırmadan sonra Rules istiyorsanız. Zayıf yanı: hiçbir tek seferlik seçenek yönetilen yapay zekâyı içermez ve bir dosya sonradan taşınmışsa geri alma başarısız olabilir. Ayrıntıları [Zush ve NameQuick](/blog/zush-vs-namequick) yazısında karşılaştırın.
+Şu durumda NameQuick'i seçin: düzenli gelen PDF'leri, fişleri ve sözleşmeleri işliyorsanız ve adlandırmadan sonra Rules istiyorsanız. Aralık ayındaki yeniden adlandırma testimizde NameQuick 3.0.61 yedi uygulama arasında en isabetli adları yazdı ve varsayılan olarak doğrudan yeniden adlandırdı; isterseniz "Review first" ayarı da var. Zayıf yanı: hiçbir tek seferlik seçenek yönetilen yapay zekâyı içermez ve bir dosya sonradan taşınmışsa geri alma başarısız olabilir. Ayrıntıları [Zush ve NameQuick](/blog/zush-vs-namequick) yazısında karşılaştırın.
 
 ## 5. Sortio: talimatla yönlendirme, üstelik Linux da var
 
@@ -136,7 +174,7 @@ Files Magic AI klasör düzenlemeyi, Magic Rename'i, yinelenen ve kullanılmayan
 
 Fiyat: 25 yeniden adlandırma kredisi ve bir klasör düzenleme içeren Free sürüm, ardından aylık $6.99 (ilk ay $3.49), yıllık $34.99 ya da Lifetime $49.99 (indirim fiyatı olarak gösteriliyor). 3 günlük deneme ve 14 günlük iade var. Sitede bir Windows indirme düğmesi görünüyor, ama herkese açık sürümler sayfası yalnızca bir Mac DMG listeliyor; bu yüzden onu bir Mac uygulaması olarak ele alıyoruz.
 
-Şu durumda Files Magic AI'ı seçin: klasör temizliğini ve sistem temizliğini tek bir araçta istiyorsanız. Zayıf yanı: geri alma yalnızca son işlemleri kapsar; temizlik ve taşıma, yeniden adlandırmaya göre daha geniş bir etki alanına sahiptir, bu yüzden silmeleri dikkatle gözden geçirin. Ayrıntılı döküm: [Zush ve Files Magic AI](/blog/zush-vs-files-magic-ai).
+Şu durumda Files Magic AI'ı seçin: klasör temizliğini ve sistem temizliğini tek bir araçta istiyorsanız. Sıralama testimizde tek tık 33 dosyalık sıralamanın tamamını geri aldı. Zayıf yanı: temizlik ve taşıma, yeniden adlandırmaya göre daha geniş bir etki alanına sahiptir, bu yüzden silmeleri dikkatle gözden geçirin. Ayrıntılı döküm: [Zush ve Files Magic AI](/blog/zush-vs-files-magic-ai).
 
 ## Mac için en iyi yapay zekâ dosya düzenleyici: karar
 

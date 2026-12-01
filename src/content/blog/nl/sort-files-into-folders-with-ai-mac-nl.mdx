@@ -8,10 +8,11 @@ topic: "organization"
 tags: ["AI File Renaming", "Automation", "File Organization"]
 tldr: "Zush kan bestanden hernoemen en op basis van hun inhoud in mappen indelen. Schakel de indeling in, kies een bestemming en controleer de groepen voordat je de batch toepast."
 earlyTaskExample: false
-reviewed: "2026-09-28"
+reviewed: "2026-12-01"
 locale: "nl"
 translationOf: "sort-files-into-folders-with-ai-mac"
 ---
+import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 
 Zush kan bestanden hernoemen en op basis van hun inhoud in mappen indelen. Schakel de indeling in, kies een bestemming en controleer de groepen voordat je de batch toepast.
 
@@ -33,6 +34,31 @@ Vertel Zush hoe je bestanden wilt groeperen. AI leest de inhoud en volgt je inst
 5. Controleer namen en groepen, pas ze zo nodig aan en voer de batch uit.
 
 ![Zush op Mac met voorgestelde bestandsnamen en inhoudelijke mapgroepen vóór Rename & sort](/videos/folder-sorting-demo-light.mp4)
+
+## Praktijktest: Auto-indeling van een map met 33 bestanden
+
+Op 1 december 2026 heeft het Zush-team dezelfde ongesorteerde map ingedeeld met Zush en vier andere Mac-apps: 20 alledaagse documenten (facturen, een huurcontract, een loonstrook, een treinkaartje, 4 scans zonder tekstlaag), 10 foto's waaronder RAW en HEIC, en 3 exacte kopieën. Elke app kreeg een verse kopie van de map, met de standaardinstellingen en Engelse uitvoer. Wij maken Zush, dus dit is geen onafhankelijke test.
+
+| Run | Bestanden in mappen gezet | Nieuwe mappen | Hernoemd in dezelfde ronde | Exacte kopieën herkend (van 3) | Hele indeling ongedaan maken |
+|---|---|---|---|---|---|
+| **Zush 3.28.0, Auto** | 33 van 33 | 5 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3, gemarkeerd in de naam</BlogHighlight> | Undo All, alle 33 terug |
+| Files Magic AI 2.1 | 33 van 33 | 11 | 0 | 0 | Eén klik, alle 33 terug |
+| Floxtop 1.25.0 demo | 33 van 33 | 7 | 0 | 0 | Edit > Undo, alle 33 terug |
+| Sortio 9.1.1, gratis proefperiode | 30 van 33, plus 3 kopieën naar `_Duplicates` | 9 | 0 | 3, verplaatst naar `_Duplicates` | Alle 33 terug |
+| RenameClick 4.2.4, Sort aan | 26 van 33 | 8 | 26 | 0 | Alle 33 terug |
+
+- Op Auto toonde Zush de nieuwe namen binnen 8 seconden en het mapplan na ongeveer 21 seconden, gegroepeerd per doelmap voordat er ook maar één bestand verhuisde.
+- Auto maakte 5 brede mappen: Financial Documents (11 bestanden), Personal Documents (7), Work Documents (2), Notes and Lists (2) en Photos (11). Rekeningen, de loonstrook, het garantiebewijs en beide spreadsheets gingen naar Financial Documents, het huurcontract, het cv en de kaartjes naar Personal Documents.
+- Met duplicaatdetectie op markeren vond Zush alle 3 kopieën op inhoud en zette er "DUPLICATE" bij, naast de originelen.
+- Undo All zette elk bestand terug onder de oorspronkelijke naam. De 5 nieuwe mappen blijven leeg achter.
+- Van de andere apps vond Sortio ook alle 3 kopieën en verplaatste ze naar `_Duplicates`, en Files Magic AI draaide de hele indeling met één klik terug.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Sorteervoorbeeld in Zush voor Mac: 33 bestanden gegroepeerd onder Financial Documents en andere mappen, kopieën gemarkeerd als DUPLICATE, met de knop Rename & sort." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Zush in onze Mac-test: elke nieuwe naam en doelmap staat in beeld voordat er iets verhuist, exacte kopieën zijn gemarkeerd als DUPLICATE.</figcaption>
+</figure>
+
+Test-Mac: MacBook met Apple M5 en 16 GB geheugen, macOS 26.6.2, apps draaiden native. Zush draaide met een Pro-licentie, de andere apps in hun gratis versie of demo, en RenameClick met onze OpenAI-sleutel. Elk bestand per app staat in de [gepubliceerde resultaten](/benchmarks/mac-ai-sorters-2026-12-01/README.md), en in de [beste AI-bestandsorganizers voor Mac](/nl/blog/beste-ai-bestandsorganizers-mac#hands-on-test-five-mac-apps-sort-the-same-33-files) lees je wat elke app deed.
 
 ## Concrete regels schrijven
 

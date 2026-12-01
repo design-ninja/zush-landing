@@ -11,7 +11,7 @@ tags:
   - "Rinomina file con IA"
   - "Confronti tra strumenti"
 tldr: "Il migliore in assoluto: Zush. Funziona subito (50 rinomine gratuite con l'IA, senza account, carta o chiave API), la sua licenza una tantum da $48 include l'IA cloud gestita più BYOK, Ollama e LM Studio su un massimo di 3 dispositivi Mac e Windows, e ogni lotto si controlla in anteprima e resta in Rename History con annullamento del lotto. AI Renamer è l'opzione per Linux; Wisfile è gratuito e locale su Mac e Windows. Scegli RenameClick o RenamerX per un modello locale incluso, Renamed.to per archivi cloud e lavoro via API."
-reviewed: "2026-11-17"
+reviewed: "2026-12-01"
 featuredOrder: 1
 ---
 
@@ -23,7 +23,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 **Per la maggior parte di chi usa Mac o Windows, [Zush](/) è il miglior rinominatore di file con IA**: 50 rinomine gratuite senza account, carta o chiave API, e una licenza una tantum da $48 che include l'IA cloud gestita su un massimo di 3 dispositivi. AI Renamer è l'opzione per Linux, e Wisfile è gratuito e locale su Mac e Windows. RenameClick e RenamerX includono un modello locale; Renamed.to è adatto agli archivi cloud.
 
-**Come abbiamo verificato:** articolo scritto dal produttore di [Zush](/). Prezzi, funzioni e valutazioni dei concorrenti sono stati controllati sui siti dei produttori e sugli store ufficiali il 17 novembre 2026 ([fonti in fondo](#sources-and-how-we-checked)). È un confronto tra funzioni documentate, non un test di laboratorio; i risultati di Zush su file reali sono pubblicati in [un test pilota su 8 file](/benchmarks/ai-file-renamer-pilot-2026-09-05/README.md).
+**Come abbiamo verificato:** articolo scritto dal produttore di [Zush](/). Prezzi, funzioni e valutazioni dei concorrenti sono stati controllati sui siti dei produttori e sugli store ufficiali il 17 novembre 2026 ([fonti in fondo](#sources-and-how-we-checked)). Abbiamo anche eseguito diverse di queste app sugli stessi 30 file su Windows (25 novembre 2026) e su un Mac (1° dicembre 2026); i [risultati delle prove](#hands-on-tests-the-same-30-files-on-windows-and-mac) sono più sotto.
 
 Questa pagina è la panoramica multipiattaforma. Per le scelte specifiche per piattaforma, leggi [i migliori rinominatori di file con IA per Mac](/blog/best-ai-file-renamer-tools-mac-compared) e [i migliori rinominatori di file con IA per Windows](/blog/best-ai-file-renamer-tools-windows-compared).
 
@@ -32,11 +32,11 @@ Questa pagina è la panoramica multipiattaforma. Per le scelte specifiche per pi
 | Strumento | Funziona su | Inizio gratuito | A pagamento | IA cloud gestita nel piano a pagamento | Monitoraggio cartelle | Annullamento / cronologia |
 |---|---|---|---|---|---|---|
 | <BlogHighlight>**1. Zush**</BlogHighlight> | Mac, Windows | 50 rinomine con l'IA, senza account, carta o chiave | $10/mese o $48 una tantum | Sì, in entrambi i piani | Sì, anche su dischi esterni su Mac | Rename History persistente, annullamento del lotto |
-| 2. FilesDesk | Mac, Windows | 15 crediti, accesso obbligatorio | $8 o $20/mese; $40 Self-Managed | Solo negli abbonamenti | Watch Folders + Watch Inbox | Cronologia + annullamento |
+| 2. NameQuick | Mac, Windows | 30 rinomine Managed, senza carta | Managed da $12/mese; $69 Self-Managed | Solo nei piani Managed | Cartelle monitorate | Cronologia + annullamento (può fallire se un file è stato spostato) |
 | 3. RenameClick | Mac, Windows | 100 rinomine o spostamenti al mese | $36 + IVA a vita | No: modello locale integrato, Ollama/LM Studio o chiave propria | Auto Flow, mentre l'app è aperta | 10 voci in memoria, azzerate al riavvio |
-| 4. AI Renamer | Mac, Windows, Linux | 10 crediti cloud, accesso con Google | $19 Local; $10 ogni 200 crediti cloud | Venduto a parte come crediti | Watch Folder in beta, con app aperta, senza sottocartelle | Non documentato |
-| 5. Renamer.ai | Windows, Mac, web | 25 file al mese | $9,95–$99,95/mese | Sì, a consumo per numero di file | Magic Folders | Annullamento |
-| 6. NameQuick | Mac, Windows | 30 rinomine Managed, senza carta | Managed da $12/mese; $69 Self-Managed | Solo nei piani Managed | Cartelle monitorate | Cronologia + annullamento (può fallire se un file è stato spostato) |
+| 4. Renamer.ai | Windows, Mac, web | 25 file al mese | Da $9,95 a $99,95/mese | Sì, a consumo per numero di file | Magic Folders | Annullamento |
+| 5. FilesDesk | Mac, Windows | 15 crediti, accesso obbligatorio | $8 o $20/mese; $40 Self-Managed | Solo negli abbonamenti | Watch Folders + Watch Inbox | Cronologia + annullamento |
+| 6. AI Renamer | Mac, Windows, Linux | 10 crediti cloud, accesso con Google | $19 Local; $10 ogni 200 crediti cloud | Venduto a parte come crediti | Watch Folder in beta, con app aperta, senza sottocartelle | Non documentato |
 | 7. RenamerX | Mac, Windows | 50 crediti al mese | $36 a vita | No: modello locale integrato, Ollama/LM Studio o chiave propria | Watch Folders | Annullamento; nessun registro della cronologia descritto |
 | 8. Wisfile | Mac, Windows | Gratuito | Nessuno | No, solo locale | Non indicato dal produttore | Nessun annullamento |
 | 9. Renamed.to | Web, API, CLI | 50 crediti | $9 per 1.000 o $49 per 10.000 crediti (12 mesi) | Solo cloud, a consumo | Integrazioni con archivi cloud | Non indicato dal produttore |
@@ -52,6 +52,31 @@ Sono fatti verificabili, non impressioni:
 4. **Ampiezza.** Video rinominati a partire da parlato, sottotitoli incorporati e metadati, MKV compresi; foto RAW, file di design, audio, Office, iWork ed EPUB. Il rilevamento dei duplicati dentro AI Rename non consuma crediti.
 
 Dove Zush non è la risposta: non ha una versione per Linux (AI Renamer sì), né un flusso solo da browser o via API per archivi cloud (Renamed.to sì), e il suo periodo di rimborso è di 14 giorni. Valutazioni al 17 novembre 2026: 5,0 da 8 valutazioni sul Microsoft Store USA e 4,5/5 nella recensione della redazione di Softpedia.
+
+<span id="hands-on-tests-the-same-30-files-on-windows-and-mac"></span>
+
+## Prove sul campo: gli stessi 30 file su Windows e Mac
+
+Abbiamo dato a ogni app gli stessi 30 file: 20 documenti di tutti i giorni (4 dei quali PDF scansionati senza livello di testo) e 10 foto, tra cui 3 RAW e 3 HEIC. Ogni app ha usato le impostazioni predefinite, e un valutatore separato ha giudicato ogni nome senza sapere quale app lo avesse creato. I totali seguono il nostro [metodo pubblicato](/methodology).
+
+| App | Windows, 25 nov: rinominati su 30 | Punteggio Windows | Mac, 1° dic: rinominati su 30 | Punteggio Mac |
+|---|---|---|---|---|
+| Zush | <BlogHighlight>30</BlogHighlight> | <BlogHighlight>94,8</BlogHighlight> | <BlogHighlight>30</BlogHighlight> | <BlogHighlight>94,1</BlogHighlight> |
+| NameQuick | 30 | 73,0 | 28 | 80,0 |
+| RenameClick | 27 | 70,2 | 27 | 73,6 |
+| Files Magic AI |  |  | 20 | 70,7 |
+| Renamer.ai (app web) | 25 | 56,8 |  |  |
+| FilesDesk | 15 | 52,5 | 15 | 56,6 |
+| Floxtop (demo) |  |  | 18 | 53,0 |
+| AI Renamer | 10 | 37,2 | 10 | 42,3 |
+
+- **Zush** ha rinominato tutti e 30 i file su entrambi i sistemi, scansioni, RAW e HEIC compresi, e ha mostrato ogni nome prima di cambiare qualcosa. Undo All ha ripristinato l'intero lotto, verificato con SHA-256. Il suo template predefinito è solo AI Title, quindi la maggior parte dei nomi dei documenti non conteneva una data.
+- **NameQuick** ha ottenuto la precisione più alta sui nomi su entrambi i sistemi (9,3 su 10 su Windows, 8,7 sul Mac) e ha aggiunto le date senza alcuna configurazione, in formati diversi. Sul Mac per impostazione predefinita ha rinominato subito, ha messo da parte entrambi gli screenshot, e "Undo last run" ha ripristinato tutti e 28 i nomi con un clic.
+- **RenameClick** ha saltato i 3 file RAW su entrambi i sistemi e ha dato un nome agli altri con la nostra chiave OpenAI. Il suo Undo nella barra degli strumenti ha annullato l'intero lotto.
+- **Files Magic AI** ha rinominato i 20 documenti che seleziona di serie e ha mantenuto nei nomi date, importi e numeri di riferimento. "Revert all 20" li ha ripristinati con un clic.
+- **FilesDesk** ha rinominato 15 file, il limite del suo piano gratuito. **AI Renamer** ha dato un nome a 10 file, per lo più foto, e ha fallito tutti i documenti di testo su entrambi i sistemi senza alcun messaggio di errore; non ha un annullamento.
+
+Windows: Windows 11 Pro (ARM64) in una macchina virtuale Parallels su un Mac Apple Silicon, con 6 GB di memoria. Mac di prova: MacBook con Apple M5 e 16 GB di memoria, macOS 26.6.2, app eseguite in modo nativo; NameQuick girava su un secondo MacBook Pro con Apple M5. Zush girava con una licenza Pro, i concorrenti in versione gratuita o demo, e RenameClick con la nostra chiave OpenAI. Ogni nome e ogni punteggio sono nei risultati pubblicati per [Windows](/benchmarks/windows-ai-renamers-2026-11-25/README.md) e [Mac](/benchmarks/mac-ai-renamers-2026-12-01/README.md). Classifiche per piattaforma basate su queste prove: [Mac](/blog/best-ai-file-renamer-tools-mac-compared) e [Windows](/blog/best-ai-file-renamer-tools-windows-compared).
 
 <BlogProductIntro
   title="Pronto a rinominare i tuoi file con Zush?"
@@ -120,11 +145,11 @@ Una licenza Zush copre fino a 3 dispositivi tra Mac e Windows. Puoi [esportare i
 
 Zush può anche ordinare i file in cartelle. Scegli **Auto** oppure scrivi delle **Folder rules** come "Raggruppa le fatture per azienda e le ricevute per mese". Le regole possono creare cartelle annidate e usare dettagli del file come date e numero di pagine (l'app per Mac usa anche dimensione, fotocamera e durata). Puoi ordinare i file senza rinominarli, scegliere una cartella di destinazione e riutilizzare le cartelle esistenti. Salva la configurazione in un Template e assegnalo a una cartella monitorata per i nuovi arrivi. Leggi la [guida all'ordinamento in cartelle](/docs/folder-sorting) e la pagina sull'[organizzatore di file con IA](/ai-file-organizer).
 
-### 2. FilesDesk
+### 2. NameQuick
 
-FilesDesk funziona su Mac e Windows con Watch Folders, una Watch Inbox che rinomina gli allegati email da Gmail, iCloud o IMAP, modelli e cronologia con annullamento. Si parte con 15 crediti gratuiti dopo l'accesso. L'IA gestita è solo in abbonamento: $8/mese per 500 crediti o $20/mese per 2.000 ($80 o $200 all'anno), a 1 credito per ogni proposta di nome; rielaborare un file consuma un altro credito. La licenza Self-Managed da $40 usa la tua chiave o un modello locale (Ollama, LM Studio, vLLM), è legata a 1 dispositivo, include un anno di aggiornamenti e prevede 3 giorni per il rimborso.
+NameQuick (versione 3.0.57, ora anche sul Mac App Store) funziona su Mac e Windows con Watch Folders, Rules, Quick Organize e annullamento. Offre 30 rinomine Managed gratuite senza email né carta; la prova Managed di 14 giorni (70 rinomine) richiede una carta. I piani Managed partono da $12/mese, con pacchetti di rinomine da $19 per 500 o $39 per 1.500, validi 12 mesi. Self-Managed costa $69 una tantum per un computer, con aggiornamenti a vita e rimborso entro 14 giorni; i costi dell'IA sono a parte.
 
-**Scegli FilesDesk se** vuoi che gli allegati email vengano rinominati appena arrivano. **Punto debole:** la sua licenza una tantum non include IA gestita. Leggi [Zush vs FilesDesk](/blog/zush-vs-filesdesk).
+**Scegli NameQuick se** vuoi un motore di regole sopra la rinomina con l'IA. **Punto debole:** la licenza una tantum copre un solo computer e nessuna IA gestita. Leggi [Zush vs NameQuick](/blog/zush-vs-namequick).
 
 ### 3. RenameClick
 
@@ -132,23 +157,23 @@ RenameClick (ora su rename.click) funziona su Mac e Windows. La versione 4.1.2 h
 
 **Scegli RenameClick se** vuoi un modello locale incluso che non richiede di configurare Ollama. **Punto debole:** quel modello è un download di circa 4 GB con 16 GB di RAM consigliati, e Undo conserva solo 10 voci in memoria, azzerate al riavvio. Leggi [Zush vs RenameClick](/blog/zush-vs-renameclick).
 
-### 4. AI Renamer
-
-AI Renamer (airenamer.app) è un'app desktop per Mac, Windows e ora anche Linux. La versione 1.9 ha aggiunto una Watch Folder (beta) che funziona solo mentre l'app è aperta e salta le sottocartelle; la versione 1.10 ha aggiunto video, audio, RAW, HEIC, Office ed EPUB. Local Mode costa $19 una tantum con la tua chiave o con Ollama/LM Studio; i crediti cloud costano $10 ogni 200, e 10 sono gratuiti dopo l'accesso con Google. Non è indicato alcun rimborso e gli acquisti di crediti sono definitivi. La CLI gratuita `ozgrozer/ai-renamer` con licenza GPL-3.0 su GitHub è un progetto senza legami.
-
-**Scegli AI Renamer se** ti serve Linux o il prezzo una tantum più basso per l'IA locale. **Punto debole:** non documenta alcun annullamento. Leggi [Zush vs AI Renamer](/blog/zush-vs-airenamer).
-
-### 5. Renamer.ai
+### 4. Renamer.ai
 
 Renamer.ai offre app per Windows e Mac più un'interfaccia web, con Magic Folders, modelli, anteprima e annullamento. La modalità locale è disponibile in ogni piano, compreso lo Starter gratuito (25 file al mese). I piani cloud a pagamento sono Pro $9,95/mese (200 file), Power $29,95 (1.000) e Ultimate $99,95 (5.000), il 15% in meno con fatturazione annuale. Il BYOK c'è solo in Ultimate. Ha un punteggio editoriale di 4,5/5 su Softpedia.
 
 **Scegli Renamer.ai se** vuoi modelli per documenti ed elaborazione locale gratuita. **Punto debole:** non c'è una licenza una tantum, quindi l'IA gestita è un contatore mensile. Leggi [Zush vs Renamer.ai](/blog/zush-vs-renamer-ai).
 
-### 6. NameQuick
+### 5. FilesDesk
 
-NameQuick (versione 3.0.57, ora anche sul Mac App Store) funziona su Mac e Windows con Watch Folders, Rules, Quick Organize e annullamento. Offre 30 rinomine Managed gratuite senza email né carta; la prova Managed di 14 giorni (70 rinomine) richiede una carta. I piani Managed partono da $12/mese, con pacchetti di rinomine da $19 per 500 o $39 per 1.500, validi 12 mesi. Self-Managed costa $69 una tantum per un computer, con aggiornamenti a vita e rimborso entro 14 giorni; i costi dell'IA sono a parte.
+FilesDesk funziona su Mac e Windows con Watch Folders, una Watch Inbox che rinomina gli allegati email da Gmail, iCloud o IMAP, modelli e cronologia con annullamento. Si parte con 15 crediti gratuiti dopo l'accesso. L'IA gestita è solo in abbonamento: $8/mese per 500 crediti o $20/mese per 2.000 ($80 o $200 all'anno), a 1 credito per ogni proposta di nome; rielaborare un file consuma un altro credito. La licenza Self-Managed da $40 usa la tua chiave o un modello locale (Ollama, LM Studio, vLLM), è legata a 1 dispositivo, include un anno di aggiornamenti e prevede 3 giorni per il rimborso.
 
-**Scegli NameQuick se** vuoi un motore di regole sopra la rinomina con l'IA. **Punto debole:** la licenza una tantum copre un solo computer e nessuna IA gestita. Leggi [Zush vs NameQuick](/blog/zush-vs-namequick).
+**Scegli FilesDesk se** vuoi che gli allegati email vengano rinominati appena arrivano. **Punto debole:** la sua licenza una tantum non include IA gestita. Leggi [Zush vs FilesDesk](/blog/zush-vs-filesdesk).
+
+### 6. AI Renamer
+
+AI Renamer (airenamer.app) è un'app desktop per Mac, Windows e ora anche Linux. La versione 1.9 ha aggiunto una Watch Folder (beta) che funziona solo mentre l'app è aperta e salta le sottocartelle; la versione 1.10 ha aggiunto video, audio, RAW, HEIC, Office ed EPUB. Local Mode costa $19 una tantum con la tua chiave o con Ollama/LM Studio; i crediti cloud costano $10 ogni 200, e 10 sono gratuiti dopo l'accesso con Google. Non è indicato alcun rimborso e gli acquisti di crediti sono definitivi. La CLI gratuita `ozgrozer/ai-renamer` con licenza GPL-3.0 su GitHub è un progetto senza legami.
+
+**Scegli AI Renamer se** ti serve Linux o il prezzo una tantum più basso per l'IA locale. **Punto debole:** non documenta alcun annullamento. Leggi [Zush vs AI Renamer](/blog/zush-vs-airenamer).
 
 ### 7. RenamerX
 

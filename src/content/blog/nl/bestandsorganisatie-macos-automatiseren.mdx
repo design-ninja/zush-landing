@@ -9,7 +9,7 @@ tags:
   - "Automation"
   - "File Organization"
 tldr: "Zush geeft gemengde bestanden een naam op basis van de inhoud en kan ze met AI in mappen sorteren. Bekijk eerst een handmatige batch, sla de bestemming en Folder rules op in een Template en koppel die aan Monitor voor nieuwe bestanden. Mapregels kunnen ook op datum of bestandstype sorteren. Slimme mappen geven opgeslagen weergaven; Automator past bij één vaste regel en Hazel bij regels die scripts uitvoeren of oude bestanden archiveren."
-reviewed: "2026-11-20"
+reviewed: "2026-12-01"
 locale: "nl"
 translationOf: "automate-file-organization-macos"
 ---
@@ -112,6 +112,22 @@ De [AI-bestandssorteerder van Zush](/ai-file-sorter) kan ondersteunde bestanden 
 Sla de geteste bestemming en regels op in de Template. Koppel die aan **Monitor** om nieuwe bestanden die direct in de bewaakte map binnenkomen te hernoemen en te sorteren. Bestanden die al verwerkt zijn, worden niet achteraf opnieuw ingedeeld. Staat sorteren uit en is de oorspronkelijke bestemming gekozen, dan blijven bestanden in hun huidige map.
 
 Volg de [stapsgewijze handleiding voor sorteren op Mac](/blog/sort-files-into-folders-with-ai-mac) of bekijk de [documentatie over sorteren in mappen](/docs/folder-sorting) en [30 voorbeelden van Folder rules](/blog/ai-folder-sorting-prompts).
+
+## Wat onze Mac-tests lieten zien
+
+Op 1 december 2026 testte het Zush-team hernoemapps voor Mac op 30 testbestanden (20 documenten, waarvan 4 scans zonder tekstlaag, en 10 foto's waaronder RAW en HEIC) en sorteerapps voor Mac op dezelfde bestanden plus 3 exacte kopieën. Het is onze eigen test, geen onafhankelijke review.
+
+- **Sorteren:** Zush, Files Magic AI en Floxtop zetten alle 33 bestanden in mappen, Sortio 30 plus de 3 kopieën, en RenameClick 26. Zush (33 bestanden) en RenameClick (26) hernoemden de bestanden ook in dezelfde ronde.
+- **Hernoemen:** Zush hernoemde alle 30 bestanden en toonde elke naam voordat er iets veranderde. NameQuick haalde de hoogste nauwkeurigheid voor namen (8,7 van 10, Zush 8,3) en hernoemt standaard meteen, met een instelling "Review first" als optie.
+- **Ongedaan maken:** elke sorteerapp zette alle 33 bestanden in één stap terug. Zush, NameQuick, RenameClick en Files Magic AI draaien een hernoembatch met één klik terug; FilesDesk en Floxtop zetten bestanden één voor één terug.
+- **Duplicaten:** Zush markeerde alle 3 exacte kopieën in de naam, en Sortio verplaatste ze alle 3 naar een map `_Duplicates`.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Sorteervoorbeeld in Zush voor Mac: 33 bestanden gegroepeerd onder Financial Documents en andere mappen, kopieën gemarkeerd als DUPLICATE, met de knop Rename & sort." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Zush in onze Mac-test: elke nieuwe naam en doelmap staat in beeld voordat er iets verhuist, exacte kopieën zijn gemarkeerd als DUPLICATE.</figcaption>
+</figure>
+
+Test-Mac: MacBook met Apple M5 en 16 GB geheugen, macOS 26.6.2, apps draaiden native; NameQuick draaide op een tweede MacBook Pro met Apple M5. Zush draaide met een Pro-licentie, de concurrenten in hun gratis versie of demo, en RenameClick met onze OpenAI-sleutel. Volledige resultaten: [hernoemapps voor Mac](/benchmarks/mac-ai-renamers-2026-12-01/README.md) en [sorteerapps voor Mac](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 
 ## Slimme mappen: stap voor stap instellen
 

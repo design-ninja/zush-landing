@@ -11,7 +11,7 @@ tags:
   - "AI文件重命名"
   - "工具比较"
 tldr: "两款应用都能在 Mac 和 Windows 上按内容重命名，RenameClick 自 v4.1.2 起也能处理 MP4、MOV、M4V 和 3GP 视频。如果你需要 MKV 和内嵌字幕、RAW 和设计文件、带批量撤销的持久 Rename History，以及包含托管云端 AI、最多可用于 3 台设备的 $48 一次性许可证，就选 Zush。如果你想要自带的本地模型、AI Search 工作区或供 AI 代理使用的 MCP 服务器，就选 RenameClick。"
-reviewed: "2026-11-25"
+reviewed: "2026-12-01"
 featuredOrder: 5
 ---
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 快速结论：如果你的文件夹里混杂着 RAW 照片、设计文件、MKV 视频和文档，或者你希望每一批操作在重启后仍可撤销，就选 [Zush](/)。它的 $48 一次性许可证包含托管云端 AI，所以第一天就能用，不需要下载模型。如果你想要自带的本地模型、按文件内容搜索，或者一个能让 AI 代理执行重命名的 MCP 服务器，就选 RenameClick。RenameClick 现在也能处理常见的视频格式，所以单凭视频已经不再是决定因素。
 
-**我们如何核查：** 本文由 [Zush](/) 的开发者撰写。2026 年 11 月 25 日，我们在 Windows 11 上用同样的 30 个文件运行了 Zush 和 RenameClick（[结果见下文](#在-windows-上并排实测)）。价格、功能和评分均于 2026 年 11 月 17 日在厂商官网和官方应用商店核查（[来源见下文](#sources-and-how-we-checked)）。
+**我们如何核查：** 本文由 [Zush](/) 的开发者撰写。2026 年 11 月 25 日，我们在 Windows 11 上用同样的 30 个文件运行了 Zush 和 RenameClick，2026 年 12 月 1 日又在 Mac 上重复了测试（[结果见下文](#在-windows-上并排实测)）。价格、功能和评分均于 2026 年 11 月 17 日在厂商官网和官方应用商店核查（[来源见下文](#sources-and-how-we-checked)）。
 
 想看更多工具，而不只是这两款？请看 [RenameClick 替代品](/blog/renameclick-alternatives)。
 
@@ -75,6 +75,28 @@ import BlogSources from '@/components/blog/BlogSources.astro';
   <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/renameclick-sort-preview.webp" alt="RenameClick 分类预览，部分文件带有 DUPLICATE 标记，一些文档仍标着 Needs your choice。" width="1600" height="756" loading="lazy" decoding="async" />
   <figcaption>我们测试中的 RenameClick：部分文档需要你手动安排位置。</figcaption>
 </figure>
+
+### Mac 实测，2026 年 12 月 1 日
+
+我们在 Mac 上原生运行两款应用，输出英文，用同样的 30 个文件重复了重命名测试，用同样的 33 个文件重复了分类测试。[Mac 重命名测试结果](/benchmarks/mac-ai-renamers-2026-12-01/README.md)和 [Mac 分类测试结果](/benchmarks/mac-ai-sorters-2026-12-01/README.md)列出了每一个文件。
+
+| Mac | Zush 3.28.0 | RenameClick 4.2.4 |
+|---|---|---|
+| 已重命名文件（共 30 个） | <BlogHighlight>30</BlogHighlight> | 27；3 个 RAW 文件被跳过，没有任何提示 |
+| 为整组文件命名的时间 | <BlogHighlight>5 到 7 秒</BlogHighlight> | 84 秒，先显示预览 |
+| 准确度（满分 10） | 8.3 | 8.3 |
+| 撤销整批 | Undo All，30 个全部恢复 | 工具栏的 Undo，一键撤销整批 |
+| 把含 3 个副本的 33 个文件分到文件夹 | <BlogHighlight>33 个重命名并移入 5 个文件夹，3 个副本全部标出</BlogHighlight> | 26 个重命名并移入 8 个文件夹，4 个留在“Needs your choice”中，3 个 RAW 被跳过；没有标出副本 |
+| 重命名得分（满分 100） | <BlogHighlight>94.1</BlogHighlight> | 73.6 |
+
+在 Mac 上，RenameClick 生成的名称准确度与 Zush 相同，它的两种撤销都能一键恢复整个文件夹。分类时，有 2 个副本拿到了原件的新名称，后面加上了 `_1` 后缀。
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/renameclick-preview-27.webp" alt="Mac 上的 RenameClick 预览，27 个已接受的文件全部命名完成，计时器显示 1 分 24 秒。" width="880" height="651" loading="lazy" decoding="async" />
+  <figcaption>Mac 上的 RenameClick：用 1 分 24 秒为 27 个文件命名，RAW 文件未被处理。</figcaption>
+</figure>
+
+测试 Mac：搭载 Apple M5 芯片、16 GB 内存的 MacBook，macOS 26.6.2，应用原生运行。Zush 使用 Pro 授权；RenameClick 使用我们的 OpenAI 密钥。
 
 ## Zush
 

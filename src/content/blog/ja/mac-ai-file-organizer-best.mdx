@@ -12,7 +12,7 @@ tags:
   - "ツールの比較"
   - "自動化"
 tldr: "Macで総合的に最適なAIファイル整理アプリはZushです。ファイルを中身からリネームし、Autoか「請求書は会社ごと、領収書は月ごとにまとめる」のような普通の言葉のルールでフォルダへ仕分けます。アカウント、カード、APIキーなしで50回まで無料でAIリネームでき、買い切り$48に管理型のクラウドAIが含まれます。スクリプトを実行するルールならHazel、LinuxユーザーならSortio、Apple Siliconで端末内だけで仕分けたいならFloxtopが向いています。"
-reviewed: "2026-11-17"
+reviewed: "2026-12-01"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
@@ -21,7 +21,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 結論から言うと、MacでファイルをAIに整理させたいなら、まずは[Zush](/mac)から始めましょう。1つ1つのファイルを読み取って検索しやすい名前を付け、普通の言葉で書いた1つの指示でフォルダへ仕分けることもでき、何かが変わる前にプレビューできます。名前には日付、拡張子、元のファイル名も使えます。ルールでスクリプトを実行したりファイルをアーカイブしたりするならHazel、Linuxも必要ならSortio、最近のApple Silicon搭載Macで端末内だけで仕分けたいならFloxtop、システムのクリーナーも同じアプリで済ませたいならFiles Magic AIを選びましょう。
 
-**確認方法：** 執筆は[Zush](/)の開発元です。競合ツールの価格、機能、評価は2026年11月17日に各社の公式サイトと公式ストアで確認しました（[出典は記事末尾](#sources-and-how-we-checked)）。ここで比べているのは公開されている機能で、実機テストの結果ではありません。
+**確認方法：** 執筆は[Zush](/)の開発元です。競合ツールの価格、機能、評価は2026年11月17日に各社の公式サイトと公式ストアで確認しました（[出典は記事末尾](#sources-and-how-we-checked)）。さらに2026年12月1日には、このうち5本のアプリに同じ33ファイルのフォルダをMacで振り分けさせました（[テスト結果](#hands-on-test-five-mac-apps-sort-the-same-33-files)）。
 
 ## Mac向けAIファイル整理アプリの早見表
 
@@ -36,6 +36,44 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | Files Magic AI | 25回のリネームクレジットと1フォルダの整理 | 月額$6.99、年額$34.99、またはLifetime $49.99 | Magic Renameと、提案されるフォルダ構成 | フォルダを提案し、ファイルを移動、リネームも可能 | 直近の操作の取り消し |
 
 大事な違いはここです。Zush、NameQuick、Floxtopはファイル名そのものを変えられますが、Sparkleは主にファイルの置き場所を扱い、Hazelは決まったパターンでしかリネームしません。ここに挙げたアプリの多くはAIをローカルで動かせるので、それだけでは選ぶ理由になりません。Zushの$48のライセンスが違うのは、管理型のZush Cloud AIも含まれていることで、リネームを続けるのに自分のAPIキーやローカルモデルは要りません。
+
+<span id="hands-on-test-five-mac-apps-sort-the-same-33-files"></span>
+
+## 実機テスト：Macアプリ5本で同じ33ファイルを振り分け
+
+2026年12月1日、Zushチームは Zush、Files Magic AI、Floxtop、Sortio、RenameClick に同じ未整理フォルダを渡しました。中身は日常的な書類20件（請求書、賃貸契約書、給与明細、列車の乗車券、テキストレイヤーのないスキャン4件など）、RAW と HEIC を含む写真10枚、完全に同じ内容のコピー3件です。各アプリには毎回新しいフォルダのコピーを渡し、初期設定のまま英語で出力させ、指示を受け付けるアプリには同じ依頼をしました。「ファイルを種類ごとにフォルダへ振り分けて」です。Zush は私たちの製品なので、独立したレビューではありません。
+
+| 実行 | フォルダに移動 | 作成フォルダ数 | 同時にリネーム | 検出したコピー（3件中） | 振り分け全体の取り消し |
+|---|---|---|---|---|---|
+| **Zush 3.28.0, Auto** | 33件中33件 | 5 | <BlogHighlight>33</BlogHighlight> | <BlogHighlight>3件、名前に表示</BlogHighlight> | Undo All で33件すべて復元 |
+| Files Magic AI 2.1, AI Organize | 33件中33件 | 11 | 0 | 0 | ワンクリックで33件すべて復元 |
+| Floxtop 1.25.0 デモ版 | 33件中33件 | 7 | 0 | 0 | Edit > Undo で33件すべて復元 |
+| Sortio 9.1.1 無料トライアル | 33件中30件、コピー3件は `_Duplicates` へ | 9 | 0 | 3件、`_Duplicates` へ移動 | 33件すべて復元 |
+| RenameClick 4.2.4, Sort オン | 33件中26件 | 8 | 26 | 0 | 33件すべて復元 |
+
+- **Zush** は8秒以内に新しい名前を、約21秒でフォルダ計画を表示し、ファイルが動く前に移動先フォルダごとにまとめて見せました。Auto のフォルダは大まかで、Financial Documents、Personal Documents、Work Documents、Notes and Lists、Photos の5つです。3件のコピーはすべて内容から見つけ、元ファイルの隣で「DUPLICATE」と印を付けました。Undo All で、すべてのファイルが元の名前に戻りました。
+- **Files Magic AI** は15〜25秒でフォルダツリーを提案し、続いてファイルごとに移動先を変えられる一覧を表示しました。すべて `Magic Library` フォルダの中の Media、Finance、Work、Learning、Archive に入りました。実行後にはそのフォルダの Auto-organize がオンになり、「Undo this organize」のワンクリックで33件すべてが戻りました。
+- **Floxtop** は用意された7つのワークフローに振り分けますが、それらは初期設定で `~/Documents` にあるため、先にテスト用フォルダを指定しました。1分以内にフォルダを分類し、ファイルごとにカードを表示しました。33件すべてをリネームせずに移動し、賃貸契約書、自動車保険の通知、持ち物リストは Travel & Vacation に、RAW 写真3枚は Technology & Manuals に入りました。
+- **Sortio** は既存のアカウントにサインインした状態で起動し、ファイル形式で振り分けました。Images、PDF（スキャンを含む PDF 9件すべて）、Documents、RAW、Text です。重複検出は初期設定でオンになっていて、コピー3件はすべて `_Duplicates` に移されました。リネームは別のスイッチで、初期設定ではオフです。
+- **RenameClick** は RAW ファイル3件を読み飛ばし、さらに4件を「Needs your choice」に回しました。既定のボタンではこれらはその場に残ります。残りの26件はリネームして8つのフォルダに移しました。コピーのうち2件には、元ファイルの新しい名前に `_1` を付けた名前が付きました。
+- **Sparkle** 1.7.2 はフォルダをスキャンして33件すべてを見つけましたが、振り分け計画を見せる前に有料プランか無料トライアルの選択を求めました。トライアルは開始していません。
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac版Zushの振り分けプレビュー。33ファイルを Financial Documents などのフォルダ別に表示し、コピーには DUPLICATE の印、下に Rename & sort ボタン。" width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Mac でのテストの Zush：ファイルが動く前に新しい名前と移動先フォルダをすべて表示し、完全なコピーには DUPLICATE と表示。</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/sortio-plan-by-format.webp" alt="テスト用フォルダに対する Sortio の計画。Images、PDF、Documents、RAW、Text のフォルダと、オンになった Set aside 3 duplicate files スイッチ。" width="840" height="525" loading="lazy" decoding="async" />
+  <figcaption>Mac でのテストの Sortio：ファイル形式ごとのフォルダに分け、コピー3件は別に取り分け。</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/filesmagic-organize-preview.webp" alt="Files Magic AI の整理プレビュー。各テストファイルを Magic Library 内の Finance / Invoices や Learning / Notes などのフォルダへ割り当てている。" width="788" height="545" loading="lazy" decoding="async" />
+  <figcaption>Mac でのテストの Files Magic AI：Magic Library の中でファイルごとに移動先を決め、Organize Now の前にどれでも変更できる。</figcaption>
+</figure>
+
+テスト環境：Apple M5 と16 GBメモリの MacBook、macOS 26.6.2、各アプリはネイティブで実行。Zush は Pro ライセンス、ほかのアプリは無料プランかデモ版、RenameClick は私たちの OpenAI キーで動かしました。アプリごとの全ファイルの結果は[公開している振り分けテストの結果（英語）](/benchmarks/mac-ai-sorters-2026-12-01/README.md)にあります。名前だけで比べると、同じ日の[Macアプリ7本のリネームテスト（英語）](/benchmarks/mac-ai-renamers-2026-12-01/README.md)では Zush が100点中94.1点、NameQuick が80.0点で、名前の正確さでは NameQuick が上回りました（10点中8.7点、Zush は8.3点）。NameQuick は2台目の Apple M5 搭載 MacBook Pro で動かしました。
 
 <BlogProductIntro
   title="フォルダはそのままで、Macのファイルを検索しやすくしたいなら"
@@ -110,7 +148,7 @@ NameQuick（バージョン3.0.57、Mac App Storeにもあり）は、中身に�
 
 始めやすさはZushと同じで、メールアドレスもカードもなしでManagedのリネームを30回まで無料で使えます。その後のManagedプランは500回で月額$12から10,000回で月額$99まであり、リネームパックは500回で$19、1,500回で$39（有効期間12か月）です。70回のリネームが付いた14日間のManagedの試用にはカードが必要です。$69のSelf-Managedライセンスはコンピュータ1台分で、自分のAPIキーかローカルモデルが必要です。NameQuickによると、AIの費用は別です。
 
-NameQuickを選ぶべき人：繰り返し届くPDF、領収書、契約書を処理し、名前を付けたあとにRulesを適用したい場合。弱点：管理型AIを含む買い切りの選択肢がなく、リネーム後にファイルを移動すると元に戻せないことがあります。詳しくは[Zush vs NameQuick](/blog/zush-vs-namequick)で比較しています。
+NameQuickを選ぶべき人：繰り返し届くPDF、領収書、契約書を処理し、名前を付けたあとにRulesを適用したい場合。12月のリネームテストでは、NameQuick 3.0.61 が7本の中でいちばん正確な名前を付け、初期設定ではそのままリネームしました。「Review first」の設定も用意されています。弱点：管理型AIを含む買い切りの選択肢がなく、リネーム後にファイルを移動すると元に戻せないことがあります。詳しくは[Zush vs NameQuick](/blog/zush-vs-namequick)で比較しています。
 
 ## 5. Sortio：指示文で振り分け、Linuxにも対応
 
@@ -136,7 +174,7 @@ Files Magic AIは、フォルダの整理、Magic Rename、重複や使ってい
 
 価格：25回のリネームクレジットと1フォルダの整理が付いたFreeプランがあり、その後は月額$6.99（初月$3.49）、年額$34.99、またはLifetime $49.99（セール価格として表示）です。3日間の試用と14日間の返金保証があります。サイトにはWindowsのダウンロードボタンがありますが、公開されているリリースのページにはMac用のDMGしかないため、ここではMacアプリとして扱っています。
 
-Files Magic AIを選ぶべき人：フォルダの片付けとシステムの掃除を1つのユーティリティで済ませたい場合。弱点：取り消しは直近の操作だけが対象で、掃除と移動はリネームより影響範囲が大きいので、削除は慎重に確認しましょう。詳しい比較は[Zush vs Files Magic AI](/blog/zush-vs-files-magic-ai)をご覧ください。
+Files Magic AIを選ぶべき人：フォルダの片付けとシステムの掃除を1つのユーティリティで済ませたい場合。振り分けテストでは、33ファイルの振り分け全体をワンクリックで取り消せました。弱点：掃除と移動はリネームより影響範囲が大きいので、削除は慎重に確認しましょう。詳しい比較は[Zush vs Files Magic AI](/blog/zush-vs-files-magic-ai)をご覧ください。
 
 ## Mac向けAIファイル整理アプリ：結論
 

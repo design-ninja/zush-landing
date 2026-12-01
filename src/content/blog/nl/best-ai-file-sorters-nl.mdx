@@ -11,7 +11,7 @@ tags:
   - "Automation"
 tldr: "Zush is voor de meeste mensen de beste AI-bestandssorteerder op Mac en Windows: beschrijf de mappen in gewone taal of gebruik Auto, en Zush leest elk bestand, hernoemt het en zet het na controle in de juiste map. Het begrijpt video via spraak en ondertitels, draait ook op lokale AI, en $48 eenmalig is inclusief de beheerde cloud-AI. Sortio is het dichtstbijzijnde alternatief als je Linux nodig hebt. Eén Zush-licentie geldt voor maximaal 3 apparaten."
 earlyTaskExample: false
-reviewed: "2026-11-30"
+reviewed: "2026-12-01"
 locale: "nl"
 translationOf: "best-ai-file-sorters"
 ---
@@ -23,7 +23,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Kort antwoord: wil je bestanden in mappen sorteren op basis van wat erin staat, kies dan de [AI-bestandssorteerder van Zush](/ai-file-sorter). Je schrijft de maplogica in gewone taal, zoals "Groepeer facturen per bedrijf en bonnetjes per maand", of laat het op Auto staan, en Zush hernoemt en archiveert elk document, elke foto, video of audiobestand nadat je de batch hebt gecontroleerd. Zush kan ook op datum of bestandstype sorteren. Kies Sortio als je Linux nodig hebt, RenameClick als je categorieën vooraf vastliggen, en Hazel of File Juggler als je regels scripts of commando's moeten uitvoeren.
 
-**Hoe we dit controleerden:** geschreven door de maker van [Zush](/). Prijzen, functies en beoordelingen van concurrenten zijn op 17 november 2026 gecontroleerd op de sites van de makers en in de officiële stores ([bronnen onderaan](#sources-and-how-we-checked)). In november 2026 hebben we daarnaast vier van deze sorteerders dezelfde ongesorteerde map met 33 bestanden gegeven op Windows ([testresultaten](#hands-on-test-four-sorters-the-same-33-files)).
+**Hoe we dit controleerden:** geschreven door de maker van [Zush](/). Prijzen, functies en beoordelingen van concurrenten zijn op 17 november 2026 gecontroleerd op de sites van de makers en in de officiële stores ([bronnen onderaan](#sources-and-how-we-checked)). In november 2026 hebben we daarnaast vier van deze sorteerders dezelfde ongesorteerde map met 33 bestanden gegeven op Windows ([testresultaten](#hands-on-test-four-sorters-the-same-33-files)), en op 1 december 2026 kregen vijf sorteerders dezelfde map op een Mac ([Mac-resultaten](#the-same-folder-on-a-mac)).
 
 ## Snelle vergelijking
 
@@ -73,6 +73,34 @@ Wat opviel:
 Ongedaan maken zette elk bestand terug in Zush, AI File Sorter en Sortio. Met de standaardinstellingen was Zush de enige die elk bestand hernoemde en de 3 kopieën markeerde. Met beide schakelaars aan vond Sortio alle 3 kopieën en verplaatste het ze naar een map _Duplicates, maar het hernoemde slechts 4 van 33 bestanden, en maar één nieuwe naam beschreef het bestand (`Camping_Packing_List.txt`).
 
 Test-pc: Windows 11 Pro (ARM64) in een virtuele Parallels-machine op een Mac met Apple Silicon, met 6 GB geheugen. Zush draait native op ARM; de andere drie draaiden in x64-emulatie. RenameClick en AI File Sorter gebruikten onze OpenAI-sleutel, Sortio de gratis gehoste proef en Zush een Pro-licentie (de 50 gratis hernoemingen zijn genoeg voor een map van 33 bestanden). Elk bestand en elke map per app staat in de [gepubliceerde resultaten](/benchmarks/windows-ai-sorters-2026-11-30/README.md). Zie onze [methodologie](/methodology).
+
+<span id="the-same-folder-on-a-mac"></span>
+
+### Dezelfde map op een Mac
+
+Op 1 december 2026 gaven we een verse kopie van dezelfde map met 33 bestanden aan vijf sorteerders op een Mac, elk met de standaardinstellingen en Engelse uitvoer.
+
+| Run | Verplaatste bestanden | Mappen | Hernoemd in dezelfde ronde | Herkende kopieën (van 3) | Hele sortering ongedaan maken |
+|---|---|---|---|---|---|
+| Zush 3.28.0, Auto | 33 van 33 | 5 | <BlogHighlight>33</BlogHighlight> | 3, gemarkeerd in de naam | Alle 33 hersteld |
+| Files Magic AI 2.1 | 33 van 33 | 11, in "Magic Library" | 0 | 0 | Alle 33 hersteld |
+| Floxtop 1.25.0 demo | 33 van 33 | 7 | 0 | 0 | Alle 33 hersteld |
+| Sortio 9.1.1 | 30 van 33, plus 3 kopieën naar _Duplicates | 9 | 0 | 3, verplaatst naar _Duplicates | Alle 33 hersteld |
+| RenameClick 4.2.4 | 26 van 33 | 8 | 26 | 0 | Alle 33 hersteld |
+
+- **Zush** hernoemde alle 33 bestanden en toonde het mapplan, gegroepeerd per doelmap, ongeveer 21 seconden nadat we de bestanden erin sleepten. Auto maakte 5 mappen: Financial Documents (11), Personal Documents (7), Work Documents (2), Notes and Lists (2) en Photos (11). De 3 kopieën vond het op inhoud en markeerde ze met "DUPLICATE" naast de originelen.
+- **Files Magic AI** zette alle 33 bestanden in een "Magic Library"-structuur met Media, Finance, Work, Learning en Archive, en laat je per bestand de bestemming wijzigen voordat het verhuist. Het huurcontract en de onkostendeclaratie gingen naar Learning/Notes, de loonstrook en het garantiebewijs naar Archive/Scans. Na de run zette het Auto-organize aan voor de map; de ongedaanmaking met één klik bracht de bestanden terug en pauzeerde die functie.
+- **Floxtop** sorteert in 7 kant-en-klare workflows met standaard `~/Documents` als bovenliggende map. Het verplaatste alle 33 bestanden zonder ze te hernoemen; het huurcontract en de brief van de autoverzekering belandden in Travel & Vacation, de RAW-foto's in Technology & Manuals.
+- **Sortio** sorteerde op bestandsformaat (Images, PDF, Documents, RAW, Text), met alle 9 pdf's in één map, scans inbegrepen. "Set aside duplicate files" stond in deze Mac-build standaard aan, en het ving alle 3 kopieën.
+- **RenameClick** sloeg de 3 RAW-bestanden over en liet 4 bestanden staan onder "Needs your choice". De andere 26 werden hernoemd en over 8 mappen verdeeld, zoals Contracts & Legal en Travel & Tickets.
+- **Sparkle** 1.7.2 scande de map ("We found 33 files to organize") en vroeg ons daarna een abonnement of gratis proefperiode te kiezen voordat het een sorteerplan liet zien. Een proefperiode hebben we niet gestart.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Sorteervoorbeeld in Zush voor Mac met een groep Financial Documents en exacte kopieën die naast hun originelen als DUPLICATE zijn gemarkeerd." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Zush op een Mac: het sorteervoorbeeld groepeert bestanden per doelmap en markeert de kopieën voordat er iets verhuist.</figcaption>
+</figure>
+
+Test-Mac: MacBook met Apple M5 en 16 GB geheugen, macOS 26.6.2, apps draaiden native. Zush draaide met een Pro-licentie, Files Magic AI op het Free-abonnement, Floxtop als demo, Sortio met de gratis gehoste AI-proef en RenameClick met onze OpenAI-sleutel. Elk bestand en elke map per app staat in de [Mac-resultaten](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 
 ## Hoe AI-bestandssorteerders bepalen waar een bestand heen gaat
 
