@@ -755,14 +755,15 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
     category: 'general',
     definitionTitle: 'What Is an AI File Organizer?',
     definitionText:
-      `Zush is an AI file organizer for Mac (macOS 15+) and Windows (10 & 11). It reads each file—PDFs, scans, photos, screenshots, video, and audio (${SUPPORTED_FORMAT_COUNT} formats)—sorts it into folders by content or plain-language rules, and gives it a searchable name in about 2 seconds per file. In our November 2026 30-file benchmark, Zush scored 94.8/100 and sorted mixed folders while flagging exact duplicates. You review every name and folder before anything moves, and undo restores both. Start with 50 free AI renames (no account or card); PRO is $10/month or $48 once for up to 3 devices across Zush Cloud AI, BYOK, Ollama, and LM Studio.`,
+      `Zush is an AI file organizer for Mac (macOS 15+) and Windows (10 & 11). It reads each file (PDFs, scans, photos, screenshots, video, and audio: ${SUPPORTED_FORMAT_COUNT} formats), sorts it into folders by content or plain-language rules, and gives it a searchable name in about 2 seconds per file. In our 30-file renamer tests, Zush scored 94.8/100 on Windows (November 2026) and 94.1/100 on Mac (December 2026), and it sorted mixed folders while flagging exact duplicates. You review every name and folder before anything moves, and undo restores both. Start with 50 free AI renames (no account or card); PRO is $10/month or $48 once for up to 3 devices across Zush Cloud AI, BYOK, Ollama, and LM Studio.`,
     showcaseSlides: sharedSlides,
     faqItems: fileOrganizerFaq,
     comparison: {
       eyebrow: 'AI file organizers compared',
       title: 'The best AI file organizer depends on what decides where a file goes',
       intro:
-        `For mixed folders on Mac and Windows, our pick is Zush, which we make. It reads ${SUPPORTED_FORMAT_COUNT} formats including scans, video, and audio, sorts each file by Auto grouping or your plain-language Folder rules, and gives it a descriptive name, with a preview before anything moves and undo afterwards. 50 AI renames are free; $48 once covers unlimited renames with the Zush cloud AI included. Rule engines fit when the condition is already in the filename or date, and Sparkle fits hands-off cleanup of one Mac. We checked competitor details on vendor pages and official stores on November 17, 2026.`,
+        `For mixed folders on Mac and Windows, our pick is Zush, which we make. It reads ${SUPPORTED_FORMAT_COUNT} formats including scans, video, and audio, sorts each file by Auto grouping or your plain-language Folder rules, and gives it a descriptive name, with a preview before anything moves and undo afterwards. 50 AI renames are free; $48 once covers unlimited renames with the Zush cloud AI included. Rule engines fit when the condition is already in the filename or date, and Sparkle fits hands-off cleanup of one Mac. We checked competitor details on vendor pages and official stores on November 17, 2026. On December 1, 2026 we gave Zush, Files Magic AI, Floxtop, Sortio and RenameClick the same 33-file folder on a Mac; what each app moved, renamed and flagged is in the`,
+      introLink: { label: 'Mac organizer test', href: '/blog/best-ai-file-organizers-mac#hands-on-test-five-mac-apps-sort-the-same-33-files' },
       headers: { tool: 'Organizer', bestFor: 'Best for', gap: 'Where it stops' },
       rows: [
         {
@@ -870,7 +871,7 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
       eyebrow: 'File sorters compared',
       title: 'Rules, categories, or a prompt: how file sorters decide',
       intro:
-        `Every sorter needs a way to decide where a file goes. Rule engines match names and dates, category sorters pick from a list you maintain, and prompt-based sorters follow instructions you write. Zush follows your prompt, reads ${SUPPORTED_FORMAT_COUNT} formats including video and audio, and renames each file in the same batch. We checked competitor details on vendor pages, official stores, and the AI File Sorter GitHub repository on November 17, 2026. In November 2026 we also gave Zush, AI File Sorter, Sortio and RenameClick the same 33-file folder on Windows; the folders, names and undo results are in the`,
+        `Every sorter needs a way to decide where a file goes. Rule engines match names and dates, category sorters pick from a list you maintain, and prompt-based sorters follow instructions you write. Zush follows your prompt, reads ${SUPPORTED_FORMAT_COUNT} formats including video and audio, and renames each file in the same batch. We checked competitor details on vendor pages, official stores, and the AI File Sorter GitHub repository on November 17, 2026. In November 2026 we also gave Zush, AI File Sorter, Sortio and RenameClick the same 33-file folder on Windows, and on December 1, 2026 Zush, Files Magic AI, Floxtop, Sortio and RenameClick sorted it on a Mac; the folders, names and undo results are in the`,
       introLink: { label: 'hands-on sorter test', href: '/blog/best-ai-file-sorters#hands-on-test-four-sorters-the-same-33-files' },
       headers: { tool: 'Sorter', bestFor: 'How it decides', gap: 'Where it stops' },
       rows: [
@@ -887,7 +888,7 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
         {
           tool: 'Sortio',
           bestFor: 'A plain-language prompt that renames and routes files on Mac, Windows, and Linux',
-          gap: 'Watch folders need Pro, a subscription with a hosted AI allowance. The free plan has up to five sorting rules and a one-time AI trial; after the first setup sort you sign in with email or Google. In our test, content analysis, renaming and duplicate handling were all off by default.',
+          gap: 'Watch folders need Pro, a subscription with a hosted AI allowance. The free plan has up to five sorting rules and a one-time AI trial; after the first setup sort you sign in with email or Google. In our Windows test, content analysis, renaming and duplicate handling were all off by default; on a Mac it sorted by file format and set the 3 exact copies aside.',
         },
         {
           tool: 'RenameClick',
@@ -897,7 +898,7 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
         {
           tool: 'Sparkle',
           bestFor: 'Hands-off cleanup of Desktop, Downloads, and Documents on a schedule',
-          gap: 'Mac only and does not rename files. It builds its own folder library rather than following rules you write.',
+          gap: 'Mac only and does not rename files. It builds its own folder library rather than following rules you write. In our Mac test it scanned the folder, then asked for a plan or a free trial before showing a sort plan.',
         },
         {
           tool: 'Hazel, File Juggler, DropIt',

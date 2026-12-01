@@ -11,16 +11,16 @@ tags:
   - "AI File Renaming"
 tldr: "Zush and Sortio both sort files into folders from a plain-language prompt. Choose Zush for video, audio, RAW, and design files, precise filename Templates, no sign-up, and a $48 one-time license that includes managed cloud AI. Choose Sortio if you need Linux or team seats with shared workspaces."
 earlyTaskExample: false
-reviewed: "2026-11-30"
+reviewed: "2026-12-01"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 import BlogSources from '@/components/blog/BlogSources.astro';
 
-Quick answer: [Zush](/ai-file-sorter) and Sortio both sort files into folders from a plain-language prompt and rename them in the same pass. Pick Zush if you sort more than documents and images (video, audio, RAW photos, design files), want exact control over filenames, want to start without an account, or prefer a <BlogHighlight>$48 one-time license that includes managed cloud AI</BlogHighlight>. Pick Sortio if you need Linux or shared team workspaces with an admin console.
+Quick answer: [Zush](/ai-file-sorter) and Sortio both sort files into folders from a plain-language prompt and can rename them in the same pass (in Sortio, renaming is a separate switch, off by default in our tests). Pick Zush if you sort more than documents and images (video, audio, RAW photos, design files), want exact control over filenames, want to start without an account, or prefer a <BlogHighlight>$48 one-time license that includes managed cloud AI</BlogHighlight>. Pick Sortio if you need Linux or shared team workspaces with an admin console.
 
-**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). On November 25 and 30, 2026 we also sorted the same 33 files with both apps on Windows ([results below](#tested-side-by-side-on-windows)).
+**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). On November 25 and 30, 2026 we also sorted the same 33 files with both apps on Windows, and on December 1, 2026 on a Mac ([results below](#tested-side-by-side-on-windows)).
 
 ## Zush vs Sortio at a glance
 
@@ -32,7 +32,7 @@ Quick answer: [Zush](/ai-file-sorter) and Sortio both sort files into folders fr
 | Existing folders | Reuse existing folders, create new ones when nothing fits | Restrict to a folder list, fallback folder for unmatched files |
 | Automation | Monitor with a sorting Template, including external drives on Mac | Watch folders and on-change automations on Pro; not on the free plan |
 | Review and undo | Preview names and folders; persistent Rename History with batch undo | Preview, undo, and sort history |
-| Duplicates | Detected during AI Rename; copies use no credits | "Set aside duplicate files" switch in the sort plan, off by default |
+| Duplicates | Detected during AI Rename; copies use no credits | "Set aside duplicate files" switch in the sort plan; off by default in our Windows test, on by default in our Mac test |
 | Local AI | LM Studio or Ollama for analysis and folder planning | Ollama or LM Studio and BYOK on every plan, including Free (local: 8 GB RAM minimum, 16 GB+ recommended, 10 GB disk); watch folders need Pro |
 | Hardware in cloud mode | 4 GB RAM minimum, about 200 MB app | Not stated by vendor |
 | Platforms | Mac (macOS 15+, Apple Silicon and Intel), Windows 10/11 | Mac, Windows, Linux |
@@ -63,6 +63,25 @@ We gave both apps the same unsorted folder of 33 files on Windows 11: 20 everyda
 </figure>
 
 Every file and folder per run is in the [published results](/benchmarks/windows-ai-sorters-2026-11-30/README.md). Test PC: Windows 11 Pro (ARM64) in a virtual machine with 6 GB of memory; Sortio ran in x64 emulation on its free hosted trial, Zush natively on a Pro license.
+
+### On Mac, December 1, 2026
+
+On a Mac, each app got a fresh copy of the same 33 files, English output and the same request: sort the files into folders by what they are.
+
+| Mac run | Files moved | Folders | Renamed | Copies flagged (of 3) | Undo |
+|---|---|---|---|---|---|
+| <BlogHighlight>Zush 3.28.0, Auto, duplicates marked</BlogHighlight> | <BlogHighlight>33 of 33</BlogHighlight> | 5 | <BlogHighlight>33</BlogHighlight> | 3, marked in the name | All 33 restored |
+| Sortio 9.1.1, free trial | 30 of 33, plus 3 copies to `_Duplicates` | 9 | 0 | 3, moved to `_Duplicates` | All 33 restored |
+
+- **Sortio's Mac plan sorted by file format**: Images (Camera JPG, Camera HEIC, Screenshots), PDF with all 9 PDFs including the scans, Documents (Word, Spreadsheets), RAW and Text. It came back in under a minute and used 4% of the trial. "Set aside duplicate files" was on by default in this build, and Sortio found all 3 copies. "Give files clearer names" was off, so nothing was renamed.
+- **Zush** showed names in under 8 seconds and the folder plan in about 21 seconds, then renamed all 33 files and grouped them by subject: Financial Documents (11), Personal Documents (7), Work Documents (2), Notes and Lists (2) and Photos (11). It marked all 3 copies "DUPLICATE" next to the originals.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/sortio-plan-by-format.webp" alt="Sortio plan on Mac with folders by file format and the Set aside 3 duplicate files option turned on." width="840" height="525" loading="lazy" decoding="async" />
+  <figcaption>Sortio on Mac: folders by file format, with the 3 copies set aside.</figcaption>
+</figure>
+
+The [Mac results](/benchmarks/mac-ai-sorters-2026-12-01/README.md) list the folder and name of every file. Test Mac: MacBook with Apple M5 and 16 GB of memory, macOS 26.6.2, apps run natively. Zush ran on a Pro license; Sortio ran on its free hosted trial, signed in to an existing account.
 
 ## Where Zush is stronger
 

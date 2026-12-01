@@ -9,7 +9,7 @@ tags:
   - "AI File Renaming"
   - "Tool Comparisons"
 tldr: "AI Renamer Desktop caught up fast in November 2026: a Watch Folder beta, plus video, audio, RAW, HEIC, Office and EPUB support and Linux builds. Pick Zush for persistent Rename History with batch undo, a $48 license that includes managed cloud AI on 3 devices across Mac and Windows, and a first run with no sign-in. Pick AI Renamer for the $19 local license or Linux. The open-source ai-renamer CLI is a separate project."
-reviewed: "2026-11-25"
+reviewed: "2026-12-01"
 featuredOrder: 4
 ---
 
@@ -20,7 +20,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Quick answer: **[Zush](/) is the better pick for most people on Mac and Windows**, because every batch stays reversible in Rename History, the $48 one-time price includes managed cloud AI, and the first rename needs no sign-in. Pick AI Renamer Desktop for the cheapest one-time license ($19, your own key or a local model) or for Linux.
 
-**How we checked:** Written by the maker of [Zush](/). On November 25, 2026 we ran Zush and AI Renamer on Windows 11 with the same 30 files ([results below](#tested-side-by-side-on-windows)). Prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)).
+**How we checked:** Written by the maker of [Zush](/). On November 25, 2026 we ran Zush and AI Renamer on Windows 11 with the same 30 files, and on December 1, 2026 on a Mac ([results below](#tested-side-by-side-on-windows)). Prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)).
 
 Both apps now watch folders and handle video, RAW and Office files, so the decision is about recovery, what the license covers, and platform. Two products from the same developer share the name. **AI Renamer Desktop** is a commercial app at airenamer.app. **AI Renamer CLI** is `ozgrozer/ai-renamer` on GitHub, a free GPL-3.0 Node.js tool. Both are compared below.
 
@@ -68,6 +68,12 @@ On November 25, 2026 we gave Zush, AI Renamer and four other AI renamers the sam
   <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/airenamer-failed-documents.webp" alt="AI Renamer on Windows with a photo renamed and several documents such as Book1.xlsx and CV_final_v2.pdf marked with red failure bars." width="1600" height="756" loading="lazy" decoding="async" />
   <figcaption>AI Renamer in our test: text documents failed without an error message.</figcaption>
 </figure>
+
+### On Mac, December 1, 2026
+
+On a Mac, with the same 30 files and English output, AI Renamer 1.10.0 followed the Windows pattern. After Google sign-in its 10 free credits went to 7 photos (the 3 RAW files among them), 2 photos of paper and 1 scanned PDF. The photo names were short, clear kebab-case descriptions such as `blue-eyed-cat-portrait.HEIC`, and all 7 photos got full marks from the grader. Every text document failed with a red bar and no error text, and Rename All stayed disabled until the 20 failed rows were removed by hand. There is no undo; History lists names only. AI Renamer scored 42.3 out of 100. Zush 3.28.0 named all 30 files with no account, showed every name in 5 to 7 seconds before renaming, and restored all 30 with Undo All in 0.32 seconds, for a score of 94.1. The [Mac results](/benchmarks/mac-ai-renamers-2026-12-01/README.md) list every name.
+
+Test Mac: MacBook with Apple M5 and 16 GB of memory, macOS 26.6.2, apps run natively. Zush ran on a Pro license, AI Renamer on its free credits.
 
 ## Zush
 
@@ -120,7 +126,7 @@ Zush's Monitor applies a full Template to new files: naming pattern, AI mode, du
 
 ## Formats
 
-AI Renamer 1.10.0 closed most of the format gap: video, audio, RAW, HEIC, Office and EPUB are now listed. It does not publish a per-extension list for RAW cameras or video containers, and design files (PSD, Sketch, Figma) are not mentioned.
+AI Renamer 1.10.0 closed most of the format gap: video, audio, RAW, HEIC, Office and EPUB are now listed. It does not publish a per-extension list for RAW cameras or video containers, and design files (PSD, Sketch, Figma) are not mentioned. In our Mac test it named CR3, NEF and ARW photos correctly.
 
 Zush publishes its full list, including 11 RAW variants, Sketch, Figma, Illustrator and Photoshop files, iWork documents, and video in MP4, MOV, MKV, AVI and WMV. For video it reads frames, speech, embedded subtitles and metadata. See the [supported file types](/docs/supported-file-types).
 

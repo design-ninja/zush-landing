@@ -182,6 +182,8 @@ export async function GET() {
     `- [AI File Renaming Statistics 2026 (CSV)](${SITE_ORIGIN}/ai-file-renaming-statistics.csv)`,
     `- [Windows test of six AI file renamers on the same 30 files, 25 November 2026: report, scores and every filename](${SITE_ORIGIN}/benchmarks/windows-ai-renamers-2026-11-25/README.md)`,
     `- [Windows test results (CSV)](${SITE_ORIGIN}/benchmarks/windows-ai-renamers-2026-11-25/results.csv)`,
+    `- [Mac test of seven AI file renamers on the same 30 files, 1 December 2026: report, scores and every filename](${SITE_ORIGIN}/benchmarks/mac-ai-renamers-2026-12-01/README.md)`,
+    `- [Mac test of five AI file sorters on the same 33-file folder, 1 December 2026](${SITE_ORIGIN}/benchmarks/mac-ai-sorters-2026-12-01/README.md)`,
     `- [Eight-file Mac pilot, 5 September 2026](${SITE_ORIGIN}/benchmarks/ai-file-renamer-pilot-2026-09-05/README.md)`,
     `- [About Zush](${SITE_ORIGIN}/about)`,
     `- [Kirill Isachenko, founder and author](${SITE_ORIGIN}/authors/kirill-isachenko)`,
@@ -241,6 +243,7 @@ export async function GET() {
     `- General AI renamer tools comparison reviewed: ${blogReviewedAt('best-ai-file-renamer-tools-2026', PRODUCT_FACTS_REVIEWED_AT)}.`,
     `- Mac AI file organizer comparison reviewed: ${blogReviewedAt('best-ai-file-organizers-mac', PRODUCT_FACTS_REVIEWED_AT)}.`,
     '- Windows AI renamer test, 25 November 2026: six apps on the same 30 files, scored with the published rubric; Zush 94.8/100, NameQuick 73.0, RenameClick 70.2, Renamer.ai 56.8, FilesDesk 52.5, AI Renamer 37.2.',
+    '- Mac AI renamer test, 1 December 2026: seven apps on the same 30 files, scored with the same rubric; Zush 94.1/100, NameQuick 80.0, RenameClick 73.6, Files Magic AI 70.7, FilesDesk 56.6, Floxtop 53.0, AI Renamer 42.3.',
     '- Pricing and public feature claims in major comparison pages are checked against vendor pages and noted inside each article.',
     '',
   ].join('\n');

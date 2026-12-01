@@ -11,10 +11,10 @@ tags:
   - "Automation"
 tldr: "Zush is the best AI file sorter for most people on Mac and Windows: describe the folders in plain language or use Auto, and Zush reads each file, renames it, and moves it into the right folder after review. It handles video by speech and subtitles, runs on local AI too, and $48 one-time includes the managed cloud AI. Sortio is the closest alternative if you need Linux. One Zush license covers up to 3 devices."
 earlyTaskExample: false
-reviewed: "2026-11-30"
+reviewed: "2026-12-01"
 itemList:
   name: "Best AI file sorters for Mac and Windows"
-  description: "Editorial ranking by the maker of Zush, based on documented features checked November 17, 2026, and a hands-on test of four sorters on the same 33 files in November 2026."
+  description: "Editorial ranking by the maker of Zush, based on documented features checked November 17, 2026, a hands-on test of four sorters on the same 33 files on Windows in November 2026, and a test of five sorters on the same folder on a Mac on 1 December 2026."
   items:
     - name: "Zush"
       description: "Plain-language Folder rules or Auto, content-aware filenames in the same reviewed batch, Mac and Windows, $48 one-time including cloud AI."
@@ -39,7 +39,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Quick answer: to sort files into folders by what they contain, choose the [Zush AI file sorter](/ai-file-sorter). You write the folder logic in plain language, such as "Group invoices by company and receipts by month," or leave it on Auto, and Zush renames and files each document, photo, video or audio file after you review the batch. Zush can also sort by date or file type. Choose Sortio if you need Linux, RenameClick if your categories are fixed in advance, and Hazel or File Juggler if your rules have to run scripts or commands.
 
-**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). In November 2026 we also gave four of these sorters the same unsorted folder of 33 files on Windows ([test results](#hands-on-test-four-sorters-the-same-33-files)).
+**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). In November 2026 we also gave four of these sorters the same unsorted folder of 33 files on Windows ([test results](#hands-on-test-four-sorters-the-same-33-files)), and on 1 December 2026 five sorters got the same folder on a Mac ([Mac results](#the-same-folder-on-a-mac)).
 
 ## Quick comparison
 
@@ -87,6 +87,32 @@ What stood out:
 Undo brought every file back in Zush, AI File Sorter and Sortio. With default settings, only Zush renamed every file and marked the 3 copies. With both switches on, Sortio found all 3 copies and moved them to a _Duplicates folder, but it renamed only 4 of 33 files, and only one new name described the file (`Camping_Packing_List.txt`).
 
 Test PC: Windows 11 Pro (ARM64) in a Parallels virtual machine on an Apple Silicon Mac, with 6 GB of memory. Zush runs natively on ARM; the other three ran in x64 emulation. RenameClick and AI File Sorter used our OpenAI key, Sortio its free hosted trial, and Zush a Pro license (its 50 free renames cover a 33-file folder). Every file and folder per app is in the [published results](/benchmarks/windows-ai-sorters-2026-11-30/README.md). See our [methodology](/methodology).
+
+### The same folder on a Mac
+
+On 1 December 2026 we gave a fresh copy of the same 33-file folder to five sorters on a Mac, each with its default settings and English output.
+
+| Run | Files moved | Folders | Renamed in the same pass | Copies flagged (of 3) | Undo of the whole sort |
+|---|---|---|---|---|---|
+| Zush 3.28.0, Auto | 33 of 33 | 5 | <BlogHighlight>33</BlogHighlight> | 3, marked in the name | All 33 restored |
+| Files Magic AI 2.1 | 33 of 33 | 11, inside "Magic Library" | 0 | 0 | All 33 restored |
+| Floxtop 1.25.0 demo | 33 of 33 | 7 | 0 | 0 | All 33 restored |
+| Sortio 9.1.1 | 30 of 33, plus 3 copies to _Duplicates | 9 | 0 | 3, moved to _Duplicates | All 33 restored |
+| RenameClick 4.2.4 | 26 of 33 | 8 | 26 | 0 | All 33 restored |
+
+- **Zush** renamed all 33 files and showed the folder plan, grouped by target folder, about 21 seconds after the drop. Auto made 5 folders: Financial Documents (11), Personal Documents (7), Work Documents (2), Notes and Lists (2) and Photos (11). It found the 3 copies by content and marked them "DUPLICATE" next to the originals.
+- **Files Magic AI** put all 33 files into a "Magic Library" tree under Media, Finance, Work, Learning and Archive, and lets you change each file's destination before it moves. The lease and the expense report went to Learning/Notes, the payslip and the warranty to Archive/Scans. After the run it switched Auto-organize on for the folder; its one-click undo restored the files and paused it.
+- **Floxtop** sorts into 7 ready-made workflows whose parent folder is `~/Documents` by default. It moved all 33 files without renaming them; the lease and the car insurance notice went to Travel & Vacation, the RAW photos to Technology & Manuals.
+- **Sortio** sorted by file format (Images, PDF, Documents, RAW, Text), with all 9 PDFs in one folder, scans included. "Set aside duplicate files" was on by default in this Mac build, and it caught all 3 copies.
+- **RenameClick** skipped the 3 RAW files and left 4 files under "Needs your choice". The other 26 were renamed and moved into 8 folders such as Contracts & Legal and Travel & Tickets.
+- **Sparkle** 1.7.2 scanned the folder ("We found 33 files to organize") and then asked us to choose a plan or a free trial before it showed a sort plan. We did not start a trial.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Zush for Mac sort preview with a Financial Documents group and exact copies marked DUPLICATE next to their originals." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Zush on a Mac: the sort preview groups files by target folder and marks the copies before anything moves.</figcaption>
+</figure>
+
+Test Mac: MacBook with Apple M5 and 16 GB of memory, macOS 26.6.2, apps run natively. Zush ran on a Pro license, Files Magic AI on its Free plan, Floxtop as its demo, Sortio on its free hosted AI trial, and RenameClick with our OpenAI key. Every file and folder per app is in the [Mac results](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 
 ## How AI file sorters decide where a file goes
 

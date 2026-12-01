@@ -9,7 +9,7 @@ tags:
   - "AI File Renaming"
   - "Tool Comparisons"
 tldr: "Zush's $48 one-time license includes managed Zush Cloud AI, BYOK and local models, unlimited renames, and up to 3 Mac or Windows devices. NameQuick Managed counts a rename when it is suggested; its $69 Self-Managed license is BYOK or local only on one computer. NameQuick is stronger for email invoice import, content search and MLX."
-reviewed: "2026-11-25"
+reviewed: "2026-12-01"
 featuredOrder: 3
 ---
 
@@ -21,7 +21,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Quick answer: choose [Zush](/) if you want a one-time license that includes managed cloud AI. <BlogHighlight>$48 one-time</BlogHighlight> (or $10/month) covers unlimited renames in every mode on up to 3 Mac or Windows devices, and the first 50 renames need no account, card, or API key. Choose NameQuick if you mostly rename documents and want email invoice import, a local content-search index, or MLX on Apple Silicon. Its Managed plans count a rename when it is suggested, and its $69 Self-Managed license is your own key or local model only, on one computer.
 
-**How we checked:** Written by the maker of [Zush](/). On November 25, 2026 we ran Zush and NameQuick on Windows 11 with the same 30 files ([results below](#tested-side-by-side-on-windows)). Prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)).
+**How we checked:** Written by the maker of [Zush](/). On November 25, 2026 we ran Zush and NameQuick on Windows 11 with the same 30 files, and on December 1, 2026 on a Mac ([results below](#tested-side-by-side-on-windows)). Prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)).
 
 ## TL;DR comparison
 
@@ -34,7 +34,7 @@ Quick answer: choose [Zush](/) if you want a one-time license that includes mana
 | Free start | 50 AI renames on managed Zush Cloud AI, no account, card, or API key | 30 Managed renames with no email or card; the 14-day Managed trial (70 renames) needs a card; the Self-Managed trial asks for no card |
 | Refund | 14 days | 14 days |
 | Platforms | Mac (macOS 15+, Apple Silicon and Intel) and Windows 10/11 | Mac (direct download and Mac App Store) and Windows; the Windows installer is x64 (ARM through emulation) and unsigned, so SmartScreen warns on install |
-| RAW support | <BlogHighlight>Yes (11 variants)</BlogHighlight> | Not listed publicly |
+| RAW support | <BlogHighlight>Yes (11 variants)</BlogHighlight> | Not listed publicly; named our CR3, NEF and ARW test files on Mac and Windows |
 | Video | Named from speech, embedded subtitles and metadata, including MKV | Listed among 30+ formats; method not stated by vendor |
 | Documents | 40 document/PDF formats, including iWork | Office documents, OCR for scans, email invoice import |
 | Duplicates | Duplicate detection inside AI Rename: keep, mark, or move to Trash; copies use no credits | Separate duplicate finder |
@@ -76,6 +76,28 @@ On November 25, 2026 we gave Zush, NameQuick and four other AI renamers the same
 
 NameQuick's names were accurate, and it added dates to most documents without setup; with a one-line Custom AI Block Zush added printed dates to 16 of 20 documents.
 
+### On Mac, December 1, 2026
+
+We ran the same 30 files on a Mac, natively, with default settings and English output in every app. The [Mac results](/benchmarks/mac-ai-renamers-2026-12-01/README.md) list every name and score.
+
+| Mac | Zush 3.28.0 | NameQuick 3.0.61 |
+|---|---|---|
+| Files renamed (of 30) | <BlogHighlight>30</BlogHighlight> | 28; both screenshots set aside as junk |
+| Names | <BlogHighlight>All shown for review in 5 to 7 s, then applied in 0.11 s</BlogHighlight> | Written to disk as they arrived, about 45 s for all; a "Review first" setting exists |
+| Dates in document names | 6 of 20 (default AI Title template) | <BlogHighlight>14 of 18</BlogHighlight>, in four date formats |
+| Accuracy (of 10) | 8.3 | <BlogHighlight>8.7, the highest of the seven Mac apps</BlogHighlight> |
+| Undo the batch | Undo All, all 30 restored in 0.32 s | "Undo last run", all 28 restored in one click |
+| Score out of 100 | <BlogHighlight>94.1</BlogHighlight> | 80.0 |
+
+On Mac, NameQuick took all 30 files through Choose Files, named the scans and all 3 RAW photos, and its one-click undo restored the whole run. Zush lost points on accuracy because its default names leave out most dates; NameQuick lost them on mixed casing and date formats and on the two screenshots it left alone.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/namequick-quick-rename-28.webp" alt="NameQuick Quick Rename sheet on Mac showing 28 of 28 files renamed and 2 screenshots set aside." width="660" height="432" loading="lazy" decoding="async" />
+  <figcaption>NameQuick on Mac: 28 files renamed, the 2 screenshots set aside as junk.</figcaption>
+</figure>
+
+Test Mac: MacBook with Apple M5 and 16 GB of memory, macOS 26.6.2, apps run natively. NameQuick ran on a second Apple M5 MacBook Pro. Zush ran on a Pro license, NameQuick on its free tier.
+
 ## Zush
 
 <BlogToolMeta platform="Mac (macOS 15+) and Windows 10/11" website="https://zushapp.com/" label="zushapp.com">
@@ -106,7 +128,7 @@ Save the sorting settings in a **Template** and assign it to **Monitor** for new
   <Fragment slot="pricing">Managed $12/$29/$59/$99 per month for 500/2,000/5,000/10,000 renames; rename packs $19 for 500 or $39 for 1,500, one-time and valid 12 months; Self-Managed $69 one-time for one computer with lifetime updates and BYOK/local models. 30 free Managed renames need no email or card; the 14-day Managed trial with 70 renames needs a card.</Fragment>
 </BlogToolMeta>
 
-NameQuick's latest release is **3.0.57 (November 12, 2026)** for Mac and Windows, and the Mac app is now also on the Mac App Store. It has two ways to pay. Managed is a monthly plan with a rename allowance, or a one-time rename pack valid for 12 months. Self-Managed is $69 once for one computer, Mac or Windows, with lifetime updates and your own key or local model. NameQuick's own docs say AI costs are separate on that path.
+NameQuick ships for Mac and Windows (we tested version 3.0.61 on Mac on December 1, 2026), and the Mac app is now also on the Mac App Store. It has two ways to pay. Managed is a monthly plan with a rename allowance, or a one-time rename pack valid for 12 months. Self-Managed is $69 once for one computer, Mac or Windows, with lifetime updates and your own key or local model. NameQuick's own docs say AI costs are separate on that path.
 
 Its AI menu has grown. Beyond OpenAI, OpenRouter, Claude, Gemini, Ollama, LM Studio, and MLX, it now lists Mistral and university gateways. MLX and Finder tags/comments are Mac-only.
 
@@ -136,9 +158,9 @@ For Managed users, the meter matters more than the headline price. $12/mo buys 5
 
 ## Format support
 
-### RAW photos: Zush yes, NameQuick unclear
+### RAW photos: both named our test files
 
-Zush publishes its RAW list (CR2, CR3, NEF, ARW, DNG, ORF, RAF, RW2, PEF, SRW, SR2). NameQuick lists "30+ file formats" but does not name camera RAW formats. If you shoot RAW, test your own files in NameQuick before buying.
+Zush publishes its RAW list (CR2, CR3, NEF, ARW, DNG, ORF, RAF, RW2, PEF, SRW, SR2). NameQuick lists "30+ file formats" without naming camera RAW formats, but in our Windows and Mac tests it named all 3 RAW files (CR3, NEF, ARW) by what they show. If you shoot in another RAW format, test a few of your own files in NameQuick before buying.
 
 ### Office docs and OCR: both cover the common case
 
@@ -219,7 +241,7 @@ No. Zush supports its managed cloud, BYOK with Gemini, OpenRouter, OpenAI, and C
 
 ### Does NameQuick support RAW photos?
 
-NameQuick's public format list says "30+ formats" without naming camera RAW variants. Zush lists 11 RAW formats, including CR3, NEF, ARW, DNG, and RAF. If RAW files are central to your work, test a few of your own in NameQuick's free renames before paying, or start with Zush, where RAW support is documented.
+NameQuick's public format list says "30+ formats" without naming camera RAW variants, but in our Windows and Mac tests it named CR3, NEF and ARW files correctly. Zush lists 11 RAW formats, including CR3, NEF, ARW, DNG, and RAF. If you shoot another RAW format, test a few of your own files in NameQuick's free renames before paying, or start with Zush, where RAW support is documented.
 
 ## Verdict
 

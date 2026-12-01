@@ -9,7 +9,7 @@ tags:
   - "AI File Renaming"
   - "Tool Comparisons"
 tldr: "Zush's $48 one-time license includes managed Zush Cloud AI, BYOK and local models, unlimited renames, all future updates and up to 3 devices. FilesDesk's managed AI is a credit subscription that needs a sign-in; its $40 Self-Managed license is BYOK or local only, binds to one device, and includes 1 year of updates. FilesDesk adds Watch Inbox and vLLM."
-reviewed: "2026-11-25"
+reviewed: "2026-12-01"
 ---
 
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
@@ -19,7 +19,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Quick answer: choose [Zush](/) if you want one payment that includes managed cloud AI, unlimited renames, and precise naming control. <BlogHighlight>$48 one-time</BlogHighlight> covers Zush Cloud AI, BYOK, and local models on up to 3 Mac or Windows devices, and the first 50 renames need no account. Choose FilesDesk if you want email attachments from Gmail, iCloud, or IMAP renamed automatically (Watch Inbox), or you run vLLM. Its managed AI is a credit subscription with a sign-in, and its $40 lifetime license is your own key or local model only.
 
-**How we checked:** Written by the maker of [Zush](/). On November 25, 2026 we ran Zush and FilesDesk on Windows 11 with the same 30 files ([results below](#tested-side-by-side-on-windows)). Prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)).
+**How we checked:** Written by the maker of [Zush](/). On November 25, 2026 we ran Zush and FilesDesk on Windows 11 with the same 30 files, and on December 1, 2026 on a Mac ([results below](#tested-side-by-side-on-windows)). Prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)).
 
 ## TL;DR comparison
 
@@ -32,7 +32,7 @@ Quick answer: choose [Zush](/) if you want one payment that includes managed clo
 | Metering | None on paid PRO | 1 credit per AI name suggestion; re-running a file uses another credit; credits refresh monthly; unused yearly credits expire at year end |
 | Free start | 50 AI renames on managed Zush Cloud AI, no account, card, or API key | 15 free credits; sign-in required |
 | Platforms | Mac (macOS 15+, Apple Silicon and Intel) and Windows 10/11 | Mac and Windows (also in the Microsoft Store) |
-| Current version | Mac 3.23, Windows 3.19 | 1.0.35 |
+| Current version | Mac 3.23, Windows 3.19 | 1.0.35 (1.0.37 in our December 1, 2026 Mac test) |
 | Format coverage | <BlogHighlight>100+ formats</BlogHighlight>: images incl. RAW/HEIC/AVIF, Sketch, Figma, AI, PSD, documents incl. iWork and EPUB, video, audio | Images, PDF/Office documents, video, and audio; no published RAW/design/iWork list |
 | Video | Named from speech, embedded subtitles and metadata, including MKV | MP4/MOV/AVI/MKV/WebM listed in the FAQ; method not stated by vendor |
 | AI routes | Zush Cloud AI; BYOK with Gemini, OpenRouter, OpenAI, or Claude; LM Studio; Ollama | Managed credits on subscription; Claude/OpenAI/Gemini/OpenRouter or Ollama/LM Studio/vLLM on Self-Managed |
@@ -71,6 +71,22 @@ On November 25, 2026 we gave Zush, FilesDesk and four other AI renamers the same
   <figcaption>FilesDesk in our test: the batch stops when it is larger than the free credits.</figcaption>
 </figure>
 
+### On Mac, December 1, 2026
+
+We ran the same 30 files on a Mac, natively, with English output. The [Mac results](/benchmarks/mac-ai-renamers-2026-12-01/README.md) list every name.
+
+| Mac | Zush 3.28.0 | FilesDesk 1.0.37 |
+|---|---|---|
+| Account before the first result | <BlogHighlight>None</BlogHighlight> | Required |
+| Files accepted (of 30) | <BlogHighlight>30</BlogHighlight> | 27; the 3 RAW files skipped with a message |
+| Files renamed on the free tier | <BlogHighlight>30, names shown in 5 to 7 s</BlogHighlight> | 15 (its 15 credits), analyzed in about 57 s; 12 left unanalyzed |
+| Undo | <BlogHighlight>Undo All, all 30 restored in 0.32 s</BlogHighlight> | Per file only (15 clicks) |
+| Score out of 100 | <BlogHighlight>94.1</BlogHighlight> | 56.6 |
+
+On Mac, FilesDesk accepted the HEIC photos, and 11 of its 15 names got full marks from the grader, with one casing style throughout. Its total was held back by the files the free credits did not reach.
+
+Test Mac: MacBook with Apple M5 and 16 GB of memory, macOS 26.6.2, apps run natively. Zush ran on a Pro license, FilesDesk on its free credits.
+
 ## Zush
 
 <BlogToolMeta platform="Mac (macOS 15+) and Windows 10/11" website="https://zushapp.com/" label="zushapp.com">
@@ -99,7 +115,7 @@ Save the sorting settings in a **Template** and assign it to **Monitor** for new
   <Fragment slot="pricing">15 free credits with sign-in; $8/month (500 credits) or $80/year; $20/month (2,000 credits) or $200/year; Self-Managed $40 one-time with your own key or local AI, one device, 1 year of updates, 3-day refund</Fragment>
 </BlogToolMeta>
 
-FilesDesk (version 1.0.35) sells managed AI as a credit subscription: 15 free credits after you sign in, then $8/month for 500 credits or $20/month for 2,000.
+FilesDesk (version 1.0.35; we tested 1.0.37 on Mac) sells managed AI as a credit subscription: 15 free credits after you sign in, then $8/month for 500 credits or $20/month for 2,000.
 
 Yearly billing is $80 or $200 for the two tiers, and unused yearly credits expire when the year ends.
 

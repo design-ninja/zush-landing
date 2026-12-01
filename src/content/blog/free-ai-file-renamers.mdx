@@ -10,10 +10,10 @@ tags:
   - "AI File Renaming"
 tldr: "Zush gives 50 AI renames on its managed cloud with no account, card, API key, or model download. RenameClick (100 a month, ~4 GB local model) and Floxtop (100 files a month, Apple Silicon Macs; renaming needs macOS 26 with Apple Intelligence) reset monthly. Wisfile is the free desktop app with no meter, but it has no undo. After the free tier, Zush's $48 one-time license is the only one-time option here that includes a managed cloud."
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-12-01"
 itemList:
   name: "Free AI file renamers compared"
-  description: "Editorial ranking by the maker of Zush, based on documented free tiers checked November 17, 2026."
+  description: "Editorial ranking by the maker of Zush, based on documented free tiers checked November 17, 2026, and a hands-on Mac test of seven renamers on 1 December 2026."
   items:
     - name: "Zush"
       description: "50 AI renames on a managed cloud with no account, card, API key, or model download; Mac and Windows."
@@ -45,7 +45,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Quick answer: if you want to try AI renaming on your own files today without signing up or downloading a model, [Zush](/) gives 50 renames on its managed cloud with no account, card, or API key. If you want a free allowance that comes back every month, RenameClick (100 a month, local model) and Floxtop (100 files a month on Apple Silicon Macs; renaming needs macOS 26 with Apple Intelligence) give the most. Wisfile is the only desktop app here that stays free with no meter (the open-source ai-renamer CLI is also free), but it focuses on PDFs and Word files and has no undo.
 
-**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). This compares documented features, not a lab test.
+**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). On 1 December 2026 we also ran seven renamers on the same 30 files on a Mac, competitors on their free tiers or demos ([results](/benchmarks/mac-ai-renamers-2026-12-01/README.md)); where a free tier's limit shaped the result, the app's section says so.
 
 ## Free tiers at a glance
 
@@ -101,6 +101,8 @@ NameQuick's Managed route gives 30 renames with no email, no card, and no time l
 
 **Weakness:** its credits documentation says a Managed rename is counted when the suggestion is generated, even if you reject it.
 
+On our 30-file Mac test set, the free tier renamed 28 files straight away and set the 2 screenshots aside.
+
 **Choose NameQuick if** you want a managed cloud that's as easy to start as Zush's, or you already pay for Setapp, where it's included.
 
 ### 5. Wisfile: free, local, no meter
@@ -131,6 +133,8 @@ Renamer.ai's Starter plan gives 25 files per month with no card. Cloud processin
 
 The free plan includes 25 AI rename credits, one organized folder, and the app's System Cleaner modules. An English on-device model ships with the app, and Magic Rename can also use Apple Intelligence or a cloud route that sends the extracted text.
 
+In our Mac test the free tier renamed the 20 documents it ticked by default, left 7 low-confidence photos unticked and skipped the 3 RAW files; "Revert all 20" undid the batch in one click.
+
 **Weakness:** 25 credits is a small sample, and the site lists a Windows download that we couldn't confirm in its public releases.
 
 **Choose Files Magic AI if** you also want Mac cleanup tools and plan to buy the $49.99 lifetime license while that sale price lasts.
@@ -139,6 +143,8 @@ The free plan includes 25 AI rename credits, one organized folder, and the app's
 
 FilesDesk gives 15 credits once you sign in. Paid plans are $8 a month for 500 credits or $20 for 2,000. Each credit pays for one AI name suggestion, and re-running a file uses another credit. The $40 Self-Managed license runs your own key or Ollama, LM Studio, or vLLM on one device, with one year of updates.
 
+In our Mac test the 15 credits covered the first 15 of the 27 files it accepted, and the other 12 stayed unanalyzed.
+
 **Weakness:** the smallest allowance among apps that require an account, and a 3-day refund window on Self-Managed.
 
 **Choose FilesDesk if** you want Watch Inbox, which renames email attachments from Gmail, iCloud, or IMAP.
@@ -146,6 +152,8 @@ FilesDesk gives 15 credits once you sign in. Paid plans are $8 a month for 500 c
 ### 10. AI Renamer: 10 credits with Google sign-in
 
 AI Renamer gives 10 cloud credits after you sign in with Google. More credits cost $10 per 200. The $19 Local license gives unlimited renames with Ollama, LM Studio, or your own key. Recent versions added a Watch Folder (beta) and video, audio, RAW, HEIC, Office, and EPUB support.
+
+In our Mac test it named 10 files (7 photos, 2 photos of paper and 1 scanned PDF); every text document failed with no error text, as it had on Windows.
 
 **Weakness:** no undo is documented.
 

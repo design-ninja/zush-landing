@@ -179,6 +179,11 @@ const WINDOWS_BENCHMARK_FAQ: Record<Locale, FAQCopyItem> = {
   'zh-cn': { question: "在 Windows 上，Zush 与其他 AI 文件重命名工具相比如何？", answer: "在我们 2026 年 11 月的测试中，六款 AI 重命名工具在 Windows 11 上处理了同样的 30 个文件：Zush 获得 94.8 分（满分 100），领先 NameQuick（73.0）、RenameClick（70.2）、Renamer.ai（56.8）、FilesDesk（52.5）和 AI Renamer（37.2）。它无需账户就重命名了全部 30 个文件，包括扫描件和 RAW 照片，并可通过 Undo All 一次撤销整批操作。测试数据公开在方法论页面。" },
 };
 
+// English only for now; other locales get it when the Mac test is translated.
+const MAC_BENCHMARK_FAQ: Partial<Record<Locale, FAQCopyItem>> = {
+  en: { question: "How does Zush compare with other AI file renamers on Mac?", answer: "In our December 2026 test of seven AI renamers on the same 30 files, run natively on Apple Silicon Macs, Zush scored 94.1 out of 100, ahead of NameQuick (80.0), RenameClick (73.6), Files Magic AI (70.7), FilesDesk (56.6), Floxtop (53.0) and AI Renamer (42.3). Zush was the only app to rename all 30 files, scans and RAW photos included, and showed every name before changing anything. NameQuick's names were graded slightly more accurate (8.7 against 8.3). The full results are on our methodology page." },
+};
+
 export function getPlatformFaqCopy(
   locale: Locale,
   platform: Platform,
@@ -191,6 +196,7 @@ export function getPlatformFaqCopy(
     items: [
       { question: organization.sortingQuestion, answer: organization.sortingAnswer },
       ...(platform === 'windows' ? [WINDOWS_BENCHMARK_FAQ[locale] ?? WINDOWS_BENCHMARK_FAQ.en] : []),
+      ...(platform === 'mac' && MAC_BENCHMARK_FAQ[locale] ? [MAC_BENCHMARK_FAQ[locale]!] : []),
       ...copy.items,
     ],
   };
