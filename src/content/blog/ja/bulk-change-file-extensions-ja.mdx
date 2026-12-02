@@ -1,0 +1,81 @@
+---
+title: "拡張子を一括変更する方法：Windows 11・Mac別の手順と注意点"
+description: "Windows 11（コマンドプロンプト・PowerShell・PowerRename）とMac（Finder・ターミナル）で拡張子を一括変更する手順と、形式変換との違いを解説します。"
+date: "2026-12-02"
+slug: "bulk-change-file-extensions-ja"
+locale: "ja"
+translationOf: "bulk-change-file-extensions"
+platform: "general"
+topic: "formats"
+tags:
+  - "ファイル名変更"
+  - "自動化"
+  - "Windows"
+  - "Mac"
+tldr: "Windows 11で拡張子を一括変更する最短手順はコマンドプロンプトの「ren *.jpeg *.jpg」またはPowerRenameです。MacならFinderの「テキストを置換」またはターミナルで一括変更できます。拡張子の変更はラベルを変えるだけで形式変換ではない点に注意し、ファイル名本体を中身ベースで整理したい場合はAIリネーマーのZushが便利です。"
+reviewed: "2026-12-02"
+---
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+**結論:** Windows 11で **拡張子を一括変更** する一番速い方法は、対象フォルダでコマンドプロンプトを開いて `ren *.jpeg *.jpg` を実行することです（GUIなら **PowerRename**）。Macでは **Finder** でファイルを選択し、右クリック → **名前を変更** → **テキストを置換** で `.jpeg` を `.jpg` に置き換えます。
+
+**注意点:** 拡張子の変更はあくまで「ファイル名の末尾」を変えるだけで、**データ形式の変換ではありません**。`.jpeg` → `.jpg` や `.txt` → `.md` のように中身が同じ形式なら問題ありませんが、`.heic` を `.jpg` に書き換えてもJPEGには変換されず、アプリで開けなくなる原因になります。
+
+## Windows 11で拡張子を一括変更する3つの方法
+
+### 方法1：コマンドプロンプト（1フォルダ最速）
+1. エクスプローラーで対象フォルダを開き、アドレスバーに `cmd` と入力して **Enter** を押します。
+2. 次のコマンドを実行します（例：`.jpeg` を `.jpg` に一括変更）。
+   ```bat
+   ren *.jpeg *.jpg
+   ```
+
+### 方法2：PowerShell（事前プレビュー付きで安全）
+まず `-WhatIf` を付けて変更結果をプレビューし、問題なければ `-WhatIf` を外して実行します。
+```powershell
+Get-ChildItem -Filter *.txt | Rename-Item -NewName { $_.Name -replace '\.txt$','.md' } -WhatIf
+```
+
+### 方法3：Microsoft PowerRename（画面を見ながら変更）
+Microsoft PowerToys の **PowerRename** を使い、適用対象を **拡張子のみ** にして検索・置換すれば、プレビューを確認しながら一括変更できます。詳しい手順は [PowerRenameの使い方ガイド](/ja/blog/powerrename-guide-ja) をご覧ください。
+
+## Macで拡張子を一括変更する2つの方法
+
+### 方法1：Finderの標準リネーム
+1. Finderの **設定 → 詳細 → すべてのファイル名拡張子を表示** をオンにします。
+2. ファイルをまとめて選択して右クリック → **名前を変更** → **テキストを置換** を選びます。
+3. 検索に `.jpeg`、置換に `.jpg` を入れて **名前を変更** を押します。
+
+### 方法2：ターミナル（zsh）
+```bash
+for f in *.jpeg; do mv "$f" "${f%.jpeg}.jpg"; done
+```
+
+ファイル名本体も含めてまとめて整理したい場合は、[Windows 11でファイル名を一括変更する方法](/ja/blog/batch-rename-files-windows-11-ja) や [Macでファイル名を一括変更するガイド](/ja/blog/mac-file-batch-rename-guide) もあわせて参考にしてください。
+
+<BlogProductIntro
+  title="拡張子だけでなく、ファイル名本体もわかりやすく整理しませんか？"
+  description="Zushは写真・スクリーンショット・PDFの中身をAIが読み取り、拡張子を保ったまま検索しやすいファイル名へ一括変更します（Mac・Windows対応）。"
+  links={[
+    { href: '/', label: 'Zush AIファイルリネーマー' },
+    { href: '/ja/blog/batch-rename-files-windows-11-ja', label: 'Windowsファイル名の一括変更' },
+    { href: '/ja/blog/mac-file-batch-rename-guide', label: 'Macファイル名の一括変更' },
+    { href: '/ja/blog/powerrename-guide-ja', label: 'PowerRenameの使い方' },
+  ]}
+/>
+
+## 拡張子変更とファイル名リネームの使い分け
+
+| やりたいこと | おすすめの方法 |
+|---|---|
+| `.JPEG` → `.jpg` や `.txt` → `.md` の統一 | コマンドプロンプト / Finder / PowerRename |
+| `.heic` → `.jpg` などのデータ変換 | プレビュー（Mac）や画像変換ツールを使う |
+| `IMG_4821.jpg` や `scan_004.pdf` を中身ベースで命名 | [Zush AIファイルリネーマー](/)（50回無料・元に戻す履歴付き） |
+
+<BlogCTA
+  title="Mac・Windowsのファイル名整理をAIで自動化"
+  description="アカウント登録・クレカ不要で50回まで無料。プレビュー確認と一括元に戻す機能付きで安心して試せます。"
+  primaryLabel="Zushを無料で試す"
+  primaryHref="/"
+/>
