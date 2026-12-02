@@ -1,0 +1,80 @@
+---
+title: "Invoice OCR Software: Traditional OCR vs AI Renaming (2026)"
+description: "Compare invoice OCR software for PDFs and scans: template OCR vs AI vision renaming, accounting suites vs desktop tools, and how to automate invoice naming."
+date: "2026-12-02"
+slug: "invoice-ocr-software"
+platform: "general"
+topic: "documents"
+tags:
+  - "PDF Documents"
+  - "AI File Renaming"
+  - "Automation"
+  - "File Organization"
+tldr: "Traditional invoice OCR software extracts line items into accounting suites like QuickBooks or Xero but often costs $20–$100+/month and needs template rules. If your main bottleneck is turning messy PDFs and scanned invoices into consistent, searchable filenames and organized folders, Zush reads both text PDFs and image-only scans with AI vision—starting with 50 free renames and a $48 one-time license."
+reviewed: "2026-12-02"
+---
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+Quick answer: the right **invoice OCR software** depends on whether you need **accounting ledger extraction** (pushing line items into QuickBooks, Xero, or an ERP) or **file-level invoice naming and folder organization** (turning `scan_0042.pdf` and `download (7).pdf` into `2026-12-02_acme_inv-1042.pdf` sorted by vendor or month).
+
+For full bookkeeping entry, dedicated capture tools like Dext, Hubdoc, or Nanonets extract line items into your accounting software. For turning raw PDFs, email attachments, and paper scans into clean, standardized files on Mac or Windows—without per-seat SaaS subscriptions or brittle OCR zones—[Zush](/rename-invoices-with-ai) reads every invoice with AI vision, previews the batch, and keeps full undo history.
+
+## Two categories of invoice OCR software
+
+| Category | Best for | Examples | Typical pricing |
+|---|---|---|---|
+| **AI file & invoice renamers** | Turning PDFs and scanned invoices into consistent filenames and sorted folders locally | **Zush** | 50 free renames; $10/mo or $48 one-time (up to 3 devices) |
+| **Bookkeeping capture tools** | Extracting vendor, tax, and line items directly into QuickBooks or Xero | Dext, Hubdoc, AutoEntry | Monthly SaaS per company/volume |
+| **Enterprise IDP / API OCR** | High-volume ERP automation and custom accounts-payable pipelines | Nanonets, Rossum, Azure Document Intelligence | Usage-based / enterprise contracts |
+
+## Why classic template OCR breaks on real invoices
+
+Legacy OCR tools rely on fixed coordinate templates ("the invoice number is always in the top-right box"). In practice, every supplier sends a different layout:
+
+- Utility bills put the due date where other vendors put the invoice date.
+- Scanned paper receipts arrive crooked, low-contrast, or as image-only PDFs with no selectable text layer.
+- International suppliers mix date formats (`12/02/2026` vs `02.12.2026`) and currencies.
+
+AI vision models read the entire page layout the way a bookkeeper does—identifying the vendor name, invoice date, invoice number, and total amount even when you have never seen that supplier before.
+
+<BlogProductIntro
+  title="Need clean invoice filenames without a $50/mo OCR subscription?"
+  description="Zush reads digital PDFs and scanned invoices with AI vision, names every file by vendor, date, and invoice number, and sorts them into folders on Mac and Windows."
+  links={[
+    { href: '/rename-invoices-with-ai', label: 'Rename invoices with AI' },
+    { href: '/for-accountants', label: 'Zush for accountants' },
+    { href: '/rename-scanned-documents', label: 'Rename scanned documents' },
+    { href: '/blog/invoice-file-naming-convention', label: 'Invoice naming convention' },
+  ]}
+/>
+
+## What Zush does with PDF and scanned invoices
+
+1. **Reads both digital PDFs and image-only scans:** No separate OCR preprocessing step required for ScanSnap, Brother, Canon, Epson, or phone scans.
+2. **Applies one consistent naming convention:** Combine [Naming Blocks](/docs/naming-blocks) such as Date, Vendor, Invoice Number, and Amount into a reusable Template:
+   - `download (7).pdf` → `2026-12-02_cloudflare_inv-88112.pdf`
+   - `Scan0042.pdf` → `2026-11-28_acme-supply_inv-10234.pdf`
+3. **Sorts into folders automatically:** Use plain-language Folder rules such as "Group invoices by year, then by vendor" alongside **Monitor** to process your Downloads or scanner output folder automatically.
+4. **Private modes for sensitive financial files:** Run on Zush Cloud AI, your own API key (BYOK), or 100% locally offline with **Ollama** or **LM Studio**.
+5. **Preview and batch undo:** Nothing changes until you confirm the preview, and **Rename History** lets you revert a whole batch later.
+
+For bookkeeping-specific workflows, see [how to rename invoices for QuickBooks and Xero](/blog/rename-invoices-for-quickbooks-xero) and [how to organize invoices and receipts](/blog/how-to-organize-invoices-and-receipts).
+
+<BlogCTA
+  title="Automate invoice renaming on Mac and Windows"
+  description="Start with 50 free AI renames—no account, card, or API key required. Works with digital PDFs and scanned paper invoices."
+  primaryLabel="Try Zush for invoices"
+  primaryHref="/rename-invoices-with-ai"
+/>
+
+## Frequently asked questions
+
+### Do scanned invoices need an OCR text layer before using Zush?
+No. When a PDF has no selectable text layer, Zush uses AI vision to read the scanned page image directly and extract the vendor, date, and invoice number.
+
+### Can invoice OCR software run offline for client confidentiality?
+Most cloud accounting OCR tools require uploading every invoice to their servers. With Zush, you can run supported analysis completely locally on your Mac or Windows PC using Ollama or LM Studio, keeping client documents on your machine.
+
+### When should I use Dext or Hubdoc instead of Zush?
+Choose Dext or Hubdoc if you need automatic line-item posting and bank-feed matching inside QuickBooks or Xero. Choose Zush (or pair it before upload) when you want clean, standardized invoice files and folders on disk across Mac and Windows without an ongoing per-client subscription.

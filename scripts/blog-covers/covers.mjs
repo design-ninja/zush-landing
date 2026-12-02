@@ -119,6 +119,9 @@ export const COVERS = {
   // Naming conventions
   'file-naming-conventions-best-practices': naming('FileText'),
   'how-to-name-images-for-seo': naming('Image'),
+  'invoice-ocr-software': compare('ScanLine'),
+  'personal-folder-structure-template': naming('FolderTree'),
+  'powerrename-guide-windows': flow('windows', 'TextCursorInput'),
   'hr-employee-file-naming-convention': naming('Users'),
   'invoice-file-naming-convention': naming('Receipt'),
   'legal-file-naming-conventions': naming('Scale'),

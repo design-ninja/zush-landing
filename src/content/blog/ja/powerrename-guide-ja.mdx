@@ -1,0 +1,82 @@
+---
+title: "PowerRenameの使い方：Windows 11でファイル名を一括変更（AI比較も）"
+description: "Microsoft PowerToysのPowerRenameをWindows 11でインストール・使う手順（検索置換・正規表現・連番）と、写真やPDFの中身で自動命名するAIツールとの使い分けを解説。"
+date: "2026-12-02"
+slug: "powerrename-guide-ja"
+locale: "ja"
+translationOf: "powerrename-guide-windows"
+platform: "windows"
+topic: "automation"
+tags:
+  - "Windows"
+  - "自動化"
+  - "ファイル名変更"
+  - "AIファイルリネーム"
+tldr: "PowerRenameはMicrosoft PowerToysに含まれる無料ツールで、Windows 11のエクスプローラー右クリックから検索置換・正規表現・連番でファイル名を一括変更できます。一方でIMG_4821.jpgやscan_004.pdfのように中身を見ないと名前を付けられないファイルには、AIで内容を読み取るWindows用Zushが最適です。"
+reviewed: "2026-12-02"
+---
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+**結論:** **PowerRename** は Microsoft 公式の無料ユーティリティ **PowerToys** に含まれる一括リネーム機能です。Windows 11のエクスプローラーでファイルを右クリックするだけで、検索と置換・正規表現（Regex）・連番・大文字小文字の変換をプレビュー付きでまとめて実行できます。
+
+決まった文字列の置換なら PowerRename が最速です。ただし PowerRename は**ファイルの中身（写真に写っているもの・PDFの請求書内容など）を読み取ることはできません**。`IMG_4821.jpg` や `scan_0042.pdf` のような混在フォルダを整理する場合は、AIが中身を見て命名する [Windows用Zush](/windows) を使うと手作業をゼロにできます。
+
+## Windows 11でPowerRenameを導入して使う手順
+
+1. Microsoft Store から **Microsoft PowerToys** をインストールします（コマンドなら `winget install Microsoft.PowerToys`）。
+2. PowerToys を開き、左メニューの **PowerRename** がオンになっていることを確認します。
+3. エクスプローラーで名前を変えたいファイルを選択し、右クリックして **PowerRename で名前を変更** を選びます。
+4. **検索** 欄に置換したい文字や正規表現、**置換後** 欄に新しい文字を入力します。
+5. 右側の **名前変更後** プレビューを確認し、**適用** をクリックします。
+
+## よく使うPowerRenameの置換パターン一覧
+
+| やりたいこと | 検索 | 置換後 | チェックする項目 |
+|---|---|---|---|
+| スペースをハイフンに統一 | ` `（半角スペース） | `-` | 標準のまま |
+| 先頭の `コピー - ` を消す | `^コピー - ` | *（空欄）* | 正規表現を使用する |
+| 連番を付ける（001〜） | `.*` | `project-$001` | 正規表現を使用する + 項目を列挙する |
+| すべて小文字にする | `.*` | `$&` | テキスト書式設定：小文字（`aa`） |
+| 拡張子は変えない | 任意のパターン | 任意の文字 | 適用対象：**ファイル名のみ** |
+
+<BlogProductIntro
+  title="IMG_4821.jpgやscan_004.pdfはPowerRenameでは判別できません"
+  description="Windows用Zushなら写真・スクリーンショット・PDF・Office文書の中身をAIが読み取り、検索しやすいファイル名へ一括変更。プレビューと履歴からの一括復元付きです。"
+  links={[
+    { href: '/windows', label: 'Windows用Zushを見る' },
+    { href: '/batch-rename-files', label: 'AIでファイル名を一括変更' },
+    { href: '/ja/blog/batch-rename-files-windows-11-ja', label: 'Windows 11でファイル名を一括変更する方法' },
+    { href: '/ja/blog/windows-screenshot-folder-ja', label: 'Windows 11スクリーンショット保存先と自動リネーム' },
+  ]}
+/>
+
+## PowerRenameとZushの使い分け
+
+| 作業内容 | PowerRename（無料） | Windows用Zush |
+|---|---|---|
+| 既存ファイル名の置換・正規表現・連番 | **最適** | Naming Blocksで対応 |
+| `IMG_4821.jpg` を写っている内容で命名 | 不可 | **AIが画像内容を読み取って命名** |
+| `scan_0042.pdf` を取引先・日付・請求番号で命名 | 不可 | **AIがPDF本文・スキャンを読み取り** |
+| ダウンロードやスクショ保存先の自動リネーム | 手動のみ | **フォルダ監視（Monitor）で自動化** |
+| アプリを閉じたあとの一括やり直し | 直後のCtrl+Zのみ | **Rename Historyでいつでも一括復元** |
+
+「元のファイル名に必要な情報が入っている」なら PowerRename、「中身を見ないと何のファイルか分からない」なら [Windows用Zush](/windows)（アカウント登録不要・50回まで無料）と使い分けるのがもっとも効率的です。
+
+<BlogCTA
+  title="Windows 11のファイル名変更をAIで自動化"
+  description="50回まで無料・アカウント登録不要。プレビュー確認と一括元に戻す機能付きで安心して試せます。"
+  primaryLabel="Windows版Zushを試す"
+  primaryHref="/windows"
+/>
+
+## よくある質問
+
+### PowerRenameは無料で安全に使えますか？
+はい。PowerRenameはMicrosoftがオープンソースで公式開発・配布している PowerToys の機能のひとつで、Windows 10 / 11 で完全無料で利用できます。
+
+### サブフォルダ内のファイルもまとめて変更できますか？
+はい。親フォルダを選択してPowerRenameを開き、**サブフォルダーを含める** を有効にすると階層内のファイルも一括で置換できます。
+
+### PowerRenameでPDFや写真の中身から名前を付けられますか？
+いいえ。PowerRenameは現在のファイル名と作成日時などしか参照できません。写真やスキャンPDFの内容から検索しやすい名前を付けたい場合は、ZushのようなAIファイルリネーマーが必要です。
