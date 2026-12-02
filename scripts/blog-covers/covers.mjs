@@ -118,8 +118,11 @@ export const COVERS = {
 
   // Naming conventions
   'ai-photo-organizer': flow('Images', 'FolderTree'),
+  'bulk-change-file-extensions': flow('FileCode', 'TextCursorInput'),
   'file-naming-conventions-best-practices': naming('FileText'),
+  'file-organizer-software': compare('FolderTree'),
   'how-to-name-images-for-seo': naming('Image'),
+  'human-resources-folder-structure': naming('Users'),
   'invoice-ocr-software': compare('ScanLine'),
   'personal-folder-structure-template': naming('FolderTree'),
   'powerrename-guide-windows': flow('windows', 'TextCursorInput'),
