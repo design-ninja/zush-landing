@@ -159,7 +159,7 @@ const ROUTE_META: Record<string, RouteSeoMeta> = {
       'ai file sorter, sort files into folders with ai, ai folder organizer, automatically sort files into folders, sort files by content, ai file sorter mac, ai file sorter windows, organize files into folders automatically, file sorter app, auto sort downloads folder',
   },
   '/hazel-alternative': {
-    title: 'Hazel Alternatives for Mac & Windows: Rules vs AI Sorting',
+    title: 'Hazel Alternative for Mac & Windows: AI File Sorting | Zush',
     description:
       'Hazel vs File Juggler, DropIt, Sparkle, and Zush. Zush names and sorts files by date, type, and content on Mac and Windows; keep Hazel for scripts.',
     robots: 'index, follow',

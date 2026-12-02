@@ -118,6 +118,7 @@ export const COVERS = {
 
   // Naming conventions
   'file-naming-conventions-best-practices': naming('FileText'),
+  'how-to-name-images-for-seo': naming('Image'),
   'hr-employee-file-naming-convention': naming('Users'),
   'invoice-file-naming-convention': naming('Receipt'),
   'legal-file-naming-conventions': naming('Scale'),
