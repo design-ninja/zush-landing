@@ -3,6 +3,7 @@ import { waitUntil } from '@vercel/functions';
 import { MAC_INSTALLER_URL } from '@/constants';
 import { sanitizeAnalyticsPath, sanitizeAnalyticsUrl } from '@/utils/analytics';
 import { getDownloadRequestContext } from '@/utils/downloadRequestContext';
+import { resolveReleaseAssetUrl } from '@/utils/releaseAssetUrl';
 
 export const prerender = false;
 
@@ -215,6 +216,7 @@ const runBestEffortTracking = async (
 
 export const GET: APIRoute = ({ request }) => {
   const eventId = globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
+  const redirectLocation = resolveReleaseAssetUrl('Zush.dmg') ?? MAC_INSTALLER_URL;
 
   waitUntil(
     runBestEffortTracking(request, eventId).catch((error) => {
@@ -225,7 +227,7 @@ export const GET: APIRoute = ({ request }) => {
   return new Response(null, {
     status: 302,
     headers: {
-      location: MAC_INSTALLER_URL,
+      location: redirectLocation,
       'cache-control': 'no-store',
     },
   });
