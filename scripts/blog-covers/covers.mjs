@@ -117,6 +117,7 @@ export const COVERS = {
   'remove-duplicate-files-windows-11': flow('windows', 'CopyCheck'),
 
   // Naming conventions
+  'ai-photo-organizer': flow('Images', 'FolderTree'),
   'file-naming-conventions-best-practices': naming('FileText'),
   'how-to-name-images-for-seo': naming('Image'),
   'invoice-ocr-software': compare('ScanLine'),
