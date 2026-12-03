@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.21.0.0] - 2026-12-03
+
+### Added
+- When Auto folder sorting would put every file into one new folder, it now splits them into clearer subfolders, such as by vendor, app, trip, year or month.
+
+### Improved
+- Text in images is recognized two images at a time, so batches of images and scanned documents are analyzed faster.
+
+### Fixed
+- The AI Rename drop zone prompt no longer says you can click it to select files. Use the Select files button instead.
+
+
 ## [3.20.0.0] - 2026-12-02
 
 ### Added
