@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.30.0] - 2026-12-03
+### New
+- When Auto folder sorting would put every file into one folder, it now splits them into clearer subfolders, such as by vendor, app, trip, year or month.
+- The PRO window shows how many files in your batch are waiting for PRO, and their analysis resumes automatically after you upgrade.
+### Improved
+- When missing blocks are skipped, a marked copy keeps its original's name, and a copy mark at the start of a pattern gets a separator.
+### Fixed
+- Activity no longer shows rows of the previous filter when a filter fails to load, and keeps your search after you clear the history.
+- Fixed a crash after allowing speech recognition in AI Setup on macOS 15.
+
 ## [3.29.0] - 2026-12-01
 ### New
 - Templates can write your own text, such as "Unknown", in place of a naming block that has no value.
