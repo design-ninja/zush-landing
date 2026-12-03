@@ -23,15 +23,6 @@ const titleByLocale: Partial<Record<Locale, string>> = {
 
 const catalogs = [
   {
-    name: NEAT_NET_TRICKS_REVIEW.publication,
-    href: NEAT_NET_TRICKS_REVIEW.href,
-    // NNT wordmark bar cropped from the site icon; the square icon's small caption is unreadable at 24px.
-    icon: '/images/featured-on/neatnettricks.png',
-    iconWidth: 64,
-    iconHeight: 16,
-    modifier: styles.FeaturedOnItem_wideLogo,
-  },
-  {
     name: 'G2',
     href: 'https://www.g2.com/products/zush/reviews',
     icon: '/images/featured-on/g2.png',
@@ -244,6 +235,14 @@ const catalogs = [
     name: 'MacBase',
     href: 'https://macbase.app/apps/ai-file-renamer?ref=badge',
     icon: '/images/featured-on/macbase.png',
+  },  {
+    name: NEAT_NET_TRICKS_REVIEW.publication,
+    href: NEAT_NET_TRICKS_REVIEW.href,
+    // NNT wordmark bar cropped from the site icon; the square icon's small caption is unreadable at 24px.
+    icon: '/images/featured-on/neatnettricks.png',
+    iconWidth: 64,
+    iconHeight: 16,
+    modifier: styles.FeaturedOnItem_wideLogo,
   },
 ];
 
