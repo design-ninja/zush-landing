@@ -68,7 +68,7 @@ export const home = {
     },
     "audioSupport": {
       "title": "Ses desteği",
-      "description": "MP3, M4A, WAV, FLAC, OGG, WebM ve MPGA (Mac’te ayrıca AAC ve AIFF) dosyalarını meta veri, tanıma, transkript ve ses alanlarıyla yeniden adlandırın."
+      "description": "MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM ve MPGA (Windows’ta ayrıca WMA ve Opus) dosyalarını meta veri, tanıma, transkript ve ses alanlarıyla yeniden adlandırın."
     },
     "customPatterns": {
       "title": "Özel kalıplar",
@@ -405,7 +405,7 @@ export const home = {
     },
     {
       "question": "Ses veya video dosyaları destekleniyor mu?",
-      "answer": "Zush; MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI ve WMV videolarının yanı sıra MP3, M4A, WAV, FLAC, OGG, WebM ve MPGA (Mac’te ayrıca AAC ve AIFF) ses dosyalarını destekler. Ses analizi meta verileri, tanımayı ve transkript bağlamını kullanabilir."
+      "answer": "Zush; MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI ve WMV videolarının yanı sıra MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM ve MPGA (Windows’ta ayrıca WMA ve Opus) ses dosyalarını destekler. Ses analizi meta verileri, tanımayı ve transkript bağlamını kullanabilir."
     },
     {
       "question": "Uygulama bana uygun değilse para iadesi alabilir miyim?",

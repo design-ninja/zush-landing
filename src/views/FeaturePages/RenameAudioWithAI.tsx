@@ -5,7 +5,7 @@ const faqItems = [
   {
     question: 'Which audio formats does Zush support?',
     answer:
-      'Zush supports MP3, M4A, WAV, FLAC, OGG, WebM, and MPGA audio files on Mac and Windows, and AAC and AIFF files on Mac. You can rename music tracks, voice memos, podcast cuts, interviews, field recordings, and meeting audio.',
+      'Zush supports MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM, and MPGA audio files on Mac and Windows, and WMA and Opus files on Windows. You can rename music tracks, voice memos, podcast cuts, interviews, field recordings, and meeting audio.',
   },
   {
     question: 'How does Zush understand audio files?',
@@ -42,7 +42,7 @@ const jsonLd = buildFeaturePageJsonLd({
     steps: [
       {
         name: 'Add audio files',
-        text: 'Drag MP3, M4A, WAV, FLAC, OGG, WebM, or MPGA files (and AAC or AIFF on Mac) into Zush, or select a folder with recordings and music tracks.',
+        text: 'Drag MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM, or MPGA files (and WMA or Opus on Windows) into Zush, or select a folder with recordings and music tracks.',
       },
       {
         name: 'AI analyzes audio context',
@@ -60,7 +60,7 @@ const jsonLd = buildFeaturePageJsonLd({
     description:
       'AI audio renamer that turns generic music tracks, voice memos, interviews, podcasts, and meeting recordings into searchable filenames.',
     featureList: [
-      'Rename MP3, M4A, WAV, FLAC, OGG, WebM, and MPGA audio files, plus AAC and AIFF on Mac',
+      'Rename MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM, and MPGA audio files, plus WMA and Opus on Windows',
       'Use track metadata, transcripts, music recognition, or a bounded speech excerpt',
       'Local modes work from text, metadata, and previews without online music recognition',
       'Templates for repeatable audio naming workflows',

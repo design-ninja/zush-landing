@@ -177,7 +177,7 @@ export const DEFAULT_FEATURE_CARDS_COPY: FeatureCardsCopy = {
   },
   audioSupport: {
     title: 'Audio Support',
-    description: 'Rename MP3, M4A, WAV, FLAC, OGG, WebM, and MPGA files, plus AAC and AIFF on Mac, using embedded metadata, recognition, transcripts, and audio-specific fields.',
+    description: 'Rename MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM, and MPGA files, plus WMA and Opus on Windows, using embedded metadata, recognition, transcripts, and audio-specific fields.',
   },
   customPatterns: {
     title: 'Custom Patterns',
@@ -816,7 +816,7 @@ const localizedFullHomeFaqItems: Partial<Record<Exclude<Locale, 'en'>, FAQCopyIt
     { question: 'Welche Betriebssysteme werden unterstützt?', answer: 'Zush läuft auf macOS 15 Sequoia und neuer sowie Windows 10 / 11. Mac gibt es als signierte dmg, im Mac App Store und über Homebrew, Windows im Microsoft Store.' },
     { question: 'Welches KI-Modell nutzt die App?', answer: 'Zush verwendet moderne multimodale KI-Modelle für schnelle und genaue Analyse von Bildern, Videos und unterstützten Dokumenten. Das konkrete Modell kann sich durch Optimierungen ändern.' },
     { question: 'Funktioniert die App offline?', answer: 'Cloud-Verarbeitung benötigt Internet. Nutzer aller Pläne können nach Installation von Ollama und einem kompatiblen Modell Offline-KI aktivieren.' },
-    { question: 'Unterstützt ihr Audio- oder Videodateien?', answer: 'Zush unterstützt Videoanalyse für MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI und WMV sowie Audiodateien wie MP3, M4A, WAV, FLAC, OGG, WebM und MPGA, auf dem Mac auch AAC und AIFF. Audio kann Metadaten, Erkennung und Transkriptkontext nutzen.' },
+    { question: 'Unterstützt ihr Audio- oder Videodateien?', answer: 'Zush unterstützt Videoanalyse für MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI und WMV sowie Audiodateien wie MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM und MPGA, unter Windows auch WMA und Opus. Audio kann Metadaten, Erkennung und Transkriptkontext nutzen.' },
     { question: 'Bekomme ich eine Rückerstattung, wenn es nicht passt?', answer: 'Ja. Zush bietet eine 14-Tage-Geld-zurück-Garantie. Details stehen in der Rückerstattungsrichtlinie.' },
   ],
   fr: [
@@ -836,7 +836,7 @@ const localizedFullHomeFaqItems: Partial<Record<Exclude<Locale, 'en'>, FAQCopyIt
     { question: 'Quels systèmes d’exploitation sont pris en charge ?', answer: 'Zush fonctionne sur macOS 15 Sequoia et versions récentes, ainsi que Windows 10 / 11. Mac est disponible en dmg signé, sur le Mac App Store et via Homebrew, Windows via Microsoft Store.' },
     { question: 'Quel modèle IA utilise l’app ?', answer: 'Zush utilise des modèles IA multimodaux modernes pour analyser rapidement et précisément les images, vidéos et documents pris en charge. Le modèle exact peut évoluer.' },
     { question: 'L’app fonctionne-t-elle hors ligne ?', answer: 'Le cloud nécessite internet. Les utilisateurs de toutes les offres peuvent activer l’IA hors ligne après installation d’Ollama et d’un modèle compatible.' },
-    { question: 'Prenez-vous en charge l’audio ou la vidéo ?', answer: 'Zush prend en charge les vidéos MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI et WMV, ainsi que les fichiers audio MP3, M4A, WAV, FLAC, OGG, WebM et MPGA, et, sur Mac, AAC et AIFF. L’audio peut utiliser les métadonnées, la reconnaissance et le contexte de transcription.' },
+    { question: 'Prenez-vous en charge l’audio ou la vidéo ?', answer: 'Zush prend en charge les vidéos MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI et WMV, ainsi que les fichiers audio MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM et MPGA, et, sous Windows, WMA et Opus. L’audio peut utiliser les métadonnées, la reconnaissance et le contexte de transcription.' },
     { question: 'Puis-je être remboursé si cela ne me convient pas ?', answer: 'Oui. Zush propose une garantie de remboursement de 14 jours. Les détails sont dans la politique de remboursement.' },
   ],
   'pt-br': [
@@ -856,7 +856,7 @@ const localizedFullHomeFaqItems: Partial<Record<Exclude<Locale, 'en'>, FAQCopyIt
     { question: 'Quais sistemas operacionais são suportados?', answer: 'Zush funciona no macOS 15 Sequoia ou mais recente e no Windows 10 / 11. Mac tem dmg assinado, Mac App Store e Homebrew; Windows vem pela Microsoft Store.' },
     { question: 'Qual modelo de IA o app usa?', answer: 'Zush usa modelos multimodais modernos para analisar imagens, vídeos e documentos com rapidez e precisão. O modelo exato pode mudar com otimizações.' },
     { question: 'O app funciona offline?', answer: 'O modo cloud requer internet. Usuários de todos os planos podem ativar IA offline depois de instalar Ollama e um modelo compatível.' },
-    { question: 'Vocês suportam áudio ou vídeo?', answer: 'O Zush suporta vídeos MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI e WMV, além de áudio MP3, M4A, WAV, FLAC, OGG, WebM e MPGA, e AAC e AIFF no Mac. O áudio pode usar metadados, reconhecimento e contexto de transcrição.' },
+    { question: 'Vocês suportam áudio ou vídeo?', answer: 'O Zush suporta vídeos MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI e WMV, além de áudio MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM e MPGA, e WMA e Opus no Windows. O áudio pode usar metadados, reconhecimento e contexto de transcrição.' },
     { question: 'Posso pedir reembolso se não servir para mim?', answer: 'Sim. O Zush oferece garantia de reembolso de 14 dias. Os detalhes estão na política de reembolso.' },
   ],
   es: [
@@ -876,7 +876,7 @@ const localizedFullHomeFaqItems: Partial<Record<Exclude<Locale, 'en'>, FAQCopyIt
     { question: '¿Qué sistemas operativos son compatibles?', answer: 'Zush funciona en macOS 15 Sequoia o posterior y Windows 10 / 11. Mac tiene dmg firmado, Mac App Store y Homebrew; Windows está en Microsoft Store.' },
     { question: '¿Qué modelo de IA usa la app?', answer: 'Zush usa modelos multimodales modernos para analizar imágenes, videos y documentos con rapidez y precisión. El modelo concreto puede cambiar con optimizaciones.' },
     { question: '¿La app funciona sin conexión?', answer: 'El modo cloud requiere internet. Los usuarios de todos los planes pueden activar IA offline tras instalar Ollama y un modelo compatible.' },
-    { question: '¿Soportan audio o video?', answer: 'Zush admite videos MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI y WMV, además de audio MP3, M4A, WAV, FLAC, OGG, WebM y MPGA, y AAC y AIFF en Mac. El audio puede usar metadatos, reconocimiento y contexto de transcripción.' },
+    { question: '¿Soportan audio o video?', answer: 'Zush admite videos MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI y WMV, además de audio MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM y MPGA, y WMA y Opus en Windows. El audio puede usar metadatos, reconocimiento y contexto de transcripción.' },
     { question: '¿Puedo pedir un reembolso si no me sirve?', answer: 'Sí. Zush ofrece garantía de reembolso de 14 días. Los detalles están en la política de reembolso.' },
   ],
   nl: [
@@ -896,7 +896,7 @@ const localizedFullHomeFaqItems: Partial<Record<Exclude<Locale, 'en'>, FAQCopyIt
     { question: 'Welke besturingssystemen worden ondersteund?', answer: 'Zush werkt op macOS 15 Sequoia en nieuwer en Windows 10 / 11. Mac is er als ondertekende dmg, via de Mac App Store en via Homebrew; Windows via Microsoft Store.' },
     { question: 'Welk AI-model gebruikt de app?', answer: 'Zush gebruikt moderne multimodale AI-modellen voor snelle en nauwkeurige analyse van afbeeldingen, video’s en documenten. Het exacte model kan veranderen door optimalisaties.' },
     { question: 'Werkt de app offline?', answer: 'Cloudverwerking vereist internet. Gebruikers van elk abonnement kunnen offline AI activeren na installatie van Ollama en een compatibel model.' },
-    { question: 'Ondersteunen jullie audio of video?', answer: 'Zush ondersteunt videoformaten zoals MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI en WMV, plus audio zoals MP3, M4A, WAV, FLAC, OGG, WebM en MPGA, op de Mac ook AAC en AIFF. Audio kan metadata, herkenning en transcriptcontext gebruiken.' },
+    { question: 'Ondersteunen jullie audio of video?', answer: 'Zush ondersteunt videoformaten zoals MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI en WMV, plus audio zoals MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM en MPGA, op Windows ook WMA en Opus. Audio kan metadata, herkenning en transcriptcontext gebruiken.' },
     { question: 'Kan ik geld terugkrijgen als het niet past?', answer: 'Ja. Zush biedt een geld-terug-garantie van 14 dagen. Details staan in het terugbetalingsbeleid.' },
   ],
   it: [
@@ -916,7 +916,7 @@ const localizedFullHomeFaqItems: Partial<Record<Exclude<Locale, 'en'>, FAQCopyIt
     { question: 'Quali sistemi operativi sono supportati?', answer: 'Zush funziona su macOS 15 Sequoia e versioni successive e su Windows 10 / 11. Mac è disponibile come dmg firmato, su Mac App Store e via Homebrew, Windows su Microsoft Store.' },
     { question: 'Quale modello IA usa l’app?', answer: 'Zush usa modelli multimodali moderni per analizzare immagini, video e documenti in modo rapido e accurato. Il modello specifico può cambiare con le ottimizzazioni.' },
     { question: 'L’app funziona offline?', answer: 'La modalità cloud richiede internet. Gli utenti di tutti i piani possono attivare IA offline dopo aver installato Ollama e un modello compatibile.' },
-    { question: 'Supportate file audio o video?', answer: 'Zush supporta video MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI e WMV, oltre ad audio MP3, M4A, WAV, FLAC, OGG, WebM e MPGA, e su Mac anche AAC e AIFF. L’audio può usare metadati, riconoscimento e contesto di trascrizione.' },
+    { question: 'Supportate file audio o video?', answer: 'Zush supporta video MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI e WMV, oltre ad audio MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM e MPGA, e su Windows anche WMA e Opus. L’audio può usare metadati, riconoscimento e contesto di trascrizione.' },
     { question: 'Posso ricevere un rimborso se non fa per me?', answer: 'Sì. Zush offre una garanzia di rimborso di 14 giorni. I dettagli sono nella policy di rimborso.' },
   ],
   ja: [
@@ -936,7 +936,7 @@ const localizedFullHomeFaqItems: Partial<Record<Exclude<Locale, 'en'>, FAQCopyIt
     { question: '対応 OS は？', answer: 'macOS 15 Sequoia 以降と Windows 10 / 11 に対応しています。Mac は署名済み dmg、Mac App Store、Homebrew、Windows は Microsoft Store で提供されます。' },
     { question: 'アプリはどの AI モデルを使いますか？', answer: '画像、動画、対応文書を高速かつ正確に分析するため、最新のマルチモーダル AI モデルを使います。具体的なモデルは最適化により変わる場合があります。' },
     { question: 'オフラインで使えますか？', answer: 'クラウド処理にはインターネットが必要です。すべてのプランのユーザーは Ollama と対応モデルを入れるとオフライン AI を有効化できます。' },
-    { question: '音声や動画ファイルに対応していますか？', answer: 'Zush は MP4、MOV、M4V、MPEG、3GP、TS、MTS、M2TS、DV、VOB、MKV、AVI、WMV などの動画に加えて、MP3、M4A、WAV、FLAC、OGG、WebM、MPGA の音声にも対応します（Mac では AAC、AIFF にも対応）。音声はメタデータ、認識、文字起こし文脈を利用できます。' },
+    { question: '音声や動画ファイルに対応していますか？', answer: 'Zush は MP4、MOV、M4V、MPEG、3GP、TS、MTS、M2TS、DV、VOB、MKV、AVI、WMV などの動画に加えて、MP3、M4A、WAV、FLAC、AAC、AIFF、OGG、WebM、MPGA の音声にも対応します（Windows では WMA、Opus にも対応）。音声はメタデータ、認識、文字起こし文脈を利用できます。' },
     { question: '合わなかった場合は返金できますか？', answer: 'はい。Zush は 14 日間の返金保証を提供しています。詳細は返金ポリシーをご確認ください。' },
   ],
   ko: [
@@ -956,7 +956,7 @@ const localizedFullHomeFaqItems: Partial<Record<Exclude<Locale, 'en'>, FAQCopyIt
     { question: '지원 운영체제는 무엇인가요?', answer: 'macOS 15 Sequoia 이상과 Windows 10 / 11을 지원합니다. Mac은 서명된 dmg, Mac App Store, Homebrew로 제공되며 Windows는 Microsoft Store에서 제공됩니다.' },
     { question: '앱은 어떤 AI 모델을 사용하나요?', answer: '이미지, 비디오, 지원 문서를 빠르고 정확하게 분석하기 위해 최신 멀티모달 AI 모델을 사용합니다. 구체적인 모델은 최적화에 따라 바뀔 수 있습니다.' },
     { question: '오프라인으로 사용할 수 있나요?', answer: '클라우드 처리는 인터넷이 필요합니다. 모든 플랜의 사용자는 Ollama와 호환 모델을 설치한 뒤 오프라인 AI를 활성화할 수 있습니다.' },
-    { question: '오디오나 비디오 파일도 지원하나요?', answer: 'Zush은 MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI, WMV 비디오와 MP3, M4A, WAV, FLAC, OGG, WebM, MPGA(Mac에서는 AAC, AIFF도 지원) 오디오를 지원합니다. 오디오는 메타데이터, 인식, 전사 맥락을 활용할 수 있습니다.' },
+    { question: '오디오나 비디오 파일도 지원하나요?', answer: 'Zush은 MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI, WMV 비디오와 MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM, MPGA(Windows에서는 WMA, Opus도 지원) 오디오를 지원합니다. 오디오는 메타데이터, 인식, 전사 맥락을 활용할 수 있습니다.' },
     { question: '필요에 맞지 않으면 환불받을 수 있나요?', answer: '예. Zush는 14일 환불 보장을 제공합니다. 자세한 내용은 환불 정책에서 확인할 수 있습니다.' },
   ],
   tr: [
@@ -975,7 +975,7 @@ const localizedFullHomeFaqItems: Partial<Record<Exclude<Locale, 'en'>, FAQCopyIt
     { question: 'Hangi işletim sistemleri destekleniyor?', answer: 'Zush macOS 15 Sequoia ve daha yeni sürümlerde, ayrıca Windows 10 ve 11’de çalışır. Mac için imzalanmış dmg, Mac App Store ve Homebrew; Windows için Microsoft Store seçenekleri vardır.' },
     { question: 'Uygulama hangi yapay zekâ modelini kullanıyor?', answer: 'Zush görselleri, videoları ve desteklenen belgeleri hızlı ve doğru analiz etmek için modern çok modlu yapay zekâ modelleri kullanır. Belirli model, optimizasyonlarla birlikte değişebilir.' },
     { question: 'Uygulama çevrimdışı çalışır mı?', answer: 'Bulut işleme için internet gerekir. tüm planlardaki kullanıcılar Ollama ve uyumlu bir model kurduktan sonra Çevrimdışı Yapay Zekâ’yı etkinleştirebilir.' },
-    { question: 'Ses veya video dosyaları destekleniyor mu?', answer: 'Zush; MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI ve WMV videolarının yanı sıra MP3, M4A, WAV, FLAC, OGG, WebM ve MPGA (Mac’te ayrıca AAC ve AIFF) ses dosyalarını destekler. Ses analizi meta verileri, tanımayı ve transkript bağlamını kullanabilir.' },
+    { question: 'Ses veya video dosyaları destekleniyor mu?', answer: 'Zush; MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI ve WMV videolarının yanı sıra MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM ve MPGA (Windows’ta ayrıca WMA ve Opus) ses dosyalarını destekler. Ses analizi meta verileri, tanımayı ve transkript bağlamını kullanabilir.' },
     { question: 'Uygulama bana uygun değilse para iadesi alabilir miyim?', answer: 'Evet. Zush 14 günlük para iade garantisi sunar. Ayrıntılar iade politikasında yer alır.' },
   ],
 };
@@ -1354,7 +1354,7 @@ function withFeaturePages(copy: LocaleCopy): LocaleCopy {
     ['/rename-screenshots-with-ai', 'Rename Screenshots with AI', 'Replace generic screenshot names with useful names based on what each screenshot shows.'],
     ['/rename-photos-with-ai', 'Rename Photos with AI', 'Rename HEIC, RAW, JPG, and other photos by subject, scene, and context.'],
     ['/rename-videos-with-ai', 'Rename Videos with AI', 'Rename MP4, MOV, screen recordings, and clips by sampled frames, visible context, and subtitles.'],
-    ['/rename-audio-with-ai', 'Rename Audio with AI', 'Rename MP3, M4A, WAV, FLAC, OGG, WebM, and MPGA files, plus AAC and AIFF on Mac, by metadata, recognition, and transcript context.'],
+    ['/rename-audio-with-ai', 'Rename Audio with AI', 'Rename MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM, and MPGA files, plus WMA and Opus on Windows, by metadata, recognition, and transcript context.'],
   ];
 
   return {
@@ -2958,7 +2958,7 @@ const localizedHomeDetails: Record<Exclude<Locale, 'en'>, DeepPartial<Pick<HomeC
       templates: { title: 'Templates', description: 'Speichere wiederverwendbare Umbenennungs-Setups für Screenshots, Ausgaben, Musik, Kundenarbeit, Recht, Reisen und überwachte Ordner.' },
       namingBlocks: { title: 'Namensbausteine', description: 'Baue konsistente Dateinamen aus 145+ Bausteinen für Datum, Metadaten, Audio, Fotos, Finanzen, Recht, Reisen, Kunden und KI-Felder.' },
       customAiBlocks: { title: 'Eigene KI-Bausteine', description: 'Beschreibe das gewünschte Detail, das Zush extrahieren soll, und verwende es anschließend als eigenen KI-Baustein in jedem Template.' },
-      audioSupport: { title: 'Audio-Unterstützung', description: 'Benenne MP3, M4A, WAV, FLAC, OGG, WebM und MPGA (auf dem Mac auch AAC und AIFF) mit eingebetteten Metadaten, Erkennung, Transkripten und Audio-Feldern.' },
+      audioSupport: { title: 'Audio-Unterstützung', description: 'Benenne MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM und MPGA (unter Windows auch WMA und Opus) mit eingebetteten Metadaten, Erkennung, Transkripten und Audio-Feldern.' },
       customPatterns: { title: 'Eigene Muster', description: 'Lege eigene Namensmuster mit Variablen wie {title}, {original}, {date}, {time} oder {category} fest.' },
       smartMetadata: { title: 'Smarte Metadaten', description: 'Finder-Tags und Spotlight-Metadaten automatisch setzen, damit Dateien sofort auffindbar sind.' },
       renameHistory: { title: 'Umbenennungsverlauf', description: 'Verfolge jede Änderung und stelle den ursprünglichen Dateinamen mit einem Klick wieder her.' },
@@ -2993,7 +2993,7 @@ const localizedHomeDetails: Record<Exclude<Locale, 'en'>, DeepPartial<Pick<HomeC
       templates: { title: 'Modèles', description: 'Enregistrez des réglages réutilisables pour captures, dépenses, pistes audio, clients, juridique, voyages et dossiers surveillés.' },
       namingBlocks: { title: 'Blocs de nommage', description: 'Construisez des noms cohérents avec 145+ blocs pour dates, métadonnées, audio, photos, finance, juridique, voyage, clients et champs IA.' },
       customAiBlocks: { title: 'Blocs IA personnalisés', description: 'Décrivez le détail que Zush doit extraire, puis réutilisez-le comme bloc IA personnalisé dans n’importe quel modèle.' },
-      audioSupport: { title: 'Prise en charge audio', description: 'Renommez MP3, M4A, WAV, FLAC, OGG, WebM et MPGA (sur Mac, aussi AAC et AIFF) avec métadonnées intégrées, reconnaissance, transcriptions et champs audio.' },
+      audioSupport: { title: 'Prise en charge audio', description: 'Renommez MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM et MPGA (sous Windows, aussi WMA et Opus) avec métadonnées intégrées, reconnaissance, transcriptions et champs audio.' },
       customPatterns: { title: 'Modèles personnalisés', description: 'Créez vos propres modèles avec des variables comme {title}, {original}, {date}, {time} ou {category}.' },
       smartMetadata: { title: 'Métadonnées intelligentes', description: 'Ajoutez automatiquement des tags Finder et des métadonnées Spotlight pour retrouver les fichiers plus vite.' },
       renameHistory: { title: 'Historique des renommages', description: 'Gardez la trace de chaque changement et restaurez le nom d’origine en un clic.' },
@@ -3028,7 +3028,7 @@ const localizedHomeDetails: Record<Exclude<Locale, 'en'>, DeepPartial<Pick<HomeC
       templates: { title: 'Modelos', description: 'Salve configurações reutilizáveis para screenshots, despesas, faixas de música, clientes, jurídico, viagens e pastas monitoradas.' },
       namingBlocks: { title: 'Blocos de nomes', description: 'Monte nomes consistentes com 145+ blocos para datas, metadados, áudio, fotos, finanças, jurídico, viagens, clientes e campos de IA.' },
       customAiBlocks: { title: 'Blocos de IA personalizados', description: 'Descreva o detalhe que o Zush deve extrair e reutilize-o como um Bloco de IA personalizado em qualquer modelo.' },
-      audioSupport: { title: 'Suporte a áudio', description: 'Renomeie MP3, M4A, WAV, FLAC, OGG, WebM e MPGA (e AAC e AIFF no Mac) com metadados, reconhecimento, transcrições e campos de áudio.' },
+      audioSupport: { title: 'Suporte a áudio', description: 'Renomeie MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM e MPGA (e WMA e Opus no Windows) com metadados, reconhecimento, transcrições e campos de áudio.' },
       customPatterns: { title: 'Padrões personalizados', description: 'Defina padrões com variáveis como {title}, {original}, {date}, {time} ou {category}.' },
       smartMetadata: { title: 'Metadados inteligentes', description: 'Adicione tags do Finder e metadados do Spotlight automaticamente para encontrar arquivos mais rápido.' },
       renameHistory: { title: 'Histórico de renomeações', description: 'Acompanhe cada alteração e restaure o nome original com um clique.' },
@@ -3063,7 +3063,7 @@ const localizedHomeDetails: Record<Exclude<Locale, 'en'>, DeepPartial<Pick<HomeC
       templates: { title: 'Plantillas', description: 'Guarda configuraciones reutilizables para capturas, gastos, pistas de música, clientes, legal, viajes y carpetas monitoreadas.' },
       namingBlocks: { title: 'Bloques de nombres', description: 'Crea nombres consistentes con más de 145 bloques para fechas, metadatos, audio, fotos, finanzas, legal, viajes, clientes y campos de IA.' },
       customAiBlocks: { title: 'Bloques de IA personalizados', description: 'Describe el dato que Zush debe extraer y reutilízalo como un bloque de IA personalizado en cualquier plantilla.' },
-      audioSupport: { title: 'Soporte de audio', description: 'Renombra MP3, M4A, WAV, FLAC, OGG, WebM y MPGA (y AAC y AIFF en Mac) con metadatos, reconocimiento, transcripciones y campos de audio.' },
+      audioSupport: { title: 'Soporte de audio', description: 'Renombra MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM y MPGA (y WMA y Opus en Windows) con metadatos, reconocimiento, transcripciones y campos de audio.' },
       customPatterns: { title: 'Patrones personalizados', description: 'Define patrones con variables como {title}, {original}, {date}, {time} o {category}.' },
       smartMetadata: { title: 'Metadatos inteligentes', description: 'Agrega tags de Finder y metadatos de Spotlight automáticamente para encontrar archivos más rápido.' },
       renameHistory: { title: 'Historial de renombrados', description: 'Sigue cada cambio y restaura el nombre original con un clic.' },
@@ -3098,7 +3098,7 @@ const localizedHomeDetails: Record<Exclude<Locale, 'en'>, DeepPartial<Pick<HomeC
       templates: { title: 'Templates', description: 'Bewaar herbruikbare instellingen voor screenshots, uitgaven, muziektracks, klantwerk, juridisch, reizen en bewaakte mappen.' },
       namingBlocks: { title: 'Naamblokken', description: 'Bouw consistente namen met 145+ blokken voor datums, metadata, audio, foto’s, finance, juridisch, reizen, klanten en AI-velden.' },
       customAiBlocks: { title: 'Eigen AI-blokken', description: 'Beschrijf welk detail Zush moet uitlezen en gebruik het daarna als een eigen AI-blok in elke template.' },
-      audioSupport: { title: 'Audio-ondersteuning', description: 'Hernoem MP3, M4A, WAV, FLAC, OGG, WebM en MPGA (op de Mac ook AAC en AIFF) met metadata, herkenning, transcripties en audio-specifieke velden.' },
+      audioSupport: { title: 'Audio-ondersteuning', description: 'Hernoem MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM en MPGA (op Windows ook WMA en Opus) met metadata, herkenning, transcripties en audio-specifieke velden.' },
       customPatterns: { title: 'Eigen patronen', description: 'Stel eigen naamgevingspatronen in met variabelen zoals {title}, {original}, {date}, {time} of {category}.' },
       smartMetadata: { title: 'Slimme metadata', description: 'Voeg automatisch Finder-tags en Spotlight-metadata toe zodat bestanden snel vindbaar zijn.' },
       renameHistory: { title: 'Hernoemgeschiedenis', description: 'Volg elke wijziging en zet met één klik de originele bestandsnaam terug.' },
@@ -3133,7 +3133,7 @@ const localizedHomeDetails: Record<Exclude<Locale, 'en'>, DeepPartial<Pick<HomeC
       templates: { title: 'Modelli', description: 'Salva configurazioni riutilizzabili per screenshot, spese, tracce audio, clienti, legale, viaggi e cartelle monitorate.' },
       namingBlocks: { title: 'Blocchi di denominazione', description: 'Crea nomi coerenti con oltre 145 blocchi per date, metadati, audio, foto, finanza, legale, viaggi, clienti e campi IA.' },
       customAiBlocks: { title: 'Blocchi IA personalizzati', description: 'Descrivi il dettaglio che Zush deve estrarre e riutilizzalo come blocco AI personalizzato in qualsiasi modello.' },
-      audioSupport: { title: 'Supporto audio', description: 'Rinomina MP3, M4A, WAV, FLAC, OGG, WebM e MPGA (su Mac anche AAC e AIFF) con metadati, riconoscimento, trascrizioni e campi audio.' },
+      audioSupport: { title: 'Supporto audio', description: 'Rinomina MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM e MPGA (su Windows anche WMA e Opus) con metadati, riconoscimento, trascrizioni e campi audio.' },
       customPatterns: { title: 'Pattern personalizzati', description: 'Imposta pattern con variabili come {title}, {original}, {date}, {time} o {category}.' },
       smartMetadata: { title: 'Metadati intelligenti', description: 'Aggiungi automaticamente tag Finder e metadati Spotlight per trovare subito i file.' },
       renameHistory: { title: 'Cronologia rinomine', description: 'Tieni traccia di ogni modifica e ripristina il nome originale con un clic.' },
@@ -3168,7 +3168,7 @@ const localizedHomeDetails: Record<Exclude<Locale, 'en'>, DeepPartial<Pick<HomeC
       templates: { title: 'テンプレート', description: 'スクリーンショット、経費、音楽トラック、クライアント作業、法務、旅行、監視フォルダ向けの設定を再利用できます。' },
       namingBlocks: { title: '命名ブロック', description: '日付、メタデータ、音声、写真、財務、法務、旅行、顧客、AI フィールドなど 145+ ブロックで一貫した名前を作れます。' },
       customAiBlocks: { title: 'カスタム AI ブロック', description: 'Zushに抽出してほしい詳細を指示し、カスタムAIブロックとしてどのテンプレートでも再利用できます。' },
-      audioSupport: { title: '音声対応', description: 'MP3、M4A、WAV、FLAC、OGG、WebM、MPGA（Mac では AAC、AIFF にも対応） をメタデータ、認識、文字起こし、音声フィールドでリネームできます。' },
+      audioSupport: { title: '音声対応', description: 'MP3、M4A、WAV、FLAC、AAC、AIFF、OGG、WebM、MPGA（Windows では WMA、Opus にも対応） をメタデータ、認識、文字起こし、音声フィールドでリネームできます。' },
       customPatterns: { title: 'カスタムパターン', description: '{title}、{original}、{date}、{time}、{category} などの変数で独自の命名ルールを作れます。' },
       smartMetadata: { title: 'スマートメタデータ', description: 'Finder タグや Spotlight メタデータを自動追加し、自然な検索ですぐに見つけられます。' },
       renameHistory: { title: 'リネーム履歴', description: 'すべての変更を記録し、必要ならワンクリックで元の名前に戻せます。' },
@@ -3203,7 +3203,7 @@ const localizedHomeDetails: Record<Exclude<Locale, 'en'>, DeepPartial<Pick<HomeC
       templates: { title: '템플릿', description: '스크린샷, 지출, 음악 트랙, 고객 작업, 법무, 여행, 모니터링 폴더용 이름 변경 설정을 재사용합니다.' },
       namingBlocks: { title: '이름 블록', description: '날짜, 메타데이터, 오디오, 사진, 재무, 법무, 여행, 고객, AI 필드 등 145개 이상 블록으로 일관된 이름을 만듭니다.' },
       customAiBlocks: { title: '사용자 지정 AI 블록', description: 'Zush가 추출할 세부 정보를 설명하고, 이를 사용자 지정 AI 블록으로 만들어 어떤 템플릿에서든 다시 사용하세요.' },
-      audioSupport: { title: '오디오 지원', description: 'MP3, M4A, WAV, FLAC, OGG, WebM, MPGA(Mac에서는 AAC, AIFF도 지원)를 메타데이터, 인식, 전사, 오디오 필드로 이름 변경합니다.' },
+      audioSupport: { title: '오디오 지원', description: 'MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM, MPGA(Windows에서는 WMA, Opus도 지원)를 메타데이터, 인식, 전사, 오디오 필드로 이름 변경합니다.' },
       customPatterns: { title: '사용자 지정 패턴', description: '{title}, {original}, {date}, {time}, {category} 같은 변수로 이름 규칙을 만들 수 있습니다.' },
       smartMetadata: { title: '스마트 메타데이터', description: 'Finder 태그와 Spotlight 메타데이터를 자동 추가해 파일을 더 빨리 찾을 수 있습니다.' },
       renameHistory: { title: '이름 변경 기록', description: '모든 변경을 기록하고 클릭 한 번으로 원래 이름을 복원할 수 있습니다.' },
@@ -3238,7 +3238,7 @@ const localizedHomeDetails: Record<Exclude<Locale, 'en'>, DeepPartial<Pick<HomeC
       templates: { title: 'Şablonlar', description: 'Ekran görüntüleri, giderler, müzik parçaları, müşteri çalışmaları, yasal dosyalar, seyahat rezervasyonları ve izlenen klasörler için yeniden kullanılabilir ayarlar kaydedin.' },
       namingBlocks: { title: 'Adlandırma Blokları', description: 'Tarih, meta veri, ses, fotoğraf, finans, hukuk, seyahat, müşteri ve yapay zekâ alanları için 145’ten fazla blokla tutarlı dosya adları oluşturun.' },
       customAiBlocks: { title: 'Özel Yapay Zekâ Blokları', description: 'Zush’un çıkarmasını istediğiniz ayrıntıyı tarif edin ve bunu her şablonda Özel Yapay Zekâ Bloğu olarak yeniden kullanın.' },
-      audioSupport: { title: 'Ses desteği', description: 'MP3, M4A, WAV, FLAC, OGG, WebM ve MPGA (Mac’te ayrıca AAC ve AIFF) dosyalarını meta veri, tanıma, transkript ve ses alanlarıyla yeniden adlandırın.' },
+      audioSupport: { title: 'Ses desteği', description: 'MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM ve MPGA (Windows’ta ayrıca WMA ve Opus) dosyalarını meta veri, tanıma, transkript ve ses alanlarıyla yeniden adlandırın.' },
       customPatterns: { title: 'Özel kalıplar', description: '{title}, {original}, {date}, {time} veya {category} gibi değişkenlerle kendi dosya adı kalıbınızı oluşturun.' },
       smartMetadata: { title: 'Akıllı meta veri', description: 'Finder etiketlerini ve Spotlight meta verilerini otomatik ekleyerek dosyaları doğal aramayla anında bulun.' },
       renameHistory: { title: 'Yeniden adlandırma geçmişi', description: 'Her değişikliği izleyin. Sonuç uygun değilse tek tıklamayla orijinal dosya adına dönün.' },
@@ -3347,7 +3347,7 @@ const localizedHomeDetails: Record<Exclude<Locale, 'en'>, DeepPartial<Pick<HomeC
       { question: '支持哪些操作系统？', answer: 'Zush 支持 macOS 15 Sequoia 及更新版本，以及 Windows 10 / 11。Mac 可使用签名 dmg、Mac App Store 或 Homebrew，Windows 可从 Microsoft Store 安装。' },
       { question: '应用使用哪个 AI 模型？', answer: 'Zush 使用先进的多模态 AI 模型来分析图片、视频和支持的文档。具体模型可能会随着速度和准确性优化而更新。' },
       { question: '应用可以离线使用吗？', answer: '云端处理需要网络。所有方案的用户都可以安装 Ollama 和兼容模型后启用离线 AI 模式。' },
-      { question: '支持音频或视频文件吗？', answer: 'Zush 支持 MP4、MOV、M4V、MPEG、3GP、TS、MTS、M2TS、DV、VOB、MKV、AVI、WMV 视频，以及 MP3、M4A、WAV、FLAC、OGG、WebM、MPGA 音频（Mac 上还支持 AAC 和 AIFF）。音频可使用元数据、识别结果和转录上下文。' },
+      { question: '支持音频或视频文件吗？', answer: 'Zush 支持 MP4、MOV、M4V、MPEG、3GP、TS、MTS、M2TS、DV、VOB、MKV、AVI、WMV 视频，以及 MP3、M4A、WAV、FLAC、AAC、AIFF、OGG、WebM、MPGA 音频（Windows 上还支持 WMA 和 Opus）。音频可使用元数据、识别结果和转录上下文。' },
       { question: '如果不适合我，可以退款吗？', answer: '可以。Zush 提供 14 天退款保证，详情可查看退款政策。' },
     ],
     featureCards: {
@@ -3357,7 +3357,7 @@ const localizedHomeDetails: Record<Exclude<Locale, 'en'>, DeepPartial<Pick<HomeC
       templates: { title: '模板', description: '为截图、报销、音乐轨道、客户工作、法律文件、旅行预订和监控文件夹保存可复用设置。' },
       namingBlocks: { title: '命名块', description: '用 145+ 个命名块构建一致文件名，覆盖日期、元数据、音频、照片、财务、法律、旅行、客户和 AI 字段。' },
       customAiBlocks: { title: '自定义 AI 块', description: '描述希望 Zush 提取的具体信息，然后将其作为自定义 AI 块在任意模板中复用。' },
-      audioSupport: { title: '音频支持', description: '使用内嵌元数据、识别、转录和音频字段重命名 MP3、M4A、WAV、FLAC、OGG、WebM 和 MPGA（Mac 上还支持 AAC 和 AIFF）。' },
+      audioSupport: { title: '音频支持', description: '使用内嵌元数据、识别、转录和音频字段重命名 MP3、M4A、WAV、FLAC、AAC、AIFF、OGG、WebM 和 MPGA（Windows 上还支持 WMA 和 Opus）。' },
       customPatterns: { title: '自定义命名模式', description: '用 {title}、{original}、{date}、{time} 或 {category} 等变量设置自己的文件名规则。' },
       smartMetadata: { title: '智能元数据', description: '自动添加 Finder 标签和 Spotlight 元数据，让文件可以用自然搜索快速找到。' },
       renameHistory: { title: '重命名历史', description: '记录每一次修改。如果结果不合适，可以一键恢复原始文件名。' },
@@ -3863,7 +3863,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       },
       '/rename-audio-with-ai': {
         title: 'Audio mit KI umbenennen · MP3, M4A, WAV, FLAC',
-        description: 'KI-Audio-Umbenenner. Zush liest Metadaten oder Transkripte von MP3, M4A, WAV, FLAC, OGG, WebM und MPGA (auf dem Mac auch AAC und AIFF) und benennt Audiodateien nach Inhalt um.',
+        description: 'KI-Audio-Umbenenner. Zush liest Metadaten oder Transkripte von MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM und MPGA (unter Windows auch WMA und Opus) und benennt Audiodateien nach Inhalt um.',
       },
       '/batch-rename-files': {
         title: 'Dateien stapelweise umbenennen mit KI',
@@ -3880,7 +3880,7 @@ const COPY: Record<Locale, LocaleCopy> = {
         ['/rename-screenshots-with-ai', 'Screenshots mit KI umbenennen', 'Zush ersetzt generische Screenshot-Zeitstempel durch durchsuchbare Namen, die auf der sichtbaren App, Seite, dem Fehler, Diagramm oder der Unterhaltung basieren. Benenne ein bestehendes Archiv stapelweise um oder überwache unter Mac und Windows einen Screenshot-Ordner auf neue Aufnahmen.'],
         ['/rename-photos-with-ai', 'Fotos mit KI umbenennen', 'Benenne HEIC-, RAW-, JPG- und andere Fotos nach Motiv, Szene und Kontext.'],
         ['/rename-videos-with-ai', 'Videos mit KI umbenennen', 'Benenne MP4, MOV, Screen Recordings und Clips nach Frames, Kontext und Untertiteln.'],
-        ['/rename-audio-with-ai', 'Audio mit KI umbenennen', 'Benenne MP3, M4A, WAV, FLAC, OGG, WebM und MPGA (auf dem Mac auch AAC und AIFF) nach Metadaten, Erkennung und Transkriptkontext.'],
+        ['/rename-audio-with-ai', 'Audio mit KI umbenennen', 'Benenne MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM und MPGA (unter Windows auch WMA und Opus) nach Metadaten, Erkennung und Transkriptkontext.'],
       ], { '/rename-screenshots-with-ai': localizedScreenshotFeatureOverrides.de }),
       '/batch-rename-files': {
         h1: 'Dateien stapelweise mit KI umbenennen',
@@ -3979,7 +3979,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       },
       '/rename-audio-with-ai': {
         title: 'Renommer l’audio avec l’IA · MP3, M4A, WAV, FLAC',
-        description: 'Renommeur audio par IA. Zush lit les métadonnées ou transcriptions MP3, M4A, WAV, FLAC, OGG, WebM et MPGA (sur Mac, aussi AAC et AIFF), puis renomme vos fichiers selon leur contenu.',
+        description: 'Renommeur audio par IA. Zush lit les métadonnées ou transcriptions MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM et MPGA (sous Windows, aussi WMA et Opus), puis renomme vos fichiers selon leur contenu.',
       },
     },
     featurePages: localizedFeaturePages('Questions fréquentes', 'Outils associés', 'Guides associés', [
@@ -3991,7 +3991,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       ['/rename-screenshots-with-ai', 'Renommer des captures d’écran avec l’IA', 'Zush remplace les noms horodatés génériques par des noms faciles à rechercher selon l’application, la page, l’erreur, le graphique ou la conversation visible. Renommez une archive par lot ou surveillez un dossier sur Mac et Windows pour les nouvelles captures.'],
       ['/rename-photos-with-ai', 'Renommer des photos avec l’IA', 'Renommez HEIC, RAW, JPG et autres photos selon le sujet et la scène.'],
       ['/rename-videos-with-ai', 'Renommer des vidéos avec l’IA', 'Renommez MP4, MOV, enregistrements d’écran et clips selon les images, le contexte et les sous-titres.'],
-      ['/rename-audio-with-ai', 'Renommer l’audio avec l’IA', 'Renommez MP3, M4A, WAV, FLAC, OGG, WebM et MPGA (sur Mac, aussi AAC et AIFF) selon les métadonnées, la reconnaissance et les transcriptions.'],
+      ['/rename-audio-with-ai', 'Renommer l’audio avec l’IA', 'Renommez MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM et MPGA (sous Windows, aussi WMA et Opus) selon les métadonnées, la reconnaissance et les transcriptions.'],
     ], { '/rename-screenshots-with-ai': localizedScreenshotFeatureOverrides.fr }),
   }),
   'pt-br': localized({
@@ -4059,7 +4059,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       },
       '/rename-audio-with-ai': {
         title: 'Renomear áudio com IA · MP3, M4A, WAV, FLAC',
-        description: 'Renomeador de áudio com IA. O Zush lê metadados ou transcrições de MP3, M4A, WAV, FLAC, OGG, WebM e MPGA (e AAC e AIFF no Mac) e renomeia os áudios pelo conteúdo.',
+        description: 'Renomeador de áudio com IA. O Zush lê metadados ou transcrições de MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM e MPGA (e WMA e Opus no Windows) e renomeia os áudios pelo conteúdo.',
       },
     },
     featurePages: localizedFeaturePages('Perguntas frequentes', 'Ferramentas relacionadas', 'Guias relacionados', [
@@ -4071,7 +4071,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       ['/rename-screenshots-with-ai', 'Renomear screenshots com IA', 'O Zush troca nomes genéricos com data e hora por nomes fáceis de buscar com base no aplicativo, página, erro, gráfico ou conversa visível. Renomeie um arquivo existente em lote ou monitore uma pasta no Mac e Windows para novas capturas.'],
       ['/rename-photos-with-ai', 'Renomear fotos com IA', 'Renomeie HEIC, RAW, JPG e outras fotos por assunto, cena e contexto.'],
       ['/rename-videos-with-ai', 'Renomear vídeos com IA', 'Renomeie MP4, MOV, gravações de tela e clipes por frames, contexto e legendas.'],
-      ['/rename-audio-with-ai', 'Renomear áudio com IA', 'Renomeie MP3, M4A, WAV, FLAC, OGG, WebM e MPGA (e AAC e AIFF no Mac) por metadados, reconhecimento e transcrições.'],
+      ['/rename-audio-with-ai', 'Renomear áudio com IA', 'Renomeie MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM e MPGA (e WMA e Opus no Windows) por metadados, reconhecimento e transcrições.'],
     ], { '/rename-screenshots-with-ai': localizedScreenshotFeatureOverrides['pt-br'] }),
   }),
   es: localized({
@@ -4139,7 +4139,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       },
       '/rename-audio-with-ai': {
         title: 'Renombrar audio con IA · MP3, M4A, WAV, FLAC',
-        description: 'Renombrador de audio con IA. Zush lee metadatos o transcripciones de MP3, M4A, WAV, FLAC, OGG, WebM y MPGA (y AAC y AIFF en Mac), y renombra el audio según su contenido.',
+        description: 'Renombrador de audio con IA. Zush lee metadatos o transcripciones de MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM y MPGA (y WMA y Opus en Windows), y renombra el audio según su contenido.',
       },
     },
     featurePages: localizedFeaturePages('Preguntas frecuentes', 'Herramientas relacionadas', 'Guías relacionadas', [
@@ -4151,7 +4151,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       ['/rename-screenshots-with-ai', 'Renombrar capturas con IA', 'Zush sustituye los nombres genéricos con fecha y hora por nombres fáciles de buscar según la aplicación, página, error, gráfico o conversación visible. Renombra un archivo existente por lotes o supervisa una carpeta en Mac y Windows para las capturas nuevas.'],
       ['/rename-photos-with-ai', 'Renombrar fotos con IA', 'Renombra HEIC, RAW, JPG y otras fotos por sujeto, escena y contexto.'],
       ['/rename-videos-with-ai', 'Renombrar videos con IA', 'Renombra MP4, MOV, grabaciones de pantalla y clips por fotogramas, contexto y subtítulos.'],
-      ['/rename-audio-with-ai', 'Renombrar audio con IA', 'Renombra MP3, M4A, WAV, FLAC, OGG, WebM y MPGA (y AAC y AIFF en Mac) por metadatos, reconocimiento y transcripciones.'],
+      ['/rename-audio-with-ai', 'Renombrar audio con IA', 'Renombra MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM y MPGA (y WMA y Opus en Windows) por metadatos, reconocimiento y transcripciones.'],
     ], { '/rename-screenshots-with-ai': localizedScreenshotFeatureOverrides.es }),
   }),
   nl: localized({
@@ -4219,7 +4219,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       },
       '/rename-audio-with-ai': {
         title: 'Audio hernoemen met AI · MP3, M4A, WAV, FLAC',
-        description: 'AI-audiohernoemer. Zush leest metadata of transcripties van MP3, M4A, WAV, FLAC, OGG, WebM en MPGA (op de Mac ook AAC en AIFF) en hernoemt audiobestanden op inhoud.',
+        description: 'AI-audiohernoemer. Zush leest metadata of transcripties van MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM en MPGA (op Windows ook WMA en Opus) en hernoemt audiobestanden op inhoud.',
       },
     },
     featurePages: localizedFeaturePages('Veelgestelde vragen', 'Gerelateerde tools', 'Gerelateerde gidsen', [
@@ -4231,7 +4231,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       ['/rename-screenshots-with-ai', 'Screenshots hernoemen met AI', 'Zush vervangt generieke screenshotnamen met tijdstempel door doorzoekbare namen op basis van de zichtbare app, pagina, foutmelding, grafiek of conversatie. Hernoem een bestaand archief in batches of bewaak op Mac en Windows een map voor nieuwe screenshots.'],
       ['/rename-photos-with-ai', 'Foto’s hernoemen met AI', 'Hernoem HEIC, RAW, JPG en andere foto’s op onderwerp, scène en context.'],
       ['/rename-videos-with-ai', 'Video’s hernoemen met AI', 'Hernoem MP4, MOV, schermopnames en clips op basis van frames, context en ondertitels.'],
-      ['/rename-audio-with-ai', 'Audio hernoemen met AI', 'Hernoem MP3, M4A, WAV, FLAC, OGG, WebM en MPGA (op de Mac ook AAC en AIFF) op basis van metadata, herkenning en transcripties.'],
+      ['/rename-audio-with-ai', 'Audio hernoemen met AI', 'Hernoem MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM en MPGA (op Windows ook WMA en Opus) op basis van metadata, herkenning en transcripties.'],
     ], { '/rename-screenshots-with-ai': localizedScreenshotFeatureOverrides.nl }),
   }),
   it: localized({
@@ -4299,7 +4299,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       },
       '/rename-audio-with-ai': {
         title: 'Rinominare audio con l’IA · MP3, M4A, WAV, FLAC',
-        description: 'Rinominatore audio con IA. Zush legge metadati o trascrizioni di MP3, M4A, WAV, FLAC, OGG, WebM e MPGA (su Mac anche AAC e AIFF) e rinomina i file audio in base al contenuto.',
+        description: 'Rinominatore audio con IA. Zush legge metadati o trascrizioni di MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM e MPGA (su Windows anche WMA e Opus) e rinomina i file audio in base al contenuto.',
       },
     },
     featurePages: localizedFeaturePages('Domande frequenti', 'Strumenti correlati', 'Guide correlate', [
@@ -4311,7 +4311,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       ['/rename-screenshots-with-ai', 'Rinomina screenshot con IA', 'Zush sostituisce i nomi generici con data e ora con nomi facili da cercare basati sull’app, la pagina, l’errore, il grafico o la conversazione visibile. Rinomina un archivio esistente in batch o monitora una cartella su Mac e Windows per le nuove catture.'],
       ['/rename-photos-with-ai', 'Rinomina foto con IA', 'Rinomina HEIC, RAW, JPG e altre foto per soggetto, scena e contesto.'],
       ['/rename-videos-with-ai', 'Rinomina video con IA', 'Rinomina MP4, MOV, registrazioni schermo e clip in base a fotogrammi, contesto e sottotitoli.'],
-      ['/rename-audio-with-ai', 'Rinomina audio con IA', 'Rinomina MP3, M4A, WAV, FLAC, OGG, WebM e MPGA (su Mac anche AAC e AIFF) con metadati, riconoscimento e trascrizioni.'],
+      ['/rename-audio-with-ai', 'Rinomina audio con IA', 'Rinomina MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM e MPGA (su Windows anche WMA e Opus) con metadati, riconoscimento e trascrizioni.'],
     ], { '/rename-screenshots-with-ai': localizedScreenshotFeatureOverrides.it }),
   }),
   ja: localized({
@@ -4379,7 +4379,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       },
       '/rename-audio-with-ai': {
         title: 'AIで音声をリネーム · MP3・M4A・WAV・FLAC',
-        description: 'AI 音声リネームツール。Zush が MP3、M4A、WAV、FLAC、OGG、WebM、MPGA（Mac では AAC、AIFF にも対応） のメタデータや文字起こしを読み取り、音声ファイルを内容に基づいてリネームします。',
+        description: 'AI 音声リネームツール。Zush が MP3、M4A、WAV、FLAC、AAC、AIFF、OGG、WebM、MPGA（Windows では WMA、Opus にも対応） のメタデータや文字起こしを読み取り、音声ファイルを内容に基づいてリネームします。',
       },
     },
     featurePages: localizedFeaturePages('よくある質問', '関連ツール', '関連ガイド', [
@@ -4391,7 +4391,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       ['/rename-screenshots-with-ai', 'AIでスクリーンショットをリネーム', 'Zush は日時だけのスクリーンショット名を、表示されているアプリ、ページ、エラー、グラフ、会話に基づく検索しやすい名前に置き換えます。既存の画像を一括処理することも、Mac と Windows で保存先を監視して新しい画像を自動処理することもできます。'],
       ['/rename-photos-with-ai', 'AIで写真をリネーム', 'HEIC、RAW、JPG などの写真を被写体やシーンでリネームします。'],
       ['/rename-videos-with-ai', 'AIで動画をリネーム', 'MP4、MOV、画面収録、クリップをフレーム、文脈、字幕からリネームします。'],
-      ['/rename-audio-with-ai', 'AIで音声ファイルをリネーム', 'MP3、M4A、WAV、FLAC、OGG、WebM、MPGA（Mac では AAC、AIFF にも対応） をメタデータ、認識、文字起こし文脈からリネームします。'],
+      ['/rename-audio-with-ai', 'AIで音声ファイルをリネーム', 'MP3、M4A、WAV、FLAC、AAC、AIFF、OGG、WebM、MPGA（Windows では WMA、Opus にも対応） をメタデータ、認識、文字起こし文脈からリネームします。'],
     ], { '/rename-screenshots-with-ai': localizedScreenshotFeatureOverrides.ja }),
   }),
   ko: localized({
@@ -4459,7 +4459,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       },
       '/rename-audio-with-ai': {
         title: 'AI로 오디오 이름 변경 · MP3, M4A, WAV, FLAC',
-        description: 'AI 오디오 이름 변경 도구. Zush가 MP3, M4A, WAV, FLAC, OGG, WebM, MPGA(Mac에서는 AAC, AIFF도 지원)의 메타데이터나 전사 텍스트를 읽고 오디오 파일 이름을 변경합니다.',
+        description: 'AI 오디오 이름 변경 도구. Zush가 MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM, MPGA(Windows에서는 WMA, Opus도 지원)의 메타데이터나 전사 텍스트를 읽고 오디오 파일 이름을 변경합니다.',
       },
     },
     featurePages: localizedFeaturePages('자주 묻는 질문', '관련 도구', '관련 가이드', [
@@ -4471,7 +4471,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       ['/rename-screenshots-with-ai', 'AI로 스크린샷 이름 변경', 'Zush는 날짜와 시간으로 된 일반적인 이름을 화면의 앱, 페이지, 오류, 차트 또는 대화에 기반한 검색하기 쉬운 이름으로 바꿉니다. 기존 스크린샷을 일괄 처리하거나 Mac과 Windows에서 저장 폴더를 모니터링해 새 캡처를 자동으로 처리할 수 있습니다.'],
       ['/rename-photos-with-ai', 'AI로 사진 이름 변경', 'HEIC, RAW, JPG 등 사진을 피사체, 장면, 맥락으로 이름 변경합니다.'],
       ['/rename-videos-with-ai', 'AI로 비디오 이름 변경', 'MP4, MOV, 화면 녹화와 클립을 프레임, 맥락, 자막 기준으로 이름 변경합니다.'],
-      ['/rename-audio-with-ai', 'AI로 오디오 이름 변경', 'MP3, M4A, WAV, FLAC, OGG, WebM, MPGA(Mac에서는 AAC, AIFF도 지원)를 메타데이터, 인식, 전사 맥락으로 이름 변경합니다.'],
+      ['/rename-audio-with-ai', 'AI로 오디오 이름 변경', 'MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM, MPGA(Windows에서는 WMA, Opus도 지원)를 메타데이터, 인식, 전사 맥락으로 이름 변경합니다.'],
     ], { '/rename-screenshots-with-ai': localizedScreenshotFeatureOverrides.ko }),
   }),
   'zh-cn': localized({
@@ -4612,7 +4612,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       },
       '/rename-audio-with-ai': {
         title: '用 AI 重命名音频 · MP3、M4A、WAV、FLAC',
-        description: 'AI 音频重命名工具。Zush 读取 MP3、M4A、WAV、FLAC、OGG、WebM 和 MPGA（Mac 上还支持 AAC 和 AIFF） 的元数据或转录文本，按内容为音频文件重命名。',
+        description: 'AI 音频重命名工具。Zush 读取 MP3、M4A、WAV、FLAC、AAC、AIFF、OGG、WebM 和 MPGA（Windows 上还支持 WMA 和 Opus） 的元数据或转录文本，按内容为音频文件重命名。',
       },
     },
     featurePages: localizedFeaturePages('常见问题', '相关工具', '相关指南', [
@@ -4624,7 +4624,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       ['/rename-screenshots-with-ai', '用 AI 重命名截图', 'Zush 会把仅含日期和时间的通用截图名称，改成基于画面中应用、页面、错误、图表或对话的可搜索名称。既可以批量处理已有截图，也可以在 Mac 和 Windows 上监控文件夹并自动处理新截图。'],
       ['/rename-photos-with-ai', '用 AI 重命名照片', '根据主体、场景和上下文重命名 HEIC、RAW、JPG 等照片。'],
       ['/rename-videos-with-ai', '用 AI 重命名视频', '根据采样画面、上下文和字幕重命名 MP4、MOV、录屏和视频片段。'],
-      ['/rename-audio-with-ai', '用 AI 重命名音频', '根据元数据、识别结果和转录上下文重命名 MP3、M4A、WAV、FLAC、OGG、WebM 和 MPGA（Mac 上还支持 AAC 和 AIFF）。'],
+      ['/rename-audio-with-ai', '用 AI 重命名音频', '根据元数据、识别结果和转录上下文重命名 MP3、M4A、WAV、FLAC、AAC、AIFF、OGG、WebM 和 MPGA（Windows 上还支持 WMA 和 Opus）。'],
     ], { '/rename-screenshots-with-ai': localizedScreenshotFeatureOverrides['zh-cn'] }),
   }),
   tr: localized({
@@ -4791,7 +4791,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       },
       '/rename-audio-with-ai': {
         title: 'Ses dosyalarını yapay zekâyla adlandırma',
-        description: 'Yapay zekâ ses adlandırıcı. Zush; MP3, M4A, WAV, FLAC, OGG, WebM ve MPGA (Mac’te ayrıca AAC ve AIFF) meta verilerini veya deşifrelerini okur ve ses dosyalarını içeriğine göre adlandırır.',
+        description: 'Yapay zekâ ses adlandırıcı. Zush; MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM ve MPGA (Windows’ta ayrıca WMA ve Opus) meta verilerini veya deşifrelerini okur ve ses dosyalarını içeriğine göre adlandırır.',
       },
     },
     featurePages: localizedFeaturePages('Sık sorulan sorular', 'İlgili araçlar', 'İlgili rehberler', [
@@ -4803,7 +4803,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       ['/rename-screenshots-with-ai', 'Ekran görüntülerini yapay zekâyla yeniden adlandırın', 'Zush tarih-saat biçimindeki genel adları, görüntüdeki uygulamaya, sayfaya, hataya, grafiğe veya konuşmaya dayanan aranabilir adlarla değiştirir. Mevcut arşivi toplu işleyin ya da Mac ve Windows’ta yeni görüntüler için bir klasörü izleyin.'],
       ['/rename-photos-with-ai', 'Fotoğrafları yapay zekâyla yeniden adlandırın', 'HEIC, RAW, JPG ve diğer fotoğrafları konuya, sahneye ve bağlama göre adlandırın.'],
       ['/rename-videos-with-ai', 'Videoları yapay zekâyla yeniden adlandırın', 'MP4, MOV, ekran kayıtları ve klipleri karelere, bağlama ve altyazılara göre adlandırın.'],
-      ['/rename-audio-with-ai', 'Ses dosyalarını yapay zekâyla yeniden adlandırın', 'MP3, M4A, WAV, FLAC, OGG, WebM ve MPGA (Mac’te ayrıca AAC ve AIFF) dosyalarını meta veri, tanıma ve transkript bağlamına göre adlandırın.'],
+      ['/rename-audio-with-ai', 'Ses dosyalarını yapay zekâyla yeniden adlandırın', 'MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM ve MPGA (Windows’ta ayrıca WMA ve Opus) dosyalarını meta veri, tanıma ve transkript bağlamına göre adlandırın.'],
     ], { '/rename-screenshots-with-ai': localizedScreenshotFeatureOverrides.tr }),
   }),
 };

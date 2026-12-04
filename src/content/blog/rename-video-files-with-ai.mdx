@@ -79,7 +79,7 @@ See the [supported format list](/docs/supported-file-types) for the full file co
 
 That covers common phone videos, screen recordings, QuickTime exports, camera clips, transport stream files, and older DVD-style video sources. Zush also supports subtitle files such as `.srt` and `.vtt` through its document pipeline, so a folder can contain both the video and its subtitle context. Supported subtitle tracks stored inside MKV files are read from the container itself, so no sidecar is needed there.
 
-Zush also supports audio files: `mp3`, `m4a`, `wav`, `flac`, `ogg`, `webm`, and `mpga`, plus `aac`, `aiff`, and `aif` on Mac. For music, podcasts, voice memos, and meeting recordings, see [Rename Audio with AI](/rename-audio-with-ai) and [How to Rename Audio Files with AI](/blog/rename-audio-files-with-ai).
+Zush also supports audio files: `mp3`, `m4a`, `wav`, `flac`, `aac`, `aiff`, `aif`, `ogg`, `webm`, and `mpga`, plus `wma` and `opus` on Windows. For music, podcasts, voice memos, and meeting recordings, see [Rename Audio with AI](/rename-audio-with-ai) and [How to Rename Audio Files with AI](/blog/rename-audio-files-with-ai).
 
 ## Why sampled frames are enough
 
@@ -164,7 +164,7 @@ Yes. A practical video renamer samples representative frames and uses them as co
 
 ### Does Zush rename audio-only files?
 
-Yes. Zush supports MP3, M4A, WAV, FLAC, OGG, WebM, and MPGA, plus AAC and AIFF on Mac, using embedded track metadata, music recognition, or a speech excerpt from the first two minutes when transcription is needed.
+Yes. Zush supports MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM, and MPGA, plus WMA and Opus on Windows, using embedded track metadata, music recognition, or a speech excerpt from the first two minutes when transcription is needed.
 
 ### Can I rename videos and documents together?
 

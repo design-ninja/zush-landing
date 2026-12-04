@@ -5,7 +5,7 @@ const faqItems = [
   {
     question: 'What types of non-PDF documents can Zush rename?',
     answer:
-      'Zush supports 42 document, PDF, and ebook formats: EPUB and FB2 ebooks, Word documents, Excel spreadsheets, PowerPoint presentations, Pages, Numbers, Keynote, text, Markdown, CSV/TSV, JSON, XML/YAML, subtitles (SRT/VTT), RTF, OpenDocument files, EML email files, and, on Mac, HTML web pages. The AI reads the content of each file to generate an appropriate name.',
+      'Zush supports 42 document, PDF, and ebook formats: EPUB and FB2 ebooks, Word documents, Excel spreadsheets, PowerPoint presentations, Pages, Numbers, Keynote, text, Markdown, CSV/TSV, JSON, XML/YAML, subtitles (SRT/VTT), RTF, OpenDocument files, EML email files, and HTML web pages. The AI reads the content of each file to generate an appropriate name.',
   },
   {
     question: 'How does Zush understand what a document is about?',

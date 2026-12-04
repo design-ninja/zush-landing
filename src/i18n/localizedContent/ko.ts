@@ -68,7 +68,7 @@ export const home = {
     },
     "audioSupport": {
       "title": "오디오 지원",
-      "description": "MP3, M4A, WAV, FLAC, OGG, WebM, MPGA(Mac에서는 AAC, AIFF도 지원)를 메타데이터, 인식, 전사, 오디오 필드로 이름 변경합니다."
+      "description": "MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM, MPGA(Windows에서는 WMA, Opus도 지원)를 메타데이터, 인식, 전사, 오디오 필드로 이름 변경합니다."
     },
     "customPatterns": {
       "title": "사용자 지정 패턴",
@@ -409,7 +409,7 @@ export const home = {
     },
     {
       "question": "오디오나 비디오 파일도 지원하나요?",
-      "answer": "Zush은 MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI, WMV 비디오와 MP3, M4A, WAV, FLAC, OGG, WebM, MPGA(Mac에서는 AAC, AIFF도 지원) 오디오를 지원합니다. 오디오는 메타데이터, 인식, 전사 맥락을 활용할 수 있습니다."
+      "answer": "Zush은 MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI, WMV 비디오와 MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM, MPGA(Windows에서는 WMA, Opus도 지원) 오디오를 지원합니다. 오디오는 메타데이터, 인식, 전사 맥락을 활용할 수 있습니다."
     },
     {
       "question": "필요에 맞지 않으면 환불받을 수 있나요?",
