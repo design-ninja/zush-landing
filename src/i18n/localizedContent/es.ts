@@ -68,7 +68,7 @@ export const home = {
     },
     "audioSupport": {
       "title": "Soporte de audio",
-      "description": "Renombra MP3, M4A, WAV, FLAC, OGG, WebM y MPGA con metadatos, reconocimiento, transcripciones y campos de audio."
+      "description": "Renombra MP3, M4A, WAV, FLAC, OGG, WebM y MPGA (y AAC y AIFF en Mac) con metadatos, reconocimiento, transcripciones y campos de audio."
     },
     "customPatterns": {
       "title": "Patrones personalizados",
@@ -409,7 +409,7 @@ export const home = {
     },
     {
       "question": "¿Admite audio y vídeo?",
-      "answer": "Zush admite vídeos MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI y WMV, además de audio MP3, M4A, WAV, FLAC, OGG, WebM y MPGA. El audio puede usar metadatos, reconocimiento y contexto de transcripción."
+      "answer": "Zush admite vídeos MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI y WMV, además de audio MP3, M4A, WAV, FLAC, OGG, WebM y MPGA, y AAC y AIFF en Mac. El audio puede usar metadatos, reconocimiento y contexto de transcripción."
     },
     {
       "question": "¿Puedo pedir un reembolso si no me sirve?",

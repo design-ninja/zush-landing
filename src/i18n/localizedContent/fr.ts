@@ -68,7 +68,7 @@ export const home: HomeCopy = {
     },
     "audioSupport": {
       "title": "Prise en charge audio",
-      "description": "Renommez MP3, M4A, WAV, FLAC, OGG, WebM et MPGA avec métadonnées intégrées, reconnaissance, transcriptions et champs audio."
+      "description": "Renommez MP3, M4A, WAV, FLAC, OGG, WebM et MPGA (sur Mac, aussi AAC et AIFF) avec métadonnées intégrées, reconnaissance, transcriptions et champs audio."
     },
     "customPatterns": {
       "title": "Modèles personnalisés",
@@ -409,7 +409,7 @@ export const home: HomeCopy = {
     },
     {
       "question": "Prenez-vous en charge l’audio ou la vidéo ?",
-      "answer": "Zush prend en charge les vidéos MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI et WMV, ainsi que les fichiers audio MP3, M4A, WAV, FLAC, OGG, WebM et MPGA. L’audio peut utiliser les métadonnées, la reconnaissance et le contexte de transcription."
+      "answer": "Zush prend en charge les vidéos MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI et WMV, ainsi que les fichiers audio MP3, M4A, WAV, FLAC, OGG, WebM et MPGA, et, sur Mac, AAC et AIFF. L’audio peut utiliser les métadonnées, la reconnaissance et le contexte de transcription."
     },
     {
       "question": "Puis-je être remboursé si cela ne me convient pas ?",

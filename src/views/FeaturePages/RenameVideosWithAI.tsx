@@ -31,7 +31,7 @@ const faqItems = [
   {
     question: 'Can Zush rename audio-only files too?',
     answer:
-      'Yes. Zush supports MP3, M4A, WAV, FLAC, OGG, WebM, and MPGA audio files, using embedded metadata, music recognition, and a speech excerpt from the first two minutes when transcription is needed.',
+      'Yes. Zush supports MP3, M4A, WAV, FLAC, OGG, WebM, and MPGA audio files, plus AAC and AIFF on Mac, using embedded metadata, music recognition, and a speech excerpt from the first two minutes when transcription is needed.',
   },  {
     question: 'How do I rename MP4 files in bulk?',
     answer:

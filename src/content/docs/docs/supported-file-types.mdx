@@ -1,7 +1,7 @@
 ---
 title: Supported File Types for AI File Renaming
 description: See the 100+ formats Zush supports across images, RAW photos, PDFs, ebooks, documents, design files, video, audio, subtitles, and structured files.
-lastUpdated: 2026-10-25
+lastUpdated: 2026-12-04
 sidebar:
   order: 40
   label: Supported file types
@@ -15,6 +15,8 @@ Support depends on what can be extracted from the file: visual previews, text, m
 
 Most listed formats work on both platforms. **Sketch, Figma, Pages, Numbers, and Keynote files are supported on Mac; they are not supported inputs in the Windows app.** Export them to a supported format such as PDF or an image before using Zush on Windows.
 
+HTML documents (HTML, HTM) and AAC and AIFF audio (AAC, AIFF, AIF) are currently supported on Mac only. The Windows app does not accept them yet.
+
 Format support also differs from AI capability. A local model can use available previews and text without receiving the original audio. See [Audio and video analysis](/docs/audio-video) for mode-specific behavior.
 
 ## Images and screenshots
@@ -23,7 +25,7 @@ Supported visual formats include PNG, JPG, JPEG, WEBP, AVIF, GIF, BMP, TIFF, HEI
 
 ## Documents and PDFs
 
-Zush supports PDFs, EPUB and FB2 ebooks, plain text, Markdown, JSON, EML, CSV, TSV, LOG, XML, YAML, YML, SRT, VTT, RTF, ODT, ODS, ODP, Pages, Numbers, Keynote, Word, PowerPoint, and Excel formats.
+Zush supports PDFs, EPUB and FB2 ebooks, plain text, Markdown, JSON, EML, CSV, TSV, LOG, HTML, HTM, XML, YAML, YML, SRT, VTT, RTF, ODT, ODS, ODP, Pages, Numbers, Keynote, Word, PowerPoint, and Excel formats. HTML and HTM are supported on Mac only for now.
 
 For ebooks, Zush reads EPUB, FB2, and FB2.ZIP files and can use the book title, author, subjects, text, and cover to suggest a useful filename. Encrypted or DRM-protected ebooks may not expose enough content for analysis.
 
@@ -39,7 +41,7 @@ Zush supports video files on Mac and Windows, including MP4, MOV, QT, M4V, MPEG,
 
 Container support does not guarantee that every codec, damaged file, or protected video can be analyzed. Try representative files before processing a library.
 
-Supported audio formats include MP3, M4A, WAV, FLAC, OGG, WEBM, and MPGA. Audio can use metadata, recognition, and transcript context when available. The [audio and video guide](/docs/audio-video) explains excerpt lengths and local-mode limits.
+Supported audio formats include MP3, M4A, WAV, FLAC, OGG, WEBM, and MPGA. On Mac, Zush also reads AAC, AIFF, and AIF files. Audio can use metadata, recognition, and transcript context when available. The [audio and video guide](/docs/audio-video) explains excerpt lengths and local-mode limits.
 
 ## Structured and text files
 
