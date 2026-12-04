@@ -375,6 +375,7 @@ export interface PricingCopy {
   oneTimePlan?: PricingPlanCopy;
   bestValueBadge?: string;
   trustedByLine?: string;
+  taxNote?: string;
 }
 
 export interface PlatformCopy {
@@ -1243,6 +1244,7 @@ const EN_COPY: LocaleCopy = {
     },
     bestValueBadge: 'Best value',
     trustedByLine: 'Trusted by 3000+ users',
+    taxNote: 'VAT may apply depending on your country',
   },
   platforms: {
     mac: {
@@ -2721,6 +2723,7 @@ type PricingExtrasCopy = Pick<
   | 'oneTimePlan'
   | 'bestValueBadge'
   | 'trustedByLine'
+  | 'taxNote'
 >;
 
 const localizedPricingExtras: Record<Exclude<Locale, 'en'>, PricingExtrasCopy> = {
@@ -2744,6 +2747,7 @@ const localizedPricingExtras: Record<Exclude<Locale, 'en'>, PricingExtrasCopy> =
     },
     bestValueBadge: 'Bestes Angebot',
     trustedByLine: 'Über 3.000 Nutzer vertrauen Zush',
+    taxNote: 'Je nach Land kann MwSt. anfallen',
   },
   fr: {
     title: 'Choisis ton plan PRO',
@@ -2765,6 +2769,7 @@ const localizedPricingExtras: Record<Exclude<Locale, 'en'>, PricingExtrasCopy> =
     },
     bestValueBadge: 'Meilleure offre',
     trustedByLine: 'Plus de 3 000 utilisateurs nous font confiance',
+    taxNote: 'La TVA peut s’appliquer selon votre pays',
   },
   'pt-br': {
     title: 'Escolha seu plano PRO',
@@ -2786,6 +2791,7 @@ const localizedPricingExtras: Record<Exclude<Locale, 'en'>, PricingExtrasCopy> =
     },
     bestValueBadge: 'Melhor custo-benefício',
     trustedByLine: 'Mais de 3.000 usuários confiam no Zush',
+    taxNote: 'Impostos podem ser cobrados conforme o seu país',
   },
   es: {
     title: 'Elige tu plan PRO',
@@ -2807,6 +2813,7 @@ const localizedPricingExtras: Record<Exclude<Locale, 'en'>, PricingExtrasCopy> =
     },
     bestValueBadge: 'La mejor oferta',
     trustedByLine: 'Más de 3.000 usuarios confían en Zush',
+    taxNote: 'Puede aplicarse el IVA según tu país',
   },
   nl: {
     title: 'Kies je PRO-plan',
@@ -2828,6 +2835,7 @@ const localizedPricingExtras: Record<Exclude<Locale, 'en'>, PricingExtrasCopy> =
     },
     bestValueBadge: 'Beste deal',
     trustedByLine: 'Vertrouwd door 3.000+ gebruikers',
+    taxNote: 'Afhankelijk van je land kan btw van toepassing zijn',
   },
   it: {
     title: 'Scegli il tuo piano PRO',
@@ -2849,6 +2857,7 @@ const localizedPricingExtras: Record<Exclude<Locale, 'en'>, PricingExtrasCopy> =
     },
     bestValueBadge: 'Più conveniente',
     trustedByLine: 'Scelto da oltre 3.000 utenti',
+    taxNote: 'Potrebbe essere applicata l’IVA in base al tuo paese',
   },
   ja: {
     title: 'PRO プランを選択',
@@ -2870,6 +2879,7 @@ const localizedPricingExtras: Record<Exclude<Locale, 'en'>, PricingExtrasCopy> =
     },
     bestValueBadge: 'ベストバリュー',
     trustedByLine: '3000人以上のユーザーに信頼されています',
+    taxNote: 'お住まいの国によっては付加価値税（VAT）がかかる場合があります',
   },
   ko: {
     title: 'PRO 플랜을 선택하세요',
@@ -2891,6 +2901,7 @@ const localizedPricingExtras: Record<Exclude<Locale, 'en'>, PricingExtrasCopy> =
     },
     bestValueBadge: '최고의 가치',
     trustedByLine: '3000명 이상의 사용자가 신뢰합니다',
+    taxNote: '국가에 따라 부가가치세(VAT)가 부과될 수 있습니다',
   },
   'zh-cn': {
     title: '选择你的 PRO 方案',
@@ -2912,6 +2923,7 @@ const localizedPricingExtras: Record<Exclude<Locale, 'en'>, PricingExtrasCopy> =
     },
     bestValueBadge: '超值之选',
     trustedByLine: '超过 3000 位用户信赖',
+    taxNote: '根据你所在的国家或地区，可能需另付增值税（VAT）',
   },
   tr: {
     title: 'PRO planınızı seçin',
@@ -2933,6 +2945,7 @@ const localizedPricingExtras: Record<Exclude<Locale, 'en'>, PricingExtrasCopy> =
     },
     bestValueBadge: 'En avantajlı',
     trustedByLine: '3.000’den fazla kullanıcı Zush’a güveniyor',
+    taxNote: 'Ülkenize göre KDV uygulanabilir',
   },
 };
 

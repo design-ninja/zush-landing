@@ -28,6 +28,7 @@ interface Props {
     oneTimePlan?: PlanCopy;
     bestValueBadge?: string;
     trustedByLine?: string;
+    taxNote?: string;
   };
 }
 
@@ -46,6 +47,7 @@ const regularButtonClass = [
 ].join(' ');
 const trustLine = copy?.buttonHint ?? '14-day money-back guarantee • Secure via Paddle';
 const trustedByLine = copy?.trustedByLine ?? 'Trusted by 3000+ users';
+const taxNote = copy?.taxNote ?? 'VAT may apply depending on your country';
 const promotion = PRO_ONE_TIME_PROMOTION;
 const rawTitle = copy?.title ?? 'Choose your PRO plan';
 const titleHtml = rawTitle.replace(
@@ -172,7 +174,7 @@ const plans = PRICING_PLANS.map((plan) => {
                 </span>
               )}
               {plan.billing && (
-                <span class={styles.PricingCard__PricePeriod}>{plan.billing} +VAT</span>
+                <span class={styles.PricingCard__PricePeriod}>{plan.billing}</span>
               )}
             </p>
             {plan.priceNote && (
@@ -252,6 +254,9 @@ const plans = PRICING_PLANS.map((plan) => {
       </div>
     </div>
 
+    <Text as="p" size="sm" color="subtle" align="center" className={styles.Pricing__TaxNote}>
+      {taxNote}
+    </Text>
     <Text as="p" size="sm" color="subtle" align="center" className={styles.Pricing__TrustLine}>
       {trustLine}
     </Text>

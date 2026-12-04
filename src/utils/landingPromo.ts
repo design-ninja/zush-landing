@@ -41,10 +41,6 @@ function writeCachedPromo(promo: LandingPromo): void {
 }
 
 async function fetchLandingPromo(): Promise<LandingPromo> {
-  // The config endpoint rejects localhost origins (CORS), so the dev server
-  // renders the promo as if the backend flag were on.
-  if (import.meta.env.DEV) return { enabled: true, title: 'Black Friday' };
-
   try {
     const response = await fetch(`${SUPABASE_URL}/functions/v1/config`, {
       signal: AbortSignal.timeout(8000),
