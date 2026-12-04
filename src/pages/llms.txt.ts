@@ -227,7 +227,7 @@ export async function GET() {
     '',
     '- FREE includes 50 AI renames. A manual batch accepts up to 1,000 files on FREE and PRO; on FREE only the first 50 are renamed and the rest wait for PRO.',
     '- Sketch, Figma, Pages, Numbers, and Keynote files are supported on Mac only. The Windows app does not accept them as inputs.',
-    '- HTML documents (HTML, HTM) and AAC and AIFF audio (AAC, AIFF, AIF) are currently supported on Mac only. The Windows app does not accept them yet.',
+    '- WMA and Opus audio files (WMA, OPUS) are supported on Windows only. The Mac app does not accept them.',
     '- Support for a video container does not guarantee that every codec, damaged file, or protected video can be analyzed.',
     '- Audio and video are named from samples, not full transcripts. Cloud speech analysis uses an excerpt from the first two minutes of an audio file and the first five minutes of a video, plus sampled video frames.',
     '- With LM Studio or Ollama selected, Zush does not send raw audio to the local model and does not switch to cloud transcription. LM Studio mode lists only vision-capable models.',

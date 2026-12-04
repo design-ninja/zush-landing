@@ -68,7 +68,7 @@ export const home = {
     },
     "audioSupport": {
       "title": "Supporto audio",
-      "description": "Rinomina MP3, M4A, WAV, FLAC, OGG, WebM e MPGA (su Mac anche AAC e AIFF) con metadati, riconoscimento, trascrizioni e campi audio."
+      "description": "Rinomina MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM e MPGA (su Windows anche WMA e Opus) con metadati, riconoscimento, trascrizioni e campi audio."
     },
     "customPatterns": {
       "title": "Pattern personalizzati",
@@ -409,7 +409,7 @@ export const home = {
     },
     {
       "question": "Supportate file audio o video?",
-      "answer": "Zush supporta video MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI e WMV, oltre ad audio MP3, M4A, WAV, FLAC, OGG, WebM e MPGA, e su Mac anche AAC e AIFF. L’audio può usare metadati, riconoscimento e contesto di trascrizione."
+      "answer": "Zush supporta video MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI e WMV, oltre ad audio MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM e MPGA, e su Windows anche WMA e Opus. L’audio può usare metadati, riconoscimento e contesto di trascrizione."
     },
     {
       "question": "Posso ricevere un rimborso se non fa per me?",

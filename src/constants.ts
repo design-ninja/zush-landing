@@ -178,6 +178,8 @@ export const APP_CONFIG = {
     "ogg",
     "webm",
     "mpga",
+    "wma",
+    "opus",
   ],
   ai_provider: "Zush Cloud AI",
   refund_period_days: 14,
