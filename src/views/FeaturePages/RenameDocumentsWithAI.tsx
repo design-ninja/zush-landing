@@ -5,7 +5,7 @@ const faqItems = [
   {
     question: 'What types of non-PDF documents can Zush rename?',
     answer:
-      'Zush supports 40 document, PDF, and ebook formats: EPUB and FB2 ebooks, Word documents, Excel spreadsheets, PowerPoint presentations, Pages, Numbers, Keynote, text, Markdown, CSV/TSV, JSON, XML/YAML, subtitles (SRT/VTT), RTF, OpenDocument files, and EML email files. The AI reads the content of each file to generate an appropriate name.',
+      'Zush supports 42 document, PDF, and ebook formats: EPUB and FB2 ebooks, Word documents, Excel spreadsheets, PowerPoint presentations, Pages, Numbers, Keynote, text, Markdown, CSV/TSV, JSON, XML/YAML, subtitles (SRT/VTT), RTF, OpenDocument files, EML email files, and, on Mac, HTML web pages. The AI reads the content of each file to generate an appropriate name.',
   },
   {
     question: 'How does Zush understand what a document is about?',
@@ -65,7 +65,7 @@ const jsonLd = buildFeaturePageJsonLd({
     description:
       'AI document renamer that reads EPUB, FB2, DOCX, XLSX, PPTX, Pages, Numbers, Keynote, TXT, CSV, JSON, subtitles, OpenDocument, and email files to generate searchable filenames automatically.',
     featureList: [
-      'Rename 40 document, PDF, and ebook formats including EPUB, FB2, DOCX, XLSX, PPTX, Pages, Numbers, Keynote, TXT, CSV, JSON, SRT, VTT, and EML',
+      'Rename 42 document, PDF, and ebook formats including EPUB, FB2, DOCX, XLSX, PPTX, Pages, Numbers, Keynote, TXT, CSV, JSON, SRT, VTT, and EML',
       'Rename Word (DOC, DOCX, RTF, ODT) and Excel (XLS, XLSX, ODS, CSV) files by their content',
       'Extract document text, spreadsheet headers, and slide titles',
       'Batch rename document-heavy folders',

@@ -68,7 +68,7 @@ export const home: HomeCopy = {
     },
     "audioSupport": {
       "title": "Audio-Unterstützung",
-      "description": "Benenne MP3, M4A, WAV, FLAC, OGG, WebM und MPGA mit eingebetteten Metadaten, Erkennung, Transkripten und Audio-Feldern."
+      "description": "Benenne MP3, M4A, WAV, FLAC, OGG, WebM und MPGA (auf dem Mac auch AAC und AIFF) mit eingebetteten Metadaten, Erkennung, Transkripten und Audio-Feldern."
     },
     "customPatterns": {
       "title": "Eigene Muster",
@@ -409,7 +409,7 @@ export const home: HomeCopy = {
     },
     {
       "question": "Unterstützt ihr Audio- oder Videodateien?",
-      "answer": "Zush unterstützt Videoanalyse für MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI und WMV sowie Audiodateien wie MP3, M4A, WAV, FLAC, OGG, WebM und MPGA. Audio kann Metadaten, Erkennung und Transkriptkontext nutzen."
+      "answer": "Zush unterstützt Videoanalyse für MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI und WMV sowie Audiodateien wie MP3, M4A, WAV, FLAC, OGG, WebM und MPGA, auf dem Mac auch AAC und AIFF. Audio kann Metadaten, Erkennung und Transkriptkontext nutzen."
     },
     {
       "question": "Bekomme ich eine Rückerstattung, wenn es nicht passt?",
