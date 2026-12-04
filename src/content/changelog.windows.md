@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.22.0.0] - 2026-12-04
+
+### Added
+- Zush now reads HTML pages and AAC, AIFF, WMA and Opus audio files.
+- Auto folder sorting can also split a batch into subfolders by person, project or event.
+- If a PRO purchase in the browser is left unfinished, Zush offers to continue it when you come back.
+
+### Improved
+- On the free plan, Zush analyzes as many files as your free credits cover without asking first, and the rest wait for PRO.
+- Dropping only archives, such as ZIP files, now explains that the files need to be extracted first.
+- The PRO window notes that VAT may apply depending on your country and that payment is handled securely by Paddle.
+
+
 ## [3.21.0.0] - 2026-12-03
 
 ### Added
