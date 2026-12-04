@@ -12,14 +12,14 @@ const itemCount = 8;
   data-landing-promo="off"
   data-promo-bar
   data-pro-click-source="promo_bar"
-  aria-label={`Black Friday: ${discountPercent}% off PRO One-Time with code ${code}`}
+  data-promo-summary={`${discountPercent}% off PRO One-Time with code ${code}`}
 >
   <span class={styles.PromoBar__Track} aria-hidden="true">
     {[0, 1].map(() => (
       <span class={styles.PromoBar__Group}>
         {Array.from({ length: itemCount }, () => (
           <span class={styles.PromoBar__Item}>
-            <strong>Black Friday</strong>
+            <strong data-promo-title></strong>
             <span>{discountPercent}% off PRO One-Time with code <b>{code}</b></span>
             <span class={styles.PromoBar__Mark}>✦</span>
           </span>
