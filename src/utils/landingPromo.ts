@@ -1,58 +1,82 @@
 import { SUPABASE_URL } from '@/utils/supabase';
 
-// The backend `config` Edge Function serves `landing_promo_enabled` from
-// app_config. It is separate from `pro_promo_enabled`, which drives the app's
-// own PRO modal, so the landing promo can be switched without touching the app.
+// The backend `config` Edge Function serves `landing_promo_enabled` and the
+// promo headline `landing_promo_title` from app_config. They are separate from
+// `pro_promo_enabled`, which drives the app's own PRO modal, so the landing
+// promo can be switched and renamed without touching the app.
 const CACHE_KEY = 'zush_landing_promo';
 const CACHE_TTL_MS = 10 * 60 * 1000;
 
-let promoRequest: Promise<boolean> | null = null;
+type LandingPromo = { enabled: false } | { enabled: true; title: string };
 
-function readCachedPromo(): boolean | null {
+const PROMO_OFF: LandingPromo = { enabled: false };
+
+let promoRequest: Promise<LandingPromo> | null = null;
+
+function toLandingPromo(enabled: unknown, title: unknown): LandingPromo | null {
+  if (enabled === false) return PROMO_OFF;
+  if (enabled === true && typeof title === 'string' && title.trim()) {
+    return { enabled: true, title: title.trim() };
+  }
+  return null;
+}
+
+function readCachedPromo(): LandingPromo | null {
   try {
     const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) ?? 'null') as
-      { enabled?: unknown; at?: unknown } | null;
-    if (
-      typeof cached?.enabled !== 'boolean' ||
-      typeof cached.at !== 'number' ||
-      Date.now() - cached.at > CACHE_TTL_MS
-    ) {
+      { enabled?: unknown; title?: unknown; at?: unknown } | null;
+    if (typeof cached?.at !== 'number' || Date.now() - cached.at > CACHE_TTL_MS) {
       return null;
     }
-    return cached.enabled;
+    return toLandingPromo(cached.enabled, cached.title);
   } catch {
     return null;
   }
 }
 
-function writeCachedPromo(enabled: boolean): void {
+function writeCachedPromo(promo: LandingPromo): void {
   try {
-    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ enabled, at: Date.now() }));
+    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ...promo, at: Date.now() }));
   } catch {}
 }
 
-async function fetchLandingPromoEnabled(): Promise<boolean> {
+async function fetchLandingPromo(): Promise<LandingPromo> {
   // The config endpoint rejects localhost origins (CORS), so the dev server
   // renders the promo as if the backend flag were on.
-  if (import.meta.env.DEV) return true;
+  if (import.meta.env.DEV) return { enabled: true, title: 'Black Friday' };
 
   try {
     const response = await fetch(`${SUPABASE_URL}/functions/v1/config`, {
       signal: AbortSignal.timeout(8000),
     });
-    if (!response.ok) return false;
-    const config = (await response.json()) as { landing_promo_enabled?: unknown };
-    const enabled = config.landing_promo_enabled === true;
-    writeCachedPromo(enabled);
-    return enabled;
+    if (!response.ok) return PROMO_OFF;
+    const config = (await response.json()) as {
+      landing_promo_enabled?: unknown;
+      landing_promo_title?: unknown;
+    };
+    // A flag that is on without a headline is not a promo we can show.
+    const promo = toLandingPromo(config.landing_promo_enabled === true, config.landing_promo_title) ?? PROMO_OFF;
+    writeCachedPromo(promo);
+    return promo;
   } catch {
     // An unreadable flag hides the promo rather than advertising a discount
     // that may no longer exist.
-    return false;
+    return PROMO_OFF;
   }
 }
 
-function applyLandingPromo(enabled: boolean): void {
+function applyPromoTitle(title: string): void {
+  document.querySelectorAll<HTMLElement>('[data-promo-title]').forEach((element) => {
+    element.textContent = title;
+  });
+  document.querySelectorAll<HTMLElement>('[data-promo-summary]').forEach((element) => {
+    element.setAttribute('aria-label', `${title}: ${element.dataset.promoSummary}`);
+  });
+}
+
+function applyLandingPromo(promo: LandingPromo): void {
+  const { enabled } = promo;
+  if (promo.enabled) applyPromoTitle(promo.title);
   document.documentElement.dataset.landingPromo = enabled ? 'on' : 'off';
   if (enabled) bindPromoBarScroll();
   else document.documentElement.style.removeProperty('--promo-bar-offset');
@@ -100,7 +124,7 @@ export function bindLandingPromo(): void {
     return;
   }
 
-  promoRequest ??= fetchLandingPromoEnabled().finally(() => {
+  promoRequest ??= fetchLandingPromo().finally(() => {
     promoRequest = null;
   });
   void promoRequest.then(applyLandingPromo);

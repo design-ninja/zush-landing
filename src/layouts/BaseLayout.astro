@@ -239,11 +239,12 @@ const appRelease = (globalThis as { process?: { env?: Record<string, string | un
     </script>
 
     {/* Reapply the cached landing promo flag (utils/landingPromo) before first
-        paint so the Black Friday strip does not shift the page on navigation. */}
+        paint so the promo strip does not shift the page on navigation. */}
     <script is:inline>
       try {
         const promo = JSON.parse(sessionStorage.getItem('zush_landing_promo') || 'null');
-        if (typeof promo?.enabled === 'boolean' && Date.now() - promo.at <= 600000) {
+        const valid = promo?.enabled === false || (promo?.enabled === true && typeof promo.title === 'string');
+        if (valid && Date.now() - promo.at <= 600000) {
           document.documentElement.dataset.landingPromo = promo.enabled ? 'on' : 'off';
         }
       } catch {}
