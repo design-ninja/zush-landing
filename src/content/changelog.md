@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.32.0] - 2026-12-06
+### Improved
+- Auto folder sorting now splits the largest folder into subfolders, such as by vendor, even when some files went to other folders or a vendor appears only once.
+- Vendor names that differ only in legal form or letter case, such as Ltd and Limited, now go into the same folder.
+### Fixed
+- On the free plan, a file that can't be read no longer uses up a free credit: the next file gets it.
+- An empty CSV or TSV file now shows "No content to analyze" instead of a read error.
+
 ## [3.31.0] - 2026-12-04
 ### New
 - Zush now reads HTML pages and AAC and AIFF audio files.
