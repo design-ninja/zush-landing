@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.23.0.0] - 2026-12-06
+
+### Improved
+- Auto folder sorting now splits the main new folder into subfolders even when a few files go to other folders, keeps one-off vendors in the main folder, and treats names like "Acme" and "Acme Inc." as one vendor.
+
+### Fixed
+- When Undo cannot move a file because another app has it open, Zush now names that app so you can close it and undo again.
+- On the free plan, a file Zush cannot read no longer holds on to a free credit: the credit goes to the next file waiting for PRO.
+- An empty CSV or TSV file no longer uses a free credit.
+- Zush now retries more kinds of brief server errors, such as during a license check, before showing a problem.
+
+
 ## [3.22.0.0] - 2026-12-04
 
 ### Added
