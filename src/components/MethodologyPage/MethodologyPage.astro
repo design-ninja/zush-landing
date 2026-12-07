@@ -4,7 +4,7 @@ import Heading from '@/components/Heading';
 import Text from '@/components/Text';
 import PillLink from '@/components/PillLink';
 import { INDEX_PATH } from '@/data/fileRenamingIndex';
-import { WINDOWS_RENAMERS_ARCHIVE } from '@/data/datasetArchives';
+import { MAC_TEST_ARCHIVE, WINDOWS_RENAMERS_ARCHIVE } from '@/data/datasetArchives';
 
 export interface MethodologyFaq {
   question: string;
@@ -45,6 +45,7 @@ interface MethodologyCopy {
   evidencePilotLabel?: string;
   evidenceWindowsLabel?: string;
   evidenceWindowsArchiveLabel?: string;
+  evidenceMacArchiveLabel?: string;
   evidencePhotosLabel?: string;
   evidenceSortersLabel?: string;
   evidenceMacRenamersLabel?: string;
@@ -158,6 +159,7 @@ const defaultCopy: MethodologyCopy = {
   evidenceSortersLabel: 'Windows run: four AI file sorters, 33 files (30 November 2026)',
   evidenceMacRenamersLabel: 'Mac run: seven AI renamers, 30 files (1 December 2026)',
   evidenceMacSortersLabel: 'Mac run: five AI file sorters, 33 files (1 December 2026)',
+  evidenceMacArchiveLabel: 'Mac runs on Zenodo (DOI 10.5281/zenodo.24925548)',
   evidencePilotLabel: 'Eight-file Mac pilot (5 September 2026)',
   evidenceStatsLabel: 'AI file renaming statistics 2026',
   policyEyebrow: 'Policy',
@@ -328,6 +330,9 @@ const copy = Astro.props.copy ?? defaultCopy;
               )}
               {copy.evidenceMacSortersLabel && (
                 <PillLink href={MAC_SORTERS_EVIDENCE_PATH} withArrow size="sm">{copy.evidenceMacSortersLabel}</PillLink>
+              )}
+              {copy.evidenceMacArchiveLabel && (
+                <PillLink href={MAC_TEST_ARCHIVE.doiUrl} withArrow size="sm">{copy.evidenceMacArchiveLabel}</PillLink>
               )}
               {copy.evidenceWindowsLabel && (
                 <PillLink href={WINDOWS_EVIDENCE_PATH} withArrow size="sm">{copy.evidenceWindowsLabel}</PillLink>

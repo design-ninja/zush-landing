@@ -5,7 +5,7 @@ import FAQ from '@/components/FAQ';
 import { getSeoForPath, toIsoDateTime, SITE_ORIGIN } from '@/seo/config';
 import { getPrimaryAuthorJsonLd, PRIMARY_AUTHOR } from '@/data/author';
 import { ORGANIZATION_REF, SOFTWARE_REF } from '@/seo/entity';
-import { WINDOWS_RENAMERS_ARCHIVE } from '@/data/datasetArchives';
+import { MAC_TEST_ARCHIVE, WINDOWS_RENAMERS_ARCHIVE } from '@/data/datasetArchives';
 
 const seo = getSeoForPath('/methodology');
 const pageUrl = `${SITE_ORIGIN}/methodology`;
@@ -43,6 +43,8 @@ const jsonLd = {
       description:
         'Zush, NameQuick, RenameClick, Files Magic AI, FilesDesk, Floxtop and AI Renamer each renamed the same 20 documents and 10 photos natively on Apple Silicon Macs on 1 December 2026. Includes every old and new filename, blind accuracy grades, rubric checks and total scores (Zush 94.1, NameQuick 80.0, RenameClick 73.6, Files Magic AI 70.7, FilesDesk 56.6, Floxtop 53.0, AI Renamer 42.3).',
       url: `${SITE_ORIGIN}/benchmarks/mac-ai-renamers-2026-12-01/README.md`,
+      identifier: MAC_TEST_ARCHIVE.doiUrl,
+      sameAs: [MAC_TEST_ARCHIVE.zenodoUrl, MAC_TEST_ARCHIVE.huggingFaceUrl],
       license: 'https://creativecommons.org/licenses/by/4.0/',
       isBasedOn: `${pageUrl}#about`,
       temporalCoverage: '2026-12-01',
@@ -71,6 +73,8 @@ const jsonLd = {
       description:
         'Zush, Files Magic AI, Floxtop, Sortio and RenameClick each sorted a fresh copy of the same folder (20 documents, 10 photos including RAW and HEIC, and 3 exact copies) natively on an Apple Silicon Mac on 1 December 2026. Includes, for every run and file, the folder it ended up in and its name afterwards, plus exact-copy detection and SHA-256 checks before the sort, after it and after undo.',
       url: `${SITE_ORIGIN}/benchmarks/mac-ai-sorters-2026-12-01/README.md`,
+      identifier: MAC_TEST_ARCHIVE.doiUrl,
+      sameAs: [MAC_TEST_ARCHIVE.zenodoUrl, MAC_TEST_ARCHIVE.huggingFaceUrl],
       license: 'https://creativecommons.org/licenses/by/4.0/',
       isBasedOn: `${pageUrl}#about`,
       temporalCoverage: '2026-12-01',

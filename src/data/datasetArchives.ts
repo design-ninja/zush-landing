@@ -1,6 +1,6 @@
 /**
  * Public archives of Zush datasets (Zenodo DOIs and Hugging Face mirrors).
- * Published 2026-11-27. Zenodo files are frozen; new data means a new version.
+ * Index and Windows run published 2026-11-27, Mac run 2026-12-07. Zenodo files are frozen; new data means a new version.
  */
 
 export interface DatasetArchive {
@@ -23,4 +23,12 @@ export const WINDOWS_RENAMERS_ARCHIVE: DatasetArchive = {
   doiUrl: 'https://doi.org/10.5281/zenodo.24574947',
   zenodoUrl: 'https://zenodo.org/records/24574947',
   huggingFaceUrl: 'https://huggingface.co/datasets/zushapp/windows-ai-renamers-test-2026',
+};
+
+/** Mac renamer and sorter runs of 1 December 2026, archived together. */
+export const MAC_TEST_ARCHIVE: DatasetArchive = {
+  doi: '10.5281/zenodo.24925548',
+  doiUrl: 'https://doi.org/10.5281/zenodo.24925548',
+  zenodoUrl: 'https://zenodo.org/records/24925548',
+  huggingFaceUrl: 'https://huggingface.co/datasets/zushapp/mac-ai-renamers-sorters-test-2026',
 };
