@@ -1384,7 +1384,7 @@ export const professions: ProfessionLocaleCopy = {
         },
         {
           "question": "Verplaatst of uploadt Zush mijn foto- en videobestanden?",
-          "answer": "Zush hernoemt bestanden op hun plaats en verplaatst ze niet naar een nieuwe bibliotheek en slaat ze niet op. Cloudverwerking kan een compacte analysepayload verzenden; BYOK maakt gebruik van uw provideraccount; Offline AI houdt ondersteunde analyses bij op de machine."
+          "answer": "Zush hernoemt bestanden op hun plaats of sorteert ze in mappen die u beschrijft als u mapsortering inschakelt. U bekijkt beide vooraf voordat u ze toepast. Zush importeert bestanden nooit in een aparte bibliotheek en slaat ze niet op. Cloudverwerking kan een compacte analysepayload verzenden; BYOK maakt gebruik van uw provideraccount; Offline AI houdt ondersteunde analyses bij op de machine."
         }
       ]
     },

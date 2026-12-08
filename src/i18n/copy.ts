@@ -6,7 +6,7 @@ import { AI_FILE_ORGANIZER_LOCALIZED } from '@/i18n/aiFileOrganizerLocalized';
 import { HOME_FAQ_DATA } from '@/data/homeFaq';
 import { VIDEO_PREVIEW_IMAGES } from '@/data/videoPreviewImages';
 import type { Slide } from '@/components/FileShowcase';
-import { PRO_PRICING } from '@/constants/pricing';
+import { PRO_PRICING, PRO_PRICING_SUMMARY } from '@/constants/pricing';
 
 export interface FAQCopyItem {
   question: string;
@@ -1253,8 +1253,9 @@ const EN_COPY: LocaleCopy = {
       softwareDescription:
         'AI file renamer for macOS that builds filenames from content, metadata, dates, custom prompts, and reusable naming rules. Preview every change, undo any batch, or choose cloud, BYOK, LM Studio or Ollama.',
       heroTitle: 'AI File Renamer for Mac',
+      // Definition first: AI answer engines quote the opening sentence of a page.
       heroSubtitle:
-        'Build Finder filenames from the details you choose. Preview every suggestion, apply changes when you are ready, undo any batch, or keep supported analysis on-device with Local AI.',
+        `Zush is an AI file renamer for Mac that reads each file and builds a Finder name from the details you choose. Preview every name, undo any batch, and run cloud or offline AI. 50 renames are free, then PRO is ${PRO_PRICING_SUMMARY}.`,
       ctaTitle: 'Try Zush free on Mac',
       ctaSubtitle: 'Set your naming rules, preview every change, and rename Finder files with Zush Cloud, your own AI provider, or Local AI.',
       faqDescription: 'Everything you need to know about using Zush as an AI file renamer and batch rename tool for Mac.',
@@ -1293,7 +1294,7 @@ const EN_COPY: LocaleCopy = {
         'AI file renamer for Windows 10 and 11. Batch rename files by content, preview every change, undo any batch, and choose cloud, BYOK, LM Studio or Ollama.',
       heroTitle: 'AI File Renamer for Windows',
       heroSubtitle:
-        'Use Zush to batch rename files by content on Windows 10 and 11. Preview every filename before applying, undo any batch, and choose cloud or local AI.',
+        `Zush is an AI file renamer for Windows 10 and 11 that reads each file and suggests a descriptive name. Preview every name, undo any batch, and run cloud or offline AI. 50 renames are free, then PRO is ${PRO_PRICING_SUMMARY}.`,
       ctaTitle: 'Try Zush free on Windows',
       ctaSubtitle: 'Preview every proposed filename, apply only when you are ready, and undo any batch. Install the Windows 10/11 app from Microsoft Store.',
       faqDescription: 'Everything you need to know about using Zush as an AI file renamer and bulk rename tool for Windows.',
@@ -1318,7 +1319,7 @@ const EN_COPY: LocaleCopy = {
         { question: 'Is Zush a RenameClick alternative for Windows?', answer: 'Yes. Zush is a strong RenameClick alternative for Windows when you want a Microsoft Store install, batch review before applying names, undo history, BYOK, Local AI, and content-aware filenames for screenshots, PDFs, photos, videos, audio, design files, and documents.' },
         { question: 'Is Zush a PowerRename alternative?', answer: 'Yes, for content-aware renaming. PowerRename in Microsoft PowerToys rewrites filenames with search-and-replace and regular expressions and never looks inside a file, while Zush reads the content of each file and suggests a descriptive name you review before applying. Use PowerRename for uniform mechanical changes and Zush when each file needs its own meaningful name.' },
         { question: 'What are Custom AI Blocks?', answer: 'Custom AI Blocks let you define your own naming field by describing in plain language what Zush should extract from a file — a client name, case number, or brand — and reuse it in any template alongside the 145+ built-in Naming Blocks. They are included in the free version.' },
-        { question: 'Can Zush organize files on Windows?', answer: 'Zush helps organize Windows folders by turning vague filenames into readable, searchable names and by monitoring folders such as Downloads or Pictures\\Screenshots for new supported files. It focuses on naming, metadata, review, and undo rather than moving files into folders automatically.' },
+        { question: 'Can Zush organize files on Windows?', answer: 'Yes. Zush renames files by content and can sort them into folders with AI. Use Auto mode to group files by what they contain, or describe your own folders in plain language, such as "group invoices by vendor". Preview every name and folder before applying, undo any batch, and let Monitor handle new files in Downloads or Pictures\\Screenshots.' },
         { question: 'Does Zush help search files by content on Windows?', answer: 'Zush does not replace Windows Search with a separate semantic search index. It analyzes file content during renaming and writes that context into filenames and metadata, so files become easier to find later in File Explorer and Windows Search.' },
         { question: 'What file types can Zush rename on Windows?', answer: 'Zush supports mixed Windows folders with screenshots, JPG/PNG/HEIC/RAW photos, PDFs, Office documents, iWork files, design files such as Figma, Sketch, Illustrator, and PSD, videos, audio, subtitles, text files, CSV, XML, YAML, and more.' },
         { question: 'Why is Zush distributed through the Microsoft Store?', answer: 'The Store handles installation, signing, and automatic updates for every user.' },

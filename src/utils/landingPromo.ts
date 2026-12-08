@@ -70,9 +70,22 @@ function applyPromoTitle(title: string): void {
   });
 }
 
+// Discount wording ships as data attributes, not text, so crawlers, AI
+// answer engines and text extractors never read a sale price or promo code
+// as the current offer while the promo is off. Text appears only once the
+// backend flag turns the promo on.
+function applyPromoText(): void {
+  document.querySelectorAll<HTMLElement>('[data-promo-text]').forEach((element) => {
+    if (!element.textContent) element.textContent = element.dataset.promoText ?? '';
+  });
+}
+
 function applyLandingPromo(promo: LandingPromo): void {
   const { enabled } = promo;
-  if (promo.enabled) applyPromoTitle(promo.title);
+  if (promo.enabled) {
+    applyPromoText();
+    applyPromoTitle(promo.title);
+  }
   document.documentElement.dataset.landingPromo = enabled ? 'on' : 'off';
   if (enabled) bindPromoBarScroll();
   else document.documentElement.style.removeProperty('--promo-bar-offset');

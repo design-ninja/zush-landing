@@ -28,7 +28,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | 应用 | 免费起步 | 付费价格 | 命名控制 | 移动文件还是原地重命名？ | 恢复 |
 |---|---|---|---|---|---|
 | Zush | 在 Zush Cloud AI 上 50 次 AI 重命名，无需账号、银行卡或 API 密钥 | $10/月或 $48 一次性买断，含云端 AI | <BlogHighlight>现成的 Templates、145+ 个 Naming Blocks、Custom AI Blocks、格式设置、元数据</BlogHighlight> | 原地重命名，或按你的规则或 Auto 分类到文件夹 | 持久保存的 Rename History，支持批量撤销 |
-| Hazel 6 | 免费试用 | $42 一次性买断 | 确定性规则和按格式重命名，无 AI | 移动、打标签、归档、按格式重命名 | 厂商未说明 |
+| Hazel 6 | 免费试用 | $42 一次性买断 | 确定性规则和按格式重命名，无 AI | 移动、打标签、归档、按格式重命名 | 可在 Finder 中还原单个文件 |
 | Sparkle | 无免费版；15 天试用需提供电子邮件和银行卡 | 1 台 Mac $119/年，或终身版 $179（最多 5 台 Mac） | 不重命名文件 | 构建 AI 文件夹库并移动文件 | 撤回更改 |
 | NameQuick | 30 次免费 Managed 重命名，无需电子邮件或银行卡 | Managed $12/月起（按量计费），重命名包 $19 或 $39，或 Self-Managed $69 | Presets、提示词、条件 Rules | 重命名；Rules 可以移动文件 | 历史和撤销（文件被移动后可能失败） |
 | Sortio | 一次性 AI 试用，需要电子邮件账号 | Pro $14.99/月或 $99/年 | 自然语言指令 | 重命名、创建文件夹、分流文件 | 预览、分类历史和撤销 |
@@ -73,7 +73,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
   <figcaption>我们 Mac 实测中的 Files Magic AI：在 Magic Library 内为每个文件指定目标位置，点击 Organize Now 之前都可以修改。</figcaption>
 </figure>
 
-测试 Mac：搭载 Apple M5 芯片、16 GB 内存的 MacBook，macOS 26.6.2，所有应用原生运行。Zush 使用 Pro 授权，其他应用使用免费版或 demo，RenameClick 使用我们的 OpenAI 密钥。每款应用处理的每个文件都列在[公开的分类测试结果](/benchmarks/mac-ai-sorters-2026-12-01/README.md)中。如果只看命名，同一天的 [7 款 Mac 重命名应用测试](/benchmarks/mac-ai-renamers-2026-12-01/README.md)中 Zush 得分 94.1（满分 100），NameQuick 得分 80.0，而命名准确度最高的是 NameQuick（满分 10 分得 8.7，Zush 为 8.3）；NameQuick 在第二台 Apple M5 MacBook Pro 上运行。
+测试 Mac：搭载 Apple M5 芯片、16 GB 内存的 MacBook，macOS 26.6.2，所有应用原生运行。Zush 使用 Pro 授权，其他应用使用免费版或 demo，RenameClick 使用我们的 OpenAI 密钥。每款应用处理的每个文件都列在[公开的分类测试结果](/benchmarks/mac-ai-sorters-2026-12-01/README.md)（已在 Zenodo 存档，DOI [10.5281/zenodo.24925548](https://doi.org/10.5281/zenodo.24925548)）中。如果只看命名，同一天的 [7 款 Mac 重命名应用测试](/benchmarks/mac-ai-renamers-2026-12-01/README.md)中 Zush 得分 94.1（满分 100），NameQuick 得分 80.0，而命名准确度最高的是 NameQuick（满分 10 分得 8.7，Zush 为 8.3）；NameQuick 在第二台 Apple M5 MacBook Pro 上运行。
 
 <BlogProductIntro
   title="想让 Mac 文件便于搜索，又不改动文件夹结构？"

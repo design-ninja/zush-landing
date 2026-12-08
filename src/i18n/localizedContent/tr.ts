@@ -1375,7 +1375,7 @@ export const professions = {
         },
         {
           "question": "Zush fotoğraf ve video dosyalarımı taşıyor mu veya yüklüyor mu?",
-          "answer": "Zush, dosyaları yerinde yeniden adlandırır ve bunları yeni bir kitaplığa taşımaz veya saklamaz. Bulut işleme, kompakt bir analiz yükü gönderebilir; BYOK, sağlayıcı hesabınızı kullanır; Çevrimdışı yapay zeka, desteklenen analizleri makinede tutar."
+          "answer": "Zush dosyaları bulundukları yerde yeniden adlandırır; klasör sıralamasını açarsanız tarif ettiğiniz klasörlere de taşır. İkisini de uygulamadan önce önizlersiniz. Dosyaları hiçbir zaman ayrı bir kitaplığa aktarmaz ve saklamaz. Bulut işleme, kompakt bir analiz yükü gönderebilir; BYOK, sağlayıcı hesabınızı kullanır; Çevrimdışı yapay zeka, desteklenen analizleri makinede tutar."
         }
       ]
     },

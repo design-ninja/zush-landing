@@ -1384,7 +1384,7 @@ export const professions: ProfessionLocaleCopy = {
         },
         {
           "question": "Zush déplace-t-il ou télécharge-t-il mes fichiers photo et vidéo ?",
-          "answer": "Zush renomme les fichiers sur place, sans les déplacer vers une nouvelle bibliothèque ni les stocker. Le traitement cloud peut envoyer un extrait compact destiné à l’analyse ; BYOK utilise votre compte fournisseur ; l’IA hors ligne conserve sur l’appareil l’analyse des contenus pris en charge."
+          "answer": "Zush renomme les fichiers sur place ou, si vous activez le tri en dossiers, les range dans les dossiers que vous décrivez. Vous vérifiez les deux avant d’appliquer. Zush n’importe jamais les fichiers dans une bibliothèque séparée et ne les stocke pas. Le traitement cloud peut envoyer un extrait compact destiné à l’analyse ; BYOK utilise votre compte fournisseur ; l’IA hors ligne conserve sur l’appareil l’analyse des contenus pris en charge."
         }
       ]
     },

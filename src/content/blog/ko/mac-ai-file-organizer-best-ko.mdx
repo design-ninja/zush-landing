@@ -28,7 +28,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | 앱 | 무료 시작 | 유료 가격 | 이름 제어 | 파일 이동 또는 제자리 이름 변경? | 복구 |
 |---|---|---|---|---|---|
 | Zush | Zush Cloud AI로 AI 이름 변경 50회, 계정·카드·API 키 불필요 | 월 $10 또는 1회 $48, 클라우드 AI 포함 | <BlogHighlight>준비된 Templates, 145개 이상의 Naming Blocks, Custom AI Blocks, 서식, 메타데이터</BlogHighlight> | 제자리에서 이름 변경, 또는 규칙이나 Auto로 폴더 분류 | 묶음 단위 실행 취소가 되는 영구 Rename History |
-| Hazel 6 | 무료 체험 | 1회 $42 | 결정적 규칙과 패턴 이름 변경, AI 없음 | 이동, 태그, 보관, 패턴 이름 변경 | 제조사 미기재 |
+| Hazel 6 | 무료 체험 | 1회 $42 | 결정적 규칙과 패턴 이름 변경, AI 없음 | 이동, 태그, 보관, 패턴 이름 변경 | Finder에서 파일 되돌리기 |
 | Sparkle | 무료 요금제 없음, 이메일과 카드가 필요한 15일 체험 | Mac 1대 연 $119 또는 최대 5대 평생 $179 | 파일 이름을 바꾸지 않음 | AI 폴더 라이브러리를 만들고 파일 이동 | 변경 되돌리기 |
 | NameQuick | 이메일·카드 없이 Managed 이름 변경 30회 무료 | Managed 월 $12부터(사용량제), 이름 변경 팩 $19 또는 $39, 또는 Self-Managed $69 | Presets, 프롬프트, 조건부 Rules | 이름 변경, Rules로 파일 이동 가능 | 기록과 실행 취소(파일을 옮긴 경우 실패할 수 있음) |
 | Sortio | 1회성 AI 체험, 이메일 계정 필요 | Pro 월 $14.99 또는 연 $99 | 자연어 지시 | 이름 변경, 폴더 생성, 파일 이동 | 미리 보기, 분류 기록, 실행 취소 |
@@ -73,7 +73,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
   <figcaption>Mac 테스트의 Files Magic AI: Magic Library 안에서 파일마다 대상 폴더를 정하고, Organize Now 전에 하나씩 바꿀 수 있습니다.</figcaption>
 </figure>
 
-테스트 Mac: Apple M5와 16GB 메모리를 갖춘 MacBook, macOS 26.6.2, 모든 앱은 네이티브로 실행했습니다. Zush는 Pro 라이선스로, 다른 앱은 무료 요금제나 데모로, RenameClick은 저희 OpenAI 키로 실행했습니다. 앱별 모든 파일의 결과는 [공개한 분류 테스트 결과](/benchmarks/mac-ai-sorters-2026-12-01/README.md)에 있습니다. 이름만 보면, 같은 날 진행한 [Mac 이름 변경 앱 7개 테스트](/benchmarks/mac-ai-renamers-2026-12-01/README.md)에서 Zush는 100점 만점에 94.1점, NameQuick은 80.0점을 받았고, 이름 정확도는 NameQuick이 가장 높았습니다(10점 만점에 8.7, Zush 8.3). NameQuick은 두 번째 Apple M5 MacBook Pro에서 실행했습니다.
+테스트 Mac: Apple M5와 16GB 메모리를 갖춘 MacBook, macOS 26.6.2, 모든 앱은 네이티브로 실행했습니다. Zush는 Pro 라이선스로, 다른 앱은 무료 요금제나 데모로, RenameClick은 저희 OpenAI 키로 실행했습니다. 앱별 모든 파일의 결과는 [공개한 분류 테스트 결과](/benchmarks/mac-ai-sorters-2026-12-01/README.md)(Zenodo에 DOI [10.5281/zenodo.24925548](https://doi.org/10.5281/zenodo.24925548)로 보관)에 있습니다. 이름만 보면, 같은 날 진행한 [Mac 이름 변경 앱 7개 테스트](/benchmarks/mac-ai-renamers-2026-12-01/README.md)에서 Zush는 100점 만점에 94.1점, NameQuick은 80.0점을 받았고, 이름 정확도는 NameQuick이 가장 높았습니다(10점 만점에 8.7, Zush 8.3). NameQuick은 두 번째 Apple M5 MacBook Pro에서 실행했습니다.
 
 <BlogProductIntro
   title="폴더는 그대로 두고 Mac 파일을 검색하기 쉽게 만들고 싶나요?"

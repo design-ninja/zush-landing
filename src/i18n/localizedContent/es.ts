@@ -1379,7 +1379,7 @@ export const professions = {
         },
         {
           "question": "¿Zush mueve o carga mis archivos de fotos y vídeos?",
-          "answer": "Zush renombra los archivos en su ubicación original: no los mueve a otra biblioteca ni los almacena. El procesamiento en la nube puede enviar un conjunto compacto de datos para el análisis; BYOK usa su cuenta de proveedor y la IA sin conexión mantiene en el equipo el análisis de los formatos compatibles."
+          "answer": "Zush renombra los archivos en su ubicación original o, si activa la clasificación en carpetas, los ordena en las carpetas que describa. Puede revisar ambas cosas antes de aplicarlas. Nunca los importa a una biblioteca aparte ni los almacena. El procesamiento en la nube puede enviar un conjunto compacto de datos para el análisis; BYOK usa su cuenta de proveedor y la IA sin conexión mantiene en el equipo el análisis de los formatos compatibles."
         }
       ]
     },

@@ -163,15 +163,15 @@ const plans = PRICING_PLANS.map((plan) => {
           <div class={styles.PricingCard__Pricing}>
             <p class={styles.PricingCard__Price}>
               {plan.promotion && (
-                <s class={styles.PricingCard__OriginalPrice} data-promo-only>{plan.price}</s>
+                // Sale wording is filled in by utils/landingPromo only while the
+                // promo is on, so the HTML never reads "$48 $48 $36".
+                <s class={styles.PricingCard__OriginalPrice} data-promo-only data-promo-text={plan.price}></s>
               )}
               <span class={styles.PricingCard__PriceValue} data-promo-hide={plan.promotion ? '' : undefined}>
                 {plan.price}
               </span>
               {plan.promotion && (
-                <span class={styles.PricingCard__PriceValue} data-promo-only>
-                  {plan.promotion.discountedPrice.label}
-                </span>
+                <span class={styles.PricingCard__PriceValue} data-promo-only data-promo-text={plan.promotion.discountedPrice.label}></span>
               )}
               {plan.billing && (
                 <span class={styles.PricingCard__PricePeriod}>{plan.billing}</span>
@@ -191,8 +191,8 @@ const plans = PRICING_PLANS.map((plan) => {
                   <span data-promo-title></span>
                 </span>
                 <span class={styles.PricingCard__PromotionMessage}>
-                  <strong>{plan.promotion.discountPercent}% off</strong>
-                  <span>with code</span>
+                  <strong data-promo-text={`${plan.promotion.discountPercent}% off`}></strong>
+                  <span data-promo-text="with code"></span>
                 </span>
                 <button
                   type="button"
@@ -202,8 +202,8 @@ const plans = PRICING_PLANS.map((plan) => {
                   data-copy-state="idle"
                   aria-label={`Copy promo code ${plan.promotion.code}`}
                 >
-                  <span class={styles.PricingCard__PromoCodeValue}>{plan.promotion.code}</span>
-                  <span class={styles.PricingCard__PromoCodeStatus} data-promo-copy-label aria-live="polite">Copy</span>
+                  <span class={styles.PricingCard__PromoCodeValue} data-promo-text={plan.promotion.code}></span>
+                  <span class={styles.PricingCard__PromoCodeStatus} data-promo-copy-label data-promo-text="Copy" aria-live="polite"></span>
                   <svg class={styles.PricingCard__CopyIcon} viewBox="0 0 18 18" fill="none" aria-hidden="true">
                     <rect x="6.25" y="2.75" width="8.5" height="8.5" rx="2" stroke="currentColor" stroke-width="1.4" />
                     <path d="M11.5 12.25v.5a2 2 0 0 1-2 2H5.25a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2h.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />

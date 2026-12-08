@@ -32,8 +32,8 @@ export const MACUPDATE_URL = "https://zush.macupdate.com/";
 export const SOFTPEDIA_REVIEW_URL =
   "https://www.softpedia.com/get/Artificial-Intelligence-Generative-AI/Zush.shtml";
 export const MAC_APP_VERSION = "3.32.0";
-export const WINDOWS_APP_VERSION = "3.21.0.0";
-export const PRODUCT_FACTS_REVIEWED_AT = "2026-12-06";
+export const WINDOWS_APP_VERSION = "3.23.0.0";
+export const PRODUCT_FACTS_REVIEWED_AT = "2026-12-08";
 export const AI_MODES_SUMMARY =
   "Zush Cloud AI, BYOK, LM Studio, and Ollama";
 export const LOCAL_AI_MODES_SUMMARY =

@@ -20,7 +20,7 @@ const itemCount = 8;
         {Array.from({ length: itemCount }, () => (
           <span class={styles.PromoBar__Item}>
             <strong data-promo-title></strong>
-            <span>{discountPercent}% off PRO One-Time with code <b>{code}</b></span>
+            <span data-promo-text={`${discountPercent}% off PRO One-Time with code `}></span><b data-promo-text={code}></b>
             <span class={styles.PromoBar__Mark}>✦</span>
           </span>
         ))}

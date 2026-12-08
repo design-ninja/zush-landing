@@ -1387,7 +1387,7 @@ export const professions: ProfessionLocaleCopy = {
         },
         {
           "question": "Verschiebt oder lädt Zush meine Foto- und Videodateien hoch?",
-          "answer": "Zush benennt Dateien direkt am Speicherort um, ohne sie in eine neue Bibliothek zu verschieben oder zu speichern. Bei der Cloud-Verarbeitung kann ein kompakter Auszug zur Analyse gesendet werden. BYOK nutzt Ihr Anbieterkonto; mit Offline-KI bleibt die unterstützte Analyse auf dem Gerät."
+          "answer": "Zush benennt Dateien direkt am Speicherort um oder sortiert sie bei aktivierter Ordnersortierung in Ordner, die Sie beschreiben. Beides sehen Sie vor dem Anwenden in der Vorschau. Zush importiert Dateien nie in eine separate Bibliothek und speichert sie nicht. Bei der Cloud-Verarbeitung kann ein kompakter Auszug zur Analyse gesendet werden. BYOK nutzt Ihr Anbieterkonto; mit Offline-KI bleibt die unterstützte Analyse auf dem Gerät."
         }
       ]
     },
