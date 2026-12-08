@@ -12,6 +12,15 @@ export const MICROSOFT_STORE_IRELAND_REVIEW = {
 } as const;
 export const MICROSOFT_STORE_REVIEWS = [
   {
+    name: 'Deanna',
+    title: 'Finally, developers who understand the problem!',
+    quote:
+      'After a 40-year career in technology and product management, it takes quite a bit to impress me. Zush did exactly that. I was prototyping my own AI-powered photo organizer when I discovered Zush. Within minutes of installing it, I abandoned my development project! Customizable naming blocks, reusable templates, metadata enrichment, duplicate detection, folder monitoring, and a choice of cloud or local AI models. These are thoughtful product decisions, not just a collection of features. I tested it on 50 family photographs from 2010. The descriptive filenames were impressive, and the historical file dates remained intact in my testing. The interface is intuitive without sacrificing sophisticated functionality. A reasonably priced lifetime license in a world obsessed with subscriptions? THANK YOU! To the developers: Outstanding work. This is what happens when developers truly understand their customers. An easy five stars!',
+    rating: 5,
+    publishedAt: '2026-12-04',
+    source: WINDOWS_STORE_US_URL,
+  },
+  {
     name: 'Arthur',
     title: 'Wow!',
     quote:

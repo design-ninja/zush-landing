@@ -37,12 +37,16 @@ const neatNetTricksTestimonial: Testimonial = {
   sourceLabel: NEAT_NET_TRICKS_REVIEW.publication,
 };
 
-const testimonials: Testimonial[] = [
+const microsoftStoreTestimonials: Testimonial[] = [
   MICROSOFT_STORE_IRELAND_REVIEW,
   ...MICROSOFT_STORE_REVIEWS.map((review) => ({
     ...review,
     sourceLabel: 'Microsoft Store (US)',
   })),
+].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+
+const testimonials: Testimonial[] = [
+  ...microsoftStoreTestimonials,
   {
     name: SOFTPEDIA_REVIEW.author,
     title: 'Independent editorial review',
