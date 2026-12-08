@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.23.1.0] - 2026-12-08
+
+### Improved
+- Speech in audio and video files is uploaded in a much smaller format, so cloud analysis of these files is faster on slow connections.
+- Activity and AI Rename rows grow with the Windows text size setting, and a long file name ends in an ellipsis and shows in full in a tooltip.
+
+### Fixed
+- A batch of videos no longer gets stuck when reading the speech of one video does not finish. That video is analyzed from its frames and name.
+- Undo in Activity now shows a message when it cannot run yet or fails, instead of doing nothing.
+
+
 ## [3.23.0.0] - 2026-12-06
 
 ### Improved
