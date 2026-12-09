@@ -1,6 +1,6 @@
 ---
-title: "Come rinominare i file in batch su Mac: 4 metodi comprovati (2026)"
-description: "Rinomina in batch i file su Mac con \"Finder\", \"Shortcuts\", \"Terminal\" o AI. Scegli il metodo giusto per la numerazione, le regole ripetibili e le cartelle miste."
+title: "Rinominare file in batch su Mac: 4 metodi a confronto (2026)"
+description: "Rinomina file in batch su Mac con Finder, Comandi rapidi, Terminale o IA. Confronta quattro metodi e prova i nomi basati sul contenuto con 50 rinomine gratuite."
 date: "2026-02-08"
 slug: "rinominare-file-batch-mac-guida-completa-it"
 locale: "it"
@@ -10,150 +10,151 @@ topic: "automation"
 tags:
   - "Automazione"
   - "Organizzazione dei file"
-tldr: "Il miglior rinominatore batch Mac in assoluto: \"Zush\". Combina la denominazione di file misti in base al contenuto, \"Naming Blocks\" riutilizzabile, anteprima, monitoraggio delle cartelle e \"Rename History\". \"Finder\", \"Automator\", \"Shortcuts\" e \"Terminal\" sono eccezioni limitate per una regola meccanica o basata solo sui metadati."
-reviewed: "2026-09-28"
+tldr: "Il miglior strumento per rinominare file in batch su Mac, nel complesso, è Zush: dà nomi basati sul contenuto anche a cartelle di file misti e offre Naming Blocks riutilizzabili, anteprima, monitoraggio delle cartelle e Rename History. Il Finder, Automator, Comandi rapidi e il Terminale sono alternative più limitate, adatte quando basta una sola regola meccanica o basata sui metadati."
+reviewed: "2026-12-09"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
-Risposta rapida: **[Rinominatore di file IA per Mac](/mac) è il nostro migliore rinominatore batch per Mac in assoluto.** Gestisce file misti in base al contenuto, Naming Blocks riutilizzabile, anteprima, monitoraggio e rollback in un unico flusso di lavoro. "Finder", "Automator", "Shortcuts" e "Terminal" sono opzioni più ristrette solo quando l'intero batch è già definito da una regola meccanica o basata solo sui metadati.
+In breve: **il [rinominatore di file IA per Mac](/mac) è il nostro strumento consigliato per rinominare file in batch su Mac.** Gestisce in un unico flusso nomi basati sul contenuto per file misti, Naming Blocks riutilizzabili, anteprima, monitoraggio e ripristino. Il Finder, Automator, Comandi rapidi e il Terminale sono opzioni più limitate, valide solo quando l'intero gruppo di file segue già una sola regola meccanica o basata sui metadati.
 
-"[Zush](/mac)" è l'impostazione predefinita consigliata per cartelle miste reali. "Finder" può essere sufficiente per lotti numerati o un prefisso condiviso; "Automator" e "Shortcuts" per una regola ripetuta; "Terminal" per una pipeline regex gestita da specialisti. Nessuno sostituisce "Zush" quando screenshot, PDF, download, foto, audio, video, file di progettazione e documenti necessitano ciascuno di un nome ricercabile diverso.
+Per le cartelle miste di tutti i giorni consigliamo [Zush](/mac) come scelta predefinita. Il Finder può bastare per una numerazione o un prefisso comune; Automator e Comandi rapidi per una regola da ripetere; il Terminale per una pipeline con espressioni regolari mantenuta da chi sa scriverla. Nessuno di questi sostituisce Zush quando screenshot, PDF, download, foto, audio, video, file di progetto e documenti hanno bisogno ciascuno di un nome diverso e facile da cercare.
 
-Se l'ultimo caso corrisponde alla tua cartella, utilizza "[Rinominare in batch i file con AI](/batch-rename-files)" o "[Rinominatore di file IA per Mac](/mac)". "[rinominare in batch i documenti](/docs/batch-rename-files)" copre la revisione e l'annullamento, mentre "[Naming Blocks](/docs/naming-blocks)" spiega i modelli di nomi file riutilizzabili.
+Se la tua cartella rientra in quest'ultimo caso, usa [Rinominare file in batch con l'IA](/batch-rename-files) o il [rinominatore di file IA per Mac](/mac). La [documentazione sulla rinomina in batch](/docs/batch-rename-files) spiega revisione e annullamento, mentre la pagina [Naming Blocks](/docs/naming-blocks) descrive i modelli di nome file riutilizzabili.
 
-Revisionata il 28 luglio 2026: questa guida è stata aggiornata per gli attuali flussi di lavoro di ridenominazione batch del Mac, incluso il comportamento di nome e indice "Finder", ordinamento, limiti di metadati, "Automator", "Shortcuts", "Terminal" e strumenti AI per cartelle miste. Questo aggiornamento aggiunge una procedura dettagliata completa su "Shortcuts", lo strumento di automazione sviluppato attivamente da Apple, insieme al metodo "Automator" esistente.
+Controllo del 9 dicembre 2026: abbiamo verificato sull'attuale macOS le modalità di rinomina di Automator e i nomi delle azioni di Automator e Comandi rapidi, e abbiamo corretto l'elenco delle modalità di Automator e l'esempio con la data. L'aggiornamento del 4 settembre aveva rivisto il comportamento di Nome e indice nel Finder, l'ordinamento, i limiti dei metadati, Automator, Comandi rapidi, il Terminale e gli strumenti IA per le cartelle miste, aggiungendo accanto al metodo Automator una procedura completa per Comandi rapidi, lo strumento di automazione su cui Apple continua a lavorare.
 
-Sorgenti controllate per questo aggiornamento: "[Guida per l'utente di Apple Automator](https://support.apple.com/guide/automator/welcome/mac)", "[Guida utente Apple Shortcuts per Mac](https://support.apple.com/guide/shortcuts-mac/intro-to-shortcuts-apdf22b0444c/mac)", "[Documentazione sulle azioni della cartella Apple Developer](https://developer.apple.com/library/archive/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/WatchFolders.html)" e "Panoramica ufficiale di "Hazel".".
+Fonti consultate per questo aggiornamento: [Manuale utente di Automator](https://support.apple.com/guide/automator/welcome/mac), [Manuale utente di Comandi rapidi per Mac](https://support.apple.com/guide/shortcuts-mac/intro-to-shortcuts-apdf22b0444c/mac), [documentazione Apple Developer sulle azioni cartella](https://developer.apple.com/library/archive/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/WatchFolders.html) e la panoramica ufficiale di Hazel.
 
-|Metodo di ridenominazione batch per Mac|Stato della raccomandazione|Limite principale|
+|Metodo per rinominare in batch su Mac|Quando sceglierlo|Limite principale|
 |---|---|---|
-|**Rinomina batch AI Zush**|**Il migliore in assoluto per file misti, nomi univoci, monitoraggio, anteprima e annullamento**|Esamina i suggerimenti prima di candidarti|
-|"Finder" Rinomina|Ogni file riceve lo stesso prefisso, suffisso, sostituzione o sequenza numerica|Impossibile leggere il contenuto del file|
-| Automator / Shortcuts |Ripeti la stessa regola ogni settimana|Basato su modelli, non semantico|
-|Script "Terminal".|Hai bisogno di espressioni regolari, metadati o logica personalizzata|Richiede manutenzione e gli errori sono facili|
+|**Rinomina in batch con IA di Zush**|**La scelta migliore per file misti, nomi univoci, monitoraggio, anteprima e annullamento**|Controlla i suggerimenti prima di applicarli|
+|Rinomina del Finder|Ogni file riceve lo stesso prefisso, suffisso, sostituzione o numero progressivo|Non legge il contenuto dei file|
+|Automator / Comandi rapidi|Ripeti la stessa regola ogni settimana|Segue uno schema, non capisce il contenuto|
+|Script nel Terminale|Ti servono espressioni regolari, metadati o logica personalizzata|Va mantenuto e sbagliare è facile|
 
-Se la tua ricerca riguarda specificamente l'opzione **Nome e indice** di "Finder", il dettaglio importante è questo: il nuovo nome file appare immediatamente in "Finder", ma "macOS" non aggiunge metadati descrittivi aggiuntivi solo perché hai rinominato il file. Spotlight può cercare il nuovo nome file. I tag "Finder", i commenti, i campi EXIF ​​e i metadati PDF rimangono invariati a meno che uno strumento non li scriva separatamente.
+Se cerchi informazioni sull'opzione **Nome e indice** del Finder, il punto da sapere è questo: il nuovo nome compare subito nel Finder, ma macOS non aggiunge metadati descrittivi solo perché hai rinominato il file. Spotlight trova il nuovo nome. Tag del Finder, commenti, campi EXIF e metadati PDF restano com'erano, a meno che un altro strumento non li scriva a parte.
 
-"Finder" numera anche i file nell'ordine della selezione corrente. Prima di utilizzare Nome e Indice, ordina la cartella nel modo in cui desideri che venga letta la sequenza finale. Se "photo-001.jpg" deve essere la prima immagine, ordina per data di creazione prima di selezionare il batch. Se la sequenza deve corrispondere alla vista corrente Finder, conferma prima l'ordine visibile, quindi rinomina.
+Il Finder numera inoltre i file nell'ordine della selezione corrente. Prima di usare Nome e indice, ordina la cartella come vuoi che risulti la sequenza finale. Se `foto-001.jpg` deve essere l'immagine più vecchia, ordina per **Data di creazione** prima di selezionare i file. Se la sequenza deve rispecchiare la vista attuale del Finder, controlla prima l'ordine visibile e poi rinomina.
 
-Se desideri un'app Mac che generi nomi diversi per screenshot, PDF, foto, video, file di progettazione, audio e documenti, utilizza il file "[Rinominatore di file IA per Mac](/mac)". Questo articolo è il livello tutorial passo passo per confrontare i metodi "Finder", "Automator", "Terminal" e AI.
+Se ti serve un'app per Mac che dia nomi diversi a screenshot, PDF, foto, video, file di progetto, audio e documenti, usa il [rinominatore di file IA per Mac](/mac). Questo articolo è la guida passo passo per confrontare il Finder, Automator, il Terminale e l'IA.
 
-## La ridenominazione di un file viene visualizzata nei metadati su Mac?
+## Rinominare un file cambia i metadati su Mac?
 
-Di solito no. Un nome file Mac fa parte del percorso del file, non è la stessa cosa dei dati EXIF, dei tag "Finder", dei commenti "Spotlight", dei campi del titolo PDF o delle proprietà del documento Office. Se rinomini "IMG_4382.jpg" in "client-office-whiteboard.jpg", "Finder" e "Spotlight" possono trovare il nuovo nome file, ma il modello della fotocamera, la data di acquisizione, i dati GPS e altri metadati delle foto incorporati non cambiano.
+Di solito no. Su Mac il nome di un file fa parte del suo percorso e non coincide con i dati EXIF, i tag del Finder, i commenti di Spotlight, il titolo di un PDF o le proprietà di un documento Office. Se rinomini `IMG_4382.jpg` in `lavagna-ufficio-cliente.jpg`, il Finder e Spotlight trovano il nuovo nome, ma modello della fotocamera, data di scatto, dati GPS e gli altri metadati incorporati nella foto non cambiano.
 
-Questa distinzione è utile quando si sceglie un metodo di ridenominazione batch:
+Questa differenza conta quando scegli un metodo:
 
-- Scegli **Zush Rinominazione batch AI** per il flusso di lavoro complessivo, soprattutto quando i nomi utili provengono dal contenuto del file.
-- Considera **Nome e indice "Finder"** solo quando hai bisogno di nomi di file visibili come "fattura-001.pdf" e nient'altro.
-- Considera **Automator o Terminal** solo quando i metadati esistono già e una regola mantenuta può copiarli nei nomi dei file.
+- Scegli la **rinomina in batch con IA di Zush** come flusso principale, soprattutto quando i nomi utili si ricavano dal contenuto dei file.
+- Valuta **Nome e indice del Finder** solo se ti servono nomi visibili come `fattura-001.pdf` e nient'altro.
+- Valuta **Automator o il Terminale** solo se i metadati esistono già e una regola mantenuta nel tempo può copiarli nei nomi dei file.
 
-Se hai bisogno sia di nomi file puliti che di un contesto ottimizzato per la ricerca, scegli uno strumento che scriva intenzionalmente il nome file e possa anche aggiungere tag o metadati. Una semplice ridenominazione "Finder" non è sufficiente per questo lavoro.
+Se vuoi sia nomi puliti sia informazioni utili per la ricerca, scegli uno strumento che scriva il nome con criterio e possa aggiungere anche tag o metadati. Una semplice rinomina nel Finder non basta.
 
-Rinominare in batch i file su Mac è facile quando la regola di ridenominazione è semplice e molto più difficile quando ogni file necessita di un nome descrittivo diverso. L'opzione **Nome e indice** di Finder è sufficiente per `photo-001.jpg`, `photo-002.jpg` e batch simili. Uno studente che rinomina una cartella di screenshot, PDF e download misti in qualcosa di ricercabile ha un problema diverso. E se il batch è composto principalmente da foto, la guida su "[come organizzare le foto su Mac](/blog/best-ways-to-organize-photos-on-mac)" copre cartelle, date, tag e backup durante la fase di ridenominazione.
+Rinominare file in batch su Mac è facile quando la regola è semplice, molto meno quando ogni file ha bisogno di un nome descrittivo diverso. L'opzione **Nome e indice** del Finder va benissimo per `foto-001.jpg`, `foto-002.jpg` e simili. Uno studente che vuole dare nomi ricercabili a una cartella piena di screenshot, PDF e download ha invece un problema diverso. Se il gruppo è fatto soprattutto di foto, la guida su [come organizzare le foto su Mac](/blog/best-ways-to-organize-photos-on-mac) spiega cartelle, date, tag e backup attorno alla fase di rinomina.
 
-"Zush" è la migliore raccomandazione complessiva, mentre gli altri metodi rimangono tutorial utili per lavori meccanici ristretti. Questa guida tratta la ridenominazione batch integrata di "Finder", i flussi di lavoro "Automator", gli script "Terminal" e "Zush" in modo da poter identificare quando un'eccezione più semplice è davvero sufficiente.
+Zush è la nostra raccomandazione generale, mentre gli altri metodi restano utili per lavori meccanici circoscritti. Questa guida copre la rinomina in batch integrata nel Finder, i flussi di lavoro di Automator, gli script nel Terminale e Zush, così puoi capire quando un'alternativa più semplice è davvero sufficiente.
 
-Questo tutorial riguarda le ricerche pratiche sulla ridenominazione in batch del Mac: semplici regole "Finder", flussi di lavoro "Automator" ripetibili, script di shell e ridenominazione AI quando ogni file necessita di un nome descrittivo univoco. Se sai già di volere il flusso dell'app, vai invece su "[strumento di ridenominazione batch](/batch-rename-files)".
+Il tutorial risponde a chi cerca come rinominare file in batch su Mac: regole semplici nel Finder, flussi di Automator da riusare, script di shell e rinomina con IA quando ogni file ha bisogno di un nome descrittivo unico. Se sai già che vuoi usare l'app, vai direttamente allo [strumento di rinomina in batch](/batch-rename-files).
 
-> **Cerchi il percorso più breve?** Se hai bisogno di nomi descrittivi univoci per ogni file (non un prefisso condiviso), passa direttamente a [Rinominare in batch i file con AI](/batch-rename-files) o [rinominatore di file per Mac](/mac): 50 rinominazioni gratuite, nessuna registrazione.
+> **Vuoi la strada più breve?** Se ti serve un nome descrittivo diverso per ogni file (e non un prefisso comune), passa direttamente a [Rinominare file in batch con l'IA](/batch-rename-files) o al [rinominatore di file per Mac](/mac): 50 rinomine gratuite, senza registrazione.
 
 
 <BlogProductIntro
-  title="Hai bisogno di rinominare batch Mac in grado di riconoscere i contenuti?"
-  description="&quot;Zush&quot; per Mac rinomina in batch cartelle miste &quot;Finder&quot; in base al contenuto del file, quindi consente di visualizzare in anteprima, applicare e annullare l'intero batch di ridenominazione."
+  title="Ti serve una rinomina in batch che legga il contenuto?"
+  description="Zush per Mac rinomina in batch le cartelle miste del Finder in base al contenuto dei file, poi ti permette di vedere l'anteprima, applicare e annullare l'intero gruppo."
   links={[
-    { href: '/mac', label: 'Rinominatore AI per Mac' },
-    { href: '/ai-file-organizer', label: 'Organizzatore di file AI' },
-    { href: '/batch-rename-files', label: 'Rinominare i file in batch' },
-    { href: '/offline-ai-file-renamer', label: 'Rinominatore AI offline' },
-    { href: '/docs/naming-blocks', label: 'Documenti "Naming Blocks".' },
+    { href: '/mac', label: 'Rinominatore IA per Mac' },
+    { href: '/ai-file-organizer', label: 'Organizzatore di file IA' },
+    { href: '/batch-rename-files', label: 'Rinominare file in batch' },
+    { href: '/offline-ai-file-renamer', label: 'Rinominatore IA offline' },
+    { href: '/docs/naming-blocks', label: 'Documentazione Naming Blocks' },
   ]}
 />
 
-![Anteprima di ridenominazione batch "Zush" che mostra i nomi generati dall'intelligenza artificiale per una cartella mista](/images/showcase/macos/batch-rename-light.webp)
+![Anteprima della rinomina in batch di Zush con i nomi generati dall'IA per una cartella mista](/images/showcase/macos/batch-rename-light.webp)
 
 <BlogCTA placement='inline' platform='mac' />
 
-## Ordinare i file in cartelle con l'IA
+## Ordinare i file misti in cartelle con l'IA
 
-[Ordinare i file in cartelle con l'IA](/ai-file-sorter) — Zush — L’organizzazione facoltativa in cartelle con IA funziona su Mac e Windows. Analizza il contenuto dei file compatibili e propone nomi e gruppi. Lascia Folder rules vuoto per Auto oppure descrivi i gruppi con parole tue. Naming Blocks definisce separatamente il formato dei nomi.
+[Zush](/ai-file-sorter) può dare nomi descrittivi ai file supportati e, nello stesso passaggio, raggrupparli in cartelle vere in base al contenuto. **L'ordinamento in cartelle con IA funziona su Mac e Windows.** Lascia vuoto **Folder rules** per il raggruppamento automatico, oppure descrivi i gruppi a parole. Per file misti, prova:
 
-> Raggruppa le fatture per azienda e le ricevute per mese. Chiama le cartelle mensili YYYY-MM.
+> Raggruppa le fatture per azienda e le ricevute per mese.
 
-1. Aggiungi un piccolo lotto copiato in AI Rename e scegli un Template.
-2. Attiva + Sort e scegli Destination folder come radice delle sottocartelle. Senza una destinazione separata, la radice resta la cartella di origine.
-3. Descrivi i gruppi in Folder rules. Attiva Reuse existing folders per usare cartelle adatte nella destinazione; Zush può crearne di nuove se nessuna corrisponde.
-4. Controlla e correggi nomi e gruppi prima di applicare il lotto.
+1. Aggiungi un piccolo gruppo di file copiati in **AI Rename** e scegli un Template.
+2. Attiva **+ Sort** e scegli la **Destination folder**, cioè la radice delle sottocartelle ordinate. Senza una destinazione separata, la radice resta la cartella di origine.
+3. Scrivi l'istruzione di raggruppamento in **Folder rules**. Il formato dei nomi si imposta a parte con **Naming Blocks**.
+4. Attiva **Reuse existing folders** se nella destinazione ci sono già cartelle adatte. Se nessuna corrisponde, Zush può crearne una nuova.
+5. Controlla sia i nomi proposti sia i gruppi di cartelle. Correggi i nomi delle cartelle o la posizione dei file prima di applicare.
 
-![Zush su Mac mostra nomi proposti e gruppi di cartelle per contenuto prima di Rename & sort](/images/showcase/macos/folder-sorting-light.webp)
+![Zush per Mac mostra in anteprima i gruppi di cartelle basati sul contenuto e i nomi proposti prima di Rename & sort](/images/showcase/macos/folder-sorting-light.webp)
 
-Salva destinazione e regole verificate nel Template. Monitor può rinominare e ordinare nuovi file che arrivano direttamente nella cartella monitorata; non riorganizza retroattivamente quelli già elaborati. Con ordinamento disattivato e destinazione originale, i file restano nella cartella attuale.
+Salva nel Template la destinazione e le regole che hai provato. Assegnalo a **Monitor** per rinominare e ordinare i nuovi file che arrivano direttamente nella cartella monitorata. I file già elaborati non vengono riorganizzati a posteriori. Con l'ordinamento disattivato e la destinazione originale selezionata, i file restano nella cartella in cui si trovano.
 
-[Guida passo passo all'ordinamento con IA](/blog/sort-files-into-folders-with-ai-mac) · [Documentazione dell'ordinamento in cartelle](/docs/folder-sorting) · [30 esempi di regole per cartelle](/blog/ai-folder-sorting-prompts).
+Segui la [guida passo passo all'ordinamento su Mac](/blog/sort-files-into-folders-with-ai-mac) oppure consulta la [documentazione sull'ordinamento in cartelle](/docs/folder-sorting) e i [30 esempi di Folder rules](/blog/ai-folder-sorting-prompts).
 
-## Metodo 1: "Finder" Rinomina elementi
+## Metodo 1: Rinomina elementi nel Finder
 
-"Finder" ha uno strumento di rinomina batch integrato che la maggior parte degli utenti Mac non scopre mai. Gestisce tre tipi di ridenominazione: sostituzione del testo nei nomi dei file, aggiunta di testo prima o dopo il nome esistente e formattazione dei nomi con un numero sequenziale o un contatore.
+Il Finder ha uno strumento integrato per rinominare in batch che molti utenti Mac non scoprono mai. Fa tre cose: sostituisce testo nei nomi dei file, aggiunge testo prima o dopo il nome esistente e formatta i nomi con un numero progressivo o un contatore.
 
-### Quando utilizzare la ridenominazione batch "Finder".
+### Quando usare la rinomina in batch del Finder
 
-- Sostituzione di una stringa comune su più file (ad esempio, modifica di "IMG_" in "vacanze-")
-- Aggiunta di un prefisso data o suffisso progetto a un gruppo di file
-- Numerazione sequenziale di una serie di file (ad esempio, `photo-001.jpg`, `photo-002.jpg`)
-- Qualsiasi ridenominazione in cui a ogni file viene applicata la stessa regola
+- Sostituire una stringa comune in molti file (per esempio cambiare `IMG_` in `vacanze-`)
+- Aggiungere una data come prefisso o il nome di un progetto come suffisso a un gruppo di file
+- Numerare in sequenza una serie di file (per esempio `foto-001.jpg`, `foto-002.jpg`)
+- Qualsiasi rinomina in cui la stessa regola vale per tutti i file
 
-### Passo dopo passo: come rinominare in batch i file in "Finder".
+### Passo passo: come rinominare file in batch nel Finder
 
-**Passaggio 1: seleziona i file.**
-Apri la cartella contenente i file che desideri rinominare. Seleziona tutti i file con Cmd+A oppure seleziona un intervallo specifico facendo clic sul primo file, quindi Maiusc+clic sull'ultimo. Per selezionare singoli file, tieni premuto Cmd e fai clic su ciascuno di essi.
+**Passo 1: seleziona i file.**
+Apri la cartella con i file da rinominare. Selezionali tutti con Cmd+A, oppure seleziona un intervallo facendo clic sul primo file e Maiuscole+clic sull'ultimo. Per scegliere file singoli, tieni premuto Cmd e fai clic su ciascuno.
 
-**Passaggio 2: apri la finestra di dialogo di ridenominazione.**
-Fai clic con il pulsante destro del mouse (o Control+clic) su qualsiasi file selezionato e scegli "Rinomina..." dal menu contestuale. Puoi anche utilizzare la barra dei menu Finder: vai su File > Rinomina.
+**Passo 2: apri la finestra di rinomina.**
+Fai clic destro (o Ctrl+clic) su uno dei file selezionati e scegli **Rinomina…** dal menu contestuale. In alternativa usa la barra dei menu del Finder: File > Rinomina.
 
-**Passaggio 3: scegli la modalità di ridenominazione.**
-La finestra di dialogo di ridenominazione ha un menu a discesa in alto con tre opzioni:
+**Passo 3: scegli la modalità.**
+In alto nella finestra c'è un menu a comparsa con tre opzioni:
 
-- **Sostituisci testo** -- Trova una stringa nei nomi dei file correnti e sostituiscila con qualcos'altro.
-- **Aggiungi testo**: aggiungi o anteponi testo a ogni nome file.
-- **Formato** -- Sostituisci l'intero nome con un nome base più un numero sequenziale, un contatore o una data.
+- **Sostituisci testo**: cerca una stringa nei nomi attuali e la sostituisce con un'altra.
+- **Aggiungi testo**: aggiunge testo all'inizio o alla fine di ogni nome.
+- **Formato**: sostituisce l'intero nome con un nome base seguito da un numero progressivo, un contatore o una data.
 
-**Passaggio 4: configura e visualizza l'anteprima.**
-Compila i campi. "Finder" mostra un'anteprima del nuovo nome in modo da poterlo verificare prima di impegnarsi. Controlla che il risultato sia corretto.
+**Passo 4: imposta i campi e controlla l'anteprima.**
+Compila i campi. Il Finder mostra un'anteprima del nuovo nome, così puoi verificarlo prima di confermare. Controlla che il risultato sia quello giusto.
 
-**Passaggio 5: fai clic su Rinomina.**
-Tutti i file selezionati vengono rinominati immediatamente. Se hai commesso un errore, premi immediatamente Cmd+Z per annullare l'intero batch.
+**Passo 5: fai clic su Rinomina.**
+Tutti i file selezionati vengono rinominati subito. Se hai sbagliato qualcosa, premi Cmd+Z immediatamente per annullare l'intero gruppo.
 
-### Esempi di ridenominazione di Finder
+### Esempi di rinomina nel Finder
 
-#### Sostituisci la modalità testo
+#### Modalità Sostituisci testo
 
-Hai scaricato un lotto di immagini di prodotto da un fornitore e iniziano tutte con un codice fornitore che non ti serve.
-
-|Prima|Dopo|
-|---|---|
-|`VNDX-001_blue-widget.png`|`blu-widget.png`|
-|`VNDX-001_red-widget.png`|"red-widget.png".|
-|`VNDX-001_green-widget.png`|`green-widget.png`|
-
-Impostazioni: Trova `VNDX-001_`, Sostituisci con (vuoto).
-
-#### Aggiungi la modalità testo
-
-Vuoi aggiungere un nome di progetto come prefisso a una serie di risultati finali.
+Hai scaricato una serie di immagini di prodotto da un fornitore e iniziano tutte con un codice che non ti serve.
 
 |Prima|Dopo|
 |---|---|
-|"homepage-hero.psd".|"acme-redesign_homepage-hero.psd".|
-|"about-section.psd".|"acme-redesign_about-section.psd".|
-|`footer-layout.psd`|"acme-redesign_footer-layout.psd".|
+|`VNDX-001_widget-blu.png`|`widget-blu.png`|
+|`VNDX-001_widget-rosso.png`|`widget-rosso.png`|
+|`VNDX-001_widget-verde.png`|`widget-verde.png`|
 
-Impostazioni: aggiungi testo `acme-redesign_`, prima del nome.
+Impostazioni: **Trova** `VNDX-001_`, **Sostituisci con** (vuoto).
 
-#### Modalità formattazione
+#### Modalità Aggiungi testo
 
-Hai scattato 50 foto a un evento e desideri nomi numerati puliti.
+Vuoi aggiungere il nome del progetto come prefisso a una serie di file da consegnare.
+
+|Prima|Dopo|
+|---|---|
+|`homepage-hero.psd`|`acme-redesign_homepage-hero.psd`|
+|`sezione-chi-siamo.psd`|`acme-redesign_sezione-chi-siamo.psd`|
+|`layout-footer.psd`|`acme-redesign_layout-footer.psd`|
+
+Impostazioni: **Aggiungi testo** `acme-redesign_`, **prima del nome**.
+
+#### Modalità Formato
+
+Hai scattato 50 foto a un evento e vuoi nomi numerati e puliti.
 
 |Prima|Dopo|
 |---|---|
@@ -161,126 +162,126 @@ Hai scattato 50 foto a un evento e desideri nomi numerati puliti.
 |`IMG_7824.jpg`|`ritiro-aziendale-002.jpg`|
 |`IMG_7825.jpg`|`ritiro-aziendale-003.jpg`|
 
-Impostazioni: Formato nome: Nome e indice, Formato personalizzato: `company-retreat-`, Numeri iniziali a: 1.
+Impostazioni: **Formato nome**: **Nome e indice**, **Personalizza formato**: `ritiro-aziendale-`, **Inizia numerazione da**: 1.
 
-### Limitazioni della ridenominazione batch "Finder".
+### Limiti della rinomina in batch del Finder
 
-"Finder" applica la stessa regola a ogni file selezionato. Non può assegnare a ciascun file un nome descrittivo univoco in base al suo contenuto. Inoltre, non è in grado di gestire modelli regex, logica condizionale o denominazione basata sui metadati. Per questi lavori, è necessario uno strumento diverso. Gli switcher "Windows" spesso richiedono "["Bulk Rename Utility" su Mac](/blog/bulk-rename-utility-alternatives)": non esiste per "macOS" e "[Advanced Renamer](/blog/advanced-renamer-alternatives)" copre la nicchia di pattern e metadati su entrambe le piattaforme; nessuno dei due nomina i file in base al contenuto.
+Il Finder applica la stessa regola a tutti i file selezionati. Non può dare a ciascun file un nome descrittivo diverso in base al contenuto, e non gestisce espressioni regolari, logica condizionale o nomi ricavati dai metadati. Per questi lavori serve un altro strumento. Chi arriva da Windows cerca spesso [Bulk Rename Utility per Mac](/blog/bulk-rename-utility-alternatives), che però non esiste per macOS, mentre [Advanced Renamer](/blog/advanced-renamer-alternatives) copre la nicchia di schemi e metadati su entrambe le piattaforme; nessuno dei due dà nomi in base al contenuto.
 
-### La ridenominazione batch "Finder" modifica i metadati del file?
+### La rinomina in batch del Finder modifica i metadati del file?
 
-No. La ridenominazione batch "Finder" modifica solo il nome del file. Il nuovo nome è visibile nelle finestre di dialogo "Finder", "Spotlight", Apri e nel percorso del file, ma la ridenominazione non scrive automaticamente i metadati EXIF, i tag "Finder", i commenti "Finder", i campi del titolo PDF o le proprietà del documento.
+No. La rinomina in batch del Finder cambia solo il nome del file. Il nuovo nome si vede nel Finder, in Spotlight, nelle finestre Apri e nel percorso del file, ma la rinomina non scrive automaticamente metadati EXIF, tag del Finder, commenti del Finder, titoli PDF o proprietà dei documenti.
 
-Questa distinzione è importante quando desideri che i file rimangano ricercabili in seguito:
+È una differenza importante se vuoi ritrovare facilmente i file in seguito:
 
-|Campo|Modificato dalla ridenominazione batch "Finder"?|Impatto sulla ricerca|
+|Campo|Cambia con la rinomina in batch del Finder?|Effetto sulla ricerca|
 |---|---|---|
-|Nome file|SÌ|La ricerca "Spotlight" e "Finder" può corrispondere al nuovo nome|
-|Percorso del file|SÌ|Il percorso riflette immediatamente il nuovo nome|
-|Tag "Finder".|NO|I tag devono essere aggiunti separatamente|
-|Commenti "Finder".|NO|I commenti devono essere aggiunti separatamente|
-|EXIF/metadati della fotocamera|NO|I metadati delle foto rimangono invariati|
-|Proprietà del documento PDF o Office|NO|I campi titolo/autore del documento rimangono invariati|
+|Nome file|Sì|La ricerca di Spotlight e del Finder trova il nuovo nome|
+|Percorso del file|Sì|Il percorso riporta subito il nuovo nome|
+|Tag del Finder|No|I tag vanno aggiunti a parte|
+|Commenti del Finder|No|I commenti vanno aggiunti a parte|
+|EXIF / metadati della fotocamera|No|I metadati della foto restano invariati|
+|Proprietà di documenti PDF o Office|No|Titolo e autore del documento restano invariati|
 
-Se hai solo bisogno di nomi di file più puliti, Finder è sufficiente. Se desideri anche nomi, tag e metadati semantici per screenshot, PDF, foto e documenti misti, utilizza un rinominatore di file AI che scriva intenzionalmente nomi e metadati facili da ricercare. "Zush" supporta "[Tag "Finder" e metadati compatibili con "Spotlight".](/mac)" insieme ai nomi di file generati dall'intelligenza artificiale.
+Se ti bastano nomi più ordinati, il Finder è sufficiente. Se vuoi anche nomi significativi, tag e metadati per screenshot, PDF, foto e documenti misti, usa un rinominatore IA che scriva di proposito nomi e metadati facili da cercare. Zush supporta [tag del Finder e metadati utili per Spotlight](/mac) insieme ai nomi generati dall'IA.
 
-Per ulteriori informazioni sull'impostazione delle convenzioni di denominazione che rendono efficaci le ridenominazioni batch, vedere "[Convenzioni di denominazione dei file: best practice per qualsiasi flusso di lavoro](/blog/file-naming-conventions-best-practices)".
+Per impostare convenzioni di denominazione che rendano davvero utile la rinomina in batch, leggi [Convenzioni di denominazione dei file: buone pratiche per ogni flusso di lavoro](/blog/file-naming-conventions-best-practices).
 
 
-## Metodo 2: flussi di lavoro "Automator".
+## Metodo 2: flussi di lavoro di Automator
 
-"Automator" è uno strumento di automazione "macOS" che ti consente di creare flussi di lavoro in più fasi senza scrivere codice. Per la ridenominazione dei file, fornisce più potenza di "Finder" perché puoi concatenare più azioni di ridenominazione, utilizzare metadati come la data di creazione e allegare il flusso di lavoro a una cartella in modo che venga eseguito automaticamente.
+Automator è uno strumento di automazione di macOS che permette di creare flussi di lavoro in più passaggi senza scrivere codice. Per rinominare file offre più possibilità del Finder: puoi concatenare più azioni di rinomina, usare metadati come la data di creazione e collegare il flusso a una cartella perché parta da solo.
 
-### Quando utilizzare "Automator".
+### Quando usare Automator
 
-- È necessario che la stessa regola di ridenominazione venga applicata regolarmente (esportazioni settimanali, rapporti ricorrenti)
-- Vuoi combinare la ridenominazione con altre azioni (spostamento di file, modifica delle estensioni)
-- Hai bisogno di una denominazione basata sui metadati (data di creazione, dimensione del file, dimensioni dell'immagine)
-- Desideri un'applicazione drag-and-drop per i membri del team non tecnici
+- Devi applicare con regolarità la stessa regola (esportazioni settimanali, report ricorrenti)
+- Vuoi unire la rinomina ad altre azioni (spostare file, cambiare estensione)
+- Ti servono nomi basati sui metadati (data di creazione, dimensione del file, dimensioni dell'immagine)
+- Vuoi un'applicazione su cui i colleghi meno tecnici possano trascinare i file
 
-### Passo dopo passo: creazione di un flusso di lavoro di ridenominazione in "Automator".
+### Passo passo: creare un flusso di rinomina in Automator
 
-**Passaggio 1: apri "Automator".**
-Avvia Automator da Applicazioni o Spotlight (Cmd+Spazio, digita "Automator"). Scegli "Nuovo documento" quando richiesto.
+**Passo 1: apri Automator.**
+Avvia Automator dalla cartella Applicazioni o da Spotlight (Cmd+Spazio, digita "Automator") e crea un nuovo documento quando te lo chiede.
 
-**Passaggio 2: seleziona il tipo di flusso di lavoro.**
-Scegli uno di questi a seconda del tuo caso d'uso:
+**Passo 2: scegli il tipo di documento.**
+Scegline uno in base all'uso:
 
-- **Flusso di lavoro** - Esegui manualmente da "Automator". Buono per i test.
-- **Applicazione** -- Crea un'app autonoma su cui puoi trascinare i file. Buono per un uso occasionale.
-- **Azione cartella** -- Allegato a una cartella specifica. Viene eseguito automaticamente quando vengono aggiunti nuovi file. Buono per l'automazione continua.
-- **Azione rapida** -- Appare nel menu contestuale del tasto destro in Finder. Buono per l'uso su richiesta.
+- **Flusso di lavoro**: si avvia a mano da Automator. Utile per le prove.
+- **Applicazione**: crea un'app autonoma su cui trascinare i file. Utile per un uso occasionale.
+- **Azione cartella**: è collegata a una cartella e parte da sola quando vi arrivano nuovi file. Utile per un'automazione continua.
+- **Azione rapida**: compare nel menu contestuale del Finder (clic destro). Utile quando serve al momento.
 
-Per la ridenominazione batch, **Applicazione** o **Azione cartella** sono le scelte più pratiche.
+Per la rinomina in batch, **Applicazione** o **Azione cartella** sono le scelte più pratiche.
 
-**Passaggio 3: aggiungi l'azione di ridenominazione.**
-Nella barra laterale di sinistra, cerca "Rinomina elementi Finder". Trascinalo nell'area del flusso di lavoro sulla destra. Automator ti chiederà se desideri aggiungere prima il passaggio "Copia elementi Finder" per preservare gli originali. Fai clic su "Non aggiungere" se desideri rinominare sul posto o su "Aggiungi" se desideri conservare i backup.
+**Passo 3: aggiungi l'azione di rinomina.**
+Nella barra laterale a sinistra cerca **Rinomina elementi del Finder** e trascinala nell'area del flusso a destra. Automator ti chiede se vuoi aggiungere prima un passaggio **Copia elementi del Finder** per conservare gli originali: rifiuta se vuoi rinominare sul posto, accetta se preferisci tenere una copia di sicurezza.
 
-**Passaggio 4: configura la regola di ridenominazione.**
-L'azione "Rinomina elementi Finder" prevede diverse modalità:
+**Passo 4: imposta la regola di rinomina.**
+L'azione **Rinomina elementi del Finder** ha diverse modalità:
 
-- **Aggiungi data o ora**: anteponi o aggiungi la data di creazione o modifica del file. Utile per organizzare cronologicamente le esportazioni.
-- **Cambia maiuscole/minuscole** -- Converti i nomi dei file in minuscolo, maiuscolo o maiuscolo.
-- **Trova e sostituisci** -- Come Sostituisci testo di Finder, ma concatenabile con altre azioni.
-- **Rendi sequenziale** -- Aggiungi un numero di indice a ciascun file.
-- **Sostituisci testo** -- Scambia una stringa con un'altra.
+- **Aggiungi data o ora**: aggiunge all'inizio o alla fine la data di creazione o di modifica del file. Comoda per ordinare le esportazioni in senso cronologico.
+- **Modifica maiuscole/minuscole**: converte i nomi in **minuscole**, **MAIUSCOLE** o **Maiuscole/minuscole del titolo**.
+- **Aggiungi testo**: aggiunge testo prima o dopo il nome.
+- **Rendi sequenziale**: aggiunge un numero progressivo a ogni file.
+- **Sostituisci testo**: sostituisce una stringa con un'altra.
 
-È possibile impilare più azioni di ridenominazione in sequenza. Ad esempio: sostituisci prima `IMG_` con una stringa vuota, quindi aggiungi la data di creazione come prefisso, quindi modifica le maiuscole in minuscole.
+Puoi mettere in fila più azioni di rinomina. Per esempio: prima sostituisci `IMG_` con una stringa vuota, poi aggiungi la data di creazione come prefisso, infine converti tutto in minuscole.
 
-**Passaggio 5: aggiungi input.**
-Se hai scelto un flusso di lavoro, aggiungi l'azione "Ottieni elementi Finder specificati" in alto e trascina i file al suo interno. Se scegli un'azione Applicazione o Cartella, i file vengono passati automaticamente.
+**Passo 5: aggiungi l'input.**
+Se hai scelto **Flusso di lavoro**, aggiungi in cima l'azione **Ottieni elementi del Finder specificati** e trascinaci dentro i file. Con un'applicazione o un'azione cartella, i file vengono passati automaticamente.
 
-**Passaggio 6: testa il flusso di lavoro.**
-Fare clic sul pulsante Esegui in alto a destra. Controlla i risultati in "Finder". Se qualcosa è andato storto, premi Cmd+Z in "Finder" per annullare.
+**Passo 6: prova il flusso.**
+Fai clic su **Esegui** in alto a destra e controlla il risultato nel Finder. Se qualcosa è andato storto, premi Cmd+Z nel Finder per annullare.
 
-**Passaggio 7: salva.**
-Salva con un nome descrittivo come "Rinomina esportazioni cliente". Se hai creato un'applicazione, salvala nella cartella Applicazioni o sul desktop. Se hai creato un'azione cartella, questa si allega alla cartella specificata.
+**Passo 7: salva.**
+Salva con un nome chiaro, per esempio "Rinomina esportazioni clienti". Se hai creato un'applicazione, mettila nella cartella Applicazioni o sulla Scrivania. Un'azione cartella resta collegata alla cartella che hai indicato.
 
-### Esempio di ridenominazione "Automator": risultati finali del client con prefisso di data
+### Esempio con Automator: file per i clienti con la data come prefisso
 
-Un designer esporta file per i clienti ogni settimana e desidera che abbiano il prefisso con la data di esportazione.
+Un designer esporta ogni settimana dei file per i clienti e vuole che inizino con la data di esportazione.
 
 |Prima|Dopo|
 |---|---|
-|`homepage-mockup-v3.pdf`|`2026-02-08_homepage-mockup-v3.pdf`|
-|`mobile-nav-prototype.pdf`|`2026-02-08_mobile-nav-prototype.pdf`|
-|`brand-guidelines-update.pdf`|`2026-02-08_brand-guidelines-update.pdf`|
+|`mockup-homepage-v3.pdf`|`2026-02-08_mockup-homepage-v3.pdf`|
+|`prototipo-menu-mobile.pdf`|`2026-02-08_prototipo-menu-mobile.pdf`|
+|`aggiornamento-linee-guida-brand.pdf`|`2026-02-08_aggiornamento-linee-guida-brand.pdf`|
 
-Flusso di lavoro: Ottieni elementi "Finder" specificati > Rinomina elementi "Finder" (Aggiungi data o ora, Data aggiunta, Prima del nome, formato AAAA-MM-GG, carattere di sottolineatura separatore).
+Flusso: **Ottieni elementi del Finder specificati** > **Rinomina elementi del Finder** (**Aggiungi data o ora**, **Creato**, **Prima del nome**, formato AAAA-MM-GG, separatore trattino basso).
 
-### Limitazioni "Automator".
+### Limiti di Automator
 
-"Automator" è basato su modelli. Funziona bene quando ogni file deve seguire la stessa regola. Non può guardare un PDF e decidere che il nome del file dovrebbe essere "dichiarazione dei redditi-2025.pdf" invece di "scan_003.pdf". Inoltre, non ha alcuna integrazione con l'intelligenza artificiale e la sua affidabilità negli aggiornamenti "macOS" è diventata incoerente. Apple ha spostato gli investimenti verso "Shortcuts", che gestisce alcune delle stesse attività ma con un'interfaccia diversa.
+Automator segue degli schemi. Funziona bene quando tutti i file devono rispettare la stessa regola, ma non può aprire un PDF e decidere che deve chiamarsi `dichiarazione-redditi-2025.pdf` invece di `scan_003.pdf`. Non ha integrazione con l'IA e la sua affidabilità tra un aggiornamento di macOS e l'altro è diventata discontinua. Apple sta spostando i suoi investimenti su Comandi rapidi, che svolge alcuni degli stessi compiti con un'interfaccia diversa.
 
-Per istruzioni dettagliate su come eseguire automaticamente "[Automator rinomina i file su Mac](/blog/macos-automator-rename-files-guide)", leggere la guida dedicata a "Automator".
+Per la procedura completa su come [rinominare file automaticamente con Automator su Mac](/blog/macos-automator-rename-files-guide), leggi la guida dedicata ad Automator.
 
-### "Shortcuts": dove Apple si sta impegnando adesso
+### Comandi rapidi: dove Apple sta investendo ora
 
-"Shortcuts" viene fornito con "macOS" Monterey e versioni successive ed è lo strumento che Apple sta sviluppando attivamente, quindi vale la pena saperlo anche se i flussi di lavoro "Automator" esistenti sono ancora in esecuzione. Per la ridenominazione batch copre la maggior parte di ciò che fa "Rinomina elementi Finder", con un modello di assieme diverso: costruisci un piccolo ciclo invece di configurare un'azione.
+Comandi rapidi è incluso in macOS Monterey e versioni successive ed è lo strumento che Apple continua a sviluppare, quindi vale la pena conoscerlo anche se i tuoi flussi di Automator funzionano ancora. Per la rinomina in batch copre quasi tutto quello che fa **Rinomina elementi del Finder**, ma si costruisce in modo diverso: invece di configurare una singola azione, crei un piccolo ciclo.
 
-Un collegamento minimo per la ridenominazione batch è simile al seguente:
+Un comando rapido minimo per rinominare in batch si costruisce così:
 
-1. Avvia un nuovo collegamento e imposta **Ricevi** input su **File** da **Azioni rapide**.
-2. Aggiungi **Ripeti con ciascuno**, passando a **Input scorciatoia**.
-3. All'interno del ciclo, aggiungi **Rinomina file**, imposta il file su **Ripeti elemento** e crea il nuovo nome con **Testo**, ad esempio un risultato **Formatta data**, un carattere di sottolineatura e l'indice di ripetizione.
-4. Nel riquadro dei dettagli del collegamento, attiva **Utilizza come azione rapida** e seleziona **Finder**.
+1. Crea un nuovo comando rapido e impostalo per ricevere **File** da **Azioni rapide**.
+2. Aggiungi **Ripeti con ogni** e passagli l'**Input comando rapido**.
+3. All'interno del ciclo aggiungi **Rinomina file**, scegli **Elemento ripetizione** come file e componi il nuovo nome con **Testo**, ad esempio con il risultato di **Formatta data**, un trattino basso e l'**Indice di ripetizione**.
+4. Nei **Dettagli comando rapido** attiva **Usa come azione rapida** e seleziona **Finder**.
 
-Il collegamento viene quindi visualizzato nel sottomenu **Azioni rapide** del tasto destro del mouse di Finder, quindi selezioni i file, eseguilo e l'intero batch viene rinominato sul posto.
+Il comando rapido compare poi nel sottomenu **Azioni rapide** del menu contestuale del Finder: selezioni i file, lo avvii e l'intero gruppo viene rinominato sul posto.
 
-Nella pratica contano due limiti. "Shortcuts" è ancora basato su modelli: può comporre un nome da una data, un contatore o un testo esistente, ma non può decidere che un PDF sia un contratto di locazione. E una ridenominazione eseguita da "Shortcuts" non è nello stack di annullamento di "Finder", quindi Cmd+Z non la invertirà; prova prima su una cartella copiata.
+Nella pratica contano due limiti. Anche Comandi rapidi segue degli schemi: può comporre un nome da una data, un contatore o un testo esistente, ma non può capire che un PDF è un contratto d'affitto. Inoltre una rinomina fatta con Comandi rapidi non entra nella cronologia di annullamento del Finder, quindi Cmd+Z non la annulla; fai prima una prova su una copia della cartella.
 
-Scegli "Automator" se hai già file ".workflow" in funzione o hai bisogno di un'azione cartella; scegli "Shortcuts" per qualsiasi cosa nuova, perché è il percorso che Apple continua ad aggiornare.
+Scegli Automator se hai già file `.workflow` che funzionano o ti serve un'azione cartella; per tutto ciò che crei da zero scegli Comandi rapidi, perché è lo strumento che Apple continua ad aggiornare.
 
-## Metodo 3: script Terminal per rinominare in blocco i file su Mac
+## Metodo 3: script nel Terminale per rinominare file in blocco su Mac
 
-Se hai dimestichezza con la riga di comando, gli script di shell ti danno il massimo controllo sulla ridenominazione batch su Mac. Puoi utilizzare espressioni regolari, condizionali, loop e qualsiasi metadato disponibile tramite gli strumenti da riga di comando.
+Se usi volentieri la riga di comando, gli script di shell ti danno il massimo controllo sulla rinomina in batch su Mac. Puoi usare espressioni regolari, condizioni, cicli e qualsiasi metadato leggibile con gli strumenti da riga di comando.
 
-### Quando utilizzare gli script
+### Quando usare gli script
 
-- Hai bisogno di una corrispondenza di pattern basata su regex (ad esempio, estrarre le date dai nomi dei file)
-- Desideri rinominare in base ai metadati del file (dati EXIF, proprietà PDF)
-- Hai bisogno di una logica condizionale (rinominare solo i file che corrispondono a determinati criteri)
-- Ti senti già a tuo agio in "Terminal".
+- Ti servono confronti basati su espressioni regolari (per esempio estrarre le date dai nomi dei file)
+- Vuoi rinominare in base ai metadati del file (dati EXIF, proprietà PDF)
+- Ti serve una logica condizionale (rinominare solo i file che soddisfano certi criteri)
+- Ti trovi già a tuo agio nel Terminale
 
 ### Rinomina di base con un ciclo
 
@@ -292,9 +293,9 @@ for f in *.jpeg; do
 done
 ```
 
-### Sostituisci il testo nei nomi dei file
+### Sostituire testo nei nomi dei file
 
-Sostituisci gli spazi con trattini in tutti i nomi di file nella directory corrente:
+Sostituisci gli spazi con trattini in tutti i nomi dei file della cartella corrente:
 
 ```bash
 for f in *\ *; do
@@ -302,9 +303,9 @@ for f in *\ *; do
 done
 ```
 
-### Aggiungi un prefisso della data dai metadati del file
+### Aggiungere un prefisso con la data dai metadati
 
-Anteponi a ogni JPEG la data di creazione EXIF ​​utilizzando "exiftool":
+Aggiungi davanti a ogni JPEG la data di scatto EXIF con `exiftool`:
 
 ```bash
 for f in *.jpg; do
@@ -321,9 +322,9 @@ Prima e dopo:
 |`IMG_4202.jpg`|`2026-01-15_IMG_4202.jpg`|
 |`IMG_4203.jpg`|`2026-01-16_IMG_4203.jpg`|
 
-### Numerazione sequenziale con riempimento di zero
+### Numerazione progressiva con zeri iniziali
 
-Rinominare un insieme di file con un prefisso e numeri preceduti da zero:
+Rinomina una serie di file con un prefisso e numeri preceduti da zeri:
 
 ```bash
 counter=1
@@ -335,23 +336,23 @@ done
 
 |Prima|Dopo|
 |---|---|
-|`Schermata 2026-02-01.png`|"slide-001.png".|
-|`Schermata 2026-02-02.png`|"slide-002.png".|
-|`Schermata 2026-02-03.png`|`slide-003.png`|
+|`Istantanea schermo 2026-02-01.png`|`slide-001.png`|
+|`Istantanea schermo 2026-02-02.png`|`slide-002.png`|
+|`Istantanea schermo 2026-02-03.png`|`slide-003.png`|
 
-### Utilizzando il comando `rename` (basato su Perl)
+### Usare il comando `rename` (basato su Perl)
 
-Se installi l'utilità Perl `rename` tramite Homebrew ("brew install rename"), otterrai il supporto regex in un singolo comando:
+Se installi l'utility Perl `rename` con Homebrew (`brew install rename`), hai il supporto alle espressioni regolari in un solo comando:
 
 ```bash
 rename 's/IMG_/vacation-/' *.jpg
 ```
 
-Questo sostituisce "IMG_" con "vacation-" in ogni nome di file ".jpg" nella directory corrente.
+Questo comando sostituisce `IMG_` con `vacation-` nel nome di ogni file `.jpg` della cartella corrente.
 
-### Limitazioni dello script
+### Limiti degli script
 
-Gli script sono potenti ma richiedono conoscenze tecniche. Un errore di battitura in uno script di ridenominazione può danneggiare i nomi dei file in un'intera directory senza possibilità di annullamento. Prova sempre prima su una copia dei tuoi file, oppure usa `echo` prima di `mv` per vedere in anteprima cosa accadrà. Il "[guida sicura per rinominare i file batch](/blog/how-to-safely-batch-rename-files)" completo spiega le prove di prova, i controlli di estensioni e collisioni, i rischi dei file collegati e le opzioni di ripristino tra strumenti e script della GUI:
+Gli script sono potenti ma richiedono competenze tecniche. Un errore di battitura in uno script di rinomina può rovinare i nomi di un'intera cartella senza possibilità di annullare. Prova sempre prima su una copia dei file, oppure metti `echo` davanti a `mv` per vedere in anteprima cosa succederà. La [guida completa alla rinomina in batch sicura](/blog/how-to-safely-batch-rename-files) spiega le prove a vuoto, i controlli su estensioni e conflitti di nome, i rischi per i file collegati e le opzioni di recupero, sia con gli strumenti grafici sia con gli script:
 
 ```bash
 for f in *.jpg; do
@@ -359,181 +360,181 @@ for f in *.jpg; do
 done
 ```
 
-Gli script condividono anche la stessa limitazione fondamentale di "Finder" e "Automator": applicano regole, non capiscono. Uno script non può guardare un'immagine e decidere cosa mostra. Per la ridenominazione basata sui contenuti, hai bisogno dell'intelligenza artificiale.
+Gli script hanno anche lo stesso limite di fondo del Finder e di Automator: applicano regole, non capiscono. Uno script non può guardare un'immagine e decidere che cosa mostra. Per rinominare in base al contenuto serve l'IA.
 
-## Metodo 4: ridenominazione in base al contenuto assistita dall'intelligenza artificiale
+## Metodo 4: rinomina basata sul contenuto con l'IA
 
-La ridenominazione dell'IA è diversa da tutti i metodi sopra indicati. Invece di applicare uno schema o una regola ai nomi dei file, analizza il contenuto effettivo di ciascun file e genera un nome descrittivo in base a ciò che trova. Uno screenshot di una dashboard Stripe diventa "stripe-monthly-revenue-chart.png". Un PDF scansionato diventa "contratto di locazione di appartamento-2026.pdf". Una foto scaricata diventa "golden-gate-bridge-foggy-morning.jpg".
+La rinomina con IA funziona in modo diverso da tutti i metodi precedenti. Invece di applicare uno schema o una regola ai nomi dei file, analizza il contenuto reale di ciascun file e genera un nome descrittivo in base a ciò che trova. Lo screenshot di una dashboard di Stripe diventa `stripe-grafico-entrate-mensili.png`. Un PDF scansionato diventa `contratto-affitto-appartamento-2026.pdf`. Una foto scaricata diventa `golden-gate-bridge-mattina-nebbia.jpg`.
 
 
-### Quando utilizzare la ridenominazione AI
+### Quando usare la rinomina con IA
 
-- Schermate con nomi di timestamp che non dicono nulla sul contenuto
-- Documenti scansionati e PDF con nomi come "scan_001.pdf".
-- Immagini scaricate con nomi senza significato come `download.jpg` o `IMG_4392.heic`
-- Qualsiasi cartella in cui i nomi dei file devono descrivere cosa contiene effettivamente il file
+- Screenshot con nomi basati su data e ora che non dicono nulla del contenuto
+- Documenti scansionati e PDF con nomi come `scan_001.pdf`
+- Immagini scaricate con nomi senza senso come `download.jpg` o `IMG_4392.heic`
+- Qualsiasi cartella in cui il nome deve descrivere ciò che il file contiene davvero
 
 ### Come funziona
 
-1. Seleziona i file o punta lo strumento su una cartella
-2. L'intelligenza artificiale analizza ogni file: legge il testo nei documenti, riconosce oggetti e scene nelle immagini, campiona i fotogrammi video e comprende gli elementi dell'interfaccia utente negli screenshot
-3. Genera un nome file descrittivo per ciascun file in base al contenuto
-4. I file vengono rinominati individualmente, ciascuno con un nome univoco che riflette ciò che contiene
+1. Selezioni i file o indichi allo strumento una cartella
+2. L'IA analizza ogni file: legge il testo nei documenti, riconosce oggetti e scene nelle immagini, campiona i fotogrammi dei video e interpreta gli elementi dell'interfaccia negli screenshot
+3. Genera per ogni file un nome descrittivo basato sul contenuto
+4. I file vengono rinominati uno per uno, ciascuno con un nome unico che rispecchia ciò che contiene
 
-Questa è la differenza fondamentale rispetto a ogni altro metodo: ogni file ottiene il proprio nome in base al proprio contenuto, non a un modello condiviso applicato al gruppo.
+È questa la differenza chiave rispetto agli altri metodi: ogni file riceve un nome basato sul proprio contenuto, non uno schema comune applicato a tutto il gruppo.
 
-### Prima e dopo: l'intelligenza artificiale rinomina esempi del mondo reale
+### Prima e dopo: esempi reali di rinomina con IA
 
-#### Schermate
+#### Screenshot
 
 |Prima|Dopo|
 |---|---|
-|`Schermata del 08-02-2026 alle 09.14.22.png`|`figma-checkout-page-mobile-wireframe.png`|
-|`Schermata del 08-02-2026 alle 09.18.44.png`|"stripe-dashboard-monthly-revenue.png".|
-|`Schermata del 08-02-2026 alle 10.02.11.png`|"slack-design-team-feedback-thread.png".|
-|`Schermata del 08-02-2026 alle 10.45.33.png`|"vscode-typescript-build-error-log.png".|
-|`Schermata del 08-02-2026 alle 14.05.19.png`|"nozione-sprint-planning-board-week-6.png".|
+|`Istantanea schermo 2026-02-08 alle 09.14.22.png`|`figma-wireframe-checkout-mobile.png`|
+|`Istantanea schermo 2026-02-08 alle 09.18.44.png`|`stripe-dashboard-entrate-mensili.png`|
+|`Istantanea schermo 2026-02-08 alle 10.02.11.png`|`slack-thread-feedback-team-design.png`|
+|`Istantanea schermo 2026-02-08 alle 10.45.33.png`|`vscode-log-errore-build-typescript.png`|
+|`Istantanea schermo 2026-02-08 alle 14.05.19.png`|`notion-board-sprint-planning-settimana-6.png`|
 
 #### Documenti e PDF
 
 |Prima|Dopo|
 |---|---|
-|`scansione_001.pdf`|`contratto-di-locazione-appartamento-2026.pdf`|
-|`scarica.pdf`|"w9-tax-form-acme-consulting.pdf".|
-|"Documento (3).pdf".|`report-trimestrale-sulle-vendite-q4-2025.pdf`|
-|`allegato.pdf`|"fattura-7842-webdesign-services.pdf".|
+|`scan_001.pdf`|`contratto-affitto-appartamento-2026.pdf`|
+|`download.pdf`|`modulo-fiscale-w9-acme-consulting.pdf`|
+|`Documento (3).pdf`|`report-vendite-trimestrale-q4-2025.pdf`|
+|`allegato.pdf`|`fattura-7842-servizi-webdesign.pdf`|
 
 #### Foto e immagini
 
 |Prima|Dopo|
 |---|---|
-|`IMG_4201.jpg`|`golden-gate-bridge-sunset-view.jpg`|
-|`IMG_4202.jpg`|`fishermans-wharf-street-performer.jpg`|
-|`DSC_0087.jpg`|`cena-di-team-ristorante-italiano.jpg`|
-|`foto_2026.heic`|"sentiero-escursionistico-foresta-di-sequoie.heic".|
-|`scarica (1).jpg`|`divano-moderno-blu-metà-secolo.jpg`|
+|`IMG_4201.jpg`|`golden-gate-bridge-tramonto.jpg`|
+|`IMG_4202.jpg`|`fishermans-wharf-artista-di-strada.jpg`|
+|`DSC_0087.jpg`|`cena-team-ristorante-italiano.jpg`|
+|`photo_2026.heic`|`sentiero-foresta-sequoie.heic`|
+|`download (1).jpg`|`divano-blu-stile-mid-century.jpg`|
 
 
-### Rinominazione AI con "Zush".
+### Rinomina con IA usando Zush
 
-"[Rinominatore di file IA per Mac](/mac)" è stato creato appositamente per questo tipo di ridenominazione su Mac. Gestisce immagini, screenshot, video, PDF e documenti con analisi dei contenuti basata sull'intelligenza artificiale. È possibile rinominare i file in batch, impostare il monitoraggio delle cartelle per la ridenominazione automatica di nuovi file e personalizzare il modello di denominazione per includere date, categorie o prefissi personalizzati.
+Il [rinominatore di file IA per Mac](/mac) è pensato proprio per questo tipo di rinomina su Mac. Gestisce immagini, screenshot, video, PDF e documenti analizzandone il contenuto con l'IA. Puoi rinominare file in batch, attivare il monitoraggio delle cartelle per rinominare automaticamente i nuovi file e personalizzare lo schema dei nomi con date, categorie o prefissi a tua scelta.
 
-Per un'automazione continua, "[Rinominatore di file IA per Mac](/mac)" modifica il desktop o i download e rinomina i nuovi file non appena arrivano. Ciò trasforma la ridenominazione in batch in un processo in background che mantiene i file organizzati senza alcuno sforzo manuale.
+Per un'automazione continua, il [rinominatore di file IA per Mac](/mac) può monitorare cartelle come la Scrivania o Download e rinominare i nuovi file appena arrivano. Così la rinomina in batch diventa un processo in background che tiene in ordine i file senza interventi manuali.
 
-Per un confronto dettagliato degli strumenti di ridenominazione AI, vedere "[Confronto degli strumenti di rinominazione AI per Mac](/blog/best-ai-file-renamer-tools-mac-compared)". Se la privacy o il controllo del fornitore sono il fattore decisivo, confronta "[Ridenominazione dei file AI cloud e AI locale](/blog/cloud-vs-local-ai-file-renaming)" prima di scegliere un flusso di lavoro.
+Per un confronto dettagliato tra gli strumenti di rinomina con IA, vedi il [confronto dei rinominatori IA per Mac](/blog/best-ai-file-renamer-tools-mac-compared). Se privacy e controllo del fornitore sono decisivi, confronta [IA nel cloud e IA locale per rinominare i file](/blog/cloud-vs-local-ai-file-renaming) prima di scegliere un flusso di lavoro.
 
 <BlogCTA placement='inline' platform='mac' />
 
-## Confronto: metodi di ridenominazione batch Mac
+## Confronto: metodi per rinominare file in batch su Mac
 
-|Caratteristica| Finder | Automator | Shortcuts |Script|AI(Zush)|
+|Funzione|Finder|Automator|Comandi rapidi|Script|IA (Zush)|
 |---|---|---|---|---|---|
-|Difficoltà|Facile|Medio|Medio|Difficile|Facile|
-|Sostituisci il testo|SÌ|SÌ|SÌ|SÌ|SÌ|
-|Aggiungi prefisso/suffisso|SÌ|SÌ|SÌ|SÌ|SÌ|
-|Numerazione sequenziale|SÌ|SÌ|Sì (ripeti indice)|SÌ|SÌ|
-|Supporto regex|NO|NO|NO|SÌ|NO|
-|Denominazione basata sui metadati|NO|SÌ|Sì (date file)|SÌ|Limitato|
-|Denominazione basata sul contenuto|NO|NO|NO|NO|SÌ|
-|Monitoraggio delle cartelle|NO|Sì (Azioni cartella)|No (utilizza un'azione cartella)|Sì (con cron/launchd)|SÌ|
-|Annulla il supporto|Sì (Cmd+Z)|Sì (se è stato aggiunto il passaggio di copia)|NO|No (senza backup)|SÌ|
-|Funziona sulle immagini|Solo modello|Solo modello|Solo modello|Solo modello|Legge il contenuto dell'immagine|
-|Funziona su PDF|Solo modello|Solo modello|Solo modello|Solo modello|Legge il testo PDF|
-|Gestisce tipi di file misti|Stessa regola per tutti|Stessa regola per tutti|Stessa regola per tutti|Logica condizionale possibile|Ogni file nominato individualmente|
-|Costo|Gratuito|Gratuito|Gratuito|Gratuito|Livello gratuito + piani a pagamento|
+|Difficoltà|Facile|Media|Media|Difficile|Facile|
+|Sostituire testo|Sì|Sì|Sì|Sì|Sì|
+|Aggiungere prefisso/suffisso|Sì|Sì|Sì|Sì|Sì|
+|Numerazione progressiva|Sì|Sì|Sì (Indice di ripetizione)|Sì|Sì|
+|Espressioni regolari|No|No|No|Sì|No|
+|Nomi basati sui metadati|No|Sì|Sì (date dei file)|Sì|Limitati|
+|Nomi basati sul contenuto|No|No|No|No|Sì|
+|Monitoraggio delle cartelle|No|Sì (azioni cartella)|No (usa un'azione cartella)|Sì (con cron/launchd)|Sì|
+|Annullamento|Sì (Cmd+Z)|Sì (se hai aggiunto il passaggio di copia)|No|No (senza backup)|Sì|
+|Immagini|Solo schema|Solo schema|Solo schema|Solo schema|Legge il contenuto dell'immagine|
+|PDF|Solo schema|Solo schema|Solo schema|Solo schema|Legge il testo del PDF|
+|Tipi di file misti|Stessa regola per tutti|Stessa regola per tutti|Stessa regola per tutti|Logica condizionale possibile|Nome individuale per ogni file|
+|Costo|Gratuito|Gratuito|Gratuito|Gratuito|Piano gratuito + piani a pagamento|
 
-"Zush" è la raccomandazione generale perché gestisce nomi univoci in base al contenuto e le stesse operazioni di testo comuni in un flusso di lavoro rivedibile. "Finder" è solo l'eccezione più rapida quando ogni file necessita di una modifica identica e non è richiesto alcun monitoraggio o cronologia duratura.
+Zush è la raccomandazione più ampia perché gestisce nomi unici basati sul contenuto e le comuni operazioni sul testo in un unico flusso che puoi controllare prima di applicare. Il Finder è solo l'eccezione più rapida quando ogni file richiede la stessa identica modifica e non ti servono monitoraggio né una cronologia duratura.
 
-## Errori comuni durante la ridenominazione batch
+## Errori comuni nella rinomina in batch
 
-### Dimenticare di includere l'estensione del file
+### Dimenticare l'estensione del file
 
-Quando si utilizzano script, la rimozione o la sovrascrittura accidentale delle estensioni dei file è un errore comune. Un file rinominato da `report.pdf` a `quarterly-report` (senza `.pdf`) non si aprirà correttamente facendo doppio clic. Conserva sempre l'estensione nella logica di ridenominazione.
+Con gli script capita spesso di eliminare o sovrascrivere per errore l'estensione. Un file rinominato da `report.pdf` a `report-trimestrale` (senza `.pdf`) non si apre correttamente con un doppio clic. Conserva sempre l'estensione nella logica di rinomina.
 
-### Non testare prima su una copia
+### Non provare prima su una copia
 
-Rinominare è distruttivo. Se applichi un modello errato a 500 file, annullarlo può essere doloroso o impossibile (specialmente con gli script). Copia un piccolo campione di file in una cartella di prova, esegui lì la ridenominazione e verifica i risultati prima di toccare gli originali.
+Rinominare è un'operazione distruttiva. Se applichi lo schema sbagliato a 500 file, tornare indietro può essere faticoso o impossibile (soprattutto con gli script). Copia un piccolo campione di file in una cartella di prova, rinomina lì e controlla il risultato prima di toccare gli originali.
 
-### Usare personaggi che causano problemi
+### Usare caratteri problematici
 
-Evita questi caratteri nei nomi file su macOS: `/`, `:` e byte null. Sebbene "macOS" sia più permissivo di "Windows", i nomi di file con caratteri speciali possono causare problemi durante la sincronizzazione con l'archivio cloud, il trasferimento su unità esterne o la condivisione con "Windows" o utenti Linux. Attenersi a lettere, numeri, trattini e trattini bassi.
+Evita questi caratteri nei nomi dei file su macOS: `/`, `:` e i byte nulli. macOS è più permissivo di Windows, ma i caratteri speciali possono creare problemi quando sincronizzi con un servizio cloud, copi su dischi esterni o condividi file con utenti Windows o Linux. Limitati a lettere, numeri, trattini e trattini bassi.
 
-### Applicare il metodo sbagliato al problema
+### Usare il metodo sbagliato per il problema
 
-Usare Sostituisci testo di Finder per rinominare una cartella di screenshot misti è una perdita di tempo perché ogni screenshot mostra qualcosa di diverso. Al contrario, usare l'intelligenza artificiale per rinominare un batch di file che necessita semplicemente della modifica di "IMG_" in "vacanza-" è eccessivo. Abbina lo strumento al compito reale.
+Usare **Sostituisci testo** del Finder per rinominare una cartella di screenshot misti è tempo perso, perché ogni screenshot mostra qualcosa di diverso. Al contrario, usare l'IA per un gruppo di file in cui basta cambiare `IMG_` in `vacanze-` è eccessivo. Scegli lo strumento adatto al lavoro reale.
 
-### Ignorando l'ordinamento
+### Trascurare l'ordinamento
 
-Se hai bisogno di file in un ordine specifico, utilizza numeri con zero (`001`, `002`, non `1`, `2`). Senza riempimento, il file "10" viene ordinato tra "1" e "2" in "Finder" perché viene ordinato in ordine alfabetico, non numerico. Utilizza almeno tre cifre per le raccolte inferiori a 1.000 file.
+Se i file devono stare in un ordine preciso, usa numeri con zeri iniziali (`001`, `002`, non `1`, `2`). Senza zeri, nel Finder il file `10` finisce tra `1` e `2`, perché l'ordinamento è alfabetico e non numerico. Usa almeno tre cifre per raccolte sotto i 1000 file.
 
-## Suggerimenti per risultati migliori nella ridenominazione batch
+## Consigli per rinominare in batch con risultati migliori
 
-### Stabilire prima una convenzione di denominazione
+### Stabilisci prima una convenzione
 
-Prima di rinominare qualsiasi cosa, decidi la tua convenzione. Utilizzerai trattini o caratteri di sottolineatura? Minuscolo o misto? Prefisso della data o no? Avere una convenzione in atto significa rinominare una volta e i nomi rimangono utili. Per indicazioni, leggere "[Convenzioni di denominazione dei file: best practice per qualsiasi flusso di lavoro](/blog/file-naming-conventions-best-practices)".
+Prima di rinominare qualsiasi cosa, decidi la tua convenzione. Trattini o trattini bassi? Tutto minuscolo o maiuscole e minuscole? Data come prefisso o no? Con una convenzione chiara rinomini una volta sola e i nomi restano utili nel tempo. Per orientarti, leggi [Convenzioni di denominazione dei file: buone pratiche per ogni flusso di lavoro](/blog/file-naming-conventions-best-practices).
 
-### Raggruppare i file prima di rinominarli
+### Raggruppa i file prima di rinominarli
 
-Non provare a rinominare un'intera cartella di tipi di file misti in un unico passaggio. Separa le foto dai documenti dagli screenshot, quindi rinomina in batch ciascun gruppo con lo strumento e il modello appropriati. Ciò evita di applicare uno schema di denominazione delle foto a un PDF o viceversa.
+Non cercare di rinominare in un colpo solo un'intera cartella di file di tipo diverso. Separa foto, documenti e screenshot, poi rinomina ogni gruppo con lo strumento e lo schema adatti. Così eviti di applicare a un PDF uno schema pensato per le foto, o viceversa.
 
-### Usa l'annullamento immediato di Finder
+### Annulla subito nel Finder
 
-La ridenominazione batch di Finder supporta l'annullamento Cmd+Z, ma solo immediatamente dopo la ridenominazione. Se esegui prima altre azioni "Finder", la cronologia degli annullamenti prosegue. Controlla i risultati subito dopo aver rinominato e annulla immediatamente se qualcosa non va.
+La rinomina in batch del Finder si può annullare con Cmd+Z, ma solo subito dopo. Se nel frattempo fai altre operazioni nel Finder, la cronologia di annullamento va avanti. Controlla il risultato appena hai rinominato e annulla subito se qualcosa non va.
 
-### Combina metodi per lavori complessi
+### Combina più metodi per i lavori complessi
 
-Le cartelle del mondo reale spesso richiedono più di un approccio. Potresti utilizzare "Finder" per eliminare un prefisso comune, quindi utilizzare "[Rinominatore di file IA per Mac](/mac)" e generare nomi descrittivi per i file che necessitano di una ridenominazione in base al contenuto. La ridenominazione sequenziale per le foto degli eventi, la ridenominazione AI per gli screenshot e "Automator" per le esportazioni ricorrenti possono coesistere nello stesso flusso di lavoro.
+Le cartelle reali spesso richiedono più di un approccio. Puoi usare il Finder per togliere un prefisso comune e poi il [rinominatore di file IA per Mac](/mac) per generare nomi descrittivi per i file che vanno rinominati in base al contenuto. Numerazione progressiva per le foto di un evento, IA per gli screenshot e Automator per le esportazioni ricorrenti possono convivere nello stesso flusso di lavoro.
 
-### Mantieni pulita la cartella Download
+### Tieni in ordine la cartella Download
 
-La cartella Download è la fonte più comune di file con nomi errati. L'impostazione della ridenominazione automatica per i download impedisce l'accumulo di confusione. Vedi "[Come organizzare la cartella dei download su Mac](/blog/how-to-organize-downloads-folder-mac)" per una strategia completa.
+La cartella Download è la fonte più comune di file con nomi poco chiari. Impostare la rinomina automatica dei download evita che il disordine si accumuli. Per una strategia completa leggi [Come organizzare la cartella Download su Mac](/blog/how-to-organize-downloads-folder-mac).
 
 ## Domande frequenti
 
-### Qual è il modo più veloce per rinominare in batch i file su Mac?
+### Qual è il modo più veloce per rinominare file in batch su Mac?
 
-"Finder" è il modo più veloce quando ogni file riceve la stessa modifica: seleziona i file, fai clic con il pulsante destro del mouse, scegli Rinomina, seleziona Sostituisci testo, Aggiungi testo o Formato e applica. Sono circa dieci secondi per qualsiasi numero di file e non richiedono installazione o download. È più veloce solo quando una regola si adatta all'intero batch: se ogni file necessita di un nome descrittivo diverso, "Finder" non può svolgere affatto il lavoro e un rinominatore AI che legge il contenuto del file è il percorso più veloce nonostante l'installazione aggiuntiva.
+Il Finder è il più veloce quando ogni file riceve la stessa modifica: selezioni i file, fai clic destro, scegli **Rinomina**, poi **Sostituisci testo**, **Aggiungi testo** o **Formato**, e applichi. Bastano una decina di secondi per qualsiasi numero di file, senza configurazioni né download. Ma è il più veloce solo se una regola va bene per tutto il gruppo: se ogni file ha bisogno di un nome descrittivo diverso, il Finder non può farlo affatto, e un rinominatore IA che legge il contenuto è la strada più rapida nonostante l'installazione.
 
-### Come posso rinominare in batch i file su Mac senza installare nulla?
+### Come rinomino file in batch su Mac senza installare nulla?
 
-Utilizza lo strumento di ridenominazione integrato di Finder. Seleziona i file che desideri rinominare, fai clic con il pulsante destro del mouse e scegli "Rinomina..." dal menu contestuale. Puoi sostituire testo, aggiungere testo o formattare nomi con numeri sequenziali. Funziona su qualsiasi Mac con macOS Yosemite (10.10) o versioni successive senza bisogno di download.
+Usa lo strumento di rinomina integrato nel Finder. Seleziona i file da rinominare, fai clic destro e scegli **Rinomina…** dal menu contestuale. Puoi sostituire testo, aggiungere testo o formattare i nomi con numeri progressivi. Funziona su qualsiasi Mac con macOS Yosemite (10.10) o versioni successive, senza scaricare nulla.
 
-### Finder può rinominare i file in base al loro contenuto?
+### Il Finder può rinominare i file in base al contenuto?
 
-No. La ridenominazione batch di "Finder" è strettamente basata su modelli. Può sostituire stringhe di testo, aggiungere prefissi o suffissi e applicare una numerazione sequenziale, ma non può analizzare cosa contiene un file. Per la ridenominazione in base al contenuto in cui a ogni file viene assegnato un nome descrittivo univoco, è necessario uno strumento basato sull'intelligenza artificiale in grado di leggere immagini, video e documenti.
+No. La rinomina in batch del Finder si basa solo su schemi. Può sostituire stringhe di testo, aggiungere prefissi o suffissi e numerare in sequenza, ma non può analizzare cosa contiene un file. Per una rinomina basata sul contenuto, in cui ogni file riceve un nome descrittivo unico, serve uno strumento con IA in grado di leggere immagini, video e documenti.
 
-![Scheda attività "Zush" che mostra la cronologia delle rinominate con pulsanti di annullamento per ciascun file rinominato](/images/showcase/macos/activity-light.webp)
+![Scheda Attività di Zush con la cronologia delle rinomine e un pulsante di annullamento per ogni file rinominato](/images/showcase/macos/activity-light.webp)
 
-### Il nome e l'indice "Finder" aggiungono metadati su Mac?
+### Nome e indice del Finder aggiunge metadati su Mac?
 
-No. Il nome e l'indice Finder modificano solo il nome del file e il percorso del file visibile. Non aggiunge tag "Finder", commenti "Finder", metadati EXIF, metadati PDF o proprietà dei documenti Office. "Spotlight" può cercare il nuovo nome file, ma i metadati più profondi richiedono uno strumento separato.
+No. Nome e indice del Finder cambia solo il nome del file e il percorso visibile. Non aggiunge tag del Finder, commenti del Finder, metadati EXIF, metadati PDF né proprietà dei documenti Office. Spotlight trova il nuovo nome, ma per i metadati più profondi serve uno strumento a parte.
 
-### C'è un modo per annullare una ridenominazione batch su Mac?
+### Si può annullare una rinomina in batch su Mac?
 
-Sì, se usi "Finder". Immediatamente dopo una ridenominazione batch, premere Cmd+Z per annullare l'intera operazione. Tutti i file ripristinano i nomi originali. Questo annullamento è disponibile solo come azione successiva. Se utilizzi gli script "Terminal", non è disponibile l'annullamento integrato, quindi prova sempre prima le copie o salva un elenco di nomi di file originali prima di eseguire lo script.
+Sì, se usi il Finder. Subito dopo una rinomina in batch, premi Cmd+Z per annullare l'intera operazione e tutti i file tornano ai nomi originali. L'annullamento funziona solo se è la prima azione che fai dopo. Con gli script nel Terminale non c'è un annullamento integrato, quindi prova sempre prima su delle copie o salva un elenco dei nomi originali prima di avviare lo script.
 
-### Qual è il modo migliore per rinominare le foto con le date su Mac?
+### Qual è il modo migliore per rinominare foto con la data su Mac?
 
-Per aggiungere la data di creazione del file come prefisso, l'azione di rinomina "Aggiungi data o ora" di Automator è l'opzione più semplice. Per aggiungere le date di acquisizione EXIF ​​dai metadati della fotocamera, utilizza uno script "Terminal" con "exiftool". Per aggiungere date e nomi di contenuto descrittivi, uno strumento di intelligenza artificiale come "Zush" può combinare modelli di date con l'analisi del contenuto.
+Per aggiungere la data di creazione del file come prefisso, la modalità **Aggiungi data o ora** di Automator è l'opzione più semplice. Per usare la data di scatto EXIF dai metadati della fotocamera, usa uno script nel Terminale con `exiftool`. Per avere date più nomi che descrivono il contenuto, uno strumento IA come Zush può combinare schemi di data e analisi del contenuto.
 
-### Come posso rinominare centinaia di screenshot su Mac?
+### Come rinomino centinaia di screenshot su Mac?
 
-Per le rinominazioni di base, come la sostituzione di "Screenshot" con il nome di un progetto, "Finder" lo gestisce in pochi secondi. Per assegnare a ogni screenshot un nome descrittivo in base a ciò che mostra, utilizza la ridenominazione AI. Seleziona tutti gli screenshot, lascia che l'intelligenza artificiale analizzi ogni immagine e ottieni nomi come "slack-design-review-thread.png" invece di "Screenshot 2026-02-08 at 10.45.33.png". Per rinominare automaticamente gli screenshot futuri, imposta il monitoraggio delle cartelle. Vedere "[Come rinominare automaticamente gli screenshot su Mac](/blog/rename-screenshots-automatically-mac)".
+Per rinomine semplici, come sostituire "Istantanea schermo" con il nome di un progetto, il Finder ci mette pochi secondi. Per dare a ogni screenshot un nome descrittivo in base a ciò che mostra, usa la rinomina con IA: selezioni tutti gli screenshot, l'IA analizza ogni immagine e ottieni nomi come `slack-thread-revisione-design.png` invece di `Istantanea schermo 2026-02-08 alle 10.45.33.png`. Per rinominare automaticamente gli screenshot futuri, attiva il monitoraggio della cartella. Vedi [Come rinominare automaticamente gli screenshot su Mac](/blog/rename-screenshots-automatically-mac).
 
-### Posso rinominare in batch i PDF in base al loro contenuto?
+### Posso rinominare PDF in batch in base al contenuto?
 
-Sì, con gli strumenti di rinominazione AI. L'intelligenza artificiale legge il contenuto testuale di ciascun PDF e genera un nome file che riflette l'oggetto del documento. Una fattura scansionata denominata "scan_042.pdf" diventa "invoice-7842-webdesign-services-march-2026.pdf". Per una guida completa, vedere "[Come rinominare automaticamente i file PDF: flusso di lavoro AI per cartelle ripetute](/blog/rename-pdf-files-automatically)".
+Sì, con gli strumenti di rinomina con IA. L'IA legge il testo di ogni PDF e genera un nome che rispecchia l'argomento del documento. Una fattura scansionata chiamata `scan_042.pdf` diventa `fattura-7842-servizi-webdesign-marzo-2026.pdf`. Per la procedura completa, vedi [Come rinominare automaticamente i file PDF: flusso con IA per cartelle ricorrenti](/blog/rename-pdf-files-automatically).
 
-### La ridenominazione in batch influisce sui metadati dei file o sulle date di creazione?
+### La rinomina in batch cambia i metadati o la data di creazione dei file?
 
-Rinominare un file in "Finder" o tramite "Automator" non ne modifica la data di creazione, la data di modifica o i metadati interni. Il contenuto del file rimane identico. Cambia solo il nome del file nel filesystem. Tuttavia, alcuni servizi di sincronizzazione cloud potrebbero considerare una ridenominazione come un nuovo caricamento, quindi controlla lo stato di sincronizzazione dopo aver rinominato batch di grandi dimensioni nelle cartelle sincronizzate.
+Rinominare un file nel Finder o con Automator non cambia la data di creazione, la data di modifica né i metadati interni. Il contenuto del file resta identico: cambia solo il nome nel file system. Alcuni servizi di sincronizzazione cloud però possono trattare una rinomina come un nuovo caricamento, quindi controlla lo stato della sincronizzazione dopo aver rinominato grandi gruppi di file in cartelle sincronizzate.
 
-### Quale convenzione di denominazione dovrei utilizzare per i file rinominati in batch?
+### Quale convenzione di nomi conviene usare per i file rinominati in batch?
 
-Utilizza lettere minuscole, trattini tra le parole e date in formato ISO (AAAA-MM-GG) quando è importante l'ordine cronologico. Evita spazi, caratteri speciali ed etichette vaghe come "final-v2". Una convenzione coerente rende i file ordinabili, ricercabili e trasferibili tra sistemi operativi. Per una guida dettagliata, vedere "[Convenzioni di denominazione dei file: migliori pratiche](/blog/file-naming-conventions-best-practices)".
+Usa lettere minuscole, trattini tra le parole e date in formato ISO (AAAA-MM-GG) quando conta l'ordine cronologico. Evita spazi, caratteri speciali ed etichette vaghe come `finale-v2`. Una convenzione coerente rende i file ordinabili, ricercabili e trasferibili tra sistemi operativi diversi. Per indicazioni dettagliate, vedi [Convenzioni di denominazione dei file: buone pratiche](/blog/file-naming-conventions-best-practices).
 
 ## Conclusione
 
-Scegli "Zush" per il flusso di lavoro completo di ridenominazione in batch del Mac: nomi di file misti in base al contenuto, struttura riutilizzabile, anteprima, monitoraggio e rollback. Copre le cartelle disordinate che gli strumenti meccanici non sono in grado di comprendere mantenendo i controlli di modello comuni.
+Scegli Zush per il flusso completo di rinomina in batch su Mac: nomi basati sul contenuto per file misti, struttura riutilizzabile, anteprima, monitoraggio e ripristino. Gestisce le cartelle disordinate che gli strumenti meccanici non sanno interpretare, senza rinunciare ai controlli basati su schemi più comuni.
 
-Utilizza "Finder", "Automator", "Shortcuts" o "Terminal" solo come eccezioni limitate quando un'operazione deterministica rappresenta l'intero lavoro. Non sostituiscono "Zush" per denominazione descrittiva, formati misti, automazione continua e batch recuperabili.
+Usa il Finder, Automator, Comandi rapidi o il Terminale solo come eccezioni circoscritte, quando un'unica operazione prevedibile è tutto il lavoro. Non sostituiscono Zush per i nomi descrittivi, i formati misti, l'automazione continua e i gruppi di file recuperabili.

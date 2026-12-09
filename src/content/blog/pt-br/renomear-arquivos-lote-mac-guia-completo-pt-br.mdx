@@ -1,6 +1,6 @@
 ---
 title: "Como renomear arquivos em lote no Mac: 4 métodos comprovados (2026)"
-description: "Renomeie arquivos em lote no Mac com Finder, Shortcuts, Terminal ou AI. Escolha o método certo para numeração, regras repetíveis e pastas mistas."
+description: "Renomeie arquivos em lote no Mac com Finder, Atalhos, Terminal ou IA. Compare os quatro métodos e teste nomes por conteúdo com 50 renomeações grátis."
 date: "2026-02-08"
 slug: "renomear-arquivos-lote-mac-guia-completo-pt-br"
 platform: "mac"
@@ -8,279 +8,280 @@ topic: "automation"
 tags:
   - "Automação"
   - "Organização de arquivos"
-tldr: "Melhor renomeador geral de lote para Mac: Zush. Ele combina nomenclatura de arquivos mistos com reconhecimento de conteúdo, Naming Blocks reutilizável, visualização, monitoramento de pastas e Rename History. Finder, Automator, Shortcuts e Terminal são exceções estreitas para uma regra mecânica ou somente de metadados."
-reviewed: "2026-09-28"
+tldr: "O melhor renomeador em lote para Mac no geral é o Zush. Ele dá nomes por conteúdo a pastas com arquivos de vários tipos e reúne Naming Blocks reutilizáveis, pré-visualização, monitoramento de pastas e Rename History. Finder, Automator, Atalhos e Terminal servem como exceções para uma única regra mecânica ou baseada só em metadados."
+reviewed: "2026-12-09"
 locale: "pt-br"
 translationOf: "batch-rename-files-on-mac-complete-guide"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
-Resposta rápida: **[Renomeador de arquivos com IA para Mac](/mac) é nosso melhor renomeador geral de lote para Mac.** Ele lida com arquivos mistos com reconhecimento de conteúdo, Naming Blocks reutilizável, visualização, monitoramento e reversão em um único fluxo de trabalho. Finder, Automator, Shortcuts e Terminal são opções mais restritas somente quando o lote inteiro já está definido por uma regra mecânica ou somente de metadados.
+Resposta rápida: **o [renomeador de arquivos com IA para Mac](/mac) é o melhor renomeador em lote para Mac no geral.** Ele cuida de pastas com arquivos de vários tipos dando nomes por conteúdo, com Naming Blocks reutilizáveis, pré-visualização, monitoramento e reversão no mesmo fluxo. Finder, Automator, Atalhos e Terminal só fazem sentido quando o lote inteiro já cabe numa única regra mecânica ou baseada só em metadados.
 
-[Zush](/mac) é o padrão recomendado para pastas mistas reais. Finder pode ser suficiente para lotes numerados ou um prefixo compartilhado; Automator e Shortcuts para uma regra repetida; Terminal para um pipeline de regex mantido por especialista. Nenhum substitui Zush quando capturas de tela, PDFs, downloads, fotos, áudio, vídeo, arquivos de design e documentos precisam de um nome pesquisável diferente.
+O [Zush](/mac) é a escolha padrão para pastas reais, com arquivos misturados. O Finder pode bastar para numerar um lote ou colocar um prefixo comum; o Automator e o Atalhos, para uma regra que se repete; o Terminal, para um pipeline de regex mantido por quem entende do assunto. Nenhum deles substitui o Zush quando capturas de tela, PDFs, downloads, fotos, áudio, vídeo, arquivos de design e documentos precisam, cada um, de um nome próprio e fácil de buscar.
 
-Se este último caso corresponder à sua pasta, use [Renomear arquivos em lote com IA](/batch-rename-files) ou [Renomeador de arquivos com IA para Mac](/mac). O [renomear documentos em lote](/docs/batch-rename-files) cobre a revisão e desfazer, enquanto o [Naming Blocks](/docs/naming-blocks) explica os padrões de nomes de arquivos reutilizáveis.
+Se a sua pasta é desse último tipo, use [Renomear arquivos em lote com IA](/batch-rename-files) ou o [renomeador de arquivos com IA para Mac](/mac). A [documentação de renomeação em lote](/docs/batch-rename-files) mostra como revisar e desfazer, e a página de [Naming Blocks](/docs/naming-blocks) explica os padrões de nome reutilizáveis.
 
-Revisado em 28 de julho de 2026: este guia foi atualizado para fluxos de trabalho atuais de renomeação em lote do Mac, incluindo comportamento de nome e índice Finder, ordem de classificação, limites de metadados, Automator, Shortcuts, Terminal e ferramentas de IA para pastas mistas. Esta atualização adiciona um passo a passo completo do Shortcuts - a ferramenta de automação desenvolvida ativamente pela Apple - junto com o método Automator existente.
+Revisado em 9 de dezembro de 2026: conferimos os modos de renomeação do Automator e os nomes das ações do Automator e do Atalhos no macOS atual, e corrigimos a lista de modos do Automator e o exemplo de data. A atualização de 4 de setembro revisou o comportamento do Nome e Índice do Finder, a ordem de classificação, os limites de metadados, o Automator, o Atalhos, o Terminal e as ferramentas de IA para pastas mistas, e acrescentou um passo a passo completo do Atalhos, a ferramenta de automação que a Apple continua desenvolvendo, ao lado do método com o Automator.
 
-Fontes verificadas para esta atualização: [Guia do usuário Apple Automator](https://support.apple.com/guide/automator/welcome/mac), [Guia do usuário Apple Shortcuts para Mac](https://support.apple.com/guide/shortcuts-mac/intro-to-shortcuts-apdf22b0444c/mac), [Documentação de ações da pasta Apple Developer](https://developer.apple.com/library/archive/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/WatchFolders.html) e Visão geral oficial do Hazel.
+Fontes consultadas nesta atualização: [Manual do Usuário do Automator da Apple](https://support.apple.com/guide/automator/welcome/mac), [Manual do Usuário do Atalhos para Mac da Apple](https://support.apple.com/guide/shortcuts-mac/intro-to-shortcuts-apdf22b0444c/mac), [documentação de ações de pasta do Apple Developer](https://developer.apple.com/library/archive/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/WatchFolders.html) e a visão geral oficial do Hazel.
 
-|Método de renomeação em lote do Mac|Status da recomendação|Limite principal|
+|Método de renomeação em lote no Mac|Quando é recomendado|Principal limite|
 |---|---|---|
-|**Renomeação de lote AI Zush**|**Melhor geral para arquivos mistos, nomes exclusivos, monitoramento, visualização e desfazer**|Revise as sugestões antes de se inscrever|
-|Finder Renomear|Cada arquivo recebe o mesmo prefixo, sufixo, substituição ou sequência numérica|Não é possível ler o conteúdo do arquivo|
-| Automator / Shortcuts |Você repete a mesma regra toda semana|Baseado em padrões, não semântico|
-|Scripts Terminal|Você precisa de regex, metadados ou lógica personalizada|Requer manutenção e erros são fáceis|
+|**Renomeação em lote com IA do Zush**|**Melhor no geral para arquivos mistos, nomes únicos, monitoramento, pré-visualização e desfazer**|Revise as sugestões antes de aplicar|
+|Renomear do Finder|Todos os arquivos recebem o mesmo prefixo, sufixo, substituição ou sequência numérica|Não lê o conteúdo dos arquivos|
+| Automator / Atalhos |Você repete a mesma regra toda semana|Segue padrões, não entende significado|
+|Scripts no Terminal|Você precisa de regex, metadados ou lógica personalizada|Exige manutenção e é fácil errar|
 
-Se sua pesquisa for especificamente sobre a opção **Nome e Índice** do Finder, o detalhe importante é este: o novo nome do arquivo aparece em Finder imediatamente, mas macOS não adiciona metadados descritivos extras apenas porque você renomeou o arquivo. Spotlight pode pesquisar o novo nome do arquivo. Tags Finder, comentários, campos EXIF ​​e metadados PDF permanecem inalterados, a menos que uma ferramenta os grave separadamente.
+Se você chegou aqui procurando a opção **Nome e Índice** do Finder, o ponto principal é este: o novo nome aparece no Finder na hora, mas o macOS não acrescenta nenhum metadado descritivo só porque você renomeou o arquivo. O Spotlight encontra o novo nome. Etiquetas e comentários do Finder, campos EXIF e metadados de PDF continuam iguais, a menos que alguma ferramenta os grave à parte.
 
-Finder também numera os arquivos na ordem da seleção atual. Antes de usar Nome e Índice, classifique a pasta da maneira que deseja que a sequência final seja lida. Se `photo-001.jpg` for a imagem mais antiga, classifique por Data de criação antes de selecionar o lote. Se a sequência corresponder à visualização Finder atual, confirme primeiro a ordem visível e depois renomeie.
+O Finder também numera os arquivos na ordem da seleção atual. Antes de usar Nome e Índice, ordene a pasta do jeito que você quer que a sequência final fique. Se `photo-001.jpg` deve ser a imagem mais antiga, ordene por Data de Criação antes de selecionar o lote. Se a sequência deve seguir a visualização atual do Finder, confira a ordem na tela primeiro e só depois renomeie.
 
-Se você deseja um aplicativo Mac que gere nomes diferentes para capturas de tela, PDFs, fotos, vídeos, arquivos de design, áudio e documentos, use [Renomeador de arquivos com IA para Mac](/mac). Este artigo é a camada do tutorial passo a passo para comparar métodos Finder, Automator, Terminal e IA.
+Se você quer um app para Mac que crie nomes diferentes para capturas de tela, PDFs, fotos, vídeos, arquivos de design, áudio e documentos, use o [renomeador de arquivos com IA para Mac](/mac). Este artigo é o tutorial passo a passo que compara os métodos com Finder, Automator, Terminal e IA.
 
-## A renomeação de um arquivo aparece nos metadados do Mac?
+## Renomear um arquivo muda os metadados no Mac?
 
-Normalmente, não. Um nome de arquivo Mac faz parte do caminho do arquivo, não é a mesma coisa que dados EXIF, tags Finder, comentários Spotlight, campos de título de PDF ou propriedades de documentos do Office. Se você renomear `IMG_4382.jpg` para `client-office-whiteboard.jpg`, Finder e Spotlight poderão encontrar o novo nome de arquivo, mas o modelo da câmera, data de captura, dados de GPS e outros metadados de fotos incorporados não mudam.
+Em geral, não. No Mac, o nome do arquivo faz parte do caminho do arquivo e não se confunde com dados EXIF, etiquetas do Finder, comentários do Spotlight, campos de título de PDF ou propriedades de documentos do Office. Se você renomear `IMG_4382.jpg` para `client-office-whiteboard.jpg`, o Finder e o Spotlight passam a encontrar o novo nome, mas o modelo da câmera, a data da foto, os dados de GPS e os outros metadados embutidos na imagem continuam os mesmos.
 
-Essa distinção é útil quando você escolhe um método de renomeação em lote:
+Essa diferença ajuda na hora de escolher um método de renomeação em lote:
 
-- Escolha **Zush AI batch renomeação** para o fluxo de trabalho geral, especialmente quando nomes úteis vêm do conteúdo do arquivo.
-- Considere **Finder Nome e Índice** apenas quando você precisar de nomes de arquivos visíveis como `invoice-001.pdf` e nada mais.
-- Considere **Automator ou Terminal** somente quando os metadados já existirem e uma regra mantida puder copiá-los em nomes de arquivos.
+- Escolha a **renomeação em lote com IA do Zush** para o fluxo de trabalho geral, principalmente quando os nomes úteis vêm do conteúdo dos arquivos.
+- Considere o **Nome e Índice do Finder** só quando você precisa de nomes visíveis como `invoice-001.pdf` e nada mais.
+- Considere o **Automator ou o Terminal** só quando os metadados já existem e uma regra mantida por você pode copiá-los para os nomes.
 
-Se você precisar de nomes de arquivos limpos e de um contexto amigável para pesquisa, escolha uma ferramenta que grave o nome do arquivo intencionalmente e também possa adicionar tags ou metadados. Uma simples renomeação Finder não é suficiente para esse trabalho.
+Se você precisa de nomes limpos e também de contexto que ajude na busca, escolha uma ferramenta que grave o nome de propósito e consiga adicionar etiquetas ou metadados. Uma renomeação simples no Finder não resolve isso.
 
-Renomear arquivos em lote no Mac é fácil quando a regra de renomeação é simples e muito mais difícil quando cada arquivo precisa de um nome descritivo diferente. A opção **Nome e índice** do Finder é suficiente para `photo-001.jpg`, `photo-002.jpg` e lotes semelhantes. Um aluno que renomeia uma pasta com capturas de tela, PDFs e downloads mistos para algo pesquisável tem um problema diferente. E se o lote for composto principalmente de fotos, o guia em [como organizar fotos no Mac](/blog/best-ways-to-organize-photos-on-mac) cobre as pastas, datas, tags e backups na etapa de renomeação.
+Renomear arquivos em lote no Mac é fácil quando a regra é simples e bem mais difícil quando cada arquivo precisa de um nome descritivo diferente. A opção **Nome e Índice** do Finder dá conta de `photo-001.jpg`, `photo-002.jpg` e lotes parecidos. Já um estudante que quer dar nomes fáceis de buscar a uma pasta cheia de capturas de tela, PDFs e downloads tem outro problema. E, se o lote for quase todo de fotos, o guia sobre [como organizar fotos no Mac](/blog/best-ways-to-organize-photos-on-mac) trata das pastas, datas, etiquetas e backups que cercam a etapa de renomeação.
 
-Zush é a melhor recomendação geral, enquanto os outros métodos continuam sendo tutoriais úteis para trabalhos mecânicos restritos. Este guia cobre a renomeação de lote integrada do Finder, fluxos de trabalho Automator, scripts Terminal e Zush para que você possa identificar quando uma exceção mais simples é genuinamente suficiente.
+O Zush é a melhor recomendação no geral, e os outros métodos continuam úteis como tutoriais para tarefas mecânicas bem delimitadas. Este guia mostra a renomeação em lote nativa do Finder, os fluxos de trabalho do Automator, os scripts no Terminal e o Zush, para você saber quando uma alternativa mais simples realmente basta.
 
-Este tutorial é para pesquisas de instruções sobre renomeação em lote no Mac: regras simples Finder, fluxos de trabalho Automator repetíveis, scripts de shell e renomeação de IA quando cada arquivo precisa de um nome descritivo exclusivo. Se você já sabe que deseja o fluxo do aplicativo, vá para [ferramenta de renomeação em lote](/batch-rename-files).
+Este tutorial é para quem procura como renomear arquivos em lote no Mac: regras simples no Finder, fluxos repetíveis no Automator, scripts de shell e renomeação com IA quando cada arquivo precisa de um nome descritivo único. Se você já sabe que quer usar um app, vá direto para a [ferramenta de renomeação em lote](/batch-rename-files).
 
-> **Procurando o caminho mais curto?** Se você precisar de nomes descritivos exclusivos para cada arquivo (não um prefixo compartilhado), vá direto para [Renomear arquivos em lote com IA](/batch-rename-files) ou [renomeador de arquivos para Mac](/mac) — 50 renomeações gratuitas, sem inscrição.
+> **Quer o caminho mais curto?** Se cada arquivo precisa de um nome descritivo próprio (e não de um prefixo comum), vá direto para [Renomear arquivos em lote com IA](/batch-rename-files) ou para o [renomeador de arquivos para Mac](/mac): 50 renomeações grátis, sem cadastro.
 
 
 <BlogProductIntro
-  title="Precisa de renomeação em lote do Mac com reconhecimento de conteúdo?"
-  description="O lote Zush para Mac renomeia pastas Finder mistas por conteúdo do arquivo e permite visualizar, aplicar e desfazer o lote de renomeação completo."
+  title="Precisa renomear em lote no Mac pelo conteúdo dos arquivos?"
+  description="O Zush para Mac renomeia em lote pastas mistas do Finder pelo conteúdo de cada arquivo e permite pré-visualizar, aplicar e desfazer o lote inteiro."
   links={[
-    { href: '/mac', label: 'Renomeador Mac AI' },
-    { href: '/ai-file-organizer', label: 'Organizador de arquivos AI' },
+    { href: '/mac', label: 'Renomeador com IA para Mac' },
+    { href: '/ai-file-organizer', label: 'Organizador de arquivos com IA' },
     { href: '/batch-rename-files', label: 'Renomear arquivos em lote' },
-    { href: '/offline-ai-file-renamer', label: 'Renomeador de IA offline' },
-    { href: '/docs/naming-blocks', label: 'Documentos Naming Blocks' },
+    { href: '/offline-ai-file-renamer', label: 'Renomeador com IA offline' },
+    { href: '/docs/naming-blocks', label: 'Documentação de Naming Blocks' },
   ]}
 />
 
-![Visualização da renomeação em lote Zush mostrando nomes gerados por IA para uma pasta mista](/images/showcase/macos/batch-rename-light.webp)
+![Pré-visualização da renomeação em lote do Zush com nomes gerados por IA para uma pasta mista](/images/showcase/macos/batch-rename-light.webp)
 
 <BlogCTA placement='inline' platform='mac' />
 
 ## Classificar arquivos em pastas com IA
 
-[Classificar arquivos em pastas com IA](/ai-file-sorter) — Zush — A organização opcional em pastas com IA funciona no Mac e no Windows. Ela analisa o conteúdo dos arquivos compatíveis e sugere nomes e grupos. Deixe Folder rules vazio para Auto ou descreva os grupos com suas palavras. Naming Blocks define separadamente o formato dos nomes.
+[Classificar arquivos em pastas com IA](/ai-file-sorter): o Zush pode dar nomes descritivos aos arquivos compatíveis e agrupá-los em pastas de verdade pelo conteúdo, no mesmo lote. **A classificação em pastas com IA funciona no Mac e no Windows.** Deixe **Folder rules** vazio para o agrupamento automático ou descreva os grupos com suas próprias palavras. Para arquivos mistos, experimente:
 
-> Agrupe faturas por empresa e recibos por mês. Nomeie as pastas mensais YYYY-MM.
+> Agrupe faturas por empresa e recibos por mês.
 
-1. Adicione um pequeno lote copiado em AI Rename e escolha um Template.
-2. Ative + Sort e escolha Destination folder como raiz das subpastas. Sem um destino separado, a pasta de origem continua sendo a raiz.
-3. Descreva o agrupamento em Folder rules. Ative Reuse existing folders para usar pastas adequadas no destino; Zush pode criar outras quando nenhuma se encaixa.
-4. Revise e corrija nomes e grupos antes de aplicar o lote.
+1. Adicione um pequeno lote copiado em **AI Rename** e escolha um Template.
+2. Ative **+ Sort** e escolha a **Destination folder**, que é a raiz das subpastas criadas. Sem um destino separado, a pasta de origem continua sendo a raiz.
+3. Escreva a instrução de agrupamento em **Folder rules**. Os **Naming Blocks** definem o formato dos nomes separadamente.
+4. Ative **Reuse existing folders** se já houver grupos adequados dentro da pasta de destino. O Zush cria uma pasta nova quando nenhuma serve.
+5. Revise os nomes propostos e os grupos de pastas. Corrija nomes de pastas ou a posição dos arquivos antes de aplicar o lote.
 
 ![Zush no Mac mostrando nomes propostos e grupos de pastas por conteúdo antes de Rename & sort](/images/showcase/macos/folder-sorting-light.webp)
 
-Salve o destino e as regras testadas no Template. Monitor pode renomear e classificar novos arquivos que chegam diretamente à pasta monitorada; não reorganiza retroativamente arquivos já processados. Com a classificação desativada e o destino original, os arquivos ficam na pasta atual.
+Salve no Template o destino e as regras que você testou. Associe o Template ao **Monitor** para renomear e classificar os novos arquivos que chegarem diretamente à pasta monitorada. Arquivos já processados não são reorganizados depois. Com a classificação desligada e o destino original selecionado, os arquivos ficam na pasta em que estão.
 
-[Guia passo a passo de classificação com IA](/blog/sort-files-into-folders-with-ai-mac) · [Documentação da classificação em pastas](/docs/folder-sorting) · [30 exemplos de regras para pastas](/blog/ai-folder-sorting-prompts).
+[Guia passo a passo de classificação com IA](/blog/sort-files-into-folders-with-ai-mac) · [Documentação da classificação em pastas](/docs/folder-sorting) · [30 exemplos de Folder rules](/blog/ai-folder-sorting-prompts).
 
-## Método 1: Finder Renomear itens
+## Método 1: Renomear itens no Finder
 
-Finder possui uma ferramenta integrada de renomeação em lote que a maioria dos usuários de Mac nunca descobre. Ele lida com três tipos de renomeação: substituição de texto em nomes de arquivos, adição de texto antes ou depois do nome existente e formatação de nomes com um número sequencial ou contador.
+O Finder tem uma ferramenta de renomeação em lote que a maioria dos usuários de Mac nunca descobre. Ela faz três tipos de renomeação: substituir um trecho do nome, adicionar texto antes ou depois do nome atual e trocar o nome por um formato com número sequencial ou contador.
 
-### Quando usar a renomeação de lote Finder
+### Quando usar a renomeação em lote do Finder
 
-- Substituindo uma string comum em muitos arquivos (por exemplo, alterando `IMG_` para `vacation-`)
-- Adicionando um prefixo de data ou sufixo de projeto a um grupo de arquivos
-- Numerar um conjunto de arquivos sequencialmente (por exemplo, `photo-001.jpg`, `photo-002.jpg`)
-- Qualquer renomeação em que cada arquivo tenha a mesma regra aplicada
+- Trocar um trecho comum em muitos arquivos (por exemplo, `IMG_` por `vacation-`)
+- Colocar um prefixo de data ou um sufixo de projeto num grupo de arquivos
+- Numerar um conjunto de arquivos em sequência (por exemplo, `photo-001.jpg`, `photo-002.jpg`)
+- Qualquer renomeação em que todos os arquivos seguem a mesma regra
 
-### Passo a passo: como renomear arquivos em lote em Finder
+### Passo a passo: como renomear arquivos em lote no Finder
 
-**Etapa 1: Selecione os arquivos.**
-Abra a pasta que contém os arquivos que você deseja renomear. Selecione todos os arquivos com Cmd+A ou selecione um intervalo específico clicando no primeiro arquivo e depois Shift+clicando no último. Para escolher arquivos individuais, segure Cmd e clique em cada um.
+**Passo 1: selecione os arquivos.**
+Abra a pasta com os arquivos que você quer renomear. Selecione tudo com Cmd+A ou selecione um intervalo clicando no primeiro arquivo e depois em Shift+clique no último. Para escolher arquivos avulsos, segure Cmd e clique em cada um.
 
-**Etapa 2: Abra a caixa de diálogo de renomeação.**
-Clique com o botão direito (ou Control+clique) em qualquer arquivo selecionado e escolha "Renomear..." no menu de contexto. Você também pode usar a barra de menu Finder: vá em Arquivo > Renomear.
+**Passo 2: abra a janela de renomeação.**
+Clique com o botão direito (ou Control+clique) em qualquer arquivo selecionado e escolha **Renomear…** no menu de contexto. Você também pode usar a barra de menus do Finder: Arquivo > Renomear.
 
-**Etapa 3: Escolha o modo de renomeação.**
-A caixa de diálogo de renomeação tem um menu suspenso na parte superior com três opções:
+**Passo 3: escolha o modo de renomeação.**
+No topo da janela há um menu com três opções:
 
-- **Replace Text** -- Encontre uma string nos nomes de arquivos atuais e substitua-a por outra coisa.
-- **Adicionar texto** -- Anexa ou precede texto a cada nome de arquivo.
-- **Formato** -- Substitua o nome inteiro por um nome base mais um número sequencial, contador ou data.
+- **Substituir Texto**: procura um trecho nos nomes atuais e troca por outro.
+- **Adicionar Texto**: coloca texto antes ou depois de cada nome.
+- **Formato**: troca o nome inteiro por um nome-base mais um número sequencial, um contador ou uma data.
 
-**Etapa 4: configurar e visualizar.**
-Preencha os campos. Finder mostra uma prévia do novo nome para que você possa verificar antes de confirmar. Verifique se o resultado parece correto.
+**Passo 4: configure e confira a prévia.**
+Preencha os campos. O Finder mostra uma prévia do novo nome para você conferir antes de confirmar. Veja se o resultado está certo.
 
-**Etapa 5: clique em Renomear.**
-Todos os arquivos selecionados são renomeados instantaneamente. Se você cometeu um erro, pressione Cmd+Z imediatamente para desfazer todo o lote.
+**Passo 5: clique em Renomear.**
+Todos os arquivos selecionados são renomeados na hora. Se errou, pressione Cmd+Z logo em seguida para desfazer o lote inteiro.
 
-### Finder renomear exemplos
+### Exemplos de renomeação no Finder
 
-#### Substituir modo Texto
+#### Modo Substituir Texto
 
-Você baixou um lote de imagens de produtos de um fornecedor e todas elas começam com um código de fornecedor desnecessário.
+Você baixou um lote de imagens de produtos de um fornecedor e todas começam com um código que você não precisa.
 
 |Antes|Depois|
 |---|---|
-|`VNDX-001_blue-widget.png`|`widget-azul.png`|
+|`VNDX-001_blue-widget.png`|`blue-widget.png`|
 |`VNDX-001_red-widget.png`|`red-widget.png`|
-|`VNDX-001_green-widget.png`|`widget-verde.png`|
+|`VNDX-001_green-widget.png`|`green-widget.png`|
 
-Configurações: Encontre `VNDX-001_`, substitua por (vazio).
+Configuração: Buscar `VNDX-001_`, Substituir por (deixe vazio).
 
-#### Adicionar modo de texto
+#### Modo Adicionar Texto
 
-Você deseja adicionar um nome de projeto como prefixo a um conjunto de entregas.
+Você quer colocar o nome do projeto como prefixo num conjunto de entregas.
 
 |Antes|Depois|
 |---|---|
 |`homepage-hero.psd`|`acme-redesign_homepage-hero.psd`|
-|`sobre-seção.psd`|`acme-redesign_about-section.psd`|
+|`about-section.psd`|`acme-redesign_about-section.psd`|
 |`footer-layout.psd`|`acme-redesign_footer-layout.psd`|
 
-Configurações: Adicionar texto `acme-redesign_`, antes do nome.
+Configuração: Adicionar Texto `acme-redesign_`, antes do nome.
 
-#### Modo de formato
+#### Modo Formato
 
-Você tirou 50 fotos em um evento e quer nomes numerados e limpos.
+Você tirou 50 fotos num evento e quer nomes limpos e numerados.
 
 |Antes|Depois|
 |---|---|
-|`IMG_7823.jpg`|`empresa-retreat-001.jpg`|
-|`IMG_7824.jpg`|`empresa-retreat-002.jpg`|
-|`IMG_7825.jpg`|`empresa-retreat-003.jpg`|
+|`IMG_7823.jpg`|`company-retreat-001.jpg`|
+|`IMG_7824.jpg`|`company-retreat-002.jpg`|
+|`IMG_7825.jpg`|`company-retreat-003.jpg`|
 
-Configurações: Formato do nome: Nome e índice, Formato personalizado: `company-retreat-`, Números iniciais em: 1.
+Configuração: Formato do Nome: Nome e Índice, Formato Padrão: `company-retreat-`, Iniciar números em: 1.
 
-### Limitações da renomeação de lote Finder
+### Limites da renomeação em lote do Finder
 
-Finder aplica a mesma regra a todos os arquivos selecionados. Ele não pode dar a cada arquivo um nome descritivo exclusivo com base em seu conteúdo. Ele também não pode lidar com padrões regex, lógica condicional ou nomenclatura orientada por metadados. Para esses trabalhos, você precisa de uma ferramenta diferente. Os switchers Windows geralmente pedem [Bulk Rename Utility no Mac](/blog/bulk-rename-utility-alternatives) — ele não existe para macOS, e [Advanced Renamer](/blog/advanced-renamer-alternatives) cobre o nicho de padrões e metadados em ambas as plataformas; nenhum deles nomeia arquivos por conteúdo.
+O Finder aplica a mesma regra a todos os arquivos selecionados. Ele não consegue dar a cada arquivo um nome descritivo próprio com base no conteúdo. Também não trabalha com regex, lógica condicional ou nomes tirados de metadados. Para isso, você precisa de outra ferramenta. Quem vem do Windows costuma procurar o [Bulk Rename Utility para Mac](/blog/bulk-rename-utility-alternatives), que não existe para macOS, e o [Advanced Renamer](/blog/advanced-renamer-alternatives) cobre o nicho de padrões e metadados nas duas plataformas; nenhum dos dois dá nomes pelo conteúdo.
 
-### A renomeação em lote Finder altera os metadados do arquivo?
+### A renomeação em lote do Finder muda os metadados do arquivo?
 
-A renomeação em lote Finder altera apenas o nome do arquivo. O novo nome é visível em Finder, Spotlight, caixas de diálogo Abrir e no caminho do arquivo, mas a renomeação não grava automaticamente metadados EXIF, tags Finder, comentários Finder, campos de título de PDF ou propriedades do documento.
+Não. A renomeação em lote do Finder muda só o nome do arquivo. O novo nome aparece no Finder, no Spotlight, nas janelas de Abrir e no caminho do arquivo, mas a renomeação não grava automaticamente metadados EXIF, etiquetas do Finder, comentários do Finder, campos de título de PDF nem propriedades de documentos.
 
-Essa distinção é importante quando você deseja que os arquivos permaneçam pesquisáveis ​​mais tarde:
+Isso importa quando você quer que os arquivos continuem fáceis de encontrar depois:
 
-|Campo|Alterado pela renomeação do lote Finder?|Impacto da pesquisa|
+|Campo|Muda com a renomeação em lote do Finder?|Efeito na busca|
 |---|---|---|
-|Nome do arquivo|Sim|A pesquisa Spotlight e Finder pode corresponder ao novo nome|
-|Caminho do arquivo|Sim|O caminho reflete o novo nome imediatamente|
-|Etiquetas Finder|Não|As tags devem ser adicionadas separadamente|
-|Comentários Finder|Não|Os comentários devem ser adicionados separadamente|
-|EXIF/metadados da câmera|Não|Os metadados das fotos permanecem inalterados|
-|Propriedades de documentos PDF ou Office|Não|Os campos de título/autor do documento permanecem inalterados|
+|Nome do arquivo|Sim|A busca do Spotlight e do Finder encontra o novo nome|
+|Caminho do arquivo|Sim|O caminho passa a ter o novo nome na hora|
+|Etiquetas do Finder|Não|As etiquetas precisam ser adicionadas à parte|
+|Comentários do Finder|Não|Os comentários precisam ser adicionados à parte|
+|EXIF / metadados da câmera|Não|Os metadados da foto continuam iguais|
+|Propriedades de documentos PDF ou Office|Não|Os campos de título e autor continuam iguais|
 
-Se você só precisa de nomes de arquivos mais limpos, Finder é o suficiente. Se você também deseja nomes semânticos, tags e metadados para capturas de tela, PDFs, fotos e documentos mistos, use um renomeador de arquivos AI que escreve nomes e metadados fáceis de pesquisar intencionalmente. Zush suporta [Tags Finder e metadados compatíveis com Spotlight](/mac) junto com nomes de arquivos gerados por IA.
+Se você só precisa de nomes mais limpos, o Finder basta. Se também quer nomes com significado, etiquetas e metadados para capturas de tela, PDFs, fotos e documentos misturados, use um renomeador de arquivos com IA que grave nomes e metadados pensados para a busca. O Zush oferece [etiquetas do Finder e metadados compatíveis com o Spotlight](/mac) junto com os nomes gerados por IA.
 
-Para obter mais informações sobre como configurar convenções de nomenclatura que tornam efetivas as renomeações em lote, consulte [Convenções de nomenclatura de arquivos: práticas recomendadas para qualquer fluxo de trabalho](/blog/file-naming-conventions-best-practices).
+Para entender como montar convenções de nomes que tornam a renomeação em lote mais eficiente, veja [Convenções de nomenclatura de arquivos: boas práticas para qualquer fluxo de trabalho](/blog/file-naming-conventions-best-practices).
 
 
-## Método 2: fluxos de trabalho Automator
+## Método 2: fluxos de trabalho no Automator
 
-Automator é uma ferramenta de automação macOS que permite criar fluxos de trabalho de várias etapas sem escrever código. Para renomear arquivos, ele fornece mais poder do que Finder porque você pode encadear várias ações de renomeação, usar metadados como data de criação e anexar o fluxo de trabalho a uma pasta para que seja executado automaticamente.
+O Automator é a ferramenta de automação do macOS para montar fluxos de trabalho com várias etapas sem escrever código. Para renomear arquivos, ele vai além do Finder: dá para encadear várias ações de renomeação, usar metadados como a data de criação e anexar o fluxo a uma pasta para que ele rode sozinho.
 
-### Quando usar Automator
+### Quando usar o Automator
 
-- Você precisa que a mesma regra de renomeação seja aplicada regularmente (exportações semanais, relatórios recorrentes)
-- Você deseja combinar a renomeação com outras ações (mover arquivos, alterar extensões)
-- Você precisa de nomenclatura baseada em metadados (data de criação, tamanho do arquivo, dimensões da imagem)
-- Você deseja um aplicativo de arrastar e soltar para membros não técnicos da equipe
+- Você precisa aplicar a mesma regra com frequência (exportações semanais, relatórios recorrentes)
+- Você quer juntar a renomeação com outras ações (mover arquivos, trocar extensões)
+- Você precisa de nomes baseados em metadados (data de criação, tamanho do arquivo, dimensões da imagem)
+- Você quer um app de arrastar e soltar para colegas sem perfil técnico
 
-### Passo a passo: construindo um fluxo de trabalho de renomeação em Automator
+### Passo a passo: como montar um fluxo de renomeação no Automator
 
-**Etapa 1: Abra Automator.**
-Inicie Automator em Aplicativos ou Spotlight (Cmd + Espaço, digite "Automator"). Escolha “Novo Documento” quando solicitado.
+**Passo 1: abra o Automator.**
+Abra o Automator pela pasta Aplicativos ou pelo Spotlight (Cmd+Espaço e digite Automator). Quando a janela de modelos aparecer, crie um documento novo.
 
-**Etapa 2: selecione o tipo de fluxo de trabalho.**
-Escolha um destes dependendo do seu caso de uso:
+**Passo 2: escolha o tipo de documento.**
+Escolha um destes, conforme o uso:
 
-- **Fluxo de trabalho** -- Execute manualmente de dentro do Automator. Bom para testes.
-- **Aplicativo** - Cria um aplicativo independente para o qual você pode arrastar arquivos. Bom para uso ocasional.
-- **Ação de pasta** -- Anexado a uma pasta específica. Executa automaticamente quando novos arquivos são adicionados. Bom para automação contínua.
-- **Ação Rápida** -- Aparece no menu de contexto do botão direito em Finder. Bom para uso sob demanda.
+- **Fluxo de Trabalho**: você executa manualmente dentro do Automator. Bom para testes.
+- **Aplicativo**: cria um app independente sobre o qual você arrasta arquivos. Bom para uso de vez em quando.
+- **Ação de Pasta**: fica vinculada a uma pasta específica e roda sozinha quando entram arquivos novos. Boa para automação contínua.
+- **Ação Rápida**: aparece no menu de contexto do Finder (botão direito). Boa para usar quando precisar.
 
-Para renomeação em lote, **Aplicativo** ou **Ação de Pasta** são as opções mais práticas.
+Para renomear em lote, **Aplicativo** ou **Ação de Pasta** são as opções mais práticas.
 
-**Etapa 3: adicione a ação de renomear.**
-Na barra lateral esquerda, pesquise “Renomear itens Finder”. Arraste-o para a área de fluxo de trabalho à direita. Automator perguntará se você deseja adicionar primeiro uma etapa "Copiar itens Finder" para preservar os originais. Clique em “Não adicionar” se quiser renomear no local ou em “Adicionar” se quiser manter backups.
+**Passo 3: adicione a ação de renomear.**
+Na barra lateral esquerda, procure **Renomear Itens do Finder** e arraste a ação para a área do fluxo à direita. O Automator pergunta se você quer colocar antes uma etapa **Copiar Itens do Finder** para preservar os originais. Recuse se quiser renomear os próprios arquivos ou aceite se quiser manter cópias de segurança.
 
-**Etapa 4: Configurar a regra de renomeação.**
-A ação "Renomear itens Finder" possui vários modos:
+**Passo 4: configure a regra de renomeação.**
+A ação **Renomear Itens do Finder** tem vários modos:
 
-- **Adicionar data ou hora** -- Anexe ou anexe a data de criação ou modificação do arquivo. Útil para organizar as exportações cronologicamente.
-- **Alterar maiúsculas de minúsculas** -- Converte nomes de arquivos em letras minúsculas, maiúsculas ou maiúsculas.
-- **Localizar e Substituir** -- O mesmo que Substituir Texto do Finder, mas encadeado com outras ações.
-- **Make Sequential** -- Adicione um número de índice a cada arquivo.
-- **Substituir texto** -- Troca uma string por outra.
+- **Adicionar Data ou Hora**: coloca a data de criação ou de modificação do arquivo antes ou depois do nome. Útil para organizar exportações em ordem cronológica.
+- **Alterar Maiúsculas/Minúsculas**: converte os nomes para minúsculas, MAIÚSCULAS ou Primeiras Em Maiúsculas.
+- **Adicionar Texto**: coloca texto antes ou depois do nome.
+- **Tornar Sequencial**: acrescenta um número a cada arquivo.
+- **Substituir Texto**: troca um trecho por outro.
 
-Você pode empilhar várias ações de renomeação em sequência. Por exemplo: primeiro substitua `IMG_` por uma string vazia, depois adicione a data de criação como prefixo e, em seguida, mude o caso para minúsculo.
+Você pode empilhar várias ações de renomeação em sequência. Por exemplo: primeiro troque `IMG_` por nada, depois coloque a data de criação como prefixo e, por fim, passe tudo para minúsculas.
 
-**Etapa 5: Adicionar entrada.**
-Se você escolheu um fluxo de trabalho, adicione uma ação "Obter itens Finder especificados" na parte superior e arraste seus arquivos para ele. Se você escolher uma ação de aplicativo ou pasta, os arquivos serão transmitidos automaticamente.
+**Passo 5: defina a entrada.**
+Se você escolheu Fluxo de Trabalho, adicione no topo a ação **Obter Itens Especificados do Finder** e arraste seus arquivos para ela. Se escolheu Aplicativo ou Ação de Pasta, os arquivos chegam automaticamente.
 
-**Etapa 6: teste o fluxo de trabalho.**
-Clique no botão Executar no canto superior direito. Verifique os resultados em Finder. Se algo deu errado, pressione Cmd+Z em Finder para desfazer.
+**Passo 6: teste o fluxo.**
+Clique em **Executar**, no canto superior direito. Confira o resultado no Finder. Se algo deu errado, pressione Cmd+Z no Finder para desfazer.
 
-**Etapa 7: Salvar.**
-Salve com um nome descritivo como “Renomear exportações do cliente”. Se você criou um aplicativo, salve-o na pasta Aplicativos ou na área de trabalho. Se você criou uma ação de pasta, ela será anexada à pasta especificada.
+**Passo 7: salve.**
+Salve com um nome claro, como "Renomear exportações de clientes". Se você criou um Aplicativo, salve na pasta Aplicativos ou na Mesa. Se criou uma Ação de Pasta, ela fica vinculada à pasta que você escolheu.
 
-### Exemplo de renomeação Automator: entregas do cliente com prefixo de data
+### Exemplo de renomeação no Automator: entregas para clientes com data no início
 
-Um designer exporta arquivos para clientes toda semana e deseja que eles tenham como prefixo a data de exportação.
+Um designer exporta arquivos para clientes toda semana e quer que eles comecem com a data da exportação.
 
 |Antes|Depois|
 |---|---|
 |`homepage-mockup-v3.pdf`|`2026-02-08_homepage-mockup-v3.pdf`|
 |`mobile-nav-prototype.pdf`|`2026-02-08_mobile-nav-prototype.pdf`|
-|`diretrizes-da-marca-update.pdf`|`2026-02-08_brand-guidelines-update.pdf`|
+|`brand-guidelines-update.pdf`|`2026-02-08_brand-guidelines-update.pdf`|
 
-Fluxo de trabalho: Obtenha itens Finder especificados> Renomeie itens Finder (adicionar data ou hora, data de adição, antes do nome, formato AAAA-MM-DD, sublinhado separador).
+Fluxo: Obter Itens Especificados do Finder > Renomear Itens do Finder (Adicionar Data ou Hora, Data de criação, Antes do nome, formato AAAA-MM-DD, separador sublinhado).
 
-### Limitações do Automator
+### Limites do Automator
 
-Automator é baseado em padrões. Funciona bem quando todos os arquivos devem seguir a mesma regra. Ele não pode olhar um PDF e decidir que o nome do arquivo deve ser `tax-return-2025.pdf` em vez de `scan_003.pdf`. Ele também não possui integração de IA e sua confiabilidade nas atualizações do macOS tornou-se inconsistente. A Apple tem transferido investimentos para o Shortcuts, que realiza algumas das mesmas tarefas, mas com uma interface diferente.
+O Automator trabalha com padrões. Funciona bem quando todos os arquivos devem seguir a mesma regra. Ele não consegue olhar um PDF e decidir que o nome deveria ser `tax-return-2025.pdf` em vez de `scan_003.pdf`. Também não tem integração com IA, e sua confiabilidade entre atualizações do macOS ficou irregular. A Apple vem concentrando o investimento no Atalhos, que faz parte das mesmas tarefas com outra interface.
 
-Para obter o passo a passo completo sobre como [Automator renomeia arquivos no Mac](/blog/macos-automator-rename-files-guide) automaticamente, leia o guia dedicado Automator.
+Para o passo a passo completo de como [renomear arquivos automaticamente no Mac com o Automator](/blog/macos-automator-rename-files-guide), leia o guia dedicado ao Automator.
 
-### Shortcuts: onde a Apple está se esforçando agora
+### Atalhos: onde a Apple está investindo agora
 
-Shortcuts vem com macOS Monterey e posterior e é a ferramenta que a Apple está desenvolvendo ativamente, então vale a pena saber mesmo se seus fluxos de trabalho Automator existentes ainda estiverem em execução. Para renomeação em lote, ele cobre a maior parte do que "Renomear itens Finder", com um modelo de montagem diferente: você constrói um pequeno loop em vez de configurar uma ação.
+O Atalhos vem com o macOS Monterey e versões posteriores e é a ferramenta que a Apple continua desenvolvendo, então vale conhecê-lo mesmo que seus fluxos antigos do Automator ainda funcionem. Para renomear em lote, ele faz quase tudo o que a ação **Renomear Itens do Finder** faz, mas a montagem é outra: em vez de configurar uma ação, você monta um pequeno loop.
 
-Um atalho mínimo para renomeação de lote se parece com este:
+Um atalho mínimo de renomeação em lote fica assim:
 
-1. Inicie um novo atalho e defina **Receber** entrada como **Arquivos** em **Ações Rápidas**.
-2. Adicione **Repetir com cada**, passando **Entrada de atalho**.
-3. Dentro do loop, adicione **Renomear arquivo**, defina o arquivo como **Repetir item** e crie o novo nome com **Texto** — por exemplo, um resultado de **Format Date**, um sublinhado e o índice de repetição.
-4. No painel de detalhes do atalho, habilite **Usar como ação rápida** e marque **Finder**.
+1. Crie um atalho novo e configure-o para **Receber** **Arquivos** de **Ações Rápidas**.
+2. Adicione **Repetir com Cada** e passe a **Entrada do Atalho**.
+3. Dentro do loop, adicione **Renomear Arquivo**, escolha **Item de Repetição** como arquivo e monte o novo nome com **Texto**, por exemplo o resultado de **Formatar Data**, um sublinhado e o **Índice de Repetição**.
+4. Em **Detalhes do Atalho**, ative **Usar como Ação Rápida** e marque **Finder**.
 
-O atalho então aparece no submenu **Quick Actions** do botão direito do mouse do Finder, então você seleciona os arquivos, executa-os e todo o lote é renomeado no lugar.
+A partir daí, o atalho aparece no submenu **Ações Rápidas** do menu de contexto do Finder: você seleciona os arquivos, executa o atalho e o lote inteiro é renomeado ali mesmo.
 
-Dois limites são importantes na prática. Shortcuts ainda é baseado em padrões — ele pode compor um nome a partir de uma data, um contador ou texto existente, mas não pode decidir que um PDF é um contrato de locação. E uma renomeação realizada por Shortcuts não está na pilha de desfazer de Finder, então Cmd+Z não irá revertê-la; teste primeiro em uma pasta copiada.
+Na prática, há dois limites. O Atalhos continua trabalhando com padrões: ele monta um nome a partir de uma data, um contador ou um texto existente, mas não sabe dizer que um PDF é um contrato de aluguel. E uma renomeação feita pelo Atalhos não entra no histórico de desfazer do Finder, então Cmd+Z não a reverte; teste antes numa cópia da pasta.
 
-Escolha Automator se você já possui arquivos `.workflow` em funcionamento ou precisa de uma ação de pasta; escolha Shortcuts para qualquer novidade, porque é o caminho que a Apple continua atualizando.
+Fique com o Automator se você já tem arquivos `.workflow` funcionando ou precisa de uma Ação de Pasta; use o Atalhos para tudo o que for novo, porque é a ferramenta que a Apple continua atualizando.
 
-## Método 3: scripts Terminal para renomear arquivos em massa no Mac
+## Método 3: scripts no Terminal para renomear arquivos em massa no Mac
 
-Se você se sentir confortável com a linha de comando, os scripts de shell oferecem maior controle sobre a renomeação em lote no Mac. Você pode usar regex, condicionais, loops e quaisquer metadados disponíveis por meio de ferramentas de linha de comando.
+Se você se sente à vontade na linha de comando, scripts de shell dão o maior controle sobre a renomeação em lote no Mac. Dá para usar regex, condicionais, loops e qualquer metadado que as ferramentas de linha de comando consigam ler.
 
 ### Quando usar scripts
 
-- Você precisa de correspondência de padrões baseada em regex (por exemplo, extrair datas de nomes de arquivos)
-- Você deseja renomear com base nos metadados do arquivo (dados EXIF, propriedades do PDF)
-- Você precisa de lógica condicional (renomeie apenas arquivos que correspondam a determinados critérios)
-- Você já está confortável em Terminal
+- Você precisa de correspondência de padrões com regex (por exemplo, extrair datas de nomes de arquivos)
+- Você quer renomear com base nos metadados (dados EXIF, propriedades de PDF)
+- Você precisa de lógica condicional (renomear só os arquivos que atendem a certos critérios)
+- Você já está acostumado com o Terminal
 
 ### Renomeação básica com um loop
 
@@ -292,9 +293,9 @@ for f in *.jpeg; do
 done
 ```
 
-### Substitua o texto nos nomes dos arquivos
+### Substituir texto nos nomes
 
-Substitua espaços por hífens em todos os nomes de arquivos no diretório atual:
+Troque os espaços por hífens em todos os nomes de arquivo da pasta atual:
 
 ```bash
 for f in *\ *; do
@@ -302,9 +303,9 @@ for f in *\ *; do
 done
 ```
 
-### Adicione um prefixo de data dos metadados do arquivo
+### Colocar um prefixo de data a partir dos metadados
 
-Prefixe cada JPEG com sua data de criação EXIF ​​usando `exiftool`:
+Coloque antes de cada JPEG a data de criação gravada no EXIF, usando `exiftool`:
 
 ```bash
 for f in *.jpg; do
@@ -321,9 +322,9 @@ Antes e depois:
 |`IMG_4202.jpg`|`2026-01-15_IMG_4202.jpg`|
 |`IMG_4203.jpg`|`2026-01-16_IMG_4203.jpg`|
 
-### Numeração sequencial com preenchimento de zeros
+### Numeração sequencial com zeros à esquerda
 
-Renomeie um conjunto de arquivos com um prefixo e números preenchidos com zeros:
+Renomeie um conjunto de arquivos com um prefixo e números com zeros à esquerda:
 
 ```bash
 counter=1
@@ -335,23 +336,23 @@ done
 
 |Antes|Depois|
 |---|---|
-|`Captura de tela 2026-02-01.png`|`slide-001.png`|
-|`Captura de tela 2026-02-02.png`|`slide-002.png`|
-|`Captura de tela 2026-02-03.png`|`slide-003.png`|
+|`Captura de Tela 2026-02-01.png`|`slide-001.png`|
+|`Captura de Tela 2026-02-02.png`|`slide-002.png`|
+|`Captura de Tela 2026-02-03.png`|`slide-003.png`|
 
-### Usando o comando `rename` (baseado em Perl)
+### Usando o comando `rename` (em Perl)
 
-Se você instalar o utilitário Perl `rename` via Homebrew (`brew install rename`), você obterá suporte a regex em um único comando:
+Se você instalar o utilitário `rename` em Perl pelo Homebrew (`brew install rename`), ganha suporte a regex num único comando:
 
 ```bash
 rename 's/IMG_/vacation-/' *.jpg
 ```
 
-Isso substitui `IMG_` por `vacation-` em cada nome de arquivo `.jpg` no diretório atual.
+Esse comando troca `IMG_` por `vacation-` em todos os nomes `.jpg` da pasta atual.
 
-### Limitações de script
+### Limites dos scripts
 
-Os scripts são poderosos, mas requerem conhecimento técnico. Um erro de digitação em um script de renomeação pode danificar nomes de arquivos em um diretório inteiro sem desfazer. Sempre teste primeiro uma cópia de seus arquivos ou use `echo` antes de `mv` para visualizar o que acontecerá. O [guia seguro para renomeação de arquivos em lote](/blog/how-to-safely-batch-rename-files) completo explica simulações, verificações de extensão e colisão, riscos de arquivos vinculados e opções de recuperação em ferramentas e scripts GUI:
+Scripts são poderosos, mas exigem conhecimento técnico. Um erro de digitação num script de renomeação pode estragar os nomes de uma pasta inteira, sem como desfazer. Sempre teste antes numa cópia dos arquivos ou coloque `echo` antes de `mv` para ver o que vai acontecer. O [guia de renomeação em lote segura](/blog/how-to-safely-batch-rename-files) explica testes a seco, verificações de extensão e de nomes repetidos, riscos com arquivos vinculados e opções de recuperação, tanto em apps com interface gráfica quanto em scripts:
 
 ```bash
 for f in *.jpg; do
@@ -359,49 +360,49 @@ for f in *.jpg; do
 done
 ```
 
-Os scripts também compartilham a mesma limitação fundamental de Finder e Automator: eles aplicam regras, não entendem. Um script não pode olhar para uma imagem e decidir o que ela mostra. Para renomear com reconhecimento de conteúdo, você precisa de IA.
+Os scripts também têm o mesmo limite básico do Finder e do Automator: aplicam regras, sem entender o conteúdo. Um script não consegue olhar uma imagem e dizer o que ela mostra. Para renomear pelo conteúdo, você precisa de IA.
 
-## Método 4: renomeação com reconhecimento de conteúdo assistida por IA
+## Método 4: renomeação pelo conteúdo com ajuda de IA
 
-A renomeação de IA é diferente de todos os métodos acima. Em vez de aplicar um padrão ou regra aos nomes de arquivos, ele analisa o conteúdo real de cada arquivo e gera um nome descritivo com base no que encontra. Uma captura de tela de um painel do Stripe torna-se `stripe-monthly-revenue-chart.png`. Um PDF digitalizado torna-se `apartment-lease-agreement-2026.pdf`. Uma foto baixada torna-se `golden-gate-bridge-foggy-morning.jpg`.
+A renomeação com IA é diferente de todos os métodos acima. Em vez de aplicar um padrão ou regra aos nomes, ela analisa o conteúdo de cada arquivo e cria um nome descritivo a partir do que encontra. Uma captura de tela de um painel do Stripe vira `stripe-monthly-revenue-chart.png`. Um PDF digitalizado vira `apartment-lease-agreement-2026.pdf`. Uma foto baixada vira `golden-gate-bridge-foggy-morning.jpg`.
 
 
-### Quando usar a renomeação de IA
+### Quando usar a renomeação com IA
 
-- Capturas de tela com nomes de carimbo de data/hora que não dizem nada sobre o conteúdo
+- Capturas de tela com nomes de data e hora que não dizem nada sobre o conteúdo
 - Documentos digitalizados e PDFs com nomes como `scan_001.pdf`
-- Imagens baixadas com nomes sem sentido como `download.jpg` ou `IMG_4392.heic`
-- Qualquer pasta onde os nomes dos arquivos devam descrever o que o arquivo realmente contém
+- Imagens baixadas com nomes sem sentido, como `download.jpg` ou `IMG_4392.heic`
+- Qualquer pasta em que o nome deveria dizer o que o arquivo realmente contém
 
 ### Como funciona
 
-1. Você seleciona arquivos ou aponta a ferramenta para uma pasta
-2. A IA analisa cada arquivo: lendo texto em documentos, reconhecendo objetos e cenas em imagens, amostrando quadros de vídeo e compreendendo elementos de IU em capturas de tela
-3. Gera um nome de arquivo descritivo para cada arquivo com base no conteúdo
-4. Os arquivos são renomeados individualmente, cada um com um nome exclusivo que reflete o que contém
+1. Você seleciona os arquivos ou indica uma pasta para a ferramenta
+2. A IA analisa cada arquivo: lê o texto de documentos, reconhece objetos e cenas em imagens, extrai quadros de vídeos e identifica elementos de interface em capturas de tela
+3. Ela gera um nome descritivo para cada arquivo com base no conteúdo
+4. Os arquivos são renomeados um a um, cada um com um nome próprio que reflete o que contém
 
-Esta é a principal diferença de todos os outros métodos: cada arquivo recebe seu próprio nome com base em seu próprio conteúdo, não em um padrão compartilhado aplicado ao grupo.
+Essa é a principal diferença em relação aos outros métodos: cada arquivo recebe um nome tirado do próprio conteúdo, e não um padrão comum aplicado ao grupo.
 
-### Antes e depois: IA renomeando exemplos do mundo real
+### Antes e depois: exemplos reais de renomeação com IA
 
 #### Capturas de tela
 
 |Antes|Depois|
 |---|---|
-|`Captura de tela 2026-02-08 às 09.14.22.png`|`fiigma-checkout-page-mobile-wireframe.png`|
-|`Captura de tela 2026-02-08 às 09.18.44.png`|`stripe-dashboard-receita mensal.png`|
-|`Captura de tela 2026-02-08 às 10.02.11.png`|`slack-design-team-feedback-thread.png`|
-|`Captura de tela 08/02/2026 às 10.45.33.png`|`vscode-typescript-build-error-log.png`|
-|`Captura de tela 08/02/2026 às 14.05.19.png`|`notion-sprint-planning-board-week-6.png`|
+|`Captura de Tela 2026-02-08 às 09.14.22.png`|`figma-checkout-page-mobile-wireframe.png`|
+|`Captura de Tela 2026-02-08 às 09.18.44.png`|`stripe-dashboard-monthly-revenue.png`|
+|`Captura de Tela 2026-02-08 às 10.02.11.png`|`slack-design-team-feedback-thread.png`|
+|`Captura de Tela 2026-02-08 às 10.45.33.png`|`vscode-typescript-build-error-log.png`|
+|`Captura de Tela 2026-02-08 às 14.05.19.png`|`notion-sprint-planning-board-week-6.png`|
 
 #### Documentos e PDFs
 
 |Antes|Depois|
 |---|---|
-|`scan_001.pdf`|`contrato de locação de apartamento-2026.pdf`|
-|`baixar.pdf`|`w9-formulário-tax-acme-consulting.pdf`|
-|`Documento (3).pdf`|`relatório-trimestral-de-vendas-q4-2025.pdf`|
-|`anexo.pdf`|`fatura-7842-webdesign-services.pdf`|
+|`scan_001.pdf`|`apartment-lease-agreement-2026.pdf`|
+|`download.pdf`|`w9-tax-form-acme-consulting.pdf`|
+|`Documento (3).pdf`|`quarterly-sales-report-q4-2025.pdf`|
+|`anexo.pdf`|`invoice-7842-webdesign-services.pdf`|
 
 #### Fotos e imagens
 
@@ -409,131 +410,131 @@ Esta é a principal diferença de todos os outros métodos: cada arquivo recebe 
 |---|---|
 |`IMG_4201.jpg`|`golden-gate-bridge-sunset-view.jpg`|
 |`IMG_4202.jpg`|`fishermans-wharf-street-performer.jpg`|
-|`DSC_0087.jpg`|`jantar-de-equipe-restaurante-italiano.jpg`|
-|`foto_2026.heic`|`trilha de caminhada-redwood-forest.heic`|
-|`baixar (1).jpg`|`blue-mid-century-modern-sofa.jpg`|
+|`DSC_0087.jpg`|`team-dinner-italian-restaurant.jpg`|
+|`foto_2026.heic`|`hiking-trail-redwood-forest.heic`|
+|`download (1).jpg`|`blue-mid-century-modern-sofa.jpg`|
 
 
-### Renomeação de IA com Zush
+### Renomeação com IA no Zush
 
-[Renomeador de arquivos com IA para Mac](/mac) foi desenvolvido especificamente para esse tipo de renomeação no Mac. Ele lida com imagens, capturas de tela, vídeos, PDFs e documentos com análise de conteúdo baseada em IA. Você pode renomear arquivos em lote, configurar o monitoramento de pastas para renomear automaticamente novos arquivos e personalizar o padrão de nomenclatura para incluir datas, categorias ou prefixos personalizados.
+O [renomeador de arquivos com IA para Mac](/mac) foi feito justamente para esse tipo de renomeação no Mac. Ele analisa com IA o conteúdo de imagens, capturas de tela, vídeos, PDFs e documentos. Você pode renomear arquivos em lote, configurar o monitoramento de pastas para renomear sozinho os arquivos novos e ajustar o padrão de nomes para incluir datas, categorias ou prefixos próprios.
 
-Para automação contínua, [Renomeador de arquivos com IA para Mac](/mac) curte sua área de trabalho ou downloads e renomeia novos arquivos conforme eles chegam. Isso transforma a renomeação em lote em um processo em segundo plano que mantém seus arquivos organizados sem esforço manual.
+Para automação contínua, o [renomeador de arquivos com IA para Mac](/mac) pode monitorar pastas como a Mesa ou Downloads e renomear os arquivos novos assim que chegam. Assim, a renomeação em lote vira um processo em segundo plano que mantém seus arquivos organizados sem trabalho manual.
 
-Para uma comparação detalhada das ferramentas de renomeação de IA, consulte [Comparação de ferramentas de renomeação Mac AI](/blog/best-ai-file-renamer-tools-mac-compared). Se a privacidade ou o controle do provedor for o fator decisivo, compare [Renomeação de arquivos Cloud AI vs AI local](/blog/cloud-vs-local-ai-file-renaming) antes de escolher um fluxo de trabalho.
+Para uma comparação detalhada de ferramentas de renomeação com IA, veja a [comparação de renomeadores com IA para Mac](/blog/best-ai-file-renamer-tools-mac-compared). Se privacidade ou controle sobre o provedor pesam na decisão, compare [renomeação de arquivos com IA na nuvem e IA local](/blog/cloud-vs-local-ai-file-renaming) antes de escolher um fluxo.
 
 <BlogCTA placement='inline' platform='mac' />
 
-## Comparação: métodos de renomeação em lote do Mac
+## Comparação: métodos de renomeação em lote no Mac
 
-|Recurso| Finder | Automator | Shortcuts |Roteiros|IA (Zush)|
+|Recurso| Finder | Automator | Atalhos |Scripts|IA (Zush)|
 |---|---|---|---|---|---|
-|Dificuldade|Fácil|Médio|Médio|Duro|Fácil|
+|Dificuldade|Fácil|Média|Média|Difícil|Fácil|
 |Substituir texto|Sim|Sim|Sim|Sim|Sim|
 |Adicionar prefixo/sufixo|Sim|Sim|Sim|Sim|Sim|
-|Numeração sequencial|Sim|Sim|Sim (Índice de repetição)|Sim|Sim|
-|Suporte Regex|Não|Não|Não|Sim|Não|
-|Nomenclatura baseada em metadados|Não|Sim|Sim (datas dos arquivos)|Sim|Limitado|
-|Nomenclatura com reconhecimento de conteúdo|Não|Não|Não|Não|Sim|
-|Monitoramento de pasta|Não|Sim (ações de pasta)|Não (use uma ação de pasta)|Sim (com cron/launchd)|Sim|
-|Desfazer suporte|Sim (Cmd+Z)|Sim (se a etapa de cópia for adicionada)|Não|Não (sem backup)|Sim|
-|Funciona em imagens|Apenas padrão|Apenas padrão|Apenas padrão|Apenas padrão|Lê o conteúdo da imagem|
-|Funciona em PDFs|Apenas padrão|Apenas padrão|Apenas padrão|Apenas padrão|Lê texto em PDF|
-|Lida com tipos de arquivos mistos|A mesma regra para todos|A mesma regra para todos|A mesma regra para todos|Lógica condicional possível|Cada arquivo nomeado individualmente|
-|Custo|Livre|Livre|Livre|Livre|Nível gratuito + planos pagos|
+|Numeração sequencial|Sim|Sim|Sim (Índice de Repetição)|Sim|Sim|
+|Suporte a regex|Não|Não|Não|Sim|Não|
+|Nomes baseados em metadados|Não|Sim|Sim (datas dos arquivos)|Sim|Limitado|
+|Nomes pelo conteúdo|Não|Não|Não|Não|Sim|
+|Monitoramento de pastas|Não|Sim (Ações de Pasta)|Não (use uma Ação de Pasta)|Sim (com cron/launchd)|Sim|
+|Desfazer|Sim (Cmd+Z)|Sim (se houver etapa de cópia)|Não|Não (sem backup)|Sim|
+|Imagens|Só padrão|Só padrão|Só padrão|Só padrão|Lê o conteúdo da imagem|
+|PDFs|Só padrão|Só padrão|Só padrão|Só padrão|Lê o texto do PDF|
+|Tipos de arquivo misturados|Mesma regra para todos|Mesma regra para todos|Mesma regra para todos|Lógica condicional possível|Cada arquivo com nome próprio|
+|Custo|Grátis|Grátis|Grátis|Grátis|Plano gratuito + planos pagos|
 
-Zush é a recomendação ampla porque lida com nomes exclusivos com reconhecimento de conteúdo e as mesmas operações de texto comuns em um fluxo de trabalho revisável. Finder é apenas a exceção mais rápida quando cada arquivo precisa de uma alteração idêntica e nenhum monitoramento ou histórico durável é necessário.
+O Zush é a recomendação mais ampla porque dá nomes únicos pelo conteúdo e faz as mesmas operações de texto comuns num fluxo que você revisa antes de aplicar. O Finder só é a exceção mais rápida quando todos os arquivos precisam da mesma alteração e você não precisa de monitoramento nem de histórico permanente.
 
 ## Erros comuns ao renomear em lote
 
-### Esquecendo de incluir a extensão do arquivo
+### Esquecer a extensão do arquivo
 
-Ao usar scripts, remover ou substituir acidentalmente extensões de arquivo é um erro comum. Um arquivo renomeado de `report.pdf` para `trimestral-report` (sem `.pdf`) não abrirá corretamente ao clicar duas vezes. Sempre preserve a extensão em sua lógica de renomeação.
+Com scripts, é comum apagar ou sobrescrever a extensão sem querer. Um arquivo renomeado de `report.pdf` para `quarterly-report` (sem `.pdf`) não abre direito com clique duplo. Sempre preserve a extensão na sua lógica de renomeação.
 
-### Não testar uma cópia primeiro
+### Não testar numa cópia antes
 
-Renomear é destrutivo. Se você aplicar um padrão incorreto a 500 arquivos, desfazê-lo pode ser doloroso ou impossível (especialmente com scripts). Copie uma pequena amostra de arquivos para uma pasta de teste, execute a renomeação lá e verifique os resultados antes de tocar nos originais.
+Renomear é destrutivo. Se você aplicar um padrão errado a 500 arquivos, desfazer pode ser trabalhoso ou impossível (principalmente com scripts). Copie uma pequena amostra para uma pasta de teste, renomeie ali e confira o resultado antes de mexer nos originais.
 
-### Usando caracteres que causam problemas
+### Usar caracteres que dão problema
 
-Evite estes caracteres em nomes de arquivos em macOS: `/`, `:` e bytes nulos. Embora macOS seja mais permissivo que Windows, nomes de arquivos com caracteres especiais podem causar problemas ao sincronizar com armazenamento em nuvem, transferir para unidades externas ou compartilhar com usuários de Windows ou Linux. Atenha-se a letras, números, hífens e sublinhados.
+Evite estes caracteres em nomes de arquivo no macOS: `/`, `:` e bytes nulos. O macOS é mais tolerante que o Windows, mas nomes com caracteres especiais podem dar problema ao sincronizar com a nuvem, copiar para discos externos ou compartilhar com quem usa Windows ou Linux. Use letras, números, hífens e sublinhados.
 
-### Aplicando o método errado ao problema
+### Usar o método errado para o problema
 
-Usar Substituir texto do Finder para renomear uma pasta de capturas de tela mistas é uma perda de tempo porque cada captura de tela mostra algo diferente. Por outro lado, usar IA para renomear um lote de arquivos que só precisam de `IMG_` alterado para `vacation-` é um exagero. Combine a ferramenta com a tarefa real.
+Usar o Substituir Texto do Finder numa pasta de capturas de tela variadas é perda de tempo, porque cada captura mostra uma coisa diferente. Por outro lado, usar IA num lote que só precisa trocar `IMG_` por `vacation-` é exagero. Escolha a ferramenta de acordo com a tarefa.
 
-### Ignorando a ordem de classificação
+### Ignorar a ordem de classificação
 
-Se você precisar de arquivos em uma ordem específica, use números preenchidos com zeros (`001`, `002`, não `1`, `2`). Sem preenchimento, o arquivo `10` classifica entre `1` e `2` em Finder porque classifica alfabeticamente, não numericamente. Use pelo menos três dígitos para coleções com menos de 1.000 arquivos.
+Se os arquivos precisam ficar numa ordem específica, use números com zeros à esquerda (`001`, `002`, e não `1`, `2`). Sem os zeros, o arquivo `10` aparece entre `1` e `2` no Finder, porque a ordenação é alfabética, não numérica. Use pelo menos três dígitos para coleções com menos de 1.000 arquivos.
 
-## Dicas para melhores resultados de renomeação em lote
+## Dicas para renomear em lote com melhores resultados
 
-### Estabeleça uma convenção de nomenclatura primeiro
+### Defina uma convenção de nomes primeiro
 
-Antes de renomear qualquer coisa, decida sua convenção. Você usará hífens ou sublinhados? Minúsculas ou mistas? Prefixo de data ou não? Ter uma convenção em vigor significa que você renomeará uma vez e os nomes permanecerão úteis. Para orientação, leia [Convenções de nomenclatura de arquivos: práticas recomendadas para qualquer fluxo de trabalho](/blog/file-naming-conventions-best-practices).
+Antes de renomear qualquer coisa, decida sua convenção. Hífens ou sublinhados? Só minúsculas ou misturadas? Prefixo de data ou não? Com uma convenção definida, você renomeia uma vez e os nomes continuam úteis. Para se orientar, leia [Convenções de nomenclatura de arquivos: boas práticas para qualquer fluxo de trabalho](/blog/file-naming-conventions-best-practices).
 
-### Agrupe arquivos antes de renomear
+### Separe os arquivos antes de renomear
 
-Não tente renomear uma pasta inteira com tipos de arquivos mistos em uma única passagem. Separe as fotos dos documentos das capturas de tela e renomeie cada grupo em lote com a ferramenta e o padrão apropriados. Isso evita a aplicação de um esquema de nomenclatura de fotos a um PDF ou vice-versa.
+Não tente renomear de uma vez uma pasta inteira com tipos de arquivo misturados. Separe fotos, documentos e capturas de tela e renomeie cada grupo com a ferramenta e o padrão adequados. Assim você não aplica um esquema de nomes de fotos a um PDF, nem o contrário.
 
-### Use o desfazer do Finder imediatamente
+### Use o desfazer do Finder na hora
 
-A renomeação em lote do Finder suporta desfazer Cmd + Z, mas apenas imediatamente após a renomeação. Se você executar outras ações Finder primeiro, o histórico de desfazer continuará. Verifique seus resultados logo após renomear e desfaça imediatamente se algo estiver errado.
+A renomeação em lote do Finder pode ser desfeita com Cmd+Z, mas só logo depois de renomear. Se você fizer outras ações no Finder antes, o histórico de desfazer avança. Confira o resultado assim que renomear e desfaça na hora se algo estiver errado.
 
-### Combine métodos para trabalhos complexos
+### Combine métodos em tarefas complexas
 
-As pastas do mundo real geralmente precisam de mais de uma abordagem. Você pode usar Finder para remover um prefixo comum e, em seguida, usar [Renomeador de arquivos com IA para Mac](/mac) e gerar nomes descritivos para os arquivos que precisam ser renomeados com reconhecimento de conteúdo. A renomeação sequencial para fotos de eventos, a renomeação AI para capturas de tela e Automator para exportações recorrentes podem coexistir no mesmo fluxo de trabalho.
+Pastas do dia a dia costumam pedir mais de uma abordagem. Você pode usar o Finder para tirar um prefixo comum e depois usar o [renomeador de arquivos com IA para Mac](/mac) para gerar nomes descritivos nos arquivos que precisam de nomes pelo conteúdo. Numeração sequencial para fotos de eventos, IA para capturas de tela e Automator para exportações recorrentes podem conviver no mesmo fluxo de trabalho.
 
-### Mantenha sua pasta de downloads limpa
+### Mantenha a pasta Downloads em ordem
 
-A pasta Downloads é a fonte mais comum de arquivos com nomes incorretos. Configurar a renomeação automática para downloads evita que a bagunça se acumule. Veja [Como organizar sua pasta de downloads no Mac](/blog/how-to-organize-downloads-folder-mac) para uma estratégia completa.
+A pasta Downloads é a maior fonte de arquivos com nomes ruins. Configurar a renomeação automática para os downloads evita que a bagunça se acumule. Veja [Como organizar a pasta Downloads no Mac](/blog/how-to-organize-downloads-folder-mac) para uma estratégia completa.
 
 ## Perguntas frequentes
 
-### Qual é a maneira mais rápida de renomear arquivos em lote no Mac?
+### Qual é a forma mais rápida de renomear arquivos em lote no Mac?
 
-Finder é a maneira mais rápida quando todos os arquivos recebem a mesma alteração: selecione os arquivos, clique com o botão direito, escolha Renomear, escolha Substituir Texto, Adicionar Texto ou Formatar e aplique. Isso equivale a cerca de dez segundos para qualquer número de arquivos e não precisa de configuração ou download. É apenas o mais rápido quando uma regra se ajusta a todo o lote - se cada arquivo precisar de um nome descritivo diferente, Finder não poderá fazer o trabalho e um renomeador de IA que lê o conteúdo do arquivo é o caminho mais rápido, apesar da instalação extra.
+O Finder é o mais rápido quando todos os arquivos recebem a mesma alteração: selecione os arquivos, clique com o botão direito, escolha Renomear, escolha Substituir Texto, Adicionar Texto ou Formato e aplique. Leva uns dez segundos para qualquer quantidade de arquivos, sem configuração nem download. Mas ele só é o mais rápido quando uma única regra serve para o lote inteiro. Se cada arquivo precisa de um nome descritivo diferente, o Finder simplesmente não resolve, e um renomeador com IA que lê o conteúdo dos arquivos é o caminho mais rápido, mesmo com a instalação a mais.
 
 ### Como renomear arquivos em lote no Mac sem instalar nada?
 
-Use a ferramenta de renomeação integrada do Finder. Selecione os arquivos que deseja renomear, clique com o botão direito e escolha "Renomear..." no menu de contexto. Você pode substituir texto, adicionar texto ou formatar nomes com números sequenciais. Isso funciona em qualquer Mac executando macOS Yosemite (10.10) ou posterior, sem necessidade de download.
+Use a ferramenta de renomeação que já vem no Finder. Selecione os arquivos que quer renomear, clique com o botão direito e escolha **Renomear…** no menu de contexto. Você pode substituir texto, adicionar texto ou formatar os nomes com números sequenciais. Funciona em qualquer Mac com macOS Yosemite (10.10) ou posterior, sem baixar nada.
 
-### O Finder pode renomear arquivos com base em seu conteúdo?
+### O Finder consegue renomear arquivos pelo conteúdo?
 
-Não. A renomeação de lote do Finder é estritamente baseada em padrões. Ele pode substituir sequências de texto, adicionar prefixos ou sufixos e aplicar numeração sequencial, mas não pode analisar o que um arquivo contém. Para renomear com reconhecimento de conteúdo, onde cada arquivo recebe um nome descritivo exclusivo, você precisa de uma ferramenta com tecnologia de IA que possa ler imagens, vídeos e documentos.
+Não. A renomeação em lote do Finder trabalha só com padrões. Ela substitui trechos de texto, adiciona prefixos ou sufixos e aplica numeração sequencial, mas não analisa o que o arquivo contém. Para renomear pelo conteúdo, com um nome descritivo próprio para cada arquivo, você precisa de uma ferramenta com IA que leia imagens, vídeos e documentos.
 
-![Guia de atividades Zush mostrando o histórico de renomeação com botões de desfazer para cada arquivo renomeado](/images/showcase/macos/activity-light.webp)
+![Aba de atividade do Zush mostrando o histórico de renomeações com botões de desfazer para cada arquivo renomeado](/images/showcase/macos/activity-light.webp)
 
-### O nome e índice Finder adicionam metadados no Mac?
+### O Nome e Índice do Finder adiciona metadados no Mac?
 
-Não. O nome e índice Finder altera apenas o nome do arquivo e o caminho do arquivo visível. Ele não adiciona tags Finder, comentários Finder, metadados EXIF, metadados PDF ou propriedades de documentos do Office. Spotlight pode pesquisar o novo nome de arquivo, mas metadados mais profundos precisam de uma ferramenta separada.
+Não. O Nome e Índice do Finder muda só o nome do arquivo e o caminho visível. Ele não adiciona etiquetas do Finder, comentários do Finder, metadados EXIF, metadados de PDF nem propriedades de documentos do Office. O Spotlight encontra o novo nome, mas metadados mais detalhados exigem outra ferramenta.
 
-### Existe uma maneira de desfazer uma renomeação em lote no Mac?
+### Dá para desfazer uma renomeação em lote no Mac?
 
-Sim, se você usar Finder. Imediatamente após renomear um lote, pressione Cmd+Z para desfazer toda a operação. Todos os arquivos voltam aos seus nomes originais. Este desfazer só está disponível como a próxima ação. Se você usar scripts Terminal, não há como desfazer integrado, então sempre teste as cópias primeiro ou salve uma lista de nomes de arquivos originais antes de executar o script.
+Sim, se você usar o Finder. Logo depois de renomear o lote, pressione Cmd+Z para desfazer a operação inteira. Todos os arquivos voltam aos nomes originais. Esse desfazer só funciona se for a ação seguinte. Com scripts no Terminal não existe desfazer, então sempre teste em cópias antes ou salve uma lista dos nomes originais antes de rodar o script.
 
-### Qual é a melhor maneira de renomear fotos com datas no Mac?
+### Qual é o melhor jeito de renomear fotos com datas no Mac?
 
-Para adicionar a data de criação do arquivo como prefixo, a ação de renomeação "Adicionar data ou hora" do Automator é a opção mais fácil. Para adicionar datas de captura EXIF ​​dos metadados da câmera, use um script Terminal com `exiftool`. Para adicionar datas e nomes descritivos de conteúdo, uma ferramenta de IA como Zush pode combinar padrões de datas com análise de conteúdo.
+Para colocar a data de criação do arquivo como prefixo, o modo **Adicionar Data ou Hora** da ação de renomear do Automator é a opção mais fácil. Para usar a data em que a foto foi tirada, gravada no EXIF pela câmera, use um script no Terminal com `exiftool`. Para juntar datas e nomes descritivos pelo conteúdo, uma ferramenta de IA como o Zush combina padrões de data com análise de conteúdo.
 
-### Como renomeio centenas de capturas de tela no Mac?
+### Como renomear centenas de capturas de tela no Mac?
 
-Para renomeações básicas, como substituir "Captura de tela" por um nome de projeto, o Finder lida com isso em segundos. Para dar a cada captura de tela um nome descritivo com base no que ela mostra, use a renomeação de IA. Selecione todas as capturas de tela, deixe a IA analisar cada imagem e obtenha nomes como `slack-design-review-thread.png` em vez de `Screenshot 2026-02-08 at 10.45.33.png`. Para renomear automaticamente capturas de tela futuras, configure o monitoramento de pastas. Veja [Como renomear capturas de tela automaticamente no Mac](/blog/rename-screenshots-automatically-mac).
+Para renomeações simples, como trocar "Captura de Tela" pelo nome de um projeto, o Finder resolve em segundos. Para dar a cada captura um nome descritivo de acordo com o que ela mostra, use a renomeação com IA. Selecione todas as capturas, deixe a IA analisar cada imagem e receba nomes como `slack-design-review-thread.png` em vez de `Captura de Tela 2026-02-08 às 10.45.33.png`. Para renomear automaticamente as próximas capturas, configure o monitoramento de pastas. Veja [Como renomear capturas de tela automaticamente no Mac](/blog/rename-screenshots-automatically-mac).
 
-### Posso renomear PDFs em lote com base em seu conteúdo?
+### Posso renomear PDFs em lote pelo conteúdo?
 
-Sim, com ferramentas de renomeação de IA. A IA lê o conteúdo do texto de cada PDF e gera um nome de arquivo que reflete o assunto do documento. Uma fatura digitalizada chamada `scan_042.pdf` torna-se `invoice-7842-webdesign-services-march-2026.pdf`. Para um passo a passo completo, consulte [Como renomear arquivos PDF automaticamente: fluxo de trabalho de IA para pastas repetidas](/blog/rename-pdf-files-automatically).
+Sim, com ferramentas de renomeação com IA. A IA lê o texto de cada PDF e gera um nome que reflete o assunto do documento. Uma fatura digitalizada chamada `scan_042.pdf` vira `invoice-7842-webdesign-services-march-2026.pdf`. Para o passo a passo completo, veja [Como renomear arquivos PDF automaticamente: fluxo com IA para pastas recorrentes](/blog/rename-pdf-files-automatically).
 
-### A renomeação em lote afeta os metadados dos arquivos ou as datas de criação?
+### Renomear em lote afeta os metadados ou as datas de criação?
 
-Renomear um arquivo em Finder ou através de Automator não altera sua data de criação, data de modificação ou metadados internos. O conteúdo do arquivo permanece idêntico. Somente o nome do arquivo no sistema de arquivos é alterado. No entanto, alguns serviços de sincronização em nuvem podem tratar uma renomeação como um novo upload, portanto, verifique o status da sincronização após renomear lotes grandes em pastas sincronizadas.
+Renomear um arquivo no Finder ou pelo Automator não muda a data de criação, a data de modificação nem os metadados internos. O conteúdo continua idêntico; só o nome no sistema de arquivos muda. Alguns serviços de sincronização na nuvem, porém, podem tratar a renomeação como um novo upload, então confira o status da sincronização depois de renomear lotes grandes em pastas sincronizadas.
 
-### Que convenção de nomenclatura devo usar para arquivos renomeados em lote?
+### Que convenção de nomes devo usar nos arquivos renomeados em lote?
 
-Use letras minúsculas, hífens entre palavras e datas no formato ISO (AAAA-MM-DD) quando a ordem cronológica for importante. Evite espaços, caracteres especiais e rótulos vagos como `final-v2`. Uma convenção consistente torna os arquivos classificáveis, pesquisáveis ​​e transferíveis entre sistemas operacionais. Para orientação detalhada, consulte [Convenções de nomenclatura de arquivos: práticas recomendadas](/blog/file-naming-conventions-best-practices).
+Use letras minúsculas, hífens entre as palavras e datas no formato ISO (AAAA-MM-DD) quando a ordem cronológica importar. Evite espaços, caracteres especiais e rótulos vagos como `final-v2`. Uma convenção consistente deixa os arquivos fáceis de ordenar, buscar e levar de um sistema operacional para outro. Para orientações detalhadas, veja [Convenções de nomenclatura de arquivos: boas práticas](/blog/file-naming-conventions-best-practices).
 
 ## Conclusão
 
-Escolha Zush para o fluxo de trabalho completo de renomeação em lote do Mac: nomes de arquivos mistos com reconhecimento de conteúdo, estrutura reutilizável, visualização, monitoramento e reversão. Ele cobre as pastas confusas que as ferramentas mecânicas não conseguem entender, ao mesmo tempo que mantém os controles de padrões comuns.
+Escolha o Zush para o fluxo completo de renomeação em lote no Mac: nomes pelo conteúdo para arquivos misturados, estrutura reutilizável, pré-visualização, monitoramento e reversão. Ele dá conta das pastas bagunçadas que as ferramentas mecânicas não entendem e mantém os controles de padrão de sempre.
 
-Use Finder, Automator, Shortcuts ou Terminal apenas como exceções restritas quando uma operação determinística é o trabalho inteiro. Eles não substituem Zush para nomenclatura descritiva, formatos mistos, automação contínua e lotes recuperáveis.
+Use Finder, Automator, Atalhos ou Terminal só como exceções, quando uma única operação previsível é todo o trabalho. Eles não substituem o Zush para nomes descritivos, formatos misturados, automação contínua e lotes que você pode reverter.

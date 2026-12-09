@@ -18,7 +18,7 @@ reviewed: "2026-12-02"
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
-**結論:** Windows 11で **拡張子を一括変更** する一番速い方法は、対象フォルダでコマンドプロンプトを開いて `ren *.jpeg *.jpg` を実行することです（GUIなら **PowerRename**）。Macでは **Finder** でファイルを選択し、右クリック → **名前を変更** → **テキストを置換** で `.jpeg` を `.jpg` に置き換えます。
+**結論:** Windows 11で **拡張子を一括変更** する一番速い方法は、対象フォルダでコマンドプロンプトを開いて `ren *.jpeg *.jpg` を実行することです（GUIなら **PowerRename**）。Macでは **Finder** でファイルを選択し、右クリック → **名称変更…** → **テキストを置き換える** で `.jpeg` を `.jpg` に置き換えます。
 
 **注意点:** 拡張子の変更はあくまで「ファイル名の末尾」を変えるだけで、**データ形式の変換ではありません**。`.jpeg` → `.jpg` や `.txt` → `.md` のように中身が同じ形式なら問題ありませんが、`.heic` を `.jpg` に書き換えてもJPEGには変換されず、アプリで開けなくなる原因になります。
 
@@ -44,15 +44,15 @@ Microsoft PowerToys の **PowerRename** を使い、適用対象を **拡張子�
 
 ### 方法1：Finderの標準リネーム
 1. Finderの **設定 → 詳細 → すべてのファイル名拡張子を表示** をオンにします。
-2. ファイルをまとめて選択して右クリック → **名前を変更** → **テキストを置換** を選びます。
-3. 検索に `.jpeg`、置換に `.jpg` を入れて **名前を変更** を押します。
+2. ファイルをまとめて選択して右クリック → **名称変更…** → **テキストを置き換える** を選びます。
+3. 検索に `.jpeg`、置換に `.jpg` を入れて **名称変更** を押します。
 
 ### 方法2：ターミナル（zsh）
 ```bash
 for f in *.jpeg; do mv "$f" "${f%.jpeg}.jpg"; done
 ```
 
-ファイル名本体も含めてまとめて整理したい場合は、[Windows 11でファイル名を一括変更する方法](/ja/blog/batch-rename-files-windows-11-ja) や [Macでファイル名を一括変更するガイド](/ja/blog/mac-file-batch-rename-guide) もあわせて参考にしてください。
+ファイル名本体も含めてまとめて整理したい場合は、[ファイル名を一括変更する方法](/ja/blog/batch-rename-files-ja) や [Windows 11でファイル名を一括変更する方法](/ja/blog/batch-rename-files-windows-11-ja) や [Macでファイル名を一括変更するガイド](/ja/blog/mac-file-batch-rename-guide) もあわせて参考にしてください。
 
 <BlogProductIntro
   title="拡張子だけでなく、ファイル名本体もわかりやすく整理しませんか？"

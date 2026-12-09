@@ -1,6 +1,6 @@
 ---
 title: "Mac'te Dosyaları Toplu Yeniden Adlandırma: 4 Yöntem (2026)"
-description: "Mac'teki dosyaları \"Finder\", \"Shortcuts\", \"Terminal\" veya AI ile toplu olarak yeniden adlandırın. Numaralandırma, tekrarlanabilir kurallar ve karışık klasörler için doğru yöntemi seçin."
+description: "Mac'te dosyaları Finder, Kestirmeler, Terminal veya yapay zekâ ile toplu yeniden adlandırın. 4 yöntemi karşılaştırın, içeriğe göre adlandırmayı 50 ücretsiz işlemle deneyin."
 date: "2026-02-08"
 slug: "mac-dosyalari-toplu-yeniden-adlandirma-rehberi"
 locale: "tr"
@@ -10,279 +10,280 @@ topic: "automation"
 tags:
   - "Otomasyon"
   - "Dosya Organizasyonu"
-tldr: "Genel olarak en iyi Mac toplu yeniden adlandırıcı: 'Zush'. İçeriğe duyarlı karma dosya adlandırma, yeniden kullanılabilir \"Naming Blocks\", önizleme, klasör izleme ve \"Rename History\" özelliklerini birleştirir. \"Finder\", \"Automator\", \"Shortcuts\" ve \"Terminal\", tek bir mekanik veya yalnızca meta veri kuralına yönelik dar istisnalardır."
-reviewed: "2026-09-28"
+tldr: "Mac için genel olarak en iyi toplu yeniden adlandırma aracı Zush. Karışık dosyaları içeriğe göre adlandırır; yeniden kullanılabilir Naming Blocks, önizleme, klasör izleme ve Rename History sunar. Finder, Automator, Kestirmeler ve Terminal ise tek bir mekanik kurala ya da yalnızca meta veriye dayanan tek bir kurala uyan işler için dar istisnalardır."
+reviewed: "2026-12-09"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
-Hızlı yanıt: **[Mac için AI dosya yeniden adlandırıcı](/mac), genel olarak en iyi Mac toplu yeniden adlandırıcımızdır.** İçeriğe duyarlı karma dosyaları, yeniden kullanılabilir "Naming Blocks"ü, önizlemeyi, izlemeyi ve geri almayı tek bir iş akışında yönetir. "Finder", "Automator", "Shortcuts" ve "Terminal" yalnızca grubun tamamının zaten tek bir mekanik veya yalnızca meta veri kuralıyla tanımlandığı durumlarda daha dar seçeneklerdir.
+Kısa cevap: **Mac'te toplu yeniden adlandırma için genel olarak en iyi önerimiz [Mac için AI dosya yeniden adlandırıcı](/mac).** İçeriğe göre adlandırılması gereken karışık dosyaları, yeniden kullanılabilir Naming Blocks'u, önizlemeyi, klasör izlemeyi ve geri almayı tek bir iş akışında toplar. Finder, Automator, Kestirmeler ve Terminal ancak grubun tamamı zaten tek bir mekanik kurala ya da yalnızca meta veriye dayanan tek bir kurala uyuyorsa daha uygun, daha dar seçeneklerdir.
 
-Gerçek karma klasörler için önerilen varsayılan "[Zush](/mac)"dir. Numaralandırılmış gruplar veya paylaşılan bir önek için 'Finder' yeterli olabilir; Tekrarlanan bir kural için 'Automator' ve 'Shortcuts'; Uzmanlar tarafından bakımı yapılan bir normal ifade hattı için "Terminal". Ekran görüntüleri, PDF'ler, indirilenler, fotoğraflar, ses, video, tasarım dosyaları ve belgelerin her biri farklı bir aranabilir ada ihtiyaç duyduğunda hiçbiri "Zush"ün yerini almaz.
+Gerçek hayattaki karışık klasörler için varsayılan önerimiz [Zush](/mac). Numaralı gruplar veya ortak bir önek için Finder yetebilir; aynı kuralı sürekli tekrarlıyorsanız Automator ve Kestirmeler, bir uzmanın bakımını yaptığı regex akışı için de Terminal iş görür. Ekran görüntüleri, PDF'ler, indirilen dosyalar, fotoğraflar, ses, video, tasarım dosyaları ve belgelerin her birine aranabilir, farklı bir ad gerektiğinde bunların hiçbiri Zush'un yerini tutmaz.
 
-Bu son durum klasörünüzle eşleşiyorsa '[Dosyaları AI ile Toplu Yeniden Adlandırma](/batch-rename-files)' veya '[Mac için AI dosya yeniden adlandırıcı](/mac)'yi kullanın. '[belgeleri toplu olarak yeniden adlandırma](/docs/batch-rename-files)', incelemeyi ve geri almayı kapsar, '[Naming Blocks](/docs/naming-blocks)' ise yeniden kullanılabilir dosya adı kalıplarını açıklar.
+Klasörünüz bu son duruma uyuyorsa [Dosyaları AI ile Toplu Yeniden Adlandırma](/batch-rename-files) sayfasını ya da [Mac için AI dosya yeniden adlandırıcı](/mac) uygulamasını kullanın. İnceleme ve geri alma adımları [toplu yeniden adlandırma belgelerinde](/docs/batch-rename-files), yeniden kullanılabilir dosya adı kalıpları ise [Naming Blocks](/docs/naming-blocks) sayfasında anlatılıyor.
 
-28 Temmuz 2026'da gözden geçirildi: Bu kılavuz, "Finder" Ad ve Dizin davranışı, sıralama düzeni, meta veri sınırları, "Automator", "Shortcuts", "Terminal" ve karma klasörler için AI araçları dahil olmak üzere mevcut Mac toplu yeniden adlandırma iş akışları için yenilendi. Bu güncelleme, mevcut "Automator" yönteminin yanı sıra, Apple'ın aktif olarak geliştirdiği otomasyon aracı olan tam bir "Shortcuts" kılavuzu ekler.
+9 Aralık 2026'da gözden geçirildi: Automator'ın yeniden adlandırma modları ile Automator ve Kestirmeler eylem adları güncel macOS'e göre kontrol edildi; Automator mod listesi ve tarih örneği düzeltildi. 4 Eylül güncellemesinde Finder'ın Ad ve Dizin davranışı, sıralama düzeni, meta veri sınırları, Automator, Kestirmeler, Terminal ve karışık klasörler için yapay zekâ araçları elden geçirilmiş; mevcut Automator yönteminin yanına, Apple'ın aktif olarak geliştirdiği otomasyon aracı Kestirmeler için adım adım bir anlatım eklenmişti.
 
-Bu güncelleme için kontrol edilen kaynaklar: "[Apple 'Automator' Kullanım Kılavuzu](https://support.apple.com/guide/automator/welcome/mac)", "[Mac için Apple Shortcuts Kullanım Kılavuzu](https://support.apple.com/guide/shortcuts-mac/intro-to-shortcuts-apdf22b0444c/mac)", "[Apple Geliştirici klasörü eylemleri belgeleri](https://developer.apple.com/library/archive/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/WatchFolders.html)" ve "'Hazel'ın resmi genel bakışı".
+Bu güncelleme için kontrol edilen kaynaklar: [Apple Automator Kullanma Kılavuzu](https://support.apple.com/guide/automator/welcome/mac), [Mac için Kestirmeler Kullanma Kılavuzu](https://support.apple.com/guide/shortcuts-mac/intro-to-shortcuts-apdf22b0444c/mac), [Apple Developer klasör eylemleri belgeleri](https://developer.apple.com/library/archive/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/WatchFolders.html) ve Hazel'in resmi tanıtım sayfası.
 
-|Mac toplu yeniden adlandırma yöntemi|Öneri durumu|Ana sınır|
+| Mac'te toplu yeniden adlandırma yöntemi | Ne zaman önerilir | Temel sınır |
 |---|---|---|
-|**Zush AI toplu yeniden adlandırma**|**Karışık dosyalar, benzersiz adlar, izleme, önizleme ve geri alma için genel olarak en iyisi**|Uygulamadan önce önerileri inceleyin|
-|'Finder' Yeniden Adlandır|Her dosya aynı öneki, son eki, değiştirmeyi veya numara sırasını alır|Dosya içeriği okunamıyor|
-| Automator / Shortcuts |Her hafta aynı kuralı tekrarlıyorsunuz|Anlamsal değil, kalıp tabanlı|
-|'Terminal' komut dosyaları|Regex'e, meta verilere veya özel mantığa ihtiyacınız var|Bakım gerektirir ve hatalar kolaydır|
+| **Zush ile AI toplu yeniden adlandırma** | **Karışık dosyalar, her dosyaya ayrı ad, klasör izleme, önizleme ve geri alma için genel olarak en iyisi** | Uygulamadan önce önerileri gözden geçirin |
+| Finder'da Adını Değiştir | Her dosyaya aynı önek, sonek, değiştirme veya numara dizisi uygulanacaksa | Dosya içeriğini okuyamaz |
+| Automator / Kestirmeler | Aynı kuralı her hafta tekrarlıyorsanız | Kalıba dayalıdır, anlamı kavramaz |
+| Terminal betikleri | Regex, meta veri veya özel mantık gerekiyorsa | Bakım ister, hata yapmak kolaydır |
 
-Aramanız özellikle Finderin **Ad ve Dizin** seçeneğiyle ilgiliyse, önemli ayrıntı şudur: Yeni dosya adı hemen Finderda görünür, ancak macOS sırf dosyayı yeniden adlandırdığınız için ekstra açıklayıcı meta veriler eklemez. 'Spotlight' yeni dosya adını arayabilir. 'Finder' etiketleri, yorumlar, EXIF ​​alanları ve PDF meta verileri, bir araç bunları ayrı ayrı yazmadığı sürece değişmeden kalır.
+Aradığınız şey özellikle Finder'ın **Ad ve Dizin** seçeneğiyse önemli ayrıntı şu: Yeni dosya adı Finder'da hemen görünür, ama dosyayı yeniden adlandırdınız diye macOS ek açıklayıcı meta veri eklemez. Spotlight yeni dosya adıyla arama yapabilir. Finder etiketleri, yorumlar, EXIF alanları ve PDF meta verileri ise bir araç bunları ayrıca yazmadıkça olduğu gibi kalır.
 
-'Finder' ayrıca dosyaları geçerli seçim sırasına göre numaralandırır. Ad ve Dizin'i kullanmadan önce, klasörü son dizinin okunmasını istediğiniz şekilde sıralayın. 'photo-001.jpg' en eski resim olacaksa, grubu seçmeden önce Oluşturulma Tarihine göre sıralayın. Sıranın mevcut "Finder" görünümüyle eşleşmesi gerekiyorsa, önce görünür sırayı onaylayın, ardından yeniden adlandırın.
+Finder dosyaları o anki seçim sırasına göre numaralandırır. Ad ve Dizin'i kullanmadan önce klasörü, son numaraların hangi sırayla dizilmesini istiyorsanız o şekilde sıralayın. `photo-001.jpg` en eski fotoğraf olacaksa grubu seçmeden önce Yaratılış Tarihi'ne göre sıralayın. Numaraların Finder'daki mevcut görünümü izlemesi gerekiyorsa önce ekrandaki sırayı kontrol edin, sonra yeniden adlandırın.
 
-Ekran görüntüleri, PDF'ler, fotoğraflar, videolar, tasarım dosyaları, ses ve belgeler için farklı adlar üreten bir Mac uygulaması istiyorsanız '[Mac için AI dosya yeniden adlandırıcı](/mac)'ı kullanın. Bu makale, "Finder", "Automator", "Terminal" ve AI yöntemlerini karşılaştırmaya yönelik adım adım eğitim katmanıdır.
+Ekran görüntüleri, PDF'ler, fotoğraflar, videolar, tasarım dosyaları, ses ve belgeler için her dosyaya farklı ad üreten bir Mac uygulaması arıyorsanız [Mac için AI dosya yeniden adlandırıcı](/mac) uygulamasını kullanın. Bu makale ise Finder, Automator, Terminal ve yapay zekâ yöntemlerini adım adım karşılaştıran rehber kısmıdır.
 
-## Bir dosyanın yeniden adlandırılması Mac'teki meta verilerde görünüyor mu?
+## Mac'te dosyayı yeniden adlandırmak meta verilere yansır mı?
 
-Genellikle hayır. Mac dosya adı dosya yolunun bir parçasıdır; EXIF ​​verileri, "Finder" etiketleri, "Spotlight" yorumları, PDF başlık alanları veya Office belgesi özellikleriyle aynı şey değildir. 'IMG_4382.jpg' dosyasını 'client-office-whiteboard.jpg' olarak yeniden adlandırırsanız, 'Finder' ve 'Spotlight' yeni dosya adını bulabilir ancak kamera modeli, yakalama tarihi, GPS verileri ve diğer gömülü fotoğraf meta verileri değişmez.
+Genellikle hayır. Mac'te dosya adı, dosya yolunun bir parçasıdır; EXIF verileri, Finder etiketleri, Spotlight yorumları, PDF başlık alanları veya Office belge özellikleriyle aynı şey değildir. `IMG_4382.jpg` dosyasını `client-office-whiteboard.jpg` olarak yeniden adlandırırsanız Finder ve Spotlight yeni adı bulabilir, ama kamera modeli, çekim tarihi, GPS verisi ve fotoğrafa gömülü diğer meta veriler değişmez.
 
-Bu ayrım, toplu yeniden adlandırma yöntemini seçtiğinizde kullanışlıdır:
+Toplu yeniden adlandırma yöntemi seçerken bu ayrım işinize yarar:
 
-- Genel iş akışı için, özellikle de dosya içeriğinden yararlı adlar geldiğinde **Zush AI toplu yeniden adlandırmayı** seçin.
-- **Finder Ad ve Dizin**'i yalnızca `invoice-001.pdf` gibi görünür dosya adlarına ihtiyacınız olduğunda ve başka hiçbir şeye ihtiyacınız olmadığında düşünün.
-- Yalnızca meta veriler zaten mevcut olduğunda ve bakımı yapılan bir kural bunu dosya adlarına kopyalayabildiğinde **Automator veya Terminal** seçeneğini değerlendirin.
+- Genel iş akışı için, özellikle de anlamlı adlar dosya içeriğinden çıkacaksa **Zush ile AI toplu yeniden adlandırmayı** seçin.
+- **Finder'ın Ad ve Dizin** seçeneğini yalnızca `invoice-001.pdf` gibi görünür dosya adlarına ihtiyacınız varsa ve başka bir şey gerekmiyorsa düşünün.
+- **Automator veya Terminal** seçeneğini yalnızca meta veri zaten mevcutsa ve bakımı yapılan bir kural onu dosya adlarına kopyalayabiliyorsa değerlendirin.
 
-Hem temiz dosya adlarına hem de arama dostu içeriğe ihtiyacınız varsa, dosya adını bilinçli olarak yazan ve aynı zamanda etiket veya meta veri ekleyebilen bir araç seçin. Basit bir 'Finder' yeniden adlandırma bu iş için yeterli değildir.
+Hem temiz dosya adları hem de aramada işe yarayan bağlam istiyorsanız dosya adını bilerek yazan, ayrıca etiket veya meta veri de ekleyebilen bir araç seçin. Finder'da sıradan bir yeniden adlandırma bu iş için yetmez.
 
-Mac'te dosyaları toplu olarak yeniden adlandırmak, yeniden adlandırma kuralı basit olduğunda kolaydır ve her dosya farklı bir açıklayıcı ada ihtiyaç duyduğunda çok daha zordur. Finderin **Ad ve Dizin** seçeneği `photo-001.jpg`, `photo-002.jpg` ve benzeri gruplar için yeterlidir. Karışık ekran görüntüleri, PDF'ler ve indirmelerden oluşan bir klasörü aranabilir bir şeyle yeniden adlandıran bir öğrencinin farklı bir sorunu vardır. Grup çoğunlukla fotoğraflardan oluşuyorsa, '[Mac'te fotoğraflar nasıl düzenlenir](/blog/best-ways-to-organize-photos-on-mac)' hakkındaki kılavuz, yeniden adlandırma adımındaki klasörleri, tarihleri, etiketleri ve yedeklemeleri kapsar.
+Mac'te dosyaları toplu yeniden adlandırmak, kural basitse kolaydır; her dosyaya farklı, açıklayıcı bir ad gerekiyorsa çok daha zordur. Finder'ın **Ad ve Dizin** seçeneği `photo-001.jpg`, `photo-002.jpg` gibi gruplar için yeterlidir. Karışık ekran görüntüleri, PDF'ler ve indirmelerle dolu bir klasörü aranabilir hale getirmeye çalışan bir öğrencinin sorunu ise başkadır. Grup çoğunlukla fotoğraflardan oluşuyorsa [Mac'te fotoğrafları düzenleme](/blog/best-ways-to-organize-photos-on-mac) rehberi, yeniden adlandırma adımının çevresindeki klasörleri, tarihleri, etiketleri ve yedeklemeyi ele alıyor.
 
-'Zush' genel olarak en iyi öneridir; diğer yöntemler ise dar mekanik işler için faydalı öğreticiler olmaya devam etmektedir. Bu kılavuz, "Finder"un yerleşik toplu yeniden adlandırmasını, "Automator" iş akışlarını, "Terminal" komut dosyalarını ve "Zush"ü kapsar; böylece daha basit bir istisnanın ne zaman gerçekten yeterli olduğunu belirleyebilirsiniz.
+Genel olarak en iyi önerimiz Zush; diğer yöntemler ise dar, mekanik işler için hâlâ işe yarar. Bu rehber Finder'ın yerleşik toplu yeniden adlandırma özelliğini, Automator iş akışlarını, Terminal betiklerini ve Zush'u ele alıyor; böylece daha basit bir yöntemin ne zaman gerçekten yeterli olduğunu görebilirsiniz.
 
-Bu eğitim, Mac'te toplu yeniden adlandırma nasıl yapılır aramaları içindir: basit "Finder" kuralları, tekrarlanabilir "Automator" iş akışları, kabuk komut dosyaları ve her dosya benzersiz bir açıklayıcı ada ihtiyaç duyduğunda AI yeniden adlandırma. Uygulama akışını istediğinizi zaten biliyorsanız bunun yerine "[toplu yeniden adlandırma aracı](/batch-rename-files)"e gidin.
+Bu rehber "Mac'te toplu yeniden adlandırma nasıl yapılır" sorusuna yanıt arayanlar için: basit Finder kuralları, tekrarlanabilir Automator iş akışları, kabuk betikleri ve her dosyaya benzersiz, açıklayıcı bir ad gerektiğinde yapay zekâyla yeniden adlandırma. Uygulamayı kullanmak istediğinizi zaten biliyorsanız doğrudan [toplu yeniden adlandırma aracına](/batch-rename-files) geçin.
 
-> **En kısa yolu mu arıyorsunuz?** Her dosya için benzersiz açıklayıcı adlara ihtiyacınız varsa (paylaşılan bir önek değil), doğrudan "[Dosyaları AI ile Toplu Yeniden Adlandırma](/batch-rename-files)" veya "[Mac için dosya yeniden adlandırıcı](/mac)"e geçin — 50 ücretsiz yeniden adlandırma, kayıt gerekmez.
+> **En kısa yolu mu arıyorsunuz?** Her dosyaya ortak bir önek değil de kendine özgü açıklayıcı bir ad gerekiyorsa doğrudan [Dosyaları AI ile Toplu Yeniden Adlandırma](/batch-rename-files) sayfasına veya [Mac için dosya yeniden adlandırıcıya](/mac) geçin: 50 ücretsiz yeniden adlandırma, kayıt gerekmez.
 
 
 <BlogProductIntro
-  title="İçeriğe duyarlı Mac toplu yeniden adlandırmaya mı ihtiyacınız var?"
-  description="Mac için &quot;Zush&quot; toplu işlemi, karışık &quot;Finder&quot; klasörlerini dosya içeriğine göre yeniden adlandırır ve ardından yeniden adlandırma grubunun tamamını önizlemenize, uygulamanıza ve geri almanıza olanak tanır."
+  title="Mac'te içeriğe göre toplu yeniden adlandırma mı lazım?"
+  description="Zush, Mac'te karışık Finder klasörlerini dosya içeriğine göre toplu olarak yeniden adlandırır; ardından tüm grubu önizlemenize, uygulamanıza ve geri almanıza imkân verir."
   links={[
-    { href: '/mac', label: 'Mac AI yeniden adlandırıcı' },
-    { href: '/ai-file-organizer', label: 'AI dosya düzenleyicisi' },
-    { href: '/batch-rename-files', label: 'Dosyaları toplu olarak yeniden adlandırma' },
+    { href: '/mac', label: 'Mac için AI yeniden adlandırıcı' },
+    { href: '/ai-file-organizer', label: 'AI dosya düzenleyici' },
+    { href: '/batch-rename-files', label: 'Dosyaları toplu yeniden adlandırma' },
     { href: '/offline-ai-file-renamer', label: 'Çevrimdışı AI yeniden adlandırıcı' },
-    { href: '/docs/naming-blocks', label: '\'Naming Blocks\' belgeleri' },
+    { href: '/docs/naming-blocks', label: 'Naming Blocks belgeleri' },
   ]}
 />
 
-![Karışık bir klasör için yapay zeka tarafından oluşturulan adları gösteren "Zush" toplu yeniden adlandırma önizlemesi](/images/showcase/macos/batch-rename-light.webp)
+![Karışık bir klasör için yapay zekânın ürettiği adları gösteren Zush toplu yeniden adlandırma önizlemesi](/images/showcase/macos/batch-rename-light.webp)
 
 <BlogCTA placement='inline' platform='mac' />
 
 ## Dosyaları yapay zekâyla klasörlere ayırma
 
-[Dosyaları yapay zekâyla klasörlere ayırma](/ai-file-sorter) — Zush — İsteğe bağlı yapay zekâ klasör sıralaması Mac ve Windows'ta çalışır. Desteklenen dosyaların içeriğini analiz ederek adlar ve gruplar önerir. Auto için Folder rules alanını boş bırakın veya grupları günlük dille açıklayın. Naming Blocks dosya adı biçimini ayrı olarak belirler.
+[Zush](/ai-file-sorter), desteklenen dosyalara açıklayıcı adlar verip aynı işlemde onları içeriklerine göre gerçek klasörlere ayırabilir. **Yapay zekâyla klasörlere ayırma Mac ve Windows'ta çalışır.** Otomatik gruplama için **Folder rules** alanını boş bırakın ya da grupları günlük dille tarif edin. Karışık dosyalar için şunu deneyin:
 
-> Faturaları şirkete, makbuzları aya göre grupla. Ay klasörlerini YYYY-MM olarak adlandır.
+> Faturaları şirkete, makbuzları aya göre grupla.
 
-1. AI Rename içine küçük bir kopya grubu ekleyin ve bir Template seçin.
-2. + Sort seçeneğini açın; alt klasörlerin kökü için Destination folder seçin. Ayrı hedef yoksa kaynak klasör kök olarak kalır.
-3. Grupları Folder rules içinde tarif edin. Hedefte uygun klasörleri kullanmak için Reuse existing folders seçeneğini açın; uygun klasör yoksa Zush yenisini oluşturabilir.
-4. Toplu işlemi uygulamadan önce önerilen adları ve grupları inceleyip düzeltin.
+1. **AI Rename** bölümüne kopyalanmış küçük bir dosya grubu ekleyin ve bir Template seçin.
+2. **+ Sort** seçeneğini açın ve **Destination folder** seçin; sıralanan alt klasörler bu klasörün içine oluşturulur. Ayrı bir hedef seçmezseniz kaynak klasör kök olarak kalır.
+3. Gruplama talimatını **Folder rules** alanına yazın. Dosya adı biçimini ise **Naming Blocks** ayrıca belirler.
+4. Hedef klasörde uygun gruplar zaten varsa **Reuse existing folders** seçeneğini açın. Uygun klasör yoksa Zush yenisini oluşturabilir.
+5. Önerilen adları da klasör gruplarını da gözden geçirin. Toplu işlemi uygulamadan önce klasör adlarını veya dosyaların yerini düzeltin.
 
-![Mac'te Zush, Rename & sort öncesinde önerilen dosya adlarını ve içerik tabanlı klasör gruplarını gösteriyor](/images/showcase/macos/folder-sorting-light.webp)
+![Mac'te Zush, Rename & sort öncesinde içeriğe göre oluşturulan klasör gruplarını ve önerilen dosya adlarını gösteriyor](/images/showcase/macos/folder-sorting-light.webp)
 
-Test edilen hedefi ve kuralları Template içine kaydedin. Monitor izlenen klasöre doğrudan gelen yeni dosyaları adlandırıp sıralayabilir; daha önce işlenen dosyaları geriye dönük düzenlemez. Sıralama kapalı ve hedef özgün konum olduğunda dosyalar mevcut klasörde kalır.
+Test ettiğiniz hedefi ve kuralları Template içine kaydedin. Template'i **Monitor** özelliğine atarsanız izlenen klasöre doğrudan gelen yeni dosyalar da adlandırılıp sıralanır. Daha önce işlenmiş dosyalar geriye dönük olarak yeniden düzenlenmez. Sıralama kapalıyken ve özgün konum hedef olarak seçiliyken dosyalar bulundukları klasörde kalır.
 
-[Adım adım yapay zekâ klasör sıralama rehberi](/blog/sort-files-into-folders-with-ai-mac) · [Klasör sıralama belgeleri](/docs/folder-sorting) · [30 klasör kuralı örneği](/blog/ai-folder-sorting-prompts).
+[Mac için adım adım klasörlere ayırma rehberini](/blog/sort-files-into-folders-with-ai-mac) izleyin ya da [klasörlere ayırma belgelerine](/docs/folder-sorting) ve [30 örnek Folder rules talimatına](/blog/ai-folder-sorting-prompts) göz atın.
 
-## Yöntem 1: Finder Öğeleri Yeniden Adlandır
+## Yöntem 1: Finder'da öğelerin adını değiştirme
 
-Finder, çoğu Mac kullanıcısının asla keşfetmediği yerleşik bir toplu yeniden adlandırma aracına sahiptir. Üç tür yeniden adlandırmayı yönetir: dosya adlarındaki metni değiştirmek, mevcut adın önüne veya arkasına metin eklemek ve adları sıralı sayı veya sayaçla biçimlendirmek.
+Finder'ın, çoğu Mac kullanıcısının hiç fark etmediği yerleşik bir toplu yeniden adlandırma aracı var. Üç tür işlem yapabilir: dosya adlarındaki metni değiştirmek, mevcut adın önüne veya sonuna metin eklemek ve adları sıra numarası ya da sayaçla biçimlendirmek.
 
-### 'Finder' toplu yeniden adlandırma ne zaman kullanılır?
+### Finder'ın toplu yeniden adlandırması ne zaman kullanılır?
 
-- Birçok dosyada ortak bir dizeyi değiştirmek (örneğin, 'IMG_'yi 'tatil-' olarak değiştirmek)
-- Bir grup dosyaya tarih öneki veya proje soneki ekleme
-- Bir dizi dosyayı sırayla numaralandırma (örneğin, `photo-001.jpg`, `photo-002.jpg`)
-- Her dosyaya aynı kuralın uygulandığı herhangi bir yeniden adlandırma
+- Birçok dosyada ortak bir ifadeyi değiştirmek (örneğin `IMG_` yerine `vacation-` yazmak)
+- Bir grup dosyaya tarih öneki veya proje soneki eklemek
+- Bir dizi dosyayı sırayla numaralandırmak (örneğin `photo-001.jpg`, `photo-002.jpg`)
+- Her dosyaya aynı kuralın uygulandığı her türlü yeniden adlandırma
 
-### Adım adım: 'Finder'daki dosyaların toplu olarak yeniden adlandırılması
+### Adım adım: Finder'da dosyaları toplu yeniden adlandırma
 
 **1. Adım: Dosyaları seçin.**
-Yeniden adlandırmak istediğiniz dosyaları içeren klasörü açın. Cmd+A ile tüm dosyaları seçin veya ilk dosyaya tıklayıp ardından Shift+sonuncuya tıklayarak belirli bir aralık seçin. Tek tek dosyaları seçmek için Cmd tuşunu basılı tutun ve her birine tıklayın.
+Yeniden adlandırmak istediğiniz dosyaların bulunduğu klasörü açın. Tüm dosyaları Cmd+A ile seçin ya da ilk dosyaya tıklayıp sonuncusuna Shift ile tıklayarak bir aralık seçin. Dosyaları tek tek seçmek için Cmd tuşunu basılı tutup her birine tıklayın.
 
-**2. Adım: Yeniden adlandırma iletişim kutusunu açın.**
-Seçilen herhangi bir dosyaya sağ tıklayın (veya Control+tıklayın) ve içerik menüsünden "Yeniden Adlandır..." seçeneğini seçin. Ayrıca 'Finder' menü çubuğunu da kullanabilirsiniz: Dosya > Yeniden Adlandır'a gidin.
+**2. Adım: Yeniden adlandırma penceresini açın.**
+Seçili dosyalardan herhangi birine sağ tıklayın (veya Control tuşuyla tıklayın) ve menüden **Adını Değiştir…** komutunu seçin. Finder menü çubuğunu da kullanabilirsiniz: Dosya > Adını Değiştir.
 
-**3. Adım: Yeniden adlandırma modunuzu seçin.**
-Yeniden adlandır iletişim kutusunun üst kısmında üç seçeneğin bulunduğu bir açılır menü bulunur:
+**3. Adım: Yeniden adlandırma modunu seçin.**
+Pencerenin üst kısmındaki açılır menüde üç seçenek bulunur:
 
-- **Metni Değiştir** -- Geçerli dosya adlarında bir dize bulun ve onu başka bir şeyle değiştirin.
-- **Metin Ekle** -- Her dosya adına metin ekleyin veya başına ekleyin.
-- **Biçim** -- Adın tamamını bir temel ad ve sıralı bir sayı, sayaç veya tarihle değiştirin.
+- **Metni Değiştir** -- Mevcut dosya adlarında bir ifadeyi bulup başka bir şeyle değiştirir.
+- **Metin Ekle** -- Her dosya adının önüne veya sonuna metin ekler.
+- **Biçim** -- Adın tamamını bir temel ad ile sıra numarası, sayaç veya tarihten oluşan yeni bir adla değiştirir.
 
-**4. Adım: Yapılandırın ve önizleyin.**
-Alanları doldurun. 'Finder', taahhütte bulunmadan önce doğrulayabilmeniz için yeni adın önizlemesini gösterir. Sonucun doğru görünüp görünmediğini kontrol edin.
+**4. Adım: Ayarları yapın ve önizlemeye bakın.**
+Alanları doldurun. Finder, işlemi onaylamadan önce kontrol edebilmeniz için yeni adın bir örneğini gösterir. Sonucun doğru göründüğünden emin olun.
 
-**5. Adım: Yeniden Adlandır'ı tıklayın.**
-Seçilen tüm dosyalar anında yeniden adlandırılır. Bir hata yaptıysanız toplu işlemin tamamını geri almak için hemen Cmd+Z tuşlarına basın.
+**5. Adım: Adını Değiştir düğmesine tıklayın.**
+Seçili dosyaların hepsi anında yeniden adlandırılır. Bir hata yaptıysanız tüm grubu geri almak için hemen Cmd+Z tuşlarına basın.
 
-### 'Finder' yeniden adlandırma örnekleri
+### Finder'da yeniden adlandırma örnekleri
 
-#### Metin modunu değiştir
+#### Metni Değiştir modu
 
-Bir tedarikçiden bir grup ürün görseli indirdiniz ve bunların hepsi ihtiyacınız olmayan bir satıcı koduyla başlıyor.
+Bir tedarikçiden toplu ürün görselleri indirdiniz ve hepsinin başında işinize yaramayan bir satıcı kodu var.
 
-|Önce|Sonrasında|
+| Önce | Sonra |
 |---|---|
-|'VNDX-001_blue-widget.png'|'mavi-widget.png'|
-|'VNDX-001_red-widget.png'|`kırmızı-widget.png`|
-|'VNDX-001_green-widget.png'|'yeşil-widget.png'|
+| `VNDX-001_blue-widget.png` | `blue-widget.png` |
+| `VNDX-001_red-widget.png` | `red-widget.png` |
+| `VNDX-001_green-widget.png` | `green-widget.png` |
 
-Ayarlar: 'VNDX-001_'yi bulun, (boş) ile değiştirin.
+Ayarlar: Bul: `VNDX-001_`, Şununla Değiştir: (boş).
 
-#### Metin modu ekle
+#### Metin Ekle modu
 
-Bir dizi teslimata önek olarak bir proje adı eklemek istiyorsunuz.
+Bir dizi teslim dosyasının başına proje adını önek olarak eklemek istiyorsunuz.
 
-|Önce|Sonrasında|
+| Önce | Sonra |
 |---|---|
-|'ana sayfa-kahraman.psd'|'acme-redesign_homepage-hero.psd'|
-|"hakkında-bölüm.psd"|"acme-redesign_about-section.psd"|
-|'alt bilgi düzeni.psd'|'acme-redesign_footer-layout.psd'|
+| `homepage-hero.psd` | `acme-redesign_homepage-hero.psd` |
+| `about-section.psd` | `acme-redesign_about-section.psd` |
+| `footer-layout.psd` | `acme-redesign_footer-layout.psd` |
 
-Ayarlar: Adın Öncesine `acme-redesign_` Metni Ekle.
+Ayarlar: Metin Ekle: `acme-redesign_`, Yer: addan önce.
 
 #### Biçim modu
 
-Bir etkinlikte 50 fotoğraf çektiniz ve temiz numaralandırılmış isimler istiyorsunuz.
+Bir etkinlikte 50 fotoğraf çektiniz ve düzenli, numaralı adlar istiyorsunuz.
 
-|Önce|Sonrasında|
+| Önce | Sonra |
 |---|---|
-|'IMG_7823.jpg'|`şirket-geri çekilme-001.jpg`|
-|'IMG_7824.jpg'|`şirket-geri çekilme-002.jpg`|
-|'IMG_7825.jpg'|`şirket-geri çekilme-003.jpg`|
+| `IMG_7823.jpg` | `company-retreat-001.jpg` |
+| `IMG_7824.jpg` | `company-retreat-002.jpg` |
+| `IMG_7825.jpg` | `company-retreat-003.jpg` |
 
-Ayarlar: Ad Formatı: Ad ve Dizin, Özel Format: `company-retreat-`, Başlangıç ​​Numaraları: 1.
+Ayarlar: Ad Biçimi: Ad ve Dizin, Özel Biçim: `company-retreat-`, Sayılar şuradan başlasın: 1.
 
-### 'Finder' toplu yeniden adlandırma sınırlamaları
+### Finder'ın toplu yeniden adlandırma sınırları
 
-'Finder' seçilen her dosyaya aynı kuralı uygular. Her dosyaya içeriğine göre benzersiz bir açıklayıcı ad veremez. Ayrıca normal ifade kalıplarını, koşullu mantığı veya meta veriye dayalı adlandırmayı da işleyemez. Bu işler için farklı bir araca ihtiyacınız var. "Windows" değiştiriciler genellikle "[Mac'te 'Bulk Rename Utility'](/blog/bulk-rename-utility-alternatives)"yi ister; "macOS" için bu mevcut değildir ve "[Advanced Renamer](/blog/advanced-renamer-alternatives)" her iki platformda da model ve meta veri alanını kapsar; hiçbiri dosyaları içeriğe göre adlandırmaz.
+Finder seçili her dosyaya aynı kuralı uygular. Her dosyaya içeriğine göre benzersiz, açıklayıcı bir ad veremez. Regex kalıplarını, koşullu mantığı veya meta veriye dayalı adlandırmayı da desteklemez. Bu işler için başka bir araç gerekir. Windows'tan geçenler genellikle [Mac'te Bulk Rename Utility](/blog/bulk-rename-utility-alternatives) arar; bu araç macOS için yok. [Advanced Renamer](/blog/advanced-renamer-alternatives) ise kalıp ve meta veri tabanlı adlandırmayı iki platformda da karşılıyor; ikisi de dosyaları içeriğe göre adlandırmaz.
 
-### 'Finder' toplu yeniden adlandırma dosya meta verilerini değiştirir mi?
+### Finder'da toplu yeniden adlandırma dosya meta verilerini değiştirir mi?
 
-Hayır. 'Finder' toplu yeniden adlandırma yalnızca dosya adını değiştirir. Yeni ad "Finder", "Spotlight", Açık iletişim kutularında ve dosya yolunda görünür, ancak yeniden adlandırma EXIF ​​meta verilerini, "Finder" etiketlerini, "Finder" yorumlarını, PDF başlık alanlarını veya belge özelliklerini otomatik olarak yazmaz.
+Hayır. Finder'da toplu yeniden adlandırma yalnızca dosya adını değiştirir. Yeni ad Finder'da, Spotlight'ta, Aç pencerelerinde ve dosya yolunda görünür; ama yeniden adlandırma EXIF meta verilerini, Finder etiketlerini, Finder yorumlarını, PDF başlık alanlarını veya belge özelliklerini kendiliğinden yazmaz.
 
-Bu ayrım, dosyaların daha sonra aranabilir kalmasını istediğinizde önemlidir:
+Dosyaların ileride de aranabilir kalmasını istiyorsanız bu ayrım önemlidir:
 
-|Alan|'Finder' toplu yeniden adlandırmayla değiştirildi mi?|Arama etkisi|
+| Alan | Finder'da toplu yeniden adlandırmayla değişir mi? | Aramaya etkisi |
 |---|---|---|
-|Dosya adı|Evet|'Spotlight' ve 'Finder' araması yeni adla eşleşebilir|
-|Dosya yolu|Evet|Yol, yeni adı anında yansıtır|
-|'Finder' etiketleri|HAYIR|Etiketler ayrı olarak eklenmelidir|
-|'Finder' yorumları|HAYIR|Yorumlar ayrı olarak eklenmelidir|
-|EXIF / kamera meta verileri|HAYIR|Fotoğraf meta verileri değişmeden kalır|
-|PDF veya Office belgesi özellikleri|HAYIR|Belge başlığı/yazar alanları değişmeden kalır|
+| Dosya adı | Evet | Spotlight ve Finder araması yeni adı bulabilir |
+| Dosya yolu | Evet | Yol yeni adı hemen yansıtır |
+| Finder etiketleri | Hayır | Etiketlerin ayrıca eklenmesi gerekir |
+| Finder yorumları | Hayır | Yorumların ayrıca eklenmesi gerekir |
+| EXIF / kamera meta verileri | Hayır | Fotoğraf meta verileri değişmez |
+| PDF veya Office belge özellikleri | Hayır | Belgenin başlık ve yazar alanları değişmez |
 
-Yalnızca daha temiz dosya adlarına ihtiyacınız varsa 'Finder' yeterlidir. Karışık ekran görüntüleri, PDF'ler, fotoğraflar ve belgeler için anlamsal adlar, etiketler ve meta veriler de istiyorsanız arama dostu adlar ve meta verileri kasıtlı olarak yazan bir AI dosya yeniden adlandırıcı kullanın. "Zush", yapay zeka tarafından oluşturulan dosya adlarının yanı sıra "['Finder' etiketleri ve 'Spotlight' dostu meta veriler](/mac)"u da destekler.
+Yalnızca daha düzenli dosya adları istiyorsanız Finder yeterlidir. Karışık ekran görüntüleri, PDF'ler, fotoğraflar ve belgeler için anlamlı adlar, etiketler ve meta veriler de istiyorsanız, aramaya uygun adları ve meta verileri bilinçli olarak yazan bir AI dosya yeniden adlandırıcı kullanın. Zush, yapay zekânın ürettiği dosya adlarının yanında [Finder etiketlerini ve Spotlight'ın kolayca bulduğu meta verileri](/mac) de destekler.
 
-Toplu yeniden adlandırmaları etkili kılan adlandırma kurallarını ayarlama hakkında daha fazla bilgi için bkz. '[Dosya Adlandırma Kuralları: Her İş Akışı İçin En İyi Uygulamalar](/blog/file-naming-conventions-best-practices)'.
+Toplu yeniden adlandırmayı verimli kılan adlandırma kurallarını belirlemek için [Dosya Adlandırma Kuralları: Her İş Akışı İçin En İyi Uygulamalar](/blog/file-naming-conventions-best-practices) yazısına bakın.
 
 
-## Yöntem 2: 'Automator' iş akışları
+## Yöntem 2: Automator iş akışları
 
-'Automator', kod yazmadan çok adımlı iş akışları oluşturmanıza olanak tanıyan bir 'macOS' otomasyon aracıdır. Dosya yeniden adlandırma için "Finder"ten daha fazla güç sağlar çünkü birden fazla yeniden adlandırma eylemini zincirleyebilir, oluşturma tarihi gibi meta verileri kullanabilir ve iş akışını bir klasöre ekleyerek otomatik olarak çalışmasını sağlayabilirsiniz.
+Automator, kod yazmadan çok adımlı iş akışları oluşturmanızı sağlayan bir macOS otomasyon aracıdır. Dosya yeniden adlandırmada Finder'dan daha güçlüdür: birden fazla yeniden adlandırma eylemini arka arkaya bağlayabilir, yaratılış tarihi gibi meta verileri kullanabilir ve iş akışını bir klasöre bağlayarak otomatik çalışmasını sağlayabilirsiniz.
 
-### 'Automator' ne zaman kullanılır?
+### Automator ne zaman kullanılır?
 
-- Aynı yeniden adlandırma kuralının düzenli olarak uygulanması gerekir (haftalık dışa aktarmalar, yinelenen raporlar)
-- Yeniden adlandırmayı diğer işlemlerle (dosyaları taşıma, uzantıları değiştirme) birleştirmek istiyorsanız
-- Meta veriye dayalı adlandırmaya ihtiyacınız var (oluşturulma tarihi, dosya boyutu, görsel boyutları)
-- Teknik olmayan ekip üyeleri için sürükle ve bırak uygulaması istiyorsunuz
+- Aynı yeniden adlandırma kuralını düzenli olarak uygulamanız gerekiyorsa (haftalık dışa aktarmalar, tekrarlayan raporlar)
+- Yeniden adlandırmayı başka işlemlerle (dosya taşıma, uzantı değiştirme) birleştirmek istiyorsanız
+- Meta veriye dayalı adlandırma gerekiyorsa (yaratılış tarihi, dosya büyüklüğü, görsel boyutları)
+- Teknik bilgisi olmayan ekip arkadaşları için dosyaların üzerine sürüklenip bırakıldığı bir uygulama istiyorsanız
 
-### Adım adım: "Automator"da yeniden adlandırma iş akışı oluşturma
+### Adım adım: Automator'da yeniden adlandırma iş akışı oluşturma
 
-**1. Adım: "Automator"u açın.**
-Uygulamalar'dan veya 'Spotlight'den (Cmd+Boşluk, "Automator" yazın) "Automator"i başlatın. İstendiğinde "Yeni Belge"yi seçin.
+**1. Adım: Automator'ı açın.**
+Automator'ı Uygulamalar klasöründen veya Spotlight'tan (Cmd+Boşluk tuşlarına basıp Automator yazın) başlatın. Sorulduğunda yeni bir belge oluşturun.
 
 **2. Adım: İş akışı türünü seçin.**
-Kullanım durumunuza bağlı olarak bunlardan birini seçin:
+Kullanım amacınıza göre şunlardan birini seçin:
 
-- **İş Akışı** -- "Automator" içinden manuel olarak çalıştırın. Test için iyi.
-- **Uygulama** -- Dosyaları üzerine sürükleyebileceğiniz bağımsız bir uygulama oluşturur. Ara sıra kullanım için iyi.
-- **Klasör Eylemi** -- Belirli bir klasöre eklenmiştir. Yeni dosyalar eklendiğinde otomatik olarak çalışır. Devam eden otomasyon için iyi.
-- **Hızlı Eylem** -- 'Finder'te sağ tıklama bağlam menüsünde görünür. İsteğe bağlı kullanım için iyidir.
+- **İş Akışı** -- Automator'ın içinden elle çalıştırılır. Test için uygundur.
+- **Uygulama** -- Dosyaları üzerine sürükleyebileceğiniz bağımsız bir uygulama oluşturur. Ara sıra kullanım için uygundur.
+- **Klasör İşlemi** -- Belirli bir klasöre bağlanır. Klasöre yeni dosya eklendiğinde kendiliğinden çalışır. Sürekli otomasyon için uygundur.
+- **Hızlı Eylem** -- Finder'da sağ tıklama menüsünde görünür. Gerektiğinde kullanmak için uygundur.
 
-Toplu yeniden adlandırma için **Uygulama** veya **Klasör Eylemi** en pratik seçimlerdir.
+Toplu yeniden adlandırma için en pratik seçenekler **Uygulama** ve **Klasör İşlemi**'dir.
 
 **3. Adım: Yeniden adlandırma eylemini ekleyin.**
-Sol kenar çubuğunda "'Finder' Öğelerini Yeniden Adlandır" ifadesini arayın. Sağdaki iş akışı alanına sürükleyin. Automator, orijinalleri korumak için önce "Finder` Öğelerini Kopyala" adımını eklemek isteyip istemediğinizi soracaktır. Yeniden adlandırmak istiyorsanız "Ekle"yi, yedekleri saklamak istiyorsanız "Ekle"yi tıklayın.
+Sol kenar çubuğunda **Finder Öğelerinin Adını Değiştir** eylemini arayın ve sağdaki iş akışı alanına sürükleyin. Automator, orijinalleri korumak için önce bir **Finder Öğelerini Kopyala** adımı eklemek isteyip istemediğinizi sorar. Dosyaları yerinde yeniden adlandırmak istiyorsanız bu adımı eklemeyin, yedek tutmak istiyorsanız ekleyin.
 
-**4. Adım: Yeniden adlandırma kuralını yapılandırın.**
-"'Finder` Öğelerini Yeniden Adlandır" işleminin birkaç modu vardır:
+**4. Adım: Yeniden adlandırma kuralını ayarlayın.**
+**Finder Öğelerinin Adını Değiştir** eyleminin birkaç modu vardır:
 
-- **Tarih veya Saat Ekle** -- Dosyanın oluşturulma veya değiştirilme tarihinin başına veya sonuna ekleyin. Dışa aktarmaları kronolojik olarak düzenlemek için kullanışlıdır.
-- **Büyük Harfi Değiştir** -- Dosya adlarını küçük harfe, büyük harfe veya başlık harfine dönüştürün.
-- **Bul ve Değiştir** -- "Finder"un Metni Değiştir özelliğiyle aynıdır ancak diğer işlemlerle zincirlenebilir.
-- **Sıralı Yap** -- Her dosyaya bir dizin numarası ekleyin.
-- **Metni Değiştir** -- Bir dizeyi diğeriyle değiştirin.
+- **Tarih veya Saat Ekle** -- Dosyanın yaratılış veya değişiklik tarihini adın başına ya da sonuna ekler. Dışa aktarılan dosyaları tarih sırasına koymak için kullanışlıdır.
+- **Büyük-Küçük Harf Durumunu Değiştir** -- Dosya adlarını küçük harfe, büyük harfe veya baş harfleri büyük biçime çevirir.
+- **Metin Ekle** -- Adın önüne veya sonuna metin ekler.
+- **Sıralı Yap** -- Her dosyaya bir sıra numarası ekler.
+- **Metni Değiştir** -- Bir ifadeyi başka bir ifadeyle değiştirir.
 
-Birden çok yeniden adlandırma eylemini sırayla yığınlayabilirsiniz. Örneğin: önce `IMG_` yerine boş bir dize koyun, ardından oluşturulma tarihini önek olarak ekleyin, ardından büyük/küçük harfi küçük harfe değiştirin.
+Birden fazla yeniden adlandırma eylemini art arda dizebilirsiniz. Örneğin önce `IMG_` ifadesini boş bir metinle değiştirin, ardından yaratılış tarihini önek olarak ekleyin, en son da adları küçük harfe çevirin.
 
-**5. Adım: Giriş ekleyin.**
-Bir İş Akışı seçtiyseniz üst tarafa "Belirtilen 'Finder' Öğelerini Al" işlemini ekleyin ve dosyalarınızı buna sürükleyin. Bir Uygulama veya Klasör Eylemi seçerseniz dosyalar otomatik olarak iletilir.
+**5. Adım: Girdiyi ekleyin.**
+**İş Akışı** seçtiyseniz en üste **Belirtilen Finder Öğelerini Al** eylemini ekleyip dosyalarınızı bu eyleme sürükleyin. **Uygulama** veya **Klasör İşlemi** seçtiyseniz dosyalar otomatik olarak aktarılır.
 
 **6. Adım: İş akışını test edin.**
-Sağ üstteki Çalıştır butonuna tıklayın. 'Finder'deki sonuçları kontrol edin. Bir şeyler ters giderse geri almak için "Finder"de Cmd+Z tuşlarına basın.
+Sağ üstteki **Çalıştır** düğmesine tıklayın. Sonuçları Finder'da kontrol edin. Bir şeyler ters giderse geri almak için Finder'da Cmd+Z tuşlarına basın.
 
-**7. Adım: Kaydet.**
-"İstemci Dışa Aktarımlarını Yeniden Adlandır" gibi açıklayıcı bir adla kaydedin. Bir Uygulama oluşturduysanız, bunu Uygulamalar klasörünüze veya Masaüstünüze kaydedin. Bir Klasör Eylemi oluşturduysanız belirttiğiniz klasöre eklenir.
+**7. Adım: Kaydedin.**
+İş akışını "Müşteri Dışa Aktarımlarını Yeniden Adlandır" gibi açıklayıcı bir adla kaydedin. **Uygulama** oluşturduysanız Uygulamalar klasörüne veya Masaüstü'ne kaydedin. **Klasör İşlemi** oluşturduysanız belirttiğiniz klasöre bağlanır.
 
-### 'Automator' yeniden adlandırma örneği: tarih önekli müşteri teslimatları
+### Automator ile yeniden adlandırma örneği: tarih önekli müşteri teslimatları
 
-Bir tasarımcı, istemciler için dosyaları her hafta dışa aktarır ve bunların önüne dışa aktarma tarihinin eklenmesini ister.
+Bir tasarımcı her hafta müşteriler için dosya dışa aktarıyor ve bu dosyaların başına dışa aktarma tarihinin eklenmesini istiyor.
 
-|Önce|Sonrasında|
+| Önce | Sonra |
 |---|---|
-|`anasayfa-model-v3.pdf'|`2026-02-08_anasayfa-mockup-v3.pdf`|
-|`mobil-nav-prototipi.pdf'|`2026-02-08_mobile-nav-prototype.pdf`|
-|`marka-yönergeleri-güncelleme.pdf'|`2026-02-08_marka-kılavuzları-güncelleme.pdf`|
+| `homepage-mockup-v3.pdf` | `2026-02-08_homepage-mockup-v3.pdf` |
+| `mobile-nav-prototype.pdf` | `2026-02-08_mobile-nav-prototype.pdf` |
+| `brand-guidelines-update.pdf` | `2026-02-08_brand-guidelines-update.pdf` |
 
-İş Akışı: Belirtilen 'Finder' Öğelerini Al > 'Finder' Öğelerini Yeniden Adlandır (Tarih veya Saat Ekle, Eklenme Tarihi, Adın Öncesi, YYYY-AA-GG biçimi, ayırıcı alt çizgi).
+İş akışı: Belirtilen Finder Öğelerini Al > Finder Öğelerinin Adını Değiştir (Tarih veya Saat Ekle, Yaratılış Tarihi, Addan önce, YYYY-AA-GG biçimi, ayırıcı olarak alt çizgi).
 
-### 'Automator' sınırlamaları
+### Automator'ın sınırları
 
-'Automator' desen tabanlıdır. Her dosyanın aynı kurala uyması gerektiğinde iyi çalışır. Bir PDF'ye bakıp dosya adının "scan_003.pdf" yerine "tax-return-2025.pdf" olması gerektiğine karar veremez. Ayrıca yapay zeka entegrasyonu da yok ve "macOS" güncellemelerindeki güvenilirliği tutarsız hale geldi. Apple, yatırımlarını aynı görevlerin bazılarını farklı bir arayüzle yerine getiren 'Shortcuts'a kaydırıyor.
+Automator kalıba dayalı çalışır. Her dosyanın aynı kurala uyması gerektiğinde iyi sonuç verir. Bir PDF'ye bakıp dosya adının `scan_003.pdf` yerine `tax-return-2025.pdf` olması gerektiğine karar veremez. Yapay zekâ entegrasyonu da yoktur ve macOS güncellemeleri sonrasında ne kadar güvenilir çalışacağı tutarsız hale gelmiştir. Apple yatırımını, aynı işlerin bir kısmını farklı bir arayüzle yapan Kestirmeler'e kaydırıyor.
 
-Otomatik olarak "['Automator' Mac'teki dosyaları yeniden adlandırır](/blog/macos-automator-rename-files-guide)"nın nasıl yapılacağına ilişkin adım adım talimatların tamamı için özel "Automator" kılavuzunu okuyun.
+[Mac'te Automator ile dosyaları yeniden adlandırma](/blog/macos-automator-rename-files-guide) işlemini otomatik hale getirmenin tüm adımları için ayrıntılı Automator rehberini okuyun.
 
-### 'Shortcuts': Apple'ın şu anda çaba gösterdiği yer
+### Kestirmeler: Apple'ın şu an emek verdiği araç
 
-'Shortcuts', 'macOS' Monterey ve sonraki sürümleriyle birlikte gelir ve Apple'ın aktif olarak geliştirmekte olduğu bir araçtır; bu nedenle, mevcut 'Automator' iş akışlarınız hala çalışıyor olsa bile bunu bilmeye değer. Toplu yeniden adlandırma, farklı bir montaj modeliyle "Finder Öğelerini Yeniden Adlandır"ın yaptığı işlemlerin çoğunu kapsar: tek bir eylemi yapılandırmak yerine küçük bir döngü oluşturursunuz.
+Kestirmeler, macOS Monterey ve sonrasında sistemle birlikte gelir ve Apple'ın aktif olarak geliştirdiği araçtır; mevcut Automator iş akışlarınız hâlâ çalışıyor olsa bile tanımaya değer. Toplu yeniden adlandırmada **Finder Öğelerinin Adını Değiştir** eyleminin yaptıklarının çoğunu karşılar, ama kurulumu farklıdır: tek bir eylemi ayarlamak yerine küçük bir döngü kurarsınız.
 
-Minimum toplu yeniden adlandırma kısayolu şuna benzer:
+Toplu yeniden adlandırma için en basit kestirme şöyle görünür:
 
-1. Yeni bir kısayol başlatın ve **Hızlı Eylemler**'den **Alma** girişini **Dosyalar** olarak ayarlayın.
-2. **Kısayol Girişi**'ni geçerek **Her Biri ile Tekrarla**'yı ekleyin.
-3. Döngünün içine **Dosyayı Yeniden Adlandır** ekleyin, dosyayı **Öğeyi Tekrarla** olarak ayarlayın ve **Metin** ile yeni adı oluşturun; örneğin **Tarihi Biçimlendir** sonucu, bir alt çizgi ve yineleme dizini.
-4. Kısayol ayrıntıları bölmesinde **Hızlı Eylem Olarak Kullan** seçeneğini etkinleştirin ve **Finder** seçeneğini işaretleyin.
+1. Yeni bir kestirme oluşturun ve **Hızlı Eylemler**'den **Dosyalar** alacak şekilde ayarlayın.
+2. **Her Biri ile Yinele** eylemini ekleyin ve **Kestirme Girişi**'ni verin.
+3. Döngünün içine **Dosyayı Yeniden Adlandır** ekleyin, dosya olarak **Yineleme Öğesi**'ni seçin ve yeni adı **Metin** ile oluşturun; örneğin **Tarihi Biçimlendir** sonucu, bir alt çizgi ve **Yineleme Dizini**.
+4. **Kestirme Ayrıntıları**'nda **Hızlı Eylem Olarak Kullan**'ı açın ve **Finder**'ı işaretleyin.
 
-Kısayol daha sonra Findernin sağ tıklama **Hızlı Eylemler** alt menüsünde görünür, böylece dosyaları seçersiniz, çalıştırırsınız ve tüm grup yerinde yeniden adlandırılır.
+Bundan sonra kestirme, Finder'da sağ tıklama menüsündeki **Hızlı Eylemler** alt menüsünde görünür: dosyaları seçip kestirmeyi çalıştırırsınız, grubun tamamı bulunduğu yerde yeniden adlandırılır.
 
-Pratikte iki sınır önemlidir. 'Shortcuts' hala kalıp tabanlıdır; bir tarihten, bir sayaçtan veya mevcut bir metinden bir ad oluşturabilir ancak PDF'nin bir kira sözleşmesi olduğuna karar veremez. Ve "Shortcuts" tarafından gerçekleştirilen bir yeniden adlandırma "Finder"in geri alma yığınında yer almaz, dolayısıyla Cmd+Z bunu tersine çevirmez; önce kopyalanan bir klasörde test edin.
+Pratikte iki sınır önemlidir. Kestirmeler de kalıba dayalıdır: bir tarihten, sayaçtan veya mevcut metinden ad oluşturabilir, ama bir PDF'nin kira sözleşmesi olduğuna karar veremez. Ayrıca Kestirmeler'in yaptığı yeniden adlandırma Finder'ın geri alma geçmişine girmez, yani Cmd+Z ile geri alınamaz; önce kopyalanmış bir klasörde deneyin.
 
-Zaten çalışan '.workflow' dosyalarınız varsa veya bir Klasör İşlemine ihtiyacınız varsa 'Automator'i seçin; Yeni bir şey için 'Shortcuts'ü seçin çünkü bu, Apple'ın güncellemeye devam ettiği yoldur.
+Hâlihazırda çalışan `.workflow` dosyalarınız varsa veya **Klasör İşlemi** gerekiyorsa Automator'ı seçin; yeni işler için ise Kestirmeler'i seçin, çünkü Apple'ın güncellemeye devam ettiği yol bu.
 
-## Yöntem 3: Mac'teki dosyaları toplu olarak yeniden adlandırmak için "Terminal" komut dosyaları
+## Yöntem 3: Mac'te dosyaları toplu yeniden adlandırmak için Terminal betikleri
 
-Komut satırı konusunda rahatsanız, kabuk komut dosyaları size Mac'te toplu yeniden adlandırma konusunda en fazla kontrolü sağlar. Regex'i, koşullu ifadeleri, döngüleri ve komut satırı araçlarıyla kullanılabilen tüm meta verileri kullanabilirsiniz.
+Komut satırında rahatsanız kabuk betikleri, Mac'te toplu yeniden adlandırma üzerinde size en fazla kontrolü verir. Regex, koşullar, döngüler ve komut satırı araçlarıyla erişilebilen her türlü meta veriyi kullanabilirsiniz.
 
-### Komut dosyaları ne zaman kullanılmalı?
+### Betikler ne zaman kullanılır?
 
-- Normal ifade tabanlı kalıp eşleştirmeye ihtiyacınız var (örneğin, dosya adlarından tarih çıkarmak)
-- Dosya meta verilerine (EXIF verileri, PDF özellikleri) göre yeniden adlandırmak istiyorsunuz
-- Koşullu mantığa ihtiyacınız var (yalnızca belirli kriterlere uyan dosyaları yeniden adlandırın)
-- 'Terminal'de zaten rahatsınız
+- Regex ile kalıp eşleştirme gerekiyorsa (örneğin dosya adlarından tarih çıkarmak)
+- Dosya meta verilerine (EXIF verileri, PDF özellikleri) göre yeniden adlandırmak istiyorsanız
+- Koşullu mantık gerekiyorsa (yalnızca belirli ölçütlere uyan dosyaları yeniden adlandırmak)
+- Terminal'i zaten rahatça kullanıyorsanız
 
-### Döngüyle temel yeniden adlandırma
+### Döngüyle basit yeniden adlandırma
 
 Tüm `.jpeg` dosyalarını `.jpg` olarak yeniden adlandırın:
 
@@ -292,9 +293,9 @@ for f in *.jpeg; do
 done
 ```
 
-### Dosya adlarındaki metni değiştirin
+### Dosya adlarındaki metni değiştirme
 
-Geçerli dizindeki tüm dosya adlarındaki boşlukları kısa çizgilerle değiştirin:
+Geçerli dizindeki tüm dosya adlarında boşlukları kısa çizgiyle değiştirin:
 
 ```bash
 for f in *\ *; do
@@ -302,9 +303,9 @@ for f in *\ *; do
 done
 ```
 
-### Dosya meta verilerinden tarih öneki ekleyin
+### Dosya meta verilerinden tarih öneki ekleme
 
-'exiftool'u kullanarak her JPEG'in önüne EXIF ​​oluşturma tarihini ekleyin:
+`exiftool` ile her JPEG dosyasının başına EXIF çekim tarihini ekleyin:
 
 ```bash
 for f in *.jpg; do
@@ -315,15 +316,15 @@ done
 
 Öncesi ve sonrası:
 
-|Önce|Sonrasında|
+| Önce | Sonra |
 |---|---|
-|'IMG_4201.jpg'|`2026-01-15_IMG_4201.jpg`|
-|'IMG_4202.jpg'|`2026-01-15_IMG_4202.jpg`|
-|'IMG_4203.jpg'|`2026-01-16_IMG_4203.jpg`|
+| `IMG_4201.jpg` | `2026-01-15_IMG_4201.jpg` |
+| `IMG_4202.jpg` | `2026-01-15_IMG_4202.jpg` |
+| `IMG_4203.jpg` | `2026-01-16_IMG_4203.jpg` |
 
-### Sıfır dolgulu sıralı numaralandırma
+### Başına sıfır eklenmiş sıra numaraları
 
-Bir dizi dosyayı bir önek ve sıfır dolgulu sayılarla yeniden adlandırın:
+Bir dizi dosyayı önek ve başına sıfır eklenmiş numaralarla yeniden adlandırın:
 
 ```bash
 counter=1
@@ -333,25 +334,25 @@ for f in *.png; do
 done
 ```
 
-|Önce|Sonrasında|
+| Önce | Sonra |
 |---|---|
-|`Ekran Görüntüsü 2026-02-01.png`|'slayt-001.png'|
-|`Ekran Görüntüsü 2026-02-02.png`|'slayt-002.png'|
-|`Ekran Görüntüsü 2026-02-03.png`|'slayt-003.png'|
+| `Screen Shot 2026-02-01.png` | `slide-001.png` |
+| `Screen Shot 2026-02-02.png` | `slide-002.png` |
+| `Screen Shot 2026-02-03.png` | `slide-003.png` |
 
-### 'Yeniden adlandır' komutunu kullanma (Perl tabanlı)
+### `rename` komutunu kullanma (Perl tabanlı)
 
-Perl 'yeniden adlandır' yardımcı programını Homebrew ("brew install rename") aracılığıyla yüklerseniz, tek bir komutla normal ifade desteği alırsınız:
+Perl tabanlı `rename` aracını Homebrew ile kurarsanız (`brew install rename`), tek bir komutla regex desteği elde edersiniz:
 
 ```bash
 rename 's/IMG_/vacation-/' *.jpg
 ```
 
-Bu, geçerli dizindeki her `.jpg` dosya adında `IMG_` yerine `tatil-` ifadesini kullanır.
+Bu komut, geçerli dizindeki her `.jpg` dosya adında `IMG_` ifadesini `vacation-` ile değiştirir.
 
-### Komut dosyası sınırlamaları
+### Betiklerin sınırları
 
-Komut dosyaları güçlüdür ancak teknik bilgi gerektirir. Yeniden adlandırma komut dosyasındaki bir yazım hatası, geri alınmaksızın dizinin tamamındaki dosya adlarına zarar verebilir. Her zaman önce dosyalarınızın bir kopyası üzerinde test yapın veya ne olacağını önizlemek için "mv"den önce "echo"yu kullanın. '[güvenli toplu iş dosyası yeniden adlandırma kılavuzu](/blog/how-to-safely-batch-rename-files)'in tamamı, GUI araçları ve komut dosyalarındaki kuru çalıştırmaları, uzantı ve çarpışma kontrollerini, bağlantılı dosya risklerini ve kurtarma seçeneklerini açıklar:
+Betikler güçlüdür ama teknik bilgi ister. Bir yeniden adlandırma betiğindeki tek bir yazım hatası, bütün bir dizindeki dosya adlarını geri dönüşü olmayacak şekilde bozabilir. Her zaman önce dosyalarınızın bir kopyasında deneyin ya da ne olacağını görmek için `mv` yerine önce `echo` kullanın. [Dosyaları güvenle toplu yeniden adlandırma rehberi](/blog/how-to-safely-batch-rename-files) deneme çalıştırmalarını, uzantı ve ad çakışması kontrollerini, bağlantılı dosyaların risklerini ve hem arayüzlü araçlarda hem betiklerde kurtarma seçeneklerini anlatıyor:
 
 ```bash
 for f in *.jpg; do
@@ -359,181 +360,181 @@ for f in *.jpg; do
 done
 ```
 
-Komut dosyaları da 'Finder' ve 'Automator' ile aynı temel sınırlamayı paylaşıyor: Anlamak yerine kuralları uyguluyorlar. Bir komut dosyası bir resme bakıp ne gösterdiğine karar veremez. İçeriğe duyarlı yeniden adlandırma için yapay zekaya ihtiyacınız var.
+Betikler de Finder ve Automator ile aynı temel sınırı paylaşır: içeriği anlamazlar, kural uygularlar. Bir betik bir görsele bakıp ne gösterdiğine karar veremez. İçeriğe göre yeniden adlandırma için yapay zekâ gerekir.
 
-## Yöntem 4: Yapay zeka destekli içeriğe duyarlı yeniden adlandırma
+## Yöntem 4: Yapay zekâyla içeriğe göre yeniden adlandırma
 
-AI yeniden adlandırma yukarıdaki yöntemlerin hepsinden farklıdır. Dosya adlarına bir kalıp veya kural uygulamak yerine, her dosyanın gerçek içeriğini analiz eder ve bulduklarına göre açıklayıcı bir ad oluşturur. Stripe kontrol panelinin ekran görüntüsü "şerit-aylık-gelir-grafiği.png" olur. Taranan PDF, 'apartman-kira-sözleşmesi-2026.pdf' olur. İndirilen bir fotoğraf "altın kapı köprüsü-sisli-sabah.jpg" olur.
+Yapay zekâyla yeniden adlandırma, yukarıdaki yöntemlerin hepsinden farklıdır. Dosya adlarına bir kalıp ya da kural uygulamak yerine her dosyanın gerçek içeriğini analiz eder ve bulduklarına göre açıklayıcı bir ad üretir. Stripe panelinin ekran görüntüsü `stripe-monthly-revenue-chart.png` olur. Taranmış bir PDF `apartment-lease-agreement-2026.pdf` olur. İndirilen bir fotoğraf `golden-gate-bridge-foggy-morning.jpg` olur.
 
 
-### AI yeniden adlandırma ne zaman kullanılmalı?
+### Yapay zekâyla yeniden adlandırma ne zaman kullanılır?
 
-- İçerik hakkında size hiçbir şey anlatmayan zaman damgası adlarını içeren ekran görüntüleri
-- "scan_001.pdf" gibi adlara sahip taranmış belgeler ve PDF'ler
+- İçerik hakkında hiçbir şey söylemeyen, zaman damgalı adlara sahip ekran görüntüleri
+- `scan_001.pdf` gibi adlara sahip taranmış belgeler ve PDF'ler
 - `download.jpg` veya `IMG_4392.heic` gibi anlamsız adlarla indirilen görseller
-- Dosya adlarının, dosyanın gerçekte ne içerdiğini açıklaması gereken herhangi bir klasör
+- Dosya adlarının, dosyanın gerçekte ne içerdiğini anlatması gereken her klasör
 
 ### Nasıl çalışır?
 
 1. Dosyaları seçersiniz veya aracı bir klasöre yönlendirirsiniz
-2. Yapay zeka her dosyayı analiz eder: belgelerdeki metni okur, görüntülerdeki nesneleri ve sahneleri tanır, video karelerini örneklendirir ve ekran görüntülerindeki kullanıcı arayüzü öğelerini anlar
-3. İçeriğe göre her dosya için açıklayıcı bir dosya adı oluşturur
-4. Dosyalar, her biri içindekileri yansıtan benzersiz bir adla ayrı ayrı yeniden adlandırılır.
+2. Yapay zekâ her dosyayı analiz eder: belgelerdeki metni okur, görsellerdeki nesneleri ve sahneleri tanır, videolardan kareler örnekler ve ekran görüntülerindeki arayüz öğelerini anlar
+3. İçeriğe göre her dosya için açıklayıcı bir dosya adı üretir
+4. Dosyalar tek tek yeniden adlandırılır; her biri içeriğini yansıtan benzersiz bir ad alır
 
-Bu, diğer tüm yöntemlerden temel farktır: her dosya, gruba uygulanan paylaşılan bir modele göre değil, kendi içeriğine göre kendi adını alır.
+Diğer tüm yöntemlerden temel farkı budur: her dosya, gruba uygulanan ortak bir kalıba göre değil, kendi içeriğine göre kendi adını alır.
 
-### Öncesi ve sonrası: Yapay zeka gerçek dünyadaki örnekleri yeniden adlandırıyor
+### Öncesi ve sonrası: Yapay zekâyla yeniden adlandırmadan gerçek örnekler
 
 #### Ekran görüntüleri
 
-|Önce|Sonrasında|
+| Önce | Sonra |
 |---|---|
-|`Ekran görüntüsü 2026-02-08, 09.14.22.png`|`figma-checkout-page-mobile-wireframe.png`|
-|`Ekran görüntüsü 2026-02-08, 09.18.44.png`|`şerit-kontrol paneli-aylık-gelir.png'|
-|`Ekran görüntüsü 2026-02-08, 10.02.11.png`|`slack-tasarım-ekibi-geribildirim-thread.png'|
-|'Ekran görüntüsü 2026-02-08, 10.45.33.png'|`vscode-typescript-build-error-log.png`|
-|`Ekran görüntüsü 2026-02-08, 14.05.19.png`|`kavram-sprint-planlama-tahtası-hafta-6.png'|
+| `Screenshot 2026-02-08 at 09.14.22.png` | `figma-checkout-page-mobile-wireframe.png` |
+| `Screenshot 2026-02-08 at 09.18.44.png` | `stripe-dashboard-monthly-revenue.png` |
+| `Screenshot 2026-02-08 at 10.02.11.png` | `slack-design-team-feedback-thread.png` |
+| `Screenshot 2026-02-08 at 10.45.33.png` | `vscode-typescript-build-error-log.png` |
+| `Screenshot 2026-02-08 at 14.05.19.png` | `notion-sprint-planning-board-week-6.png` |
 
 #### Belgeler ve PDF'ler
 
-|Önce|Sonrasında|
+| Önce | Sonra |
 |---|---|
-|"scan_001.pdf"|`apartman-kira-sözleşmesi-2026.pdf`|
-|'indir.pdf'|`w9-vergi-formu-acme-danışmanlık.pdf'|
-|'Belge (3).pdf'|`üç aylık-satış-raporu-q4-2025.pdf'|
-|'ek.pdf'|`fatura-7842-webdesign-services.pdf`|
+| `scan_001.pdf` | `apartment-lease-agreement-2026.pdf` |
+| `download.pdf` | `w9-tax-form-acme-consulting.pdf` |
+| `Document (3).pdf` | `quarterly-sales-report-q4-2025.pdf` |
+| `attachment.pdf` | `invoice-7842-webdesign-services.pdf` |
 
 #### Fotoğraflar ve görseller
 
-|Önce|Sonrasında|
+| Önce | Sonra |
 |---|---|
-|'IMG_4201.jpg'|`altın-kapı-köprüsü-gün batımı-görünümü.jpg`|
-|'IMG_4202.jpg'|`balıkçılar-iskele-sokak sanatçısı.jpg`|
-|'DSC_0087.jpg'|`ekip-akşam yemeği-italyan-restoran.jpg`|
-|'photo_2026.heic'|`yürüyüş-patikası-sekoya-ormanı.heic`|
-|`indir (1).jpg`|`mavi-yüzyıl ortası-modern-kanepe.jpg`|
+| `IMG_4201.jpg` | `golden-gate-bridge-sunset-view.jpg` |
+| `IMG_4202.jpg` | `fishermans-wharf-street-performer.jpg` |
+| `DSC_0087.jpg` | `team-dinner-italian-restaurant.jpg` |
+| `photo_2026.heic` | `hiking-trail-redwood-forest.heic` |
+| `download (1).jpg` | `blue-mid-century-modern-sofa.jpg` |
 
 
-### AI 'Zush' ile yeniden adlandırılıyor
+### Zush ile yapay zekâ destekli yeniden adlandırma
 
-'[Mac için AI dosya yeniden adlandırıcı](/mac)', Mac'te bu tür yeniden adlandırma işlemleri için özel olarak tasarlanmıştır. Yapay zeka destekli içerik analiziyle görüntüleri, ekran görüntülerini, videoları, PDF'leri ve belgeleri yönetir. Dosyaları toplu olarak yeniden adlandırabilir, yeni dosyaların otomatik olarak yeniden adlandırılması için klasör izlemeyi ayarlayabilir ve adlandırma düzenini tarihler, kategoriler veya özel önekler içerecek şekilde özelleştirebilirsiniz.
+[Mac için AI dosya yeniden adlandırıcı](/mac), Mac'te tam olarak bu tür yeniden adlandırma için geliştirildi. Yapay zekâ destekli içerik analiziyle görselleri, ekran görüntülerini, videoları, PDF'leri ve belgeleri işler. Dosyaları toplu olarak yeniden adlandırabilir, yeni dosyaların otomatik adlandırılması için klasör izlemeyi açabilir ve adlandırma kalıbını tarih, kategori veya özel önek içerecek şekilde özelleştirebilirsiniz.
 
-Devam eden otomasyon için, '[Mac için AI dosya yeniden adlandırıcı](/mac)' Masaüstünüzü veya İndirilenler'i beğenir ve yeni dosyalar geldikçe yeniden adlandırır. Bu, toplu yeniden adlandırmayı, dosyalarınızı manuel çaba gerektirmeden düzenli tutan bir arka plan işlemine dönüştürür.
+Sürekli otomasyon için [Mac için AI dosya yeniden adlandırıcı](/mac), Masaüstü veya İndirilenler gibi klasörleri izleyip yeni dosyaları geldikçe yeniden adlandırabilir. Böylece toplu yeniden adlandırma, siz uğraşmadan dosyalarınızı düzenli tutan bir arka plan işine dönüşür.
 
-Yapay zeka yeniden adlandırma araçlarının ayrıntılı bir karşılaştırması için bkz. '[Mac AI yeniden adlandırma araçları karşılaştırması](/blog/best-ai-file-renamer-tools-mac-compared)'. Karar verici faktör gizlilik veya sağlayıcı kontrolüyse, bir iş akışı seçmeden önce "[Bulut AI ve Yerel AI Dosya Yeniden Adlandırma Karşılaştırması](/blog/cloud-vs-local-ai-file-renaming)"u karşılaştırın.
+Yapay zekâ destekli yeniden adlandırma araçlarının ayrıntılı karşılaştırması için [Mac için AI yeniden adlandırma araçları karşılaştırması](/blog/best-ai-file-renamer-tools-mac-compared) yazısına bakın. Kararınızı gizlilik veya sağlayıcı üzerindeki kontrol belirleyecekse bir iş akışı seçmeden önce [Bulut AI ve Yerel AI ile Dosya Yeniden Adlandırma](/blog/cloud-vs-local-ai-file-renaming) karşılaştırmasını okuyun.
 
 <BlogCTA placement='inline' platform='mac' />
 
-## Karşılaştırma: Mac toplu yeniden adlandırma yöntemleri
+## Karşılaştırma: Mac'te toplu yeniden adlandırma yöntemleri
 
-|Özellik| Finder | Automator | Shortcuts |Komut dosyaları|AI ('Zush')|
+| Özellik | Finder | Automator | Kestirmeler | Betikler | Yapay zekâ (Zush) |
 |---|---|---|---|---|---|
-|Zorluk|Kolay|Orta|Orta|Zor|Kolay|
-|Metni değiştir|Evet|Evet|Evet|Evet|Evet|
-|Önek/sonek ekle|Evet|Evet|Evet|Evet|Evet|
-|Sıralı numaralandırma|Evet|Evet|Evet (Dizin Tekrarı)|Evet|Evet|
-|Regex desteği|HAYIR|HAYIR|HAYIR|Evet|HAYIR|
-|Meta veriye dayalı adlandırma|HAYIR|Evet|Evet (dosya tarihleri)|Evet|Sınırlı|
-|İçeriğe duyarlı adlandırma|HAYIR|HAYIR|HAYIR|HAYIR|Evet|
-|Klasör izleme|HAYIR|Evet (Klasör Eylemleri)|Hayır (Klasör Eylemi kullanın)|Evet (cron/launchd ile)|Evet|
-|Desteği geri al|Evet (Cmd+Z)|Evet (kopyalama adımı eklendiyse)|HAYIR|Hayır (yedekleme olmadan)|Evet|
-|Resimler üzerinde çalışır|Yalnızca desen|Yalnızca desen|Yalnızca desen|Yalnızca desen|Resim içeriğini okur|
-|PDF'lerde çalışır|Yalnızca desen|Yalnızca desen|Yalnızca desen|Yalnızca desen|PDF metnini okur|
-|Karışık dosya türlerini yönetir|Herkes için aynı kural|Herkes için aynı kural|Herkes için aynı kural|Koşullu mantık mümkün|Her dosya ayrı ayrı adlandırıldı|
-|Maliyet|Özgür|Özgür|Özgür|Özgür|Ücretsiz katman + ücretli planlar|
+| Zorluk | Kolay | Orta | Orta | Zor | Kolay |
+| Metin değiştirme | Evet | Evet | Evet | Evet | Evet |
+| Önek/sonek ekleme | Evet | Evet | Evet | Evet | Evet |
+| Sıralı numaralandırma | Evet | Evet | Evet (Yineleme Dizini) | Evet | Evet |
+| Regex desteği | Hayır | Hayır | Hayır | Evet | Hayır |
+| Meta veriye dayalı adlandırma | Hayır | Evet | Evet (dosya tarihleri) | Evet | Sınırlı |
+| İçeriğe göre adlandırma | Hayır | Hayır | Hayır | Hayır | Evet |
+| Klasör izleme | Hayır | Evet (Klasör İşlemleri) | Hayır (Klasör İşlemi kullanın) | Evet (cron/launchd ile) | Evet |
+| Geri alma | Evet (Cmd+Z) | Evet (kopyalama adımı eklendiyse) | Hayır | Hayır (yedek yoksa) | Evet |
+| Görsellerde | Yalnızca kalıp | Yalnızca kalıp | Yalnızca kalıp | Yalnızca kalıp | Görsel içeriğini okur |
+| PDF'lerde | Yalnızca kalıp | Yalnızca kalıp | Yalnızca kalıp | Yalnızca kalıp | PDF metnini okur |
+| Karışık dosya türleri | Hepsine aynı kural | Hepsine aynı kural | Hepsine aynı kural | Koşullu mantık mümkün | Her dosya ayrı adlandırılır |
+| Ücret | Ücretsiz | Ücretsiz | Ücretsiz | Ücretsiz | Ücretsiz katman + ücretli planlar |
 
-'Zush' geniş bir öneridir çünkü benzersiz içeriğe duyarlı adları ve aynı ortak metin işlemlerini incelenebilir tek bir iş akışında yönetir. 'Finder' yalnızca her dosyanın aynı bir değişikliğe ihtiyaç duyduğu ve hiçbir izleme veya kalıcı geçmiş gerekmediği durumlarda daha hızlı bir istisnadır.
+Zush'u genel olarak önermemizin nedeni, içeriğe göre benzersiz adları ve sık kullanılan metin işlemlerini gözden geçirilebilir tek bir iş akışında sunması. Finder ise yalnızca her dosyaya birebir aynı değişiklik uygulanacaksa ve klasör izleme ya da kalıcı bir geçmiş gerekmiyorsa daha hızlı bir istisnadır.
 
-## Toplu yeniden adlandırma sırasında sık karşılaşılan hatalar
+## Toplu yeniden adlandırmada sık yapılan hatalar
 
-### Dosya uzantısını eklemeyi unutmak
+### Dosya uzantısını unutmak
 
-Komut dosyalarını kullanırken, dosya uzantılarını yanlışlıkla çıkarmak veya üzerine yazmak yaygın bir hatadır. 'report.pdf' olarak 'üç aylık rapor' olarak yeniden adlandırılan bir dosya ('.pdf' olmadan) çift tıklamayla doğru şekilde açılmayacaktır. Uzantıyı her zaman yeniden adlandırma mantığınızda koruyun.
+Betik kullanırken dosya uzantılarını yanlışlıkla silmek veya üzerine yazmak yaygın bir hatadır. `report.pdf` adından `quarterly-report` adına (`.pdf` olmadan) değiştirilen bir dosya çift tıklandığında doğru açılmaz. Yeniden adlandırma mantığınızda uzantıyı her zaman koruyun.
 
-### Önce bir kopya üzerinde test yapmamak
+### Önce bir kopyada denememek
 
-Yeniden adlandırmak yıkıcıdır. 500 dosyaya kötü bir desen uygularsanız, bunu geri almak zahmetli veya imkansız olabilir (özellikle komut dosyalarında). Küçük bir dosya örneğini bir test klasörüne kopyalayın, yeniden adlandırma işleminizi orada çalıştırın ve orijinallere dokunmadan önce sonuçları doğrulayın.
+Yeniden adlandırma geri dönüşü zor bir işlemdir. 500 dosyaya hatalı bir kalıp uygularsanız bunu geri almak zahmetli, hatta (özellikle betiklerde) imkânsız olabilir. Küçük bir dosya örneğini bir test klasörüne kopyalayın, yeniden adlandırmayı orada çalıştırın ve orijinallere dokunmadan önce sonuçları kontrol edin.
 
-### Sorun yaratan karakterleri kullanma
+### Sorun çıkaran karakterler kullanmak
 
-macOSdaki dosya adlarında şu karakterlerden kaçının: `/`, `:` ve boş baytlar. 'macOS', 'Windows'ya göre daha hoşgörülü olsa da, özel karakterlere sahip dosya adları, bulut depolama alanıyla senkronize edilirken, harici sürücülere aktarılırken veya 'Windows' ya da Linux kullanıcılarıyla paylaşılırken sorunlara neden olabilir. Harflere, sayılara, tirelere ve alt çizgilere bağlı kalın.
+macOS'te dosya adlarında şu karakterlerden kaçının: `/`, `:` ve boş (null) baytlar. macOS, Windows'a göre daha esnek olsa da özel karakter içeren dosya adları bulut depolamayla eşzamanlama, harici disklere aktarma veya Windows ya da Linux kullanıcılarıyla paylaşma sırasında sorun çıkarabilir. Harf, rakam, kısa çizgi ve alt çizgiyle yetinin.
 
-### Soruna yanlış yöntemin uygulanması
+### Soruna yanlış yöntemi uygulamak
 
-Karışık ekran görüntülerinden oluşan bir klasörü yeniden adlandırmak için `Finder'in Metni Değiştir'i kullanmak zaman kaybıdır çünkü her ekran görüntüsü farklı bir şey gösterir. Bunun tersine, yalnızca 'IMG_'nin 'tatil-' olarak değiştirilmesi gereken bir grup dosyayı yeniden adlandırmak için yapay zekayı kullanmak aşırılıktır. Aracı gerçek görevle eşleştirin.
+Karışık ekran görüntüleriyle dolu bir klasörü Finder'ın Metni Değiştir seçeneğiyle yeniden adlandırmak zaman kaybıdır, çünkü her ekran görüntüsü farklı bir şey gösterir. Tersine, yalnızca `IMG_` ifadesinin `vacation-` olarak değiştirilmesi gereken bir grup dosya için yapay zekâ kullanmak gereksiz yere ağır bir çözümdür. Aracı işin kendisine göre seçin.
 
-### Sıralama düzeni göz ardı ediliyor
+### Sıralama düzenini göz ardı etmek
 
-Dosyalara belirli bir sırayla ihtiyacınız varsa sıfır dolgulu sayılar kullanın ('1', '2' değil, '001', '002'). Dolgu olmadan, '10' dosyası 'Finder'da '1' ile '2' arasında sıralar çünkü sayısal olarak değil alfabetik olarak sıralar. 1000 dosyanın altındaki koleksiyonlar için en az üç rakam kullanın.
+Dosyaların belirli bir sırada durması gerekiyorsa başına sıfır eklenmiş numaralar kullanın (`1`, `2` değil, `001`, `002`). Sıfır eklenmezse Finder'da `10` numaralı dosya `1` ile `2` arasına düşer, çünkü sıralama sayısal değil alfabetiktir. 1000'den az dosyalık koleksiyonlarda en az üç basamak kullanın.
 
-## Daha iyi toplu yeniden adlandırma sonuçları için ipuçları
+## Toplu yeniden adlandırmada daha iyi sonuç için ipuçları
 
-### İlk önce bir adlandırma kuralı oluşturun
+### Önce bir adlandırma kuralı belirleyin
 
-Herhangi bir şeyi yeniden adlandırmadan önce sözleşmenize karar verin. Kısa çizgi mi yoksa alt çizgi mi kullanacaksınız? Küçük harf mi yoksa karışık harf mi? Tarih öneki mi hayır mı? Bir sözleşmenin yürürlükte olması, bir kez yeniden adlandırmanız ve adların kullanışlı kalması anlamına gelir. Rehberlik için '[Dosya Adlandırma Kuralları: Her İş Akışı İçin En İyi Uygulamalar](/blog/file-naming-conventions-best-practices)'i okuyun.
+Herhangi bir şeyi yeniden adlandırmadan önce kuralınıza karar verin. Kısa çizgi mi, alt çizgi mi? Küçük harf mi, karışık mı? Tarih öneki olacak mı? Belirli bir kural olduğunda dosyaları bir kez yeniden adlandırırsınız ve adlar işe yaramaya devam eder. Yol gösterici bilgi için [Dosya Adlandırma Kuralları: Her İş Akışı İçin En İyi Uygulamalar](/blog/file-naming-conventions-best-practices) yazısını okuyun.
 
-### Yeniden adlandırmadan önce dosyaları gruplandırın
+### Yeniden adlandırmadan önce dosyaları gruplayın
 
-Karışık dosya türlerinden oluşan bir klasörün tamamını tek geçişte yeniden adlandırmaya çalışmayın. Fotoğrafları belgelerden ekran görüntülerinden ayırın, ardından her grubu uygun araç ve desenle toplu olarak yeniden adlandırın. Bu, fotoğraf adlandırma şemasının PDF'ye veya tam tersinin uygulanmasını önler.
+Farklı türde dosyalarla dolu bir klasörün tamamını tek seferde yeniden adlandırmaya çalışmayın. Fotoğrafları, belgeleri ve ekran görüntülerini birbirinden ayırın, ardından her grubu uygun araç ve kalıpla toplu olarak yeniden adlandırın. Böylece fotoğraflar için düşündüğünüz adlandırma düzeni bir PDF'ye uygulanmaz, PDF'lerinki de fotoğraflara.
 
-### Finderın geri alma özelliğini hemen kullanın
+### Finder'ın geri alma özelliğini hemen kullanın
 
-Finderun toplu yeniden adlandırması Cmd+Z geri almayı destekler, ancak bu yalnızca yeniden adlandırmadan hemen sonra yapılır. Önce diğer "Finder" işlemlerini gerçekleştirirseniz geri alma geçmişi devam eder. Yeniden adlandırdıktan hemen sonra sonuçlarınızı kontrol edin ve bir sorun varsa hemen geri alın.
+Finder'ın toplu yeniden adlandırması Cmd+Z ile geri alınabilir, ama yalnızca işlemden hemen sonra. Araya başka Finder işlemleri girerse geri alma geçmişi ilerler. Yeniden adlandırmadan hemen sonra sonuçları kontrol edin ve bir sorun varsa vakit kaybetmeden geri alın.
 
-### Karmaşık işler için yöntemleri birleştirin
+### Karmaşık işlerde yöntemleri birleştirin
 
-Gerçek dünyadaki klasörler genellikle birden fazla yaklaşıma ihtiyaç duyar. Ortak bir öneki çıkarmak için "Finder"yi kullanabilir, ardından "[Mac için AI dosya yeniden adlandırıcı](/mac)"yi kullanabilir ve içeriğe duyarlı yeniden adlandırma gerektiren dosyalar için açıklayıcı adlar oluşturabilirsiniz. Etkinlik fotoğrafları için sıralı yeniden adlandırma, ekran görüntüleri için AI yeniden adlandırma ve yinelenen dışa aktarmalar için "Automator" aynı iş akışında bir arada bulunabilir.
+Gerçek klasörler çoğu zaman birden fazla yaklaşım gerektirir. Ortak bir öneki kaldırmak için Finder'ı kullanıp içeriğe göre adlandırılması gereken dosyalar için açıklayıcı adları [Mac için AI dosya yeniden adlandırıcı](/mac) ile üretebilirsiniz. Etkinlik fotoğrafları için sıralı adlandırma, ekran görüntüleri için yapay zekâ ve tekrarlayan dışa aktarmalar için Automator aynı iş akışında bir arada kullanılabilir.
 
-### İndirilenler klasörünüzü temiz tutun
+### İndirilenler klasörünü temiz tutun
 
-İndirilenler klasörü, kötü adlandırılmış dosyaların en yaygın kaynağıdır. İndirmeler için otomatik yeniden adlandırmayı ayarlamak karışıklığın birikmesini önler. Tam bir strateji için '[Mac'te İndirilenler Klasörünüzü Nasıl Düzenlersiniz?](/blog/how-to-organize-downloads-folder-mac)'ya bakın.
+Kötü adlandırılmış dosyaların en yaygın kaynağı İndirilenler klasörüdür. İndirilen dosyalar için otomatik yeniden adlandırma ayarlamak dağınıklığın birikmesini önler. Eksiksiz bir yöntem için [Mac'te İndirilenler Klasörü Nasıl Düzenlenir?](/blog/how-to-organize-downloads-folder-mac) yazısına bakın.
 
 ## SSS
 
-### Mac'te dosyaları toplu olarak yeniden adlandırmanın en hızlı yolu nedir?
+### Mac'te dosyaları toplu yeniden adlandırmanın en hızlı yolu nedir?
 
-'Finder', her dosyada aynı değişikliğin elde edilmesinin en hızlı yoludur: dosyaları seçin, sağ tıklayın, Yeniden Adlandır'ı seçin, Metni Değiştir, Metin Ekle veya Format'ı seçin ve uygulayın. Bu, herhangi bir sayıda dosya için yaklaşık on saniyedir ve herhangi bir kurulum veya indirme gerektirmez. Yalnızca tek bir kural tüm topluluğa uyduğunda en hızlısıdır; her dosya farklı bir açıklayıcı ada ihtiyaç duyuyorsa, "Finder" işi hiçbir şekilde yapamaz ve dosya içeriğini okuyan bir AI yeniden adlandırıcı, ekstra kuruluma rağmen daha hızlı yoldur.
+Her dosyaya aynı değişiklik uygulanacaksa en hızlı yol Finder'dır: dosyaları seçin, sağ tıklayın, Adını Değiştir'i seçin, Metni Değiştir, Metin Ekle veya Biçim seçeneklerinden birini belirleyip uygulayın. Dosya sayısı ne olursa olsun yaklaşık on saniye sürer ve kurulum ya da indirme gerektirmez. Ancak bu yalnızca tek bir kural grubun tamamına uyuyorsa en hızlı yoldur. Her dosyaya farklı, açıklayıcı bir ad gerekiyorsa Finder bu işi hiç yapamaz; o durumda kurulum gerektirse de dosya içeriğini okuyan bir AI yeniden adlandırıcı daha hızlıdır.
 
-### Hiçbir şey yüklemeden Mac'teki dosyaları toplu olarak nasıl yeniden adlandırabilirim?
+### Mac'te hiçbir şey yüklemeden dosyaları nasıl toplu yeniden adlandırırım?
 
-'Finder'nin yerleşik yeniden adlandırma aracını kullanın. Yeniden adlandırmak istediğiniz dosyaları seçin, sağ tıklayın ve içerik menüsünden "Yeniden Adlandır..." seçeneğini seçin. Metni değiştirebilir, metin ekleyebilir veya adları sıralı sayılarla biçimlendirebilirsiniz. Bu, "macOS" Yosemite (10.10) veya üzerini çalıştıran herhangi bir Mac'te herhangi bir indirme gerektirmeden çalışır.
+Finder'ın yerleşik yeniden adlandırma aracını kullanın. Yeniden adlandırmak istediğiniz dosyaları seçin, sağ tıklayın ve menüden **Adını Değiştir…** komutunu seçin. Metni değiştirebilir, metin ekleyebilir veya adları sıra numaralarıyla biçimlendirebilirsiniz. Bu özellik macOS Yosemite (10.10) veya sonrasını çalıştıran her Mac'te, hiçbir şey indirmeden çalışır.
 
-### 'Finder' dosyaları içeriklerine göre yeniden adlandırabilir mi?
+### Finder dosyaları içeriklerine göre yeniden adlandırabilir mi?
 
-Hayır. 'Finder'ün toplu yeniden adlandırılması kesinlikle modele dayalıdır. Metin dizelerini değiştirebilir, önek veya son ekler ekleyebilir ve sıralı numaralandırma uygulayabilir ancak bir dosyanın ne içerdiğini analiz edemez. Her dosyanın benzersiz bir açıklayıcı ad aldığı, içeriğe duyarlı yeniden adlandırma için görüntüleri, videoları ve belgeleri okuyabilen yapay zeka destekli bir araca ihtiyacınız vardır.
+Hayır. Finder'ın toplu yeniden adlandırması tamamen kalıba dayalıdır. Metin değiştirebilir, önek veya sonek ekleyebilir ve sıra numarası verebilir, ama bir dosyanın ne içerdiğini analiz edemez. Her dosyanın benzersiz, açıklayıcı bir ad aldığı içeriğe göre yeniden adlandırma için görselleri, videoları ve belgeleri okuyabilen yapay zekâ destekli bir araç gerekir.
 
-![Yeniden adlandırılan her dosya için geri alma düğmeleriyle birlikte yeniden adlandırma geçmişini gösteren 'Zush' etkinlik sekmesi](/images/showcase/macos/activity-light.webp)
+![Yeniden adlandırılan her dosya için geri alma düğmeleriyle yeniden adlandırma geçmişini gösteren Zush etkinlik sekmesi](/images/showcase/macos/activity-light.webp)
 
-### 'Finder' Adı ve Dizini Mac'te meta veri ekler mi?
+### Finder'ın Ad ve Dizin seçeneği Mac'te meta veri ekler mi?
 
-Hayır. Finder Adı ve Dizini yalnızca dosya adını ve görünen dosya yolunu değiştirir. 'Finder' etiketleri, 'Finder' yorumları, EXIF ​​meta verileri, PDF meta verileri veya Office belgesi özellikleri eklemez. 'Spotlight' yeni dosya adını arayabilir, ancak daha derin meta veriler için ayrı bir araç gerekir.
+Hayır. Finder'ın Ad ve Dizin seçeneği yalnızca dosya adını ve görünen dosya yolunu değiştirir. Finder etiketleri, Finder yorumları, EXIF meta verileri, PDF meta verileri veya Office belge özellikleri eklemez. Spotlight yeni dosya adıyla arama yapabilir, ama daha derin meta veriler için ayrı bir araç gerekir.
 
 ### Mac'te toplu yeniden adlandırmayı geri almanın bir yolu var mı?
 
-Evet, 'Finder' kullanıyorsanız. Toplu yeniden adlandırmanın hemen ardından tüm işlemi geri almak için Cmd+Z tuşlarına basın. Tüm dosyalar orijinal adlarına geri döner. Bu geri alma yalnızca bir sonraki eylem olarak kullanılabilir. 'Terminal' komut dosyaları kullanıyorsanız yerleşik bir geri alma yoktur; bu nedenle, komut dosyasını çalıştırmadan önce her zaman önce kopyalar üzerinde test edin veya orijinal dosya adlarının bir listesini kaydedin.
+Evet, Finder kullanıyorsanız. Toplu yeniden adlandırmanın hemen ardından Cmd+Z tuşlarına basarak işlemin tamamını geri alabilirsiniz. Tüm dosyalar eski adlarına döner. Bu geri alma yalnızca hemen sonraki işlem olarak kullanılabilir. Terminal betikleri kullanıyorsanız yerleşik bir geri alma yoktur; bu yüzden betiği çalıştırmadan önce her zaman kopyalarda deneyin veya orijinal dosya adlarının listesini kaydedin.
 
-### Mac'te fotoğrafları tarihlerle yeniden adlandırmanın en iyi yolu nedir?
+### Mac'te fotoğrafları tarihe göre yeniden adlandırmanın en iyi yolu nedir?
 
-Dosyanın oluşturulma tarihini önek olarak eklemek için, Automatornın "Tarih veya Saat Ekle" yeniden adlandırma işlemi en kolay seçenektir. Kamera meta verilerinden EXIF ​​yakalama tarihlerini eklemek için "exiftool" ile bir "Terminal" komut dosyası kullanın. Tarihlerin yanı sıra açıklayıcı içerik adları eklemek için "Zush" gibi bir yapay zeka aracı, tarih modellerini içerik analiziyle birleştirebilir.
+Dosyanın yaratılış tarihini önek olarak eklemek için en kolay seçenek Automator'daki **Tarih veya Saat Ekle** yeniden adlandırma modudur. Kamera meta verilerindeki EXIF çekim tarihlerini eklemek için `exiftool` kullanan bir Terminal betiği işinizi görür. Tarihin yanına içeriği anlatan bir ad da eklemek istiyorsanız Zush gibi bir yapay zekâ aracı tarih kalıplarını içerik analiziyle birleştirebilir.
 
-### Mac'te yüzlerce ekran görüntüsünü nasıl yeniden adlandırabilirim?
+### Mac'te yüzlerce ekran görüntüsünü nasıl yeniden adlandırırım?
 
-"Ekran görüntüsü"nü bir proje adıyla değiştirmek gibi temel yeniden adlandırmalarda, "Finder" bunu saniyeler içinde gerçekleştirir. Her ekran görüntüsüne, gösterdiği şeye göre açıklayıcı bir ad vermek için AI yeniden adlandırmayı kullanın. Tüm ekran görüntülerini seçin, yapay zekanın her görüntüyü analiz etmesine izin verin ve '10.45.33.png'deki Ekran Görüntüsü 2026-02-08' yerine 'slack-design-review-thread.png' gibi adlar alın. Gelecekteki ekran görüntülerinin otomatik olarak yeniden adlandırılması için klasör izlemeyi ayarlayın. Bkz. '[Mac'te Ekran Görüntülerini Otomatik Olarak Yeniden Adlandırma](/blog/rename-screenshots-automatically-mac)'.
+"Screenshot" ifadesini bir proje adıyla değiştirmek gibi basit işlemleri Finder saniyeler içinde halleder. Her ekran görüntüsüne gösterdiği şeye göre açıklayıcı bir ad vermek için yapay zekâyla yeniden adlandırmayı kullanın. Tüm ekran görüntülerini seçin, yapay zekânın her görüntüyü analiz etmesine izin verin ve `Screenshot 2026-02-08 at 10.45.33.png` yerine `slack-design-review-thread.png` gibi adlar elde edin. Bundan sonra alacağınız ekran görüntülerinin otomatik yeniden adlandırılması için klasör izlemeyi açın. Ayrıntılar için [Mac'te Ekran Görüntülerini Otomatik Olarak Yeniden Adlandırma](/blog/rename-screenshots-automatically-mac) yazısına bakın.
 
-### PDF'leri içeriklerine göre toplu olarak yeniden adlandırabilir miyim?
+### PDF'leri içeriklerine göre toplu yeniden adlandırabilir miyim?
 
-Evet, AI yeniden adlandırma araçlarıyla. Yapay zeka, her PDF'nin metin içeriğini okur ve belgenin konusunu yansıtan bir dosya adı oluşturur. "scan_042.pdf" adlı taranmış fatura, "invoice-7842-webdesign-services-march-2026.pdf" olur. Tam bir izlenecek yol için bkz. '[PDF Dosyalarını Otomatik Olarak Yeniden Adlandırma: Yinelenen Klasörler için Yapay Zeka İş Akışı](/blog/rename-pdf-files-automatically)'.
+Evet, yapay zekâ destekli yeniden adlandırma araçlarıyla. Yapay zekâ her PDF'nin metnini okur ve belgenin konusunu yansıtan bir dosya adı üretir. `scan_042.pdf` adlı taranmış bir fatura `invoice-7842-webdesign-services-march-2026.pdf` olur. Adım adım anlatım için [PDF Dosyalarını Otomatik Olarak Yeniden Adlandırma: Tekrarlayan Klasörler için Yapay Zekâ İş Akışı](/blog/rename-pdf-files-automatically) yazısına bakın.
 
-### Toplu yeniden adlandırma, dosya meta verilerini veya oluşturma tarihlerini etkiler mi?
+### Toplu yeniden adlandırma dosya meta verilerini veya yaratılış tarihlerini etkiler mi?
 
-Bir dosyayı "Finder" veya "Automator" aracılığıyla yeniden adlandırmak, dosyanın oluşturulma tarihini, değiştirilme tarihini veya dahili meta verilerini değiştirmez. Dosya içeriği aynı kalır. Yalnızca dosya sistemindeki dosya adı değişir. Ancak bazı bulut senkronizasyon hizmetleri, yeniden adlandırmayı yeni bir yükleme olarak değerlendirebilir; bu nedenle, senkronize edilmiş klasörlerdeki büyük grupları yeniden adlandırdıktan sonra senkronizasyon durumunuzu kontrol edin.
+Bir dosyayı Finder'da ya da Automator ile yeniden adlandırmak yaratılış tarihini, değişiklik tarihini veya dosyanın iç meta verilerini değiştirmez. Dosya içeriği aynı kalır. Dosya sisteminde yalnızca dosya adı değişir. Bununla birlikte bazı bulut eşzamanlama hizmetleri yeniden adlandırmayı yeni bir yükleme gibi algılayabilir; bu yüzden eşzamanlanan klasörlerde büyük grupları yeniden adlandırdıktan sonra eşzamanlama durumunu kontrol edin.
 
-### Toplu olarak yeniden adlandırılan dosyalar için hangi adlandırma kuralını kullanmalıyım?
+### Toplu yeniden adlandırılan dosyalar için hangi adlandırma kuralını kullanmalıyım?
 
-Kronolojik sıranın önemli olduğu durumlarda küçük harfler, kelimeler arasında kısa çizgiler ve ISO biçimindeki tarihler (YYYY-AA-GG) kullanın. Boşluklardan, özel karakterlerden ve "final-v2" gibi belirsiz etiketlerden kaçının. Tutarlı bir kural, dosyaların işletim sistemleri arasında sıralanabilir, aranabilir ve aktarılabilir olmasını sağlar. Ayrıntılı rehberlik için bkz. '[Dosya Adlandırma Kuralları: En İyi Uygulamalar](/blog/file-naming-conventions-best-practices)'.
+Küçük harf kullanın, kelimeleri kısa çizgiyle ayırın ve kronolojik sıra önemliyse tarihleri ISO biçiminde (YYYY-AA-GG) yazın. Boşluklardan, özel karakterlerden ve `final-v2` gibi belirsiz etiketlerden kaçının. Tutarlı bir kural, dosyaların sıralanabilir, aranabilir ve farklı işletim sistemlerine sorunsuz aktarılabilir olmasını sağlar. Ayrıntılı bilgi için [Dosya Adlandırma Kuralları: En İyi Uygulamalar](/blog/file-naming-conventions-best-practices) yazısına bakın.
 
-## Çözüm
+## Sonuç
 
-Mac toplu yeniden adlandırma iş akışının tamamı için "Zush"i seçin: içeriğe duyarlı karma dosya adları, yeniden kullanılabilir yapı, önizleme, izleme ve geri alma. Ortak desen kontrollerini korurken, mekanik araçların anlayamadığı dağınık klasörleri kapsar.
+Mac'te toplu yeniden adlandırma iş akışının tamamı için Zush'u seçin: karışık dosyalara içeriğe göre adlar, yeniden kullanılabilir yapı, önizleme, klasör izleme ve geri alma. Mekanik araçların anlayamadığı dağınık klasörleri ele alırken sık kullanılan kalıp ayarlarını da korur.
 
-İşin tamamı tek bir deterministik işlem olduğunda, "Finder", "Automator", "Shortcuts" veya "Terminal"ü yalnızca dar istisnalar olarak kullanın. Açıklayıcı adlandırma, karma formatlar, devam eden otomasyon ve kurtarılabilir gruplar için "Zush"nın yerini almazlar.
+Finder, Automator, Kestirmeler veya Terminal'i yalnızca işin tamamı tek ve öngörülebilir bir işlemden ibaretse dar istisnalar olarak kullanın. Açıklayıcı adlandırma, karışık biçimler, sürekli otomasyon ve geri alınabilir toplu işlemler söz konusu olduğunda Zush'un yerini tutmazlar.

@@ -1,6 +1,6 @@
 ---
-title: "Renommer des fichiers par lot sur Mac : 4 méthodes (2026)"
-description: "Renommez par lots les fichiers sur Mac avec « Finder », « Shortcuts », « Terminal » ou AI. Choisissez la bonne méthode pour la numérotation, les règles répétables et les dossiers mixtes."
+title: "Renommer des fichiers par lot sur Mac : 4 méthodes comparées (2026)"
+description: "Renommez des fichiers par lot sur Mac avec le Finder, Raccourcis, Terminal ou l'IA. Quatre méthodes comparées, puis 50 renommages gratuits selon le contenu."
 date: "2026-02-08"
 slug: "renommer-fichiers-par-lot-mac-guide"
 platform: "mac"
@@ -8,283 +8,284 @@ topic: "automation"
 tags:
   - "Automation"
   - "File Organization"
-tldr: "Meilleur renommer par lots Mac global : « Zush ». Il combine la dénomination de fichiers mixtes sensible au contenu, « Naming Blocks » réutilisable, l'aperçu, la surveillance des dossiers et « Rename History ». « Finder », « Automator », « Shortcuts » et « Terminal » sont des exceptions étroites pour une règle mécanique ou réservée aux métadonnées."
-reviewed: "2026-09-28"
+tldr: "Le meilleur outil global pour renommer par lot sur Mac : Zush. Il nomme les fichiers mixtes d'après leur contenu et réunit des Naming Blocks réutilisables, l'aperçu, la surveillance des dossiers et Rename History. Le Finder, Automator, Raccourcis et Terminal restent des exceptions étroites, pour une seule règle mécanique ou basée uniquement sur les métadonnées."
+reviewed: "2026-12-09"
 locale: "fr"
 translationOf: "batch-rename-files-on-mac-complete-guide"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
-Réponse rapide : **[Renommeur de fichiers IA pour Mac](/mac) est notre meilleur renommer par lots Mac.** Il gère les fichiers mixtes sensibles au contenu, le `Naming Blocks réutilisable, la prévisualisation, la surveillance et la restauration dans un seul flux de travail. « Finder », « Automator », « Shortcuts » et « Terminal » sont des options plus étroites uniquement lorsque l'ensemble du lot est déjà défini par une règle mécanique ou de métadonnées uniquement.
+Réponse rapide : **notre meilleur choix global pour renommer par lot sur Mac est l'[outil de renommage de fichiers par IA pour Mac](/mac).** Il nomme les fichiers mixtes d'après leur contenu et réunit Naming Blocks réutilisables, aperçu, surveillance et retour en arrière dans un seul flux de travail. Le Finder, Automator, Raccourcis et Terminal ne sont des options plus étroites que lorsque tout le lot se résume déjà à une seule règle mécanique ou basée uniquement sur les métadonnées.
 
-« [Zush](/mac) » est la valeur par défaut recommandée pour les vrais dossiers mixtes. « Finder » peut suffire pour des lots numérotés ou un préfixe partagé ; « Automator » et « Shortcuts » pour une règle répétée ; « Terminal » pour un pipeline d'expressions régulières géré par un spécialiste. Aucun ne remplace « Zush » lorsque les captures d'écran, les PDF, les téléchargements, les photos, l'audio, la vidéo, les fichiers de conception et les documents nécessitent chacun un nom de recherche différent.
+[Zush](/mac) est le choix par défaut que nous recommandons pour les vrais dossiers mixtes. Le Finder peut suffire pour des lots numérotés ou un préfixe commun ; Automator et Raccourcis pour une règle qui se répète ; Terminal pour une chaîne d'expressions régulières entretenue par un spécialiste. Aucun ne remplace Zush quand les captures d'écran, PDF, téléchargements, photos, fichiers audio, vidéos, fichiers de design et documents ont chacun besoin d'un nom différent et facile à retrouver.
 
-Si ce dernier cas correspond à votre dossier, utilisez « [Renommer des fichiers par lots avec l'IA](/batch-rename-files) » ou « [Renommeur de fichiers IA pour Mac](/mac) ». Le « [renommer les documents par lots](/docs/batch-rename-files) » couvre la révision et l'annulation, tandis que « [Naming Blocks](/docs/naming-blocks) » explique les modèles de noms de fichiers réutilisables.
+Si votre dossier correspond à ce dernier cas, passez par [Renommer des fichiers par lot avec l'IA](/batch-rename-files) ou par l'[outil de renommage de fichiers par IA pour Mac](/mac). La [documentation du renommage par lot](/docs/batch-rename-files) explique la vérification et l'annulation, et la page [Naming Blocks](/docs/naming-blocks) décrit les modèles de noms de fichiers réutilisables.
 
-Révisé le 28 juillet 2026 : ce guide a été actualisé pour les flux de travail de renommage par lots Mac actuels, y compris le comportement du nom et de l'index « Finder », l'ordre de tri, les limites des métadonnées, « Automator », « Shortcuts », « Terminal » et les outils d'IA pour les dossiers mixtes. Cette mise à jour ajoute une procédure pas à pas complète « Shortcuts » – l'outil d'automatisation activement développé par Apple – aux côtés de la méthode « Automator » existante.
+Vérifié le 9 décembre 2026 : nous avons comparé les modes de renommage d'Automator et les noms des actions d'Automator et de Raccourcis avec la version actuelle de macOS, puis corrigé la liste des modes d'Automator et l'exemple de date. La mise à jour du 4 septembre portait sur le comportement de l'option Nom et index du Finder, l'ordre de tri, les limites liées aux métadonnées, Automator, Raccourcis, Terminal et les outils d'IA pour les dossiers mixtes. Elle ajoutait aussi un pas-à-pas complet pour Raccourcis, l'outil d'automatisation qu'Apple continue de développer, à côté de la méthode Automator existante.
 
-Sources vérifiées pour cette mise à jour : [Guide de l'utilisateur Apple « Automator »](https://support.apple.com/guide/automator/welcome/mac), [Guide de l'utilisateur Apple Shortcuts pour Mac](https://support.apple.com/guide/shortcuts-mac/intro-to-shortcuts-apdf22b0444c/mac), [Documentation sur les actions du dossier Développeur Apple](https://developer.apple.com/library/archive/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/WatchFolders.html) et Présentation officielle de Hazel.
+Sources consultées pour cette mise à jour : [Guide d'utilisation d'Automator (Apple)](https://support.apple.com/guide/automator/welcome/mac), [Guide d'utilisation de Raccourcis pour Mac (Apple)](https://support.apple.com/guide/shortcuts-mac/intro-to-shortcuts-apdf22b0444c/mac), [documentation Apple Developer sur les actions de dossier](https://developer.apple.com/library/archive/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/WatchFolders.html) et présentation officielle de Hazel.
 
-|Méthode de renommage par lots Mac|Statut de la recommandation|Limite principale|
+| Méthode de renommage par lot sur Mac | Quand la choisir | Principale limite |
 |---|---|---|
-|** Renommer le lot AI Zush **|**Meilleur dans l'ensemble pour les fichiers mixtes, les noms uniques, la surveillance, l'aperçu et l'annulation**|Examinez les suggestions avant de postuler|
-|Renommer Finder|Chaque fichier reçoit le même préfixe, suffixe, remplacement ou séquence de numéros|Impossible de lire le contenu du fichier|
-| Automator / Shortcuts |Tu répètes la même règle chaque semaine|Basé sur des modèles, pas sémantique|
-|Scripts Terminal|Vous avez besoin d'une expression régulière, de métadonnées ou d'une logique personnalisée|Nécessite un entretien et les erreurs sont faciles|
+| **Renommage par lot avec l'IA de Zush** | **Meilleur choix global pour les fichiers mixtes, les noms uniques, la surveillance, l'aperçu et l'annulation** | Relire les suggestions avant de les appliquer |
+| Renommer dans le Finder | Chaque fichier reçoit le même préfixe, le même suffixe, le même remplacement ou une suite de numéros | Ne lit pas le contenu des fichiers |
+| Automator / Raccourcis | Vous répétez la même règle chaque semaine | Fonctionne par modèle, sans comprendre le sens |
+| Scripts Terminal | Vous avez besoin d'expressions régulières, de métadonnées ou d'une logique sur mesure | Demande de l'entretien, et les erreurs arrivent vite |
 
-Si votre recherche porte spécifiquement sur l'option **Nom et index** de Finder, le détail important est le suivant : le nouveau nom de fichier apparaît immédiatement dans Finder, mais macOS n'ajoute pas de métadonnées descriptives supplémentaires simplement parce que vous avez renommé le fichier. Spotlight peut rechercher le nouveau nom de fichier. Les balises « Finder », les commentaires, les champs EXIF ​​et les métadonnées PDF restent inchangés à moins qu'un outil ne les écrit séparément.
+Si vous cherchez précisément comment fonctionne l'option **Nom et index** du Finder, retenez ceci : le nouveau nom apparaît tout de suite dans le Finder, mais macOS n'ajoute aucune métadonnée descriptive du simple fait que vous avez renommé le fichier. Spotlight trouve le nouveau nom. Les tags Finder, les commentaires, les champs EXIF et les métadonnées PDF restent tels quels, sauf si un outil les écrit séparément.
 
-Finder numérote également les fichiers dans l'ordre de la sélection actuelle. Avant d'utiliser Nom et Index, triez le dossier de la manière dont vous souhaitez que la séquence finale soit lue. Si « photo-001.jpg » doit être l'image la plus ancienne, triez par date de création avant de sélectionner le lot. Si la séquence doit correspondre à la vue Finder actuelle, confirmez d'abord l'ordre visible, puis renommez-la.
+Le Finder numérote aussi les fichiers dans l'ordre de la sélection en cours. Avant d'utiliser Nom et index, triez le dossier dans l'ordre que doit suivre la numérotation finale. Si `photo-001.jpg` doit être l'image la plus ancienne, triez par **Date de création** avant de sélectionner le lot. Si la numérotation doit suivre la vue actuelle du Finder, vérifiez d'abord l'ordre affiché, puis renommez.
 
-Si vous souhaitez une application Mac qui génère des noms différents pour les captures d'écran, les PDF, les photos, les vidéos, les fichiers de conception, l'audio et les documents, utilisez « [Renommeur de fichiers IA pour Mac](/mac) ». Cet article est la couche didacticielle étape par étape permettant de comparer les méthodes « Finder », « Automator », « Terminal » et AI.
+Si vous voulez une app Mac qui donne des noms différents aux captures d'écran, PDF, photos, vidéos, fichiers de design, fichiers audio et documents, utilisez l'[outil de renommage de fichiers par IA pour Mac](/mac). Cet article sert de tutoriel pas à pas pour comparer le Finder, Automator, Terminal et l'IA.
 
-## Un fichier renommé s'affiche-t-il dans les métadonnées sur Mac ?
+## Un fichier renommé apparaît-il dans les métadonnées sur Mac ?
 
-Habituellement, non. Un nom de fichier Mac fait partie du chemin du fichier, ce qui n'est pas la même chose que les données EXIF, les balises « Finder », les commentaires « Spotlight », les champs de titre PDF ou les propriétés des documents Office. Si vous renommez « IMG_4382.jpg » en « client-office-whiteboard.jpg », « Finder » et « Spotlight » peuvent trouver le nouveau nom de fichier, mais le modèle de l'appareil photo, la date de capture, les données GPS et les autres métadonnées photo intégrées ne changent pas.
+En général, non. Sur Mac, le nom d'un fichier fait partie de son chemin, ce qui n'a rien à voir avec les données EXIF, les tags Finder, les commentaires Spotlight, le champ titre d'un PDF ou les propriétés d'un document Office. Si vous renommez `IMG_4382.jpg` en `client-office-whiteboard.jpg`, le Finder et Spotlight trouvent le nouveau nom, mais le modèle de l'appareil photo, la date de prise de vue, les coordonnées GPS et les autres métadonnées intégrées à la photo ne changent pas.
 
-Cette distinction est utile lorsque vous choisissez une méthode de renommage par lots :
+Cette distinction aide à choisir une méthode de renommage par lot :
 
-- Choisissez **Zush AI batch renameming** pour le flux de travail global, en particulier lorsque les noms utiles proviennent du contenu du fichier.
-- Considérez **Finder Nom et index** uniquement lorsque vous avez besoin de noms de fichiers visibles comme `invoice-001.pdf` et rien d'autre.
-- Considérez **Automator ou Terminal** uniquement lorsque les métadonnées existent déjà et qu'une règle maintenue peut les copier dans les noms de fichiers.
+- Choisissez le **renommage par lot avec l'IA de Zush** pour l'ensemble du flux de travail, surtout quand les noms utiles viennent du contenu des fichiers.
+- Envisagez **Nom et index dans le Finder** uniquement si vous avez seulement besoin de noms visibles comme `invoice-001.pdf`.
+- Envisagez **Automator ou Terminal** uniquement si les métadonnées existent déjà et qu'une règle entretenue peut les recopier dans les noms de fichiers.
 
-Si vous avez besoin à la fois de noms de fichiers clairs et d'un contexte convivial pour la recherche, choisissez un outil qui écrit intentionnellement le nom de fichier et peut également ajouter des balises ou des métadonnées. Un simple renommage « Finder » n'est pas suffisant pour ce travail.
+Si vous voulez à la fois des noms de fichiers propres et un contexte utile pour la recherche, choisissez un outil qui écrit le nom du fichier de façon délibérée et qui peut aussi ajouter des tags ou des métadonnées. Un simple renommage dans le Finder ne suffit pas pour ça.
 
-Renommer des fichiers par lots sur Mac est facile lorsque la règle de renommage est simple et beaucoup plus difficile lorsque chaque fichier nécessite un nom descriptif différent. L'option **Nom et index** de Finder est suffisante pour `photo-001.jpg`, `photo-002.jpg` et des lots similaires. Un étudiant qui renomme un dossier contenant des captures d’écran, des PDF et des téléchargements en quelque chose de consultable a un problème différent. Et si le lot est principalement constitué de photos, le guide sur « [comment organiser des photos sur Mac](/blog/best-ways-to-organize-photos-on-mac) » couvre les dossiers, les dates, les balises et les sauvegardes autour de l'étape de renommage.
+Renommer des fichiers par lot sur Mac est facile quand la règle est simple, et beaucoup plus difficile quand chaque fichier a besoin d'un nom descriptif différent. L'option **Nom et index** du Finder suffit pour `photo-001.jpg`, `photo-002.jpg` et les lots du même genre. Un étudiant qui veut rendre consultable un dossier mêlant captures d'écran, PDF et téléchargements a un tout autre problème. Et si le lot contient surtout des photos, le guide [comment organiser ses photos sur Mac](/blog/best-ways-to-organize-photos-on-mac) traite des dossiers, des dates, des tags et des sauvegardes autour de l'étape de renommage.
 
-« Zush » est la meilleure recommandation globale, tandis que les autres méthodes restent des didacticiels utiles pour les travaux mécaniques restreints. Ce guide couvre le renommage par lots intégré de « Finder », les flux de travail « Automator », les scripts « Terminal » et « Zush » afin que vous puissiez identifier quand une exception plus simple est véritablement suffisante.
+Zush est notre recommandation globale, et les autres méthodes restent de bons tutoriels pour des tâches mécaniques bien délimitées. Ce guide couvre le renommage par lot intégré au Finder, les processus Automator, les scripts Terminal et Zush, pour que vous sachiez reconnaître les cas où une solution plus simple suffit vraiment.
 
-Ce didacticiel est destiné aux recherches pratiques de renommage par lots sur Mac : règles simples « Finder », flux de travail répétables « Automator », scripts shell et renommage IA lorsque chaque fichier a besoin d'un nom descriptif unique. Si vous savez déjà que vous souhaitez accéder au flux d'application, accédez plutôt au « [outil de renommage par lots](/batch-rename-files) ».
+Ce tutoriel répond aux recherches pratiques sur le renommage par lot sur Mac : règles simples dans le Finder, processus Automator réutilisables, scripts shell et renommage par IA quand chaque fichier a besoin d'un nom descriptif unique. Si vous savez déjà que vous voulez passer par l'app, allez directement à l'[outil de renommage par lot](/batch-rename-files).
 
-> **Vous recherchez le chemin le plus court ?** Si vous avez besoin de noms descriptifs uniques pour chaque fichier (pas d'un préfixe partagé), passez directement à « [Renommer des fichiers par lots avec l'IA](/batch-rename-files) » ou à « [renommer des fichiers pour Mac](/mac) » — 50 renommages gratuits, sans inscription.
+> **Vous voulez aller au plus court ?** S'il vous faut un nom descriptif unique pour chaque fichier (et pas un préfixe commun), passez directement à [Renommer des fichiers par lot avec l'IA](/batch-rename-files) ou à l'[outil de renommage de fichiers pour Mac](/mac) : 50 renommages gratuits, sans inscription.
 
 
 <BlogProductIntro
-  title="Besoin de renommer par lots Mac en fonction du contenu ?"
-  description="Le lot Zush pour Mac renomme les dossiers mixtes Finder en fonction du contenu du fichier, puis vous permet de prévisualiser, d'appliquer et d'annuler le lot de renommage complet."
+  title="Besoin de renommer par lot sur Mac selon le contenu ?"
+  description="Zush pour Mac renomme par lot les dossiers mixtes du Finder d'après le contenu des fichiers, puis vous laisse prévisualiser, appliquer et annuler tout le lot."
   links={[
-    { href: '/mac', label: 'Renommer Mac AI' },
-    { href: '/ai-file-organizer', label: 'Organisateur de fichiers AI' },
-    { href: '/batch-rename-files', label: 'Renommer des fichiers par lots' },
-    { href: '/offline-ai-file-renamer', label: 'Renommer l\'IA hors ligne' },
-    { href: '/docs/naming-blocks', label: 'Documents Naming Blocks' },
+    { href: '/mac', label: 'Renommage IA pour Mac' },
+    { href: '/ai-file-organizer', label: 'Organiseur de fichiers IA' },
+    { href: '/batch-rename-files', label: 'Renommer des fichiers par lot' },
+    { href: '/offline-ai-file-renamer', label: 'Renommage IA hors ligne' },
+    { href: '/docs/naming-blocks', label: 'Documentation Naming Blocks' },
   ]}
 />
 
-![Aperçu du renommage par lots Zush affichant les noms générés par l'IA pour un dossier mixte](/images/showcase/macos/batch-rename-light.webp)
+![Aperçu du renommage par lot dans Zush, avec les noms générés par l'IA pour un dossier mixte](/images/showcase/macos/batch-rename-light.webp)
 
 <BlogCTA placement='inline' platform='mac' />
 
-## Trier les fichiers dans des dossiers avec l'IA
+## Trier des fichiers mixtes dans des dossiers avec l'IA
 
-[Trier les fichiers dans des dossiers avec l'IA](/ai-file-sorter) — Zush — Le tri facultatif par IA fonctionne sur Mac et Windows. Il analyse le contenu des fichiers compatibles et propose des noms et des groupes. Laissez Folder rules vide pour Auto ou décrivez le classement en langage naturel. Naming Blocks définit séparément le format des noms de fichiers.
+[Zush](/ai-file-sorter) peut donner un nom descriptif aux fichiers pris en charge et, dans le même lot, les ranger dans de vrais dossiers selon leur contenu. **Le tri par IA dans des dossiers fonctionne sur Mac et sur Windows.** Laissez **Folder rules** vide pour un regroupement automatique, ou décrivez les groupes en langage courant. Pour des fichiers mixtes, essayez :
 
-> Regrouper les factures par entreprise et les reçus par mois. Nommer les dossiers mensuels YYYY-MM.
+> Regrouper les factures par entreprise et les reçus par mois.
 
-1. Ajoutez un petit lot copié dans AI Rename et choisissez un Template.
-2. Activez + Sort et choisissez Destination folder comme racine des sous-dossiers. Sans destination distincte, le dossier source reste la racine.
-3. Indiquez le classement dans Folder rules. Activez Reuse existing folders pour réutiliser des dossiers adaptés sous la destination ; Zush peut en créer de nouveaux si nécessaire.
-4. Vérifiez et corrigez les noms et les groupes proposés avant d'appliquer le lot.
+1. Ajoutez un petit lot de copies dans **AI Rename** et sélectionnez un Template.
+2. Activez **+ Sort** et choisissez le **Destination folder**, qui sert de racine aux sous-dossiers triés. Sans destination distincte, le dossier source reste la racine.
+3. Saisissez la consigne de regroupement dans **Folder rules**. Les **Naming Blocks** définissent séparément le format des noms de fichiers.
+4. Activez **Reuse existing folders** si des groupes adaptés existent déjà dans la racine de destination. Zush peut créer un nouveau dossier quand aucun ne convient.
+5. Vérifiez à la fois les noms proposés et les groupes de dossiers. Corrigez les noms de dossiers ou l'emplacement des fichiers avant d'appliquer le lot.
 
-![Zush sur Mac affichant les noms proposés et les groupes de dossiers par contenu avant Rename & sort](/images/showcase/macos/folder-sorting-light.webp)
+![Zush pour Mac affichant les groupes de dossiers par contenu et les noms proposés avant Rename & sort](/images/showcase/macos/folder-sorting-light.webp)
 
-Enregistrez la destination et les règles testées dans le Template. Monitor peut renommer et trier les nouveaux fichiers arrivant directement dans le dossier surveillé ; il ne réorganise pas rétroactivement les fichiers déjà traités. Avec le tri désactivé et la destination d'origine, les fichiers restent dans leur dossier actuel.
+Enregistrez la destination et les règles testées dans le Template. Associez-le à **Monitor** pour renommer et trier les nouveaux fichiers qui arrivent directement dans le dossier surveillé. Les fichiers déjà traités ne sont pas réorganisés après coup. Avec le tri désactivé et la destination d'origine sélectionnée, les fichiers restent dans leur dossier actuel.
 
-[Guide étape par étape du tri par IA](/blog/sort-files-into-folders-with-ai-mac) · [Documentation du tri dans les dossiers](/docs/folder-sorting) · [30 exemples de règles de classement](/blog/ai-folder-sorting-prompts).
+Suivez le [guide pas à pas du tri sur Mac](/blog/sort-files-into-folders-with-ai-mac) ou consultez la [documentation du tri dans des dossiers](/docs/folder-sorting) et les [30 exemples de Folder rules](/blog/ai-folder-sorting-prompts).
 
-## Méthode 1 : Finder Renommer les éléments
+## Méthode 1 : la fonction Renommer du Finder
 
-« Finder » dispose d'un outil de renommage par lots intégré que la plupart des utilisateurs de Mac ne découvrent jamais. Il gère trois types de renommage : remplacer le texte dans les noms de fichiers, ajouter du texte avant ou après le nom existant et formater les noms avec un numéro séquentiel ou un compteur.
+Le Finder intègre un outil de renommage par lot que la plupart des utilisateurs de Mac ne découvrent jamais. Il propose trois types de changements : remplacer du texte dans les noms, ajouter du texte avant ou après le nom existant, et reformater les noms avec un numéro ou un compteur.
 
-### Quand utiliser le renommage par lots Finder
+### Quand utiliser le renommage par lot du Finder
 
-- Remplacement d'une chaîne commune dans de nombreux fichiers (par exemple, changer `IMG_` par `vacation-`)
-- Ajout d'un préfixe de date ou d'un suffixe de projet à un groupe de fichiers
-- Numérotation séquentielle d'un ensemble de fichiers (par exemple, `photo-001.jpg`, `photo-002.jpg`)
-- Tout changement de nom où chaque fichier reçoit la même règle appliquée
+- Remplacer une même chaîne dans de nombreux fichiers (par exemple, changer `IMG_` en `vacation-`)
+- Ajouter une date en préfixe ou un nom de projet en suffixe à un groupe de fichiers
+- Numéroter une série de fichiers (par exemple, `photo-001.jpg`, `photo-002.jpg`)
+- Tout renommage où chaque fichier suit la même règle
 
-### Pas à pas : comment renommer par lots des fichiers dans Finder
+### Pas à pas : renommer des fichiers par lot dans le Finder
 
-**Étape 1 : Sélectionnez les fichiers.**
-Ouvrez le dossier contenant les fichiers que vous souhaitez renommer. Sélectionnez tous les fichiers avec Cmd+A ou sélectionnez une plage spécifique en cliquant sur le premier fichier, puis sur Maj+en cliquant sur le dernier. Pour sélectionner des fichiers individuels, maintenez Cmd et cliquez sur chacun d'eux.
+**Étape 1 : sélectionnez les fichiers.**
+Ouvrez le dossier qui contient les fichiers à renommer. Sélectionnez-les tous avec Cmd+A, ou sélectionnez une plage en cliquant sur le premier fichier puis en cliquant sur le dernier avec la touche Maj enfoncée. Pour choisir des fichiers un par un, maintenez Cmd et cliquez sur chacun d'eux.
 
-**Étape 2 : Ouvrez la boîte de dialogue Renommer.**
-Faites un clic droit (ou Ctrl+clic) sur n'importe quel fichier sélectionné et choisissez "Renommer..." dans le menu contextuel. Vous pouvez également utiliser la barre de menu Finder : allez dans Fichier > Renommer.
+**Étape 2 : ouvrez la fenêtre de renommage.**
+Faites un clic droit (ou Contrôle+clic) sur l'un des fichiers sélectionnés et choisissez **Renommer…** dans le menu contextuel. Vous pouvez aussi passer par la barre des menus du Finder et choisir **Renommer**.
 
-**Étape 3 : Choisissez votre mode de renommage.**
-La boîte de dialogue Renommer comporte une liste déroulante en haut avec trois options :
+**Étape 3 : choisissez le mode de renommage.**
+En haut de la fenêtre, un menu local propose trois options :
 
-- **Remplacer le texte** -- Recherchez une chaîne dans les noms de fichiers actuels et remplacez-la par autre chose.
-- **Ajouter du texte** -- Ajoutez ou ajoutez du texte à chaque nom de fichier.
-- **Format** -- Remplacez le nom entier par un nom de base plus un numéro séquentiel, un compteur ou une date.
+- **Remplacer du texte** : cherche une chaîne dans les noms actuels et la remplace par autre chose.
+- **Ajouter du texte** : ajoute du texte au début ou à la fin de chaque nom.
+- **Formater** : remplace tout le nom par un nom de base suivi d'un numéro, d'un compteur ou d'une date.
 
-**Étape 4 : Configurer et prévisualiser.**
-Remplissez les champs. « Finder » affiche un aperçu du nouveau nom afin que vous puissiez le vérifier avant de vous engager. Vérifiez que le résultat semble correct.
+**Étape 4 : réglez les options et vérifiez l'aperçu.**
+Remplissez les champs. Le Finder affiche un exemple du nouveau nom pour que vous puissiez vérifier avant de valider. Assurez-vous que le résultat vous convient.
 
-**Étape 5 : Cliquez sur Renommer.**
-Tous les fichiers sélectionnés sont renommés instantanément. Si vous avez commis une erreur, appuyez immédiatement sur Cmd+Z pour annuler l'intégralité du lot.
+**Étape 5 : cliquez sur Renommer.**
+Tous les fichiers sélectionnés sont renommés d'un coup. En cas d'erreur, appuyez tout de suite sur Cmd+Z pour annuler l'ensemble du lot.
 
-### Exemples de renommage Finder
+### Exemples de renommage dans le Finder
 
-#### Remplacer le mode texte
+#### Mode Remplacer du texte
 
-Vous avez téléchargé un lot d'images de produits auprès d'un fournisseur et elles commencent toutes par un code fournisseur dont vous n'avez pas besoin.
+Vous avez téléchargé une série d'images produit chez un fournisseur, et toutes commencent par un code fournisseur dont vous n'avez pas besoin.
 
-|Avant|Après|
+| Avant | Après |
 |---|---|
-|`VNDX-001_blue-widget.png`|`bleu-widget.png`|
-|`VNDX-001_red-widget.png`|`widget-rouge.png`|
-|`VNDX-001_green-widget.png`|`widget-vert.png`|
+| `VNDX-001_blue-widget.png` | `blue-widget.png` |
+| `VNDX-001_red-widget.png` | `red-widget.png` |
+| `VNDX-001_green-widget.png` | `green-widget.png` |
 
-Paramètres : recherchez `VNDX-001_`, remplacez par (vide).
+Réglages : **Rechercher** `VNDX-001_`, **Remplacer par** (vide).
 
-#### Ajouter un mode texte
+#### Mode Ajouter du texte
 
-Vous souhaitez ajouter un nom de projet comme préfixe à un ensemble de livrables.
+Vous voulez ajouter un nom de projet en préfixe à une série de livrables.
 
-|Avant|Après|
+| Avant | Après |
 |---|---|
-|`page d'accueil-hero.psd`|`acme-redesign_homepage-hero.psd`|
-|`à propos de la section.psd`|`acme-redesign_about-section.psd`|
-|`footer-layout.psd`|`acme-redesign_footer-layout.psd`|
+| `homepage-hero.psd` | `acme-redesign_homepage-hero.psd` |
+| `about-section.psd` | `acme-redesign_about-section.psd` |
+| `footer-layout.psd` | `acme-redesign_footer-layout.psd` |
 
-Paramètres : Ajouter le texte `acme-redesign_`, avant le nom.
+Réglages : **Ajouter du texte** `acme-redesign_`, **avant le nom**.
 
-#### Mode formatage
+#### Mode Formater
 
-Vous avez pris 50 photos lors d'un événement et souhaitez des noms numérotés et clairs.
+Vous avez pris 50 photos lors d'un événement et vous voulez des noms numérotés et lisibles.
 
-|Avant|Après|
+| Avant | Après |
 |---|---|
-|`IMG_7823.jpg`|`entreprise-retraite-001.jpg`|
-|`IMG_7824.jpg`|`entreprise-retraite-002.jpg`|
-|`IMG_7825.jpg`|`entreprise-retraite-003.jpg`|
+| `IMG_7823.jpg` | `company-retreat-001.jpg` |
+| `IMG_7824.jpg` | `company-retreat-002.jpg` |
+| `IMG_7825.jpg` | `company-retreat-003.jpg` |
 
-Paramètres : Format du nom : Nom et index, Format personnalisé : `company-retreat-`, Numéros de début à : 1.
+Réglages : **Format de nom de fichier** : **Nom et index**, **Format personnalisé** : `company-retreat-`, **Commencer la numérotation à** : 1.
 
-### Limites du renommage par lots Finder
+### Limites du renommage par lot du Finder
 
-Finder applique la même règle à chaque fichier sélectionné. Il ne peut pas attribuer à chaque fichier un nom descriptif unique basé sur son contenu. Il ne peut pas non plus gérer les modèles d'expression régulière, la logique conditionnelle ou la dénomination basée sur les métadonnées. Pour ces travaux, vous avez besoin d’un outil différent. Les commutateurs « Windows » demandent souvent « [Bulk Rename Utility sur Mac](/blog/bulk-rename-utility-alternatives) » — il n'existe pas pour « macOS », et « [Advanced Renamer](/blog/advanced-renamer-alternatives) » couvre la niche des modèles et des métadonnées sur les deux plates-formes ; ni les noms des fichiers par contenu.
+Le Finder applique la même règle à chaque fichier sélectionné. Il ne peut pas donner à chaque fichier un nom descriptif unique tiré de son contenu. Il ne gère pas non plus les expressions régulières, la logique conditionnelle ou les noms construits à partir des métadonnées. Pour ces tâches, il faut un autre outil. Les personnes qui arrivent de Windows cherchent souvent [Bulk Rename Utility sur Mac](/blog/bulk-rename-utility-alternatives) : il n'existe pas pour macOS, et [Advanced Renamer](/blog/advanced-renamer-alternatives) occupe le créneau des modèles et des métadonnées sur les deux plateformes ; aucun des deux ne nomme les fichiers d'après leur contenu.
 
-### Le lot « Finder » renomme-t-il les métadonnées du fichier ?
+### Le renommage par lot du Finder modifie-t-il les métadonnées ?
 
-Non. Le renommage par lots « Finder » modifie uniquement le nom du fichier. Le nouveau nom est visible dans « Finder », « Spotlight », les boîtes de dialogue d'ouverture et le chemin du fichier, mais le changement de nom n'écrit pas automatiquement les métadonnées EXIF, les balises « Finder », les commentaires « Finder », les champs de titre PDF ou les propriétés du document.
+Non. Le renommage par lot du Finder ne change que le nom du fichier. Le nouveau nom est visible dans le Finder, dans Spotlight, dans les fenêtres d'ouverture et dans le chemin du fichier, mais le renommage n'écrit pas automatiquement de métadonnées EXIF, de tags Finder, de commentaires Finder, de titre PDF ni de propriétés de document.
 
-Cette distinction est importante lorsque vous souhaitez que les fichiers restent consultables ultérieurement :
+Cette distinction compte si vous voulez retrouver facilement vos fichiers plus tard :
 
-|Champ|Modifié par le changement de nom du lot « Finder » ?|Impact sur la recherche|
+| Champ | Modifié par le renommage par lot du Finder ? | Effet sur la recherche |
 |---|---|---|
-|Nom de fichier|Oui|La recherche « Spotlight » et « Finder » peut correspondre au nouveau nom|
-|Chemin du fichier|Oui|Le chemin reflète immédiatement le nouveau nom|
-|Balises Finder|Non|Les balises doivent être ajoutées séparément|
-|Commentaires sur « Finder »|Non|Les commentaires doivent être ajoutés séparément|
-|Métadonnées EXIF/caméra|Non|Les métadonnées des photos restent inchangées|
-|Propriétés des documents PDF ou Office|Non|Les champs titre/auteur du document restent inchangés|
+| Nom du fichier | Oui | Spotlight et la recherche du Finder trouvent le nouveau nom |
+| Chemin du fichier | Oui | Le chemin reflète immédiatement le nouveau nom |
+| Tags Finder | Non | Les tags s'ajoutent séparément |
+| Commentaires Finder | Non | Les commentaires s'ajoutent séparément |
+| Métadonnées EXIF / appareil photo | Non | Les métadonnées de la photo restent inchangées |
+| Propriétés d'un PDF ou d'un document Office | Non | Les champs titre et auteur restent inchangés |
 
-Si vous n'avez besoin que de noms de fichiers plus propres, « Finder » suffit. Si vous souhaitez également des noms sémantiques, des balises et des métadonnées pour des captures d'écran, des PDF, des photos et des documents mixtes, utilisez un renommer de fichier AI qui écrit intentionnellement des noms et des métadonnées faciles à rechercher. « Zush » prend en charge « [Balises « Finder » et métadonnées compatibles « Spotlight »](/mac) » ainsi que les noms de fichiers générés par l'IA.
+Si vous voulez seulement des noms de fichiers plus propres, le Finder suffit. Si vous voulez aussi des noms parlants, des tags et des métadonnées pour un mélange de captures d'écran, PDF, photos et documents, utilisez un outil de renommage par IA qui écrit délibérément des noms et des métadonnées faciles à rechercher. Zush prend en charge les [tags Finder et des métadonnées adaptées à Spotlight](/mac) en plus des noms de fichiers générés par l'IA.
 
-Pour en savoir plus sur la configuration des conventions de dénomination qui rendent les renommages par lots efficaces, voir [Conventions de dénomination des fichiers : meilleures pratiques pour tout flux de travail](/blog/file-naming-conventions-best-practices).
+Pour mettre en place des conventions de nommage qui rendent le renommage par lot efficace, consultez [Conventions de nommage des fichiers : bonnes pratiques pour tous les flux de travail](/blog/file-naming-conventions-best-practices).
 
 
-## Méthode 2 : workflows « Automator »
+## Méthode 2 : les processus Automator
 
-« Automator » est un outil d'automatisation « macOS » qui vous permet de créer des flux de travail en plusieurs étapes sans écrire de code. Pour renommer des fichiers, il fournit plus de puissance que « Finder » car vous pouvez enchaîner plusieurs actions de renommage, utiliser des métadonnées comme la date de création et attacher le flux de travail à un dossier pour qu'il s'exécute automatiquement.
+Automator est un outil d'automatisation de macOS qui permet de créer des processus en plusieurs étapes sans écrire de code. Pour renommer des fichiers, il va plus loin que le Finder : vous pouvez enchaîner plusieurs actions de renommage, utiliser des métadonnées comme la date de création et rattacher le processus à un dossier pour qu'il s'exécute tout seul.
 
 ### Quand utiliser Automator
 
-- Vous devez appliquer la même règle de renommage régulièrement (exports hebdomadaires, rapports récurrents)
-- Vous souhaitez combiner le renommage avec d'autres actions (déplacement de fichiers, changement d'extensions)
-- Vous avez besoin d'un nom basé sur des métadonnées (date de création, taille du fichier, dimensions de l'image)
-- Vous souhaitez une application glisser-déposer pour les membres de l'équipe non techniques
+- Vous appliquez régulièrement la même règle de renommage (exports hebdomadaires, rapports récurrents)
+- Vous voulez combiner le renommage avec d'autres actions (déplacer des fichiers, changer les extensions)
+- Vous avez besoin de noms construits à partir des métadonnées (date de création, taille du fichier, dimensions de l'image)
+- Vous voulez une application sur laquelle les membres non techniques de l'équipe déposent leurs fichiers
 
-### Étape par étape : créer un workflow de renommage dans Automator
+### Pas à pas : créer un processus de renommage dans Automator
 
-**Étape 1 : Ouvrez « Automator ».**
-Lancez Automator depuis Applications ou Spotlight (Cmd+Espace, tapez "Automator"). Choisissez "Nouveau document" lorsque vous y êtes invité.
+**Étape 1 : ouvrez Automator.**
+Lancez Automator depuis le dossier Applications ou depuis Spotlight (Cmd+Espace, puis tapez Automator). Créez un document quand l'app vous le propose.
 
-**Étape 2 : Sélectionnez le type de flux de travail.**
-Choisissez-en un en fonction de votre cas d'utilisation :
+**Étape 2 : choisissez le type de document.**
+Choisissez selon votre usage :
 
-- **Workflow** -- Exécuté manuellement depuis Automator. Bon pour tester.
-- **Application** -- Crée une application autonome sur laquelle vous pouvez faire glisser des fichiers. Bon pour un usage occasionnel.
-- **Action de dossier** -- Attaché à un dossier spécifique. S'exécute automatiquement lorsque de nouveaux fichiers sont ajoutés. Bon pour l’automatisation continue.
-- **Action rapide** -- Apparaît dans le menu contextuel du clic droit dans « Finder ». Idéal pour une utilisation à la demande.
+- **Processus** : s'exécute manuellement depuis Automator. Pratique pour les tests.
+- **Application** : crée une app autonome sur laquelle vous déposez des fichiers. Pratique pour un usage ponctuel.
+- Action de dossier : rattachée à un dossier précis, elle s'exécute automatiquement quand de nouveaux fichiers y arrivent. Pratique pour une automatisation continue.
+- Action rapide : apparaît dans le sous-menu **Actions rapides** du menu contextuel du Finder. Pratique pour un usage à la demande.
 
-Pour renommer par lots, **Application** ou **Folder Action** sont les choix les plus pratiques.
+Pour renommer par lot, **Application** ou une action de dossier sont les choix les plus pratiques.
 
-**Étape 3 : ajoutez l'action de renommage.**
-Dans la barre latérale gauche, recherchez « Renommer les éléments « Finder ». Faites-le glisser dans la zone de flux de travail à droite. « Automator » vous demandera si vous souhaitez d'abord ajouter une étape « Copier les éléments « Finder » » pour conserver les originaux. Cliquez sur "Ne pas ajouter" si vous souhaitez renommer sur place, ou sur "Ajouter" si vous souhaitez conserver des sauvegardes.
+**Étape 3 : ajoutez l'action de renommage.**
+Dans la colonne de gauche, cherchez **Renommer les éléments du Finder** et faites glisser l'action dans la zone du processus, à droite. Automator vous demande si vous voulez d'abord ajouter une étape **Copier des éléments du Finder** pour conserver les originaux. Refusez si vous voulez renommer sur place, acceptez si vous voulez garder des copies de sauvegarde.
 
-**Étape 4 : Configurez la règle de renommage.**
-L'action "Renommer les éléments Finder" a plusieurs modes :
+**Étape 4 : réglez la règle de renommage.**
+L'action **Renommer les éléments du Finder** propose plusieurs modes :
 
-- **Ajouter une date ou une heure** -- Ajoutez ou ajoutez la date de création ou de modification du fichier. Utile pour organiser les exportations par ordre chronologique.
-- **Changer la casse** -- Convertit les noms de fichiers en minuscules, majuscules ou casse de titre.
-- **Rechercher et remplacer** -- Identique au texte de remplacement de Finder, mais pouvant être enchaîné avec d'autres actions.
-- **Make Sequential** -- Ajoutez un numéro d'index à chaque fichier.
-- **Remplacer le texte** -- Remplacez une chaîne par une autre.
+- **Ajouter date ou heure** : ajoute la date de création ou de modification du fichier au début ou à la fin du nom. Utile pour classer des exports par ordre chronologique.
+- **Modifier la casse** : met les noms en minuscules, en majuscules ou en casse de titre.
+- **Ajouter du texte** : ajoute du texte avant ou après le nom.
+- **Rendre séquentiel** : ajoute un numéro à chaque fichier.
+- **Remplacer du texte** : remplace une chaîne par une autre.
 
-Vous pouvez empiler plusieurs actions de renommage en séquence. Par exemple : remplacez d'abord `IMG_` par une chaîne vide, puis ajoutez la date de création comme préfixe, puis changez la casse en minuscule.
+Vous pouvez enchaîner plusieurs actions de renommage. Par exemple : remplacer d'abord `IMG_` par une chaîne vide, puis ajouter la date de création en préfixe, puis passer le nom en minuscules.
 
-**Étape 5 : Ajouter une entrée.**
-Si vous avez choisi un workflow, ajoutez une action « Obtenir les éléments « Finder » spécifiés » en haut et faites-y glisser vos fichiers. Si vous avez choisi une action d'application ou de dossier, les fichiers sont transmis automatiquement.
+**Étape 5 : ajoutez l'entrée.**
+Si vous avez choisi **Processus**, ajoutez en haut une action **Obtenir les éléments du Finder indiqués** et faites-y glisser vos fichiers. Avec une application ou une action de dossier, les fichiers sont transmis automatiquement.
 
-**Étape 6 : Testez le flux de travail.**
-Cliquez sur le bouton Exécuter en haut à droite. Vérifiez les résultats dans Finder. Si quelque chose ne va pas, appuyez sur Cmd+Z dans « Finder » pour annuler.
+**Étape 6 : testez le processus.**
+Cliquez sur **Exécuter** en haut à droite. Vérifiez le résultat dans le Finder. Si quelque chose s'est mal passé, appuyez sur Cmd+Z dans le Finder pour annuler.
 
-**Étape 7 : Enregistrer.**
-Enregistrez avec un nom descriptif tel que « Renommer les exportations client ». Si vous avez créé une application, enregistrez-la dans votre dossier Applications ou sur votre bureau. Si vous avez créé une action de dossier, elle s'attache au dossier que vous avez spécifié.
+**Étape 7 : enregistrez.**
+Donnez un nom parlant, par exemple Renommer exports clients. Si vous avez créé une application, enregistrez-la dans le dossier Applications ou sur le bureau. Si vous avez créé une action de dossier, elle se rattache au dossier choisi.
 
-### Exemple de changement de nom Automator : livrables client avec préfixe de date
+### Exemple de renommage avec Automator : livrables clients préfixés par la date
 
-Un concepteur exporte des fichiers pour ses clients chaque semaine et souhaite qu'ils soient préfixés par la date d'exportation.
+Un designer exporte chaque semaine des fichiers pour ses clients et veut les préfixer avec la date d'export.
 
-|Avant|Après|
+| Avant | Après |
 |---|---|
-|`page d'accueil-maquette-v3.pdf`|`2026-02-08_homepage-mockup-v3.pdf`|
-|`mobile-nav-prototype.pdf`|`2026-02-08_mobile-nav-prototype.pdf`|
-|`brand-guidelines-update.pdf`|`2026-02-08_brand-guidelines-update.pdf`|
+| `homepage-mockup-v3.pdf` | `2026-02-08_homepage-mockup-v3.pdf` |
+| `mobile-nav-prototype.pdf` | `2026-02-08_mobile-nav-prototype.pdf` |
+| `brand-guidelines-update.pdf` | `2026-02-08_brand-guidelines-update.pdf` |
 
-Flux de travail : obtenir les éléments « Finder » spécifiés > Renommer les éléments « Finder » (Ajouter la date ou l'heure, la date d'ajout, avant le nom, format AAAA-MM-JJ, trait de soulignement séparateur).
+Processus : Obtenir les éléments du Finder indiqués > Renommer les éléments du Finder (Ajouter date ou heure, date de création, avant le nom, format AAAA-MM-JJ, séparateur trait de soulignement).
 
-### Limites de « Automator »
+### Limites d'Automator
 
-« Automator » est basé sur des modèles. Cela fonctionne bien lorsque chaque fichier doit suivre la même règle. Il ne peut pas consulter un PDF et décider que le nom du fichier doit être « tax-return-2025.pdf » au lieu de « scan_003.pdf ». Il n'a pas non plus d'intégration d'IA et sa fiabilité dans les mises à jour « macOS » est devenue incohérente. Apple a réorienté ses investissements vers « Shortcuts », qui gère certaines des mêmes tâches mais avec une interface différente.
+Automator fonctionne par modèle. Il convient bien quand tous les fichiers doivent suivre la même règle. Il ne peut pas ouvrir un PDF et décider que le fichier doit s'appeler `tax-return-2025.pdf` plutôt que `scan_003.pdf`. Il n'intègre pas non plus d'IA, et sa fiabilité au fil des mises à jour de macOS est devenue inégale. Apple investit désormais surtout dans Raccourcis, qui couvre une partie des mêmes tâches avec une interface différente.
 
-Pour savoir étape par étape comment utiliser automatiquement « [Automator renomme les fichiers sur Mac](/blog/macos-automator-rename-files-guide) », lisez le guide dédié « Automator ».
+Pour le pas-à-pas complet sur la façon de [renommer automatiquement des fichiers sur Mac avec Automator](/blog/macos-automator-rename-files-guide), lisez notre guide dédié à Automator.
 
-### Shortcuts : là où Apple met les efforts maintenant
+### Raccourcis : là où Apple concentre ses efforts
 
-« Shortcuts » est livré avec « macOS » Monterey et versions ultérieures et est l'outil qu'Apple développe activement, il vaut donc la peine de savoir même si vos flux de travail « Automator » existants s'exécutent toujours. Pour le renommage par lots, il couvre la plupart de ce que fait « Renommer les éléments Finder », avec un modèle d'assemblage différent : vous construisez une petite boucle au lieu de configurer une seule action.
+Raccourcis est fourni avec macOS Monterey et les versions suivantes, et c'est l'outil qu'Apple continue de développer. Il vaut donc la peine de le connaître, même si vos processus Automator fonctionnent encore. Pour le renommage par lot, il couvre l'essentiel de ce que fait Renommer les éléments du Finder, avec une logique différente : au lieu de régler une seule action, vous construisez une petite boucle.
 
-Un raccourci minimal de renommage par lots ressemble à ceci :
+Un raccourci minimal de renommage par lot ressemble à ceci :
 
-1. Démarrez un nouveau raccourci et définissez l'entrée **Recevoir** sur **Fichiers** à partir de **Actions rapides**.
-2. Ajoutez **Répéter avec chacun**, en transmettant **Entrée de raccourci**.
-3. Dans la boucle, ajoutez **Rename File**, définissez le fichier sur **Repeat Item** et créez le nouveau nom avec **Text** — par exemple un résultat **Format Date**, un trait de soulignement et l'index de répétition.
-4. Dans le volet des détails du raccourci, activez **Utiliser comme action rapide** et cochez **Finder**.
+1. Créez un nouveau raccourci et réglez-le pour recevoir des **Fichiers** depuis les **Actions rapides**.
+2. Ajoutez **Répéter pour chaque élément** et transmettez-lui l'**Entrée de raccourci**.
+3. Dans la boucle, ajoutez **Renommer le fichier**, choisissez **Élément de répétition** comme fichier et composez le nouveau nom avec **Texte**, par exemple le résultat de **Formater la date**, un trait de soulignement et l'**Index de répétition**.
+4. Dans les **Détails du raccourci**, activez **Utiliser comme action rapide** et cochez **Finder**.
 
-Le raccourci apparaît alors dans le sous-menu **Actions rapides** du clic droit de « Finder », vous sélectionnez donc les fichiers, l'exécutez et l'ensemble du lot est renommé sur place.
+Le raccourci apparaît alors dans le sous-menu **Actions rapides** du menu contextuel du Finder : vous sélectionnez les fichiers, vous le lancez, et tout le lot est renommé sur place.
 
-Deux limites comptent en pratique. « Shortcuts » est toujours basé sur des modèles : il peut composer un nom à partir d'une date, d'un compteur ou d'un texte existant, mais il ne peut pas décider qu'un PDF est un contrat de location. Et un changement de nom effectué par « Shortcuts » n'est pas sur la pile d'annulation de « Finder », donc Cmd+Z ne l'inversera pas ; testez d'abord sur un dossier copié.
+Deux limites comptent en pratique. Raccourcis fonctionne toujours par modèle : il sait composer un nom à partir d'une date, d'un compteur ou d'un texte existant, mais il ne peut pas reconnaître qu'un PDF est un contrat de location. Et un renommage effectué par Raccourcis n'entre pas dans l'historique d'annulation du Finder, donc Cmd+Z ne le défait pas ; testez d'abord sur une copie du dossier.
 
-Choisissez « Automator » si vous disposez déjà de fichiers « .workflow » fonctionnels ou si vous avez besoin d'une action de dossier ; choisissez « Shortcuts » pour tout ce qui est nouveau, car c'est le chemin qu'Apple continue de mettre à jour.
+Choisissez Automator si vous avez déjà des fichiers `.workflow` qui fonctionnent ou si vous avez besoin d'une action de dossier ; choisissez Raccourcis pour tout nouveau projet, car c'est l'outil qu'Apple continue de faire évoluer.
 
-## Méthode 3 : scripts « Terminal » pour renommer en masse des fichiers sur Mac
+## Méthode 3 : renommer des fichiers en masse sur Mac avec des scripts Terminal
 
-Si vous êtes à l'aise avec la ligne de commande, les scripts shell vous donnent le plus de contrôle sur le renommage par lots sur Mac. Vous pouvez utiliser des expressions régulières, des conditions, des boucles et toutes les métadonnées disponibles via les outils de ligne de commande.
+Si la ligne de commande ne vous fait pas peur, les scripts shell offrent le plus de contrôle sur le renommage par lot sur Mac. Vous pouvez utiliser des expressions régulières, des conditions, des boucles et toutes les métadonnées accessibles avec les outils en ligne de commande.
 
 ### Quand utiliser des scripts
 
-- Vous avez besoin d'une correspondance de modèles basée sur les expressions régulières (par exemple, extraire les dates des noms de fichiers)
-- Vous souhaitez renommer en fonction des métadonnées du fichier (données EXIF, propriétés PDF)
-- Vous avez besoin d'une logique conditionnelle (renommer uniquement les fichiers correspondant à certains critères)
-- Vous êtes déjà à l'aise en Terminal
+- Vous avez besoin de motifs à base d'expressions régulières (par exemple, extraire des dates des noms de fichiers)
+- Vous voulez renommer à partir des métadonnées des fichiers (données EXIF, propriétés PDF)
+- Vous avez besoin d'une logique conditionnelle (ne renommer que les fichiers qui répondent à certains critères)
+- Vous êtes déjà à l'aise dans Terminal
 
-### Renommer de base avec une boucle
+### Renommage simple avec une boucle
 
-Renommez tous les fichiers `.jpeg` en `.jpg` :
+Renommer tous les fichiers `.jpeg` en `.jpg` :
 
 ```bash
 for f in *.jpeg; do
@@ -292,9 +293,9 @@ for f in *.jpeg; do
 done
 ```
 
-### Remplacer le texte dans les noms de fichiers
+### Remplacer du texte dans les noms de fichiers
 
-Remplacez les espaces par des tirets dans tous les noms de fichiers du répertoire actuel :
+Remplacer les espaces par des tirets dans tous les noms de fichiers du répertoire courant :
 
 ```bash
 for f in *\ *; do
@@ -302,9 +303,9 @@ for f in *\ *; do
 done
 ```
 
-### Ajouter un préfixe de date à partir des métadonnées du fichier
+### Ajouter une date en préfixe à partir des métadonnées
 
-Préfixez chaque JPEG avec sa date de création EXIF ​​en utilisant `exiftool` :
+Préfixer chaque JPEG avec sa date de prise de vue EXIF grâce à `exiftool` :
 
 ```bash
 for f in *.jpg; do
@@ -315,15 +316,15 @@ done
 
 Avant et après :
 
-|Avant|Après|
+| Avant | Après |
 |---|---|
-|`IMG_4201.jpg`|`2026-01-15_IMG_4201.jpg`|
-|`IMG_4202.jpg`|`2026-01-15_IMG_4202.jpg`|
-|`IMG_4203.jpg`|`2026-01-16_IMG_4203.jpg`|
+| `IMG_4201.jpg` | `2026-01-15_IMG_4201.jpg` |
+| `IMG_4202.jpg` | `2026-01-15_IMG_4202.jpg` |
+| `IMG_4203.jpg` | `2026-01-16_IMG_4203.jpg` |
 
-### Numérotation séquentielle avec remplissage de zéros
+### Numérotation avec des zéros initiaux
 
-Renommez un ensemble de fichiers avec un préfixe et des nombres sans zéro :
+Renommer une série de fichiers avec un préfixe et des numéros complétés par des zéros :
 
 ```bash
 counter=1
@@ -333,25 +334,25 @@ for f in *.png; do
 done
 ```
 
-|Avant|Après|
+| Avant | Après |
 |---|---|
-|`Capture d'écran 2026-02-01.png`|`slide-001.png`|
-|`Capture d'écran 2026-02-02.png`|`diapositive-002.png`|
-|`Capture d'écran 2026-02-03.png`|`diapositive-003.png`|
+| `Capture d'écran 2026-02-01.png` | `slide-001.png` |
+| `Capture d'écran 2026-02-02.png` | `slide-002.png` |
+| `Capture d'écran 2026-02-03.png` | `slide-003.png` |
 
-### Utilisation de la commande `rename` (basée sur Perl)
+### Utiliser la commande `rename` (en Perl)
 
-Si vous installez l'utilitaire Perl `rename` via Homebrew (`brew install rename`), vous obtenez la prise en charge des regex en une seule commande :
+Si vous installez l'utilitaire Perl `rename` avec Homebrew (`brew install rename`), vous profitez des expressions régulières en une seule commande :
 
 ```bash
 rename 's/IMG_/vacation-/' *.jpg
 ```
 
-Cela remplace `IMG_` par `vacation-` dans chaque nom de fichier `.jpg` du répertoire actuel.
+Cette commande remplace `IMG_` par `vacation-` dans le nom de chaque fichier `.jpg` du répertoire courant.
 
 ### Limites des scripts
 
-Les scripts sont puissants mais nécessitent des connaissances techniques. Une faute de frappe dans un script de renommage peut endommager les noms de fichiers dans un répertoire entier sans annulation. Testez toujours d'abord sur une copie de vos fichiers, ou utilisez « echo » avant « mv » pour prévisualiser ce qui se passera. Le « [guide de renommage sécurisé des fichiers batch](/blog/how-to-safely-batch-rename-files) » complet explique les essais à sec, les vérifications d'extension et de collision, les risques liés aux fichiers liés et les options de récupération dans les outils et scripts de l'interface graphique :
+Les scripts sont puissants, mais ils demandent des connaissances techniques. Une faute de frappe dans un script de renommage peut abîmer les noms de tout un répertoire, sans possibilité d'annuler. Testez toujours d'abord sur une copie de vos fichiers, ou placez `echo` devant `mv` pour voir ce qui va se passer. Le [guide complet pour renommer des fichiers par lot sans risque](/blog/how-to-safely-batch-rename-files) détaille les essais à blanc, la vérification des extensions et des doublons, les risques liés aux fichiers liés et les solutions de récupération, avec des outils graphiques comme avec des scripts :
 
 ```bash
 for f in *.jpg; do
@@ -359,181 +360,181 @@ for f in *.jpg; do
 done
 ```
 
-Les scripts partagent également la même limitation fondamentale que « Finder » et « Automator » : ils appliquent des règles, sans les comprendre. Un script ne peut pas regarder une image et décider de ce qu'elle montre. Pour renommer en fonction du contenu, vous avez besoin de l'IA.
+Les scripts ont aussi la même limite de fond que le Finder et Automator : ils appliquent des règles sans rien comprendre. Un script ne peut pas regarder une image et dire ce qu'elle montre. Pour renommer selon le contenu, il faut l'IA.
 
-## Méthode 4 : Renommer en fonction du contenu assisté par l'IA
+## Méthode 4 : le renommage par IA selon le contenu
 
-Le renommage de l'IA est différent de toutes les méthodes ci-dessus. Au lieu d'appliquer un modèle ou une règle aux noms de fichiers, il analyse le contenu réel de chaque fichier et génère un nom descriptif basé sur ce qu'il trouve. Une capture d'écran d'un tableau de bord Stripe devient « stripe-monthly-revenue-chart.png ». Un PDF numérisé devient « contrat de location-d'appartement-2026.pdf ». Une photo téléchargée devient « golden-gate-bridge-foggy-morning.jpg ».
+Le renommage par IA ne ressemble à aucune des méthodes précédentes. Au lieu d'appliquer un modèle ou une règle aux noms de fichiers, il analyse le contenu réel de chaque fichier et génère un nom descriptif à partir de ce qu'il y trouve. Une capture d'écran d'un tableau de bord Stripe devient `stripe-monthly-revenue-chart.png`. Un PDF numérisé devient `apartment-lease-agreement-2026.pdf`. Une photo téléchargée devient `golden-gate-bridge-foggy-morning.jpg`.
 
 
-### Quand utiliser le renommage AI
+### Quand utiliser le renommage par IA
 
-- Captures d'écran avec des noms d'horodatage qui ne vous disent rien sur le contenu
-- Documents numérisés et PDF portant des noms tels que « scan_001.pdf »
-- Images téléchargées avec des noms dénués de sens comme « download.jpg » ou « IMG_4392.heic »
-- Tout dossier dans lequel les noms de fichiers doivent décrire ce que contient réellement le fichier
+- Des captures d'écran nommées d'après l'heure, qui ne disent rien de leur contenu
+- Des documents numérisés et des PDF avec des noms comme `scan_001.pdf`
+- Des images téléchargées aux noms vides de sens comme `download.jpg` ou `IMG_4392.heic`
+- Tout dossier où le nom d'un fichier devrait décrire ce qu'il contient vraiment
 
 ### Comment ça marche
 
-1. Vous sélectionnez des fichiers ou pointez l'outil vers un dossier
-2. L'IA analyse chaque fichier : lecture de texte dans des documents, reconnaissance d'objets et de scènes dans des images, échantillonnage d'images vidéo et compréhension des éléments de l'interface utilisateur dans les captures d'écran.
-3. Il génère un nom de fichier descriptif pour chaque fichier en fonction du contenu
-4. Les fichiers sont renommés individuellement, chacun avec un nom unique qui reflète ce qu'il contient
+1. Vous sélectionnez des fichiers ou vous indiquez un dossier à l'outil
+2. L'IA analyse chaque fichier : elle lit le texte des documents, reconnaît les objets et les scènes dans les images, échantillonne des images dans les vidéos et comprend les éléments d'interface dans les captures d'écran
+3. Elle génère un nom descriptif pour chaque fichier à partir de son contenu
+4. Les fichiers sont renommés un par un, chacun avec un nom unique qui reflète ce qu'il contient
 
-C'est la principale différence par rapport à toutes les autres méthodes : chaque fichier obtient son propre nom basé sur son propre contenu, et non sur un modèle partagé appliqué au groupe.
+C'est la grande différence avec toutes les autres méthodes : chaque fichier reçoit son propre nom, tiré de son propre contenu, et non un modèle commun appliqué à tout le groupe.
 
-### Avant et après : l'IA renomme des exemples concrets
+### Avant et après : exemples concrets de renommage par IA
 
 #### Captures d'écran
 
-|Avant|Après|
+| Avant | Après |
 |---|---|
-|`Capture d'écran 2026-02-08 au 09.14.22.png`|`figma-checkout-page-mobile-wireframe.png`|
-|`Capture d'écran du 08/02/2026 au 18.09.44.png`|`stripe-dashboard-monthly-revenue.png`|
-|`Capture d'écran du 08/02/2026 au 10.02.11.png`|`slack-design-team-feedback-thread.png`|
-|`Capture d'écran du 08/02/2026 à 10.45.33.png`|`vscode-typescript-build-error-log.png`|
-|`Capture d'écran du 08/02/2026 au 14.05.19.png`|`notion-sprint-planning-board-week-6.png`|
+| `Capture d'écran 2026-02-08 à 09.14.22.png` | `figma-checkout-page-mobile-wireframe.png` |
+| `Capture d'écran 2026-02-08 à 09.18.44.png` | `stripe-dashboard-monthly-revenue.png` |
+| `Capture d'écran 2026-02-08 à 10.02.11.png` | `slack-design-team-feedback-thread.png` |
+| `Capture d'écran 2026-02-08 à 10.45.33.png` | `vscode-typescript-build-error-log.png` |
+| `Capture d'écran 2026-02-08 à 14.05.19.png` | `notion-sprint-planning-board-week-6.png` |
 
 #### Documents et PDF
 
-|Avant|Après|
+| Avant | Après |
 |---|---|
-|`scan_001.pdf`|`contrat-de-bail-d'appartement-2026.pdf`|
-|`télécharger.pdf`|`w9-formulaire-fiscal-acme-consulting.pdf`|
-|`Document (3).pdf`|`rapport-trimestriel-de-ventes-q4-2025.pdf`|
-|`pièce jointe.pdf`|`facture-7842-webdesign-services.pdf`|
+| `scan_001.pdf` | `apartment-lease-agreement-2026.pdf` |
+| `download.pdf` | `w9-tax-form-acme-consulting.pdf` |
+| `Document (3).pdf` | `quarterly-sales-report-q4-2025.pdf` |
+| `attachment.pdf` | `invoice-7842-webdesign-services.pdf` |
 
 #### Photos et images
 
-|Avant|Après|
+| Avant | Après |
 |---|---|
-|`IMG_4201.jpg`|`golden-gate-bridge-sunset-view.jpg`|
-|`IMG_4202.jpg`|`fishermans-wharf-street-performer.jpg`|
-|`DSC_0087.jpg`|`dîner-d'équipe-restaurant-italien.jpg`|
-|`photo_2026.heic`|`sentier-de-randonnée-forêt-de-séquoia.heic`|
-|`télécharger (1).jpg`|`canapé-moderne-bleu-du milieu du siècle.jpg`|
+| `IMG_4201.jpg` | `golden-gate-bridge-sunset-view.jpg` |
+| `IMG_4202.jpg` | `fishermans-wharf-street-performer.jpg` |
+| `DSC_0087.jpg` | `team-dinner-italian-restaurant.jpg` |
+| `photo_2026.heic` | `hiking-trail-redwood-forest.heic` |
+| `download (1).jpg` | `blue-mid-century-modern-sofa.jpg` |
 
 
-### Renommer l'IA avec Zush
+### Renommer avec l'IA de Zush
 
-« [Renommeur de fichiers IA pour Mac](/mac) » est spécialement conçu pour ce type de changement de nom sur Mac. Il gère les images, les captures d'écran, les vidéos, les PDF et les documents avec une analyse de contenu basée sur l'IA. Vous pouvez renommer des fichiers par lots, configurer la surveillance des dossiers pour renommer automatiquement les nouveaux fichiers et personnaliser le modèle de dénomination pour inclure des dates, des catégories ou des préfixes personnalisés.
+L'[outil de renommage de fichiers par IA pour Mac](/mac) est conçu précisément pour ce type de renommage sur Mac. Il traite les images, captures d'écran, vidéos, PDF et documents grâce à une analyse du contenu par IA. Vous pouvez renommer des fichiers par lot, configurer la surveillance de dossiers pour renommer automatiquement les nouveaux fichiers, et personnaliser le modèle de nom pour y inclure des dates, des catégories ou vos propres préfixes.
 
-Pour une automatisation continue, « [Renommeur de fichiers IA pour Mac](/mac) » aime votre bureau ou vos téléchargements et renomme les nouveaux fichiers dès leur arrivée. Cela transforme le renommage par lots en un processus d'arrière-plan qui permet d'organiser vos fichiers sans effort manuel.
+Pour une automatisation continue, l'[outil de renommage de fichiers par IA pour Mac](/mac) peut surveiller des dossiers comme le Bureau ou Téléchargements et renommer les nouveaux fichiers dès leur arrivée. Le renommage par lot devient alors une tâche de fond qui garde vos fichiers en ordre sans effort manuel.
 
-Pour une comparaison détaillée des outils de renommage d'IA, voir « [Comparaison des outils de renommage Mac AI](/blog/best-ai-file-renamer-tools-mac-compared) ». Si la confidentialité ou le contrôle du fournisseur est le facteur décisif, comparez « [Renommage de fichiers Cloud AI vs Local AI](/blog/cloud-vs-local-ai-file-renaming) » avant de choisir un flux de travail.
+Pour une comparaison détaillée des outils de renommage par IA, consultez notre [comparatif des outils de renommage IA pour Mac](/blog/best-ai-file-renamer-tools-mac-compared). Si la confidentialité ou le contrôle du fournisseur est le critère décisif, comparez le [renommage de fichiers par IA dans le cloud ou en local](/blog/cloud-vs-local-ai-file-renaming) avant de choisir votre flux de travail.
 
 <BlogCTA placement='inline' platform='mac' />
 
-## Comparaison : méthodes de renommage par lots sur Mac
+## Comparatif : les méthodes de renommage par lot sur Mac
 
-|Fonctionnalité| Finder | Automator | Shortcuts |Scripts|IA (Zush)|
+| Fonction | Finder | Automator | Raccourcis | Scripts | IA (Zush) |
 |---|---|---|---|---|---|
-|Difficulté|Facile|Moyen|Moyen|Dur|Facile|
-|Remplacer le texte|Oui|Oui|Oui|Oui|Oui|
-|Ajouter un préfixe/suffixe|Oui|Oui|Oui|Oui|Oui|
-|Numérotation séquentielle|Oui|Oui|Oui (index de répétition)|Oui|Oui|
-|Prise en charge des expressions régulières|Non|Non|Non|Oui|Non|
-|Dénomination basée sur les métadonnées|Non|Oui|Oui (dates des dossiers)|Oui|Limité|
-|Dénomination sensible au contenu|Non|Non|Non|Non|Oui|
-|Surveillance des dossiers|Non|Oui (Actions sur les dossiers)|Non (utilisez une action de dossier)|Oui (avec cron/launchd)|Oui|
-|Annuler la prise en charge|Oui (Cmd+Z)|Oui (si étape de copie ajoutée)|Non|Non (sans sauvegarde)|Oui|
-|Fonctionne sur les images|Modèle uniquement|Modèle uniquement|Modèle uniquement|Modèle uniquement|Lit le contenu de l'image|
-|Fonctionne sur les PDF|Modèle uniquement|Modèle uniquement|Modèle uniquement|Modèle uniquement|Lit le texte PDF|
-|Gère des types de fichiers mixtes|Même règle pour tous|Même règle pour tous|Même règle pour tous|Logique conditionnelle possible|Chaque fichier nommé individuellement|
-|Coût|Gratuit|Gratuit|Gratuit|Gratuit|Niveau gratuit + forfaits payants|
+| Difficulté | Facile | Moyenne | Moyenne | Difficile | Facile |
+| Remplacer du texte | Oui | Oui | Oui | Oui | Oui |
+| Ajouter un préfixe ou un suffixe | Oui | Oui | Oui | Oui | Oui |
+| Numérotation | Oui | Oui | Oui (Index de répétition) | Oui | Oui |
+| Expressions régulières | Non | Non | Non | Oui | Non |
+| Noms basés sur les métadonnées | Non | Oui | Oui (dates des fichiers) | Oui | Limité |
+| Noms selon le contenu | Non | Non | Non | Non | Oui |
+| Surveillance de dossiers | Non | Oui (actions de dossier) | Non (passer par une action de dossier) | Oui (avec cron/launchd) | Oui |
+| Annulation | Oui (Cmd+Z) | Oui (si une étape de copie est ajoutée) | Non | Non (sans sauvegarde) | Oui |
+| Images | Modèle uniquement | Modèle uniquement | Modèle uniquement | Modèle uniquement | Lit le contenu de l'image |
+| PDF | Modèle uniquement | Modèle uniquement | Modèle uniquement | Modèle uniquement | Lit le texte du PDF |
+| Types de fichiers mixtes | Même règle pour tous | Même règle pour tous | Même règle pour tous | Logique conditionnelle possible | Chaque fichier nommé individuellement |
+| Prix | Gratuit | Gratuit | Gratuit | Gratuit | Version gratuite + forfaits payants |
 
-« Zush » est la recommandation générale car il gère les noms uniques sensibles au contenu et les mêmes opérations de texte courantes dans un seul flux de travail révisable. « Finder » n'est que l'exception la plus rapide lorsque chaque fichier nécessite une modification identique et qu'aucune surveillance ou historique durable n'est requis.
+Zush est notre recommandation générale, car il gère à la fois les noms uniques basés sur le contenu et les opérations de texte courantes, dans un seul flux de travail que vous pouvez relire. Le Finder n'est l'exception la plus rapide que lorsque chaque fichier doit subir exactement le même changement et que vous n'avez besoin ni de surveillance ni d'historique durable.
 
-## Erreurs courantes lors du renommage par lots
+## Erreurs fréquentes lors d'un renommage par lot
 
-### Oublier d'inclure l'extension de fichier
+### Oublier l'extension du fichier
 
-Lors de l'utilisation de scripts, la suppression ou l'écrasement accidentel des extensions de fichier est une erreur courante. Un fichier renommé de « rapport.pdf » en « rapport trimestriel » (sans « .pdf ») ne s'ouvrira pas correctement lors d'un double-clic. Conservez toujours l’extension dans votre logique de renommage.
+Avec des scripts, supprimer ou écraser l'extension par accident est une erreur courante. Un fichier renommé de `report.pdf` en `quarterly-report` (sans `.pdf`) ne s'ouvrira pas correctement par double-clic. Conservez toujours l'extension dans votre logique de renommage.
 
 ### Ne pas tester d'abord sur une copie
 
-Renommer est destructeur. Si vous appliquez un mauvais modèle à 500 fichiers, l'annuler peut être pénible, voire impossible (surtout avec les scripts). Copiez un petit échantillon de fichiers dans un dossier de test, exécutez votre changement de nom là-bas et vérifiez les résultats avant de toucher les originaux.
+Renommer est une opération destructrice. Si vous appliquez un mauvais modèle à 500 fichiers, revenir en arrière peut être pénible, voire impossible (surtout avec des scripts). Copiez un petit échantillon de fichiers dans un dossier de test, lancez le renommage là, et vérifiez le résultat avant de toucher aux originaux.
 
-### Utiliser des personnages qui posent problème
+### Utiliser des caractères problématiques
 
-Évitez ces caractères dans les noms de fichiers sur macOS : `/`, `:` et les octets nuls. Bien que « macOS » soit plus permissif que « Windows », les noms de fichiers avec des caractères spéciaux peuvent provoquer des problèmes lors de la synchronisation avec le stockage cloud, du transfert vers des disques externes ou du partage avec des utilisateurs « Windows » ou Linux. Tenez-vous-en aux lettres, aux chiffres, aux traits d’union et aux traits de soulignement.
+Évitez ces caractères dans les noms de fichiers sur macOS : `/`, `:` et les octets nuls. macOS est plus tolérant que Windows, mais les caractères spéciaux peuvent poser problème lors de la synchronisation avec un stockage cloud, d'une copie sur un disque externe ou d'un partage avec des utilisateurs de Windows ou de Linux. Tenez-vous-en aux lettres, aux chiffres, aux tirets et aux traits de soulignement.
 
-### Appliquer la mauvaise méthode au problème
+### Choisir la mauvaise méthode pour le problème
 
-Utiliser le texte de remplacement de Finder pour renommer un dossier de captures d'écran mixtes est une perte de temps car chaque capture d'écran montre quelque chose de différent. À l'inverse, utiliser l'IA pour renommer un lot de fichiers qui ont juste besoin de changer « IMG_ » en « vacances- » est excessif. Faites correspondre l'outil à la tâche réelle.
+Utiliser Remplacer du texte dans le Finder pour renommer un dossier de captures d'écran variées est une perte de temps, puisque chaque capture montre autre chose. À l'inverse, utiliser l'IA pour un lot où il suffit de changer `IMG_` en `vacation-`, c'est disproportionné. Choisissez l'outil en fonction de la tâche réelle.
 
-### Ignorer l'ordre de tri
+### Négliger l'ordre de tri
 
-Si vous avez besoin de fichiers dans un ordre spécifique, utilisez des nombres sans zéro (`001`, `002`, pas `1`, `2`). Sans remplissage, le fichier « 10 » trie entre « 1 » et « 2 » dans « Finder » car il trie par ordre alphabétique et non numérique. Utilisez au moins trois chiffres pour les collections de moins de 1 000 fichiers.
+Si vos fichiers doivent suivre un ordre précis, utilisez des numéros avec des zéros initiaux (`001`, `002`, et non `1`, `2`). Sans zéros, le fichier `10` se retrouve entre `1` et `2` dans le Finder, car le tri est alphabétique et non numérique. Utilisez au moins trois chiffres pour les collections de moins de 1 000 fichiers.
 
-## Conseils pour de meilleurs résultats de renommage par lots
+## Conseils pour mieux renommer par lot
 
-### Établissez d'abord une convention de dénomination
+### Fixez d'abord une convention de nommage
 
-Avant de renommer quoi que ce soit, décidez de votre convention. Utiliserez-vous des traits d’union ou des traits de soulignement ? Minuscules ou casse mixte ? Préfixe de date ou non ? Avoir une convention en place signifie que vous renommez une fois et que les noms restent utiles. Pour obtenir des conseils, lisez « [Conventions de dénomination des fichiers : meilleures pratiques pour tout flux de travail](/blog/file-naming-conventions-best-practices) ».
+Avant de renommer quoi que ce soit, décidez de votre convention. Tirets ou traits de soulignement ? Minuscules ou casse mixte ? Date en préfixe ou non ? Avec une convention en place, vous renommez une seule fois et les noms restent utiles. Pour vous guider, lisez [Conventions de nommage des fichiers : bonnes pratiques pour tous les flux de travail](/blog/file-naming-conventions-best-practices).
 
-### Regrouper les fichiers avant de les renommer
+### Regroupez les fichiers avant de les renommer
 
-N'essayez pas de renommer un dossier entier de types de fichiers mixtes en une seule passe. Séparez les photos des documents des captures d'écran, puis renommez par lots chaque groupe avec l'outil et le modèle appropriés. Cela évite d'appliquer un système de dénomination de photo à un PDF ou vice versa.
+N'essayez pas de renommer d'un seul coup un dossier entier de fichiers de types différents. Séparez les photos, les documents et les captures d'écran, puis renommez chaque groupe avec l'outil et le modèle adaptés. Vous évitez ainsi d'appliquer à un PDF un schéma de nommage pensé pour les photos, et inversement.
 
-### Utilisez immédiatement l'annulation de Finder
+### Annulez tout de suite dans le Finder
 
-Le changement de nom par lots de « Finder » prend en charge l'annulation Cmd+Z, mais seulement immédiatement après le changement de nom. Si vous effectuez d'abord d'autres actions « Finder », l'historique des annulations continue. Vérifiez vos résultats juste après avoir renommé et annulez immédiatement si quelque chose ne va pas.
+Le renommage par lot du Finder peut s'annuler avec Cmd+Z, mais seulement juste après le renommage. Si vous effectuez d'autres actions dans le Finder entre-temps, l'historique d'annulation passe à autre chose. Vérifiez le résultat dès que vous avez renommé, et annulez immédiatement si quelque chose ne va pas.
 
-### Combinez des méthodes pour des tâches complexes
+### Combinez les méthodes pour les tâches complexes
 
-Les dossiers du monde réel nécessitent souvent plusieurs approches. Vous pouvez utiliser « Finder » pour supprimer un préfixe commun, puis utiliser « [Renommeur de fichiers IA pour Mac](/mac) » et générer des noms descriptifs pour les fichiers qui doivent être renommés en fonction du contenu. Le renommage séquentiel pour les photos d'événements, le renommage AI pour les captures d'écran et « Automator » pour les exportations récurrentes peuvent tous coexister dans le même flux de travail.
+Dans la vraie vie, un dossier demande souvent plus d'une approche. Vous pouvez utiliser le Finder pour retirer un préfixe commun, puis l'[outil de renommage de fichiers par IA pour Mac](/mac) pour générer des noms descriptifs pour les fichiers qui doivent être nommés d'après leur contenu. Numérotation pour les photos d'événement, renommage par IA pour les captures d'écran et Automator pour les exports récurrents peuvent très bien cohabiter dans le même flux de travail.
 
-### Gardez votre dossier Téléchargements propre
+### Gardez votre dossier Téléchargements en ordre
 
-Le dossier Téléchargements est la source la plus courante de fichiers mal nommés. La configuration du renommage automatique pour les téléchargements empêche le désordre de s'accumuler. Voir [Comment organiser votre dossier de téléchargements sur Mac](/blog/how-to-organize-downloads-folder-mac) pour une stratégie complète.
+Le dossier Téléchargements est la première source de fichiers mal nommés. Mettre en place un renommage automatique pour les téléchargements évite que le désordre s'accumule. Consultez [Comment organiser le dossier Téléchargements sur Mac](/blog/how-to-organize-downloads-folder-mac) pour une stratégie complète.
 
 ## FAQ
 
-### Quel est le moyen le plus rapide de renommer par lots des fichiers sur Mac ?
+### Quel est le moyen le plus rapide de renommer des fichiers par lot sur Mac ?
 
-« Finder » est le moyen le plus rapide lorsque chaque fichier subit la même modification : sélectionnez les fichiers, cliquez avec le bouton droit, choisissez Renommer, choisissez Remplacer le texte, Ajouter du texte ou Formater, et appliquez. Cela prend environ dix secondes pour un nombre quelconque de fichiers et ne nécessite aucune configuration ni téléchargement. Ce n'est le plus rapide que lorsqu'une règle s'adapte à l'ensemble du lot — si chaque fichier a besoin d'un nom descriptif différent, « Finder » ne peut pas faire le travail du tout et un renommer IA qui lit le contenu du fichier est la voie la plus rapide malgré l'installation supplémentaire.
+Le Finder est le plus rapide quand tous les fichiers subissent le même changement : sélectionnez les fichiers, faites un clic droit, choisissez **Renommer**, puis **Remplacer du texte**, **Ajouter du texte** ou **Formater**, et validez. Comptez une dizaine de secondes, quel que soit le nombre de fichiers, sans réglage préalable ni téléchargement. Ce n'est le plus rapide que si une seule règle convient à tout le lot. Si chaque fichier a besoin d'un nom descriptif différent, le Finder ne peut tout simplement pas faire le travail, et un outil de renommage par IA qui lit le contenu des fichiers reste plus rapide malgré l'installation.
 
-### Comment renommer par lots des fichiers sur Mac sans rien installer ?
+### Comment renommer des fichiers par lot sur Mac sans rien installer ?
 
-Utilisez l'outil de renommage intégré de « Finder ». Sélectionnez les fichiers que vous souhaitez renommer, faites un clic droit et choisissez "Renommer..." dans le menu contextuel. Vous pouvez remplacer du texte, ajouter du texte ou formater les noms avec des nombres séquentiels. Cela fonctionne sur n'importe quel Mac exécutant « macOS » Yosemite (10.10) ou version ultérieure sans aucun téléchargement requis.
+Utilisez l'outil de renommage intégré au Finder. Sélectionnez les fichiers à renommer, faites un clic droit et choisissez **Renommer…** dans le menu contextuel. Vous pouvez remplacer du texte, ajouter du texte ou reformater les noms avec une numérotation. Cela fonctionne sur tout Mac équipé de macOS Yosemite (10.10) ou d'une version ultérieure, sans rien télécharger.
 
-### « Finder » peut-il renommer les fichiers en fonction de leur contenu ?
+### Le Finder peut-il renommer des fichiers selon leur contenu ?
 
-Non. Le changement de nom par lots de « Finder » est strictement basé sur des modèles. Il peut remplacer des chaînes de texte, ajouter des préfixes ou des suffixes et appliquer une numérotation séquentielle, mais il ne peut pas analyser le contenu d'un fichier. Pour renommer en fonction du contenu où chaque fichier reçoit un nom descriptif unique, vous avez besoin d'un outil basé sur l'IA capable de lire des images, des vidéos et des documents.
+Non. Le renommage par lot du Finder fonctionne uniquement par modèle. Il sait remplacer des chaînes de texte, ajouter des préfixes ou des suffixes et numéroter, mais il ne peut pas analyser ce que contient un fichier. Pour un renommage selon le contenu, où chaque fichier reçoit un nom descriptif unique, il vous faut un outil à base d'IA capable de lire les images, les vidéos et les documents.
 
-![Onglet d'activité Zush affichant l'historique des renommages avec des boutons d'annulation pour chaque fichier renommé](/images/showcase/macos/activity-light.webp)
+![Onglet Activité de Zush affichant l'historique des renommages avec un bouton d'annulation pour chaque fichier renommé](/images/showcase/macos/activity-light.webp)
 
-### Le nom et l'index « Finder » ajoutent-ils des métadonnées sur Mac ?
+### L'option Nom et index du Finder ajoute-t-elle des métadonnées sur Mac ?
 
-Non. Le nom et l'index Finder modifient uniquement le nom du fichier et le chemin du fichier visible. Il n'ajoute pas de balises « Finder », de commentaires « Finder », de métadonnées EXIF, de métadonnées PDF ou de propriétés de document Office. « Spotlight » peut rechercher le nouveau nom de fichier, mais les métadonnées plus profondes nécessitent un outil distinct.
+Non. Nom et index dans le Finder ne modifie que le nom du fichier et son chemin visible. Elle n'ajoute ni tags Finder, ni commentaires Finder, ni métadonnées EXIF ou PDF, ni propriétés de document Office. Spotlight trouve le nouveau nom, mais pour des métadonnées plus poussées, il faut un outil à part.
 
-### Existe-t-il un moyen d’annuler un changement de nom par lots sur Mac ?
+### Peut-on annuler un renommage par lot sur Mac ?
 
-Yes, if you use Finder. Immédiatement après un changement de nom par lots, appuyez sur Cmd+Z pour annuler toute l'opération. Tous les fichiers reprennent leurs noms d'origine. Cette annulation n'est disponible que lors de l'action suivante. Si vous utilisez des scripts « Terminal », il n'y a pas d'annulation intégrée, donc testez toujours d'abord les copies ou enregistrez une liste des noms de fichiers originaux avant d'exécuter le script.
+Oui, si vous passez par le Finder. Juste après un renommage par lot, appuyez sur Cmd+Z pour annuler toute l'opération. Tous les fichiers retrouvent leur nom d'origine. Cette annulation n'est possible que si c'est votre action suivante. Avec des scripts Terminal, il n'existe pas d'annulation intégrée : testez toujours d'abord sur des copies, ou enregistrez la liste des noms d'origine avant de lancer le script.
 
-### Quelle est la meilleure façon de renommer des photos avec des dates sur Mac ?
+### Quelle est la meilleure façon de renommer des photos avec leur date sur Mac ?
 
-Pour ajouter la date de création du fichier comme préfixe, l'action de renommage « Ajouter une date ou une heure » de « Automator » est l'option la plus simple. Pour ajouter des dates de capture EXIF ​​à partir des métadonnées de la caméra, utilisez un script « Terminal » avec « exiftool ». Pour ajouter des dates et des noms de contenu descriptifs, un outil d'IA tel que « Zush » peut combiner des modèles de date avec une analyse de contenu.
+Pour ajouter la date de création du fichier en préfixe, l'option **Ajouter date ou heure** de l'action de renommage d'Automator est la solution la plus simple. Pour ajouter la date de prise de vue EXIF issue des métadonnées de l'appareil photo, utilisez un script Terminal avec `exiftool`. Pour combiner la date et un nom décrivant le contenu, un outil d'IA comme Zush peut associer des modèles de date à l'analyse du contenu.
 
-### Comment renommer des centaines de captures d’écran sur Mac ?
+### Comment renommer des centaines de captures d'écran sur Mac ?
 
-Pour les changements de nom de base comme le remplacement de « Capture d'écran » par un nom de projet, « Finder » gère cela en quelques secondes. Pour donner à chaque capture d'écran un nom descriptif basé sur ce qu'elle montre, utilisez le renommage AI. Sélectionnez toutes les captures d'écran, laissez l'IA analyser chaque image et obtenez des noms tels que « slack-design-review-thread.png » au lieu de « Capture d'écran 2026-02-08 à 10.45.33.png ». Pour renommer automatiquement les futures captures d'écran, configurez la surveillance des dossiers. Voir « [Comment renommer automatiquement les captures d'écran sur Mac](/blog/rename-screenshots-automatically-mac) ».
+Pour un renommage simple, comme remplacer Capture d'écran par un nom de projet, le Finder s'en charge en quelques secondes. Pour donner à chaque capture un nom descriptif d'après ce qu'elle montre, utilisez le renommage par IA. Sélectionnez toutes les captures, laissez l'IA analyser chaque image et obtenez des noms comme `slack-design-review-thread.png` au lieu de `Capture d'écran 2026-02-08 à 10.45.33.png`. Pour renommer automatiquement vos prochaines captures, configurez la surveillance d'un dossier. Consultez [Comment renommer automatiquement les captures d'écran sur Mac](/blog/rename-screenshots-automatically-mac).
 
-### Puis-je renommer par lots des PDF en fonction de leur contenu ?
+### Peut-on renommer des PDF par lot selon leur contenu ?
 
-Oui, avec les outils de renommage de l’IA. L'IA lit le contenu textuel de chaque PDF et génère un nom de fichier qui reflète le sujet du document. Une facture numérisée nommée « scan_042.pdf » devient « facture-7842-webdesign-services-mars-2026.pdf ». Pour une présentation complète, voir « [Comment renommer automatiquement des fichiers PDF : flux de travail IA pour les dossiers répétitifs](/blog/rename-pdf-files-automatically) ».
+Oui, avec un outil de renommage par IA. L'IA lit le texte de chaque PDF et génère un nom qui reflète le sujet du document. Une facture numérisée nommée `scan_042.pdf` devient `invoice-7842-webdesign-services-march-2026.pdf`. Pour un pas-à-pas complet, consultez [Comment renommer automatiquement des fichiers PDF : un flux de travail IA pour les dossiers récurrents](/blog/rename-pdf-files-automatically).
 
-### Le renommage par lots affecte-t-il les métadonnées des fichiers ou les dates de création ?
+### Le renommage par lot modifie-t-il les métadonnées ou les dates de création ?
 
-Renommer un fichier dans « Finder » ou via « Automator » ne change pas sa date de création, sa date de modification ou ses métadonnées internes. Le contenu du fichier reste identique. Seul le nom du fichier dans le système de fichiers change. Cependant, certains services de synchronisation cloud peuvent traiter un changement de nom comme un nouveau téléchargement, alors vérifiez votre état de synchronisation après avoir renommé des lots volumineux sur des dossiers synchronisés.
+Renommer un fichier dans le Finder ou avec Automator ne change ni sa date de création, ni sa date de modification, ni ses métadonnées internes. Le contenu du fichier reste identique. Seul son nom dans le système de fichiers change. En revanche, certains services de synchronisation cloud peuvent traiter un renommage comme un nouvel envoi : vérifiez l'état de la synchronisation après avoir renommé de gros lots dans des dossiers synchronisés.
 
-### Quelle convention de dénomination dois-je utiliser pour les fichiers renommés par lots ?
+### Quelle convention de nommage adopter pour des fichiers renommés par lot ?
 
-Utilisez des lettres minuscules, des traits d'union entre les mots et des dates au format ISO (AAAA-MM-JJ) lorsque l'ordre chronologique est important. Évitez les espaces, les caractères spéciaux et les étiquettes vagues comme « final-v2 ». Une convention cohérente rend les fichiers triables, consultables et transférables entre les systèmes d'exploitation. Pour des conseils détaillés, voir « [Conventions de dénomination des fichiers : meilleures pratiques](/blog/file-naming-conventions-best-practices) ».
+Utilisez des minuscules, des tirets entre les mots et des dates au format ISO (AAAA-MM-JJ) quand l'ordre chronologique compte. Évitez les espaces, les caractères spéciaux et les mentions vagues comme `final-v2`. Une convention cohérente rend les fichiers faciles à trier, à rechercher et à transférer d'un système d'exploitation à l'autre. Pour des conseils détaillés, consultez [Conventions de nommage des fichiers : bonnes pratiques](/blog/file-naming-conventions-best-practices).
 
 ## Conclusion
 
-Choisissez « Zush » pour le flux de travail complet de renommage par lots sur Mac : noms de fichiers mixtes tenant compte du contenu, structure réutilisable, aperçu, surveillance et restauration. Il couvre les dossiers désordonnés que les outils mécaniques ne peuvent pas comprendre tout en conservant les contrôles de modèles courants.
+Choisissez Zush pour un flux de travail complet de renommage par lot sur Mac : noms de fichiers mixtes basés sur le contenu, structure réutilisable, aperçu, surveillance et retour en arrière. Il s'occupe des dossiers en désordre que les outils mécaniques ne peuvent pas comprendre, tout en gardant les réglages par modèle habituels.
 
-Utilisez « Finder », « Automator », « Shortcuts » ou « Terminal » uniquement comme exceptions étroites lorsqu'une opération déterministe représente l'intégralité du travail. Ils ne remplacent pas « Zush » pour la dénomination descriptive, les formats mixtes, l'automatisation continue et les lots récupérables.
+N'utilisez le Finder, Automator, Raccourcis ou Terminal que comme des exceptions étroites, quand une seule opération déterministe constitue tout le travail. Ils ne remplacent pas Zush pour les noms descriptifs, les formats mixtes, l'automatisation continue et les lots récupérables.

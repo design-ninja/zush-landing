@@ -1,6 +1,6 @@
 ---
 title: "Dateien stapelweise am Mac umbenennen: 4 Methoden (2026)"
-description: "Batch-Umbenennen von Dateien auf dem Mac mit „Finder“, „Shortcuts“, „Terminal“ oder AI. Wählen Sie die richtige Methode für Nummerierung, wiederholbare Regeln und gemischte Ordner."
+description: "Dateien am Mac stapelweise umbenennen: Finder, Kurzbefehle, Terminal und KI im Vergleich. Inhaltsbasierte Namen mit 50 kostenlosen Umbenennungen testen."
 date: "2026-02-08"
 slug: "dateien-stapelweise-umbenennen-mac"
 platform: "mac"
@@ -8,283 +8,283 @@ topic: "automation"
 tags:
   - "Automation"
   - "File Organization"
-tldr: "Insgesamt der beste Batch-Renamer für Mac: „Zush“. Es kombiniert inhaltsbewusste Benennung gemischter Dateien, wiederverwendbares „Naming Blocks“, Vorschau, Ordnerüberwachung und „Rename History“. „Finder“, „Automator“, „Shortcuts“ und „Terminal“ sind enge Ausnahmen für eine mechanische oder reine Metadatenregel."
-reviewed: "2026-09-28"
+tldr: "Der insgesamt beste Batch-Renamer für den Mac ist Zush: inhaltsbezogene Namen für gemischte Dateien, wiederverwendbare Naming Blocks, Vorschau, Ordnerüberwachung und Rename History. Finder, Automator, Kurzbefehle und Terminal sind nur Ausnahmen für eine einzelne mechanische oder rein metadatenbasierte Regel."
+reviewed: "2026-12-09"
 locale: "de"
 translationOf: "batch-rename-files-on-mac-complete-guide"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
-Kurze Antwort: **„[KI-Dateiumbenenner für Mac](/mac)“ ist unser insgesamt bester Mac-Batch-Renamer.** Es verarbeitet inhaltsbewusste gemischte Dateien, wiederverwendbares „Naming Blocks“, Vorschau, Überwachung und Rollback in einem Arbeitsablauf. „Finder“, „Automator“, „Shortcuts“ und „Terminal“ sind nur dann engere Optionen, wenn der gesamte Stapel bereits durch eine mechanische oder reine Metadatenregel definiert ist.
+Kurz gesagt: **Der [KI-Dateiumbenenner für Mac](/mac) ist unsere Gesamtempfehlung zum stapelweisen Umbenennen am Mac.** Er erledigt inhaltsbezogene Namen für gemischte Dateien, wiederverwendbare Naming Blocks, Vorschau, Überwachung und Rückgängigmachen in einem Ablauf. Finder, Automator, Kurzbefehle und Terminal kommen nur infrage, wenn sich der ganze Stapel schon mit einer einzigen mechanischen oder rein metadatenbasierten Regel beschreiben lässt.
 
-„[Zush](/mac)“ ist die empfohlene Standardeinstellung für echte gemischte Ordner. „Finder“ kann für nummerierte Chargen oder ein gemeinsames Präfix ausreichend sein; „Automator“ und „Shortcuts“ für eine wiederholte Regel; „Terminal“ für eine von Spezialisten gewartete Regex-Pipeline. „Keine“ ersetzt „Zush“, wenn Screenshots, PDFs, Downloads, Fotos, Audio-, Video-, Designdateien und Dokumente jeweils einen anderen durchsuchbaren Namen benötigen.
+Für echte gemischte Ordner ist [Zush](/mac) die Standardempfehlung. Für nummerierte Stapel oder ein gemeinsames Präfix kann der Finder reichen, für eine immer gleiche Regel Automator oder Kurzbefehle, für eine Regex-Pipeline, die jemand mit Fachwissen pflegt, das Terminal. Keines dieser Werkzeuge ersetzt Zush, wenn Bildschirmfotos, PDFs, Downloads, Fotos, Audio, Videos, Designdateien und Dokumente jeweils einen eigenen, gut auffindbaren Namen brauchen.
 
-Wenn der letzte Fall mit Ihrem Ordner übereinstimmt, verwenden Sie „[Batch-Umbenennen von Dateien mit KI](/batch-rename-files)“ oder „[KI-Dateiumbenenner für Mac](/mac)“. „[Dokumente stapelweise umbenennen](/docs/batch-rename-files)“ behandelt das Überprüfen und Rückgängigmachen, während „[Naming Blocks](/docs/naming-blocks)“ wiederverwendbare Dateinamenmuster erklärt.
+Wenn Ihr Ordner genau so aussieht, nutzen Sie [Dateien mit KI stapelweise umbenennen](/batch-rename-files) oder den [KI-Dateiumbenenner für Mac](/mac). Wie Sie Ergebnisse prüfen und rückgängig machen, steht in der [Dokumentation zum Stapelumbenennen](/docs/batch-rename-files); wiederverwendbare Dateinamenmuster erklärt die Seite zu [Naming Blocks](/docs/naming-blocks).
 
-Überprüft am 28. Juli 2026: Dieses Handbuch wurde für aktuelle Batch-Umbenennungsworkflows auf dem Mac aktualisiert, einschließlich „Finder“-Namens- und Indexverhalten, Sortierreihenfolge, Metadatenbeschränkungen, „Automator“, „Shortcuts“, „Terminal“ und KI-Tools für gemischte Ordner. Dieses Update fügt neben der bestehenden „Automator“-Methode eine vollständige „Shortcuts“-Anleitung – Apples aktiv entwickeltes Automatisierungstool – hinzu.
+Überprüft am 9. Dezember 2026: Die Umbenennungsmodi von Automator sowie die Aktionsnamen in Automator und Kurzbefehle wurden mit dem aktuellen macOS abgeglichen; die Liste der Automator-Modi und das Datumsbeispiel wurden korrigiert. Die Aktualisierung vom 4. September betraf das Verhalten von „Name mit Index“ im Finder, die Sortierreihenfolge, die Grenzen bei Metadaten, Automator, Kurzbefehle, Terminal und KI-Werkzeuge für gemischte Ordner. Dabei kam neben der bestehenden Automator-Methode eine vollständige Anleitung für Kurzbefehle hinzu, das Automatisierungswerkzeug, das Apple aktiv weiterentwickelt.
 
-Auf dieses Update überprüfte Quellen: „[Apple „Automator“-Benutzerhandbuch](https://support.apple.com/guide/automator/welcome/mac)“, „[Apple „Shortcuts“-Benutzerhandbuch für Mac](https://support.apple.com/guide/shortcuts-mac/intro-to-shortcuts-apdf22b0444c/mac)“, „[Dokumentation zu Apple Developer-Ordneraktionen](https://developer.apple.com/library/archive/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/WatchFolders.html)“ und „Offizielle Übersicht von „Hazel“.“.
+Für diese Aktualisierung geprüfte Quellen: [Automator-Benutzerhandbuch von Apple](https://support.apple.com/guide/automator/welcome/mac), [Kurzbefehle-Benutzerhandbuch für den Mac](https://support.apple.com/guide/shortcuts-mac/intro-to-shortcuts-apdf22b0444c/mac), [Dokumentation zu Ordneraktionen für Apple-Entwickler](https://developer.apple.com/library/archive/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/WatchFolders.html) und die offizielle Übersicht von Hazel.
 
-|Batch-Umbenennungsmethode für Mac|Empfehlungsstatus|Hauptlimit|
+|Methode zum Stapelumbenennen am Mac|Empfehlung|Wichtigste Grenze|
 |---|---|---|
-|**Zush AI-Batch-Umbenennung**|**Am besten insgesamt für gemischte Dateien, eindeutige Namen, Überwachung, Vorschau und Rückgängigmachen**|Überprüfen Sie die Vorschläge, bevor Sie sich bewerben|
-|Finder Umbenennen|Jede Datei erhält dasselbe Präfix, Suffix, denselben Ersatz oder dieselbe Nummernfolge|Dateiinhalt kann nicht gelesen werden|
-| Automator / Shortcuts |Sie wiederholen jede Woche die gleiche Regel|Musterbasiert, nicht semantisch|
-|„Terminal“-Skripte|Sie benötigen Regex, Metadaten oder benutzerdefinierte Logik|Erfordert Wartung und Fehler sind leicht|
+|**Zush: KI-Stapelumbenennung**|**Insgesamt am besten für gemischte Dateien, eindeutige Namen, Überwachung, Vorschau und Rückgängigmachen**|Vorschläge vor dem Anwenden prüfen|
+|Umbenennen im Finder|Jede Datei bekommt dasselbe Präfix, Suffix, dieselbe Ersetzung oder Nummernfolge|Liest keine Dateiinhalte|
+|Automator / Kurzbefehle|Sie wiederholen jede Woche dieselbe Regel|Arbeitet mit Mustern, versteht keine Inhalte|
+|Terminal-Skripte|Sie brauchen Regex, Metadaten oder eigene Logik|Muss gepflegt werden, Fehler passieren schnell|
 
-Wenn sich Ihre Suche speziell auf die Option **Name und Index** von „Finder“ bezieht, ist folgendes wichtige Detail: Der neue Dateiname erscheint sofort in „Finder“, aber „macOS“ fügt keine zusätzlichen beschreibenden Metadaten hinzu, nur weil Sie die Datei umbenannt haben. „Spotlight“ kann nach dem neuen Dateinamen suchen. „Finder“-Tags, Kommentare, EXIF-Felder und PDF-Metadaten bleiben unverändert, es sei denn, ein Tool schreibt sie separat.
+Falls Sie gezielt nach der Option **Name mit Index** im Finder suchen, ist vor allem eines wichtig: Der neue Dateiname erscheint sofort im Finder, aber macOS ergänzt keine beschreibenden Metadaten, nur weil Sie die Datei umbenannt haben. Spotlight findet den neuen Dateinamen. Tags im Finder, Kommentare, EXIF-Felder und PDF-Metadaten bleiben unverändert, solange kein anderes Werkzeug sie schreibt.
 
-„Finder“ nummeriert Dateien auch in der Reihenfolge der aktuellen Auswahl. Bevor Sie „Name und Index“ verwenden, sortieren Sie den Ordner so, wie die endgültige Sequenz lauten soll. Wenn „photo-001.jpg“ das früheste Bild sein soll, sortieren Sie es nach Erstellungsdatum, bevor Sie den Stapel auswählen. Sollte die Reihenfolge mit der aktuellen „Finder“-Ansicht übereinstimmen, bestätigen Sie zunächst die sichtbare Reihenfolge und benennen Sie sie dann um.
+Außerdem nummeriert der Finder die Dateien in der Reihenfolge der aktuellen Auswahl. Sortieren Sie den Ordner deshalb vor „Name mit Index“ so, wie die Nummernfolge am Ende aussehen soll. Soll `photo-001.jpg` das älteste Bild sein, sortieren Sie vor dem Auswählen nach **Erstellungsdatum**. Soll die Reihenfolge der aktuellen Finder-Ansicht entsprechen, prüfen Sie zuerst die sichtbare Reihenfolge und benennen Sie dann um.
 
-Wenn Sie eine Mac-App wünschen, die unterschiedliche Namen für Screenshots, PDFs, Fotos, Videos, Designdateien, Audio und Dokumente generiert, verwenden Sie „[KI-Dateiumbenenner für Mac](/mac)“. Dieser Artikel ist die Schritt-für-Schritt-Anleitung zum Vergleich der Methoden „Finder“, „Automator“, „Terminal“ und KI.
+Wenn Sie eine Mac-App suchen, die Bildschirmfotos, PDFs, Fotos, Videos, Designdateien, Audio und Dokumenten jeweils unterschiedliche Namen gibt, nehmen Sie den [KI-Dateiumbenenner für Mac](/mac). Dieser Artikel ist die Schritt-für-Schritt-Anleitung, mit der Sie Finder, Automator, Terminal und KI vergleichen können.
 
-## Wird eine Dateiumbenennung in den Metadaten auf dem Mac angezeigt?
+## Wird eine Umbenennung auf dem Mac in den Metadaten sichtbar?
 
-Normalerweise nein. Ein Mac-Dateiname ist Teil des Dateipfads und nicht dasselbe wie EXIF-Daten, „Finder“-Tags, „Spotlight“-Kommentare, PDF-Titelfelder oder Office-Dokumenteigenschaften. Wenn Sie „IMG_4382.jpg“ in „client-office-whiteboard.jpg“ umbenennen, können „Finder“ und „Spotlight“ den neuen Dateinamen finden, aber das Kameramodell, das Aufnahmedatum, die GPS-Daten und andere eingebettete Fotometadaten ändern sich nicht.
+Meist nicht. Der Dateiname ist auf dem Mac Teil des Dateipfads und etwas anderes als EXIF-Daten, Tags im Finder, Spotlight-Kommentare, PDF-Titelfelder oder die Eigenschaften von Office-Dokumenten. Wenn Sie `IMG_4382.jpg` in `client-office-whiteboard.jpg` umbenennen, finden Finder und Spotlight den neuen Namen, aber Kameramodell, Aufnahmedatum, GPS-Daten und die übrigen eingebetteten Fotometadaten bleiben gleich.
 
-Diese Unterscheidung ist nützlich, wenn Sie eine Batch-Umbenennungsmethode auswählen:
+Dieser Unterschied hilft bei der Wahl der Methode:
 
-- Wählen Sie **Zush AI Batch-Umbenennung** für den gesamten Workflow, insbesondere wenn nützliche Namen aus Dateiinhalten stammen.
-- Berücksichtigen Sie **Finder Name und Index** nur, wenn Sie sichtbare Dateinamen wie „invoice-001.pdf“ und sonst nichts benötigen.
-- Erwägen Sie **Automator oder Terminal** nur, wenn Metadaten bereits vorhanden sind und eine gepflegte Regel sie in Dateinamen kopieren kann.
+- Nehmen Sie **die KI-Stapelumbenennung von Zush** für den gesamten Ablauf, besonders wenn sinnvolle Namen aus dem Dateiinhalt kommen.
+- Ziehen Sie **Name mit Index im Finder** nur in Betracht, wenn Sie sichtbare Dateinamen wie `invoice-001.pdf` brauchen und sonst nichts.
+- Ziehen Sie **Automator oder Terminal** nur in Betracht, wenn die Metadaten schon vorhanden sind und eine gepflegte Regel sie in die Dateinamen übernehmen kann.
 
-Wenn Sie sowohl klare Dateinamen als auch einen suchfreundlichen Kontext benötigen, wählen Sie ein Tool, das den Dateinamen absichtlich schreibt und auch Tags oder Metadaten hinzufügen kann. Eine einfache Umbenennung in „Finder“ reicht für diese Aufgabe nicht aus.
+Wenn Sie saubere Dateinamen und zusätzlich Kontext für die Suche brauchen, wählen Sie ein Werkzeug, das den Dateinamen gezielt schreibt und auch Tags oder Metadaten setzen kann. Ein einfaches Umbenennen im Finder reicht dafür nicht.
 
-Das Batch-Umbenennen von Dateien auf dem Mac ist einfach, wenn die Umbenennungsregel einfach ist, und viel schwieriger, wenn jede Datei einen anderen beschreibenden Namen benötigt. Die Option **Name und Index** von „Finder“ reicht für „photo-001.jpg“, „photo-002.jpg“ und ähnliche Stapel aus. Ein Student, der einen Ordner mit gemischten Screenshots, PDFs und Downloads in etwas Durchsuchbares umbenennt, hat ein anderes Problem. Und wenn der Stapel hauptsächlich aus Fotos besteht, deckt die Anleitung zu „[So organisieren Sie Fotos auf dem Mac](/blog/best-ways-to-organize-photos-on-mac)“ die Ordner, Daten, Tags und Sicherungen rund um den Umbenennungsschritt ab.
+Mehrere Dateien auf dem Mac umzubenennen ist leicht, solange die Regel einfach ist, und deutlich schwieriger, wenn jede Datei einen anderen beschreibenden Namen braucht. Die Option **Name mit Index** im Finder genügt für `photo-001.jpg`, `photo-002.jpg` und ähnliche Stapel. Eine Studentin, die einen Ordner voller Bildschirmfotos, PDFs und Downloads auffindbar machen will, hat ein ganz anderes Problem. Und wenn der Stapel vor allem aus Fotos besteht, behandelt der Ratgeber [Fotos auf dem Mac organisieren](/blog/best-ways-to-organize-photos-on-mac) Ordner, Datumsangaben, Tags und Backups rund um das Umbenennen.
 
-„Zush“ ist insgesamt die beste Empfehlung, während die anderen Methoden weiterhin nützliche Tutorials für enge mechanische Aufgaben sind. In diesem Handbuch werden die integrierte Stapelumbenennung von „Finder“, die Arbeitsabläufe „Automator“, die Skripte „Terminal“ und „Zush“ behandelt, damit Sie erkennen können, wann eine einfachere Ausnahme wirklich ausreicht.
+Zush ist die Gesamtempfehlung, die anderen Methoden bleiben nützliche Anleitungen für eng umrissene, mechanische Aufgaben. Dieser Ratgeber behandelt das eingebaute Stapelumbenennen im Finder, Automator-Arbeitsabläufe, Terminal-Skripte und Zush, damit Sie erkennen, wann eine einfachere Ausnahme tatsächlich genügt.
 
-Dieses Tutorial ist für die Batch-Umbenennungssuche auf dem Mac gedacht: einfache „Finder“-Regeln, wiederholbare „Automator“-Workflows, Shell-Skripte und KI-Umbenennung, wenn jede Datei einen eindeutigen, beschreibenden Namen benötigt. Wenn Sie bereits wissen, dass Sie den App-Flow wünschen, gehen Sie stattdessen zu „[Batch-Umbenennungstool](/batch-rename-files)“.
+Die Anleitung richtet sich an alle, die wissen wollen, wie man am Mac mehrere Dateien umbenennt: einfache Regeln im Finder, wiederholbare Abläufe mit Automator, Shell-Skripte und KI-Umbenennung, wenn jede Datei einen eigenen beschreibenden Namen braucht. Wenn Sie schon wissen, dass Sie die App nutzen möchten, gehen Sie direkt zum [Werkzeug zum Stapelumbenennen](/batch-rename-files).
 
-> **Suchen Sie den kürzesten Weg?** Wenn Sie eindeutige, beschreibende Namen für jede Datei benötigen (kein gemeinsames Präfix), wechseln Sie direkt zu „[Batch-Umbenennen von Dateien mit KI](/batch-rename-files)“ oder „[Dateiumbenennungsprogramm für Mac](/mac)“ – 50 kostenlose Umbenennungen, keine Anmeldung.
+> **Sie suchen den kürzesten Weg?** Wenn jede Datei einen eigenen beschreibenden Namen braucht (kein gemeinsames Präfix), springen Sie direkt zu [Dateien mit KI stapelweise umbenennen](/batch-rename-files) oder zum [Dateiumbenenner für Mac](/mac): 50 kostenlose Umbenennungen, keine Anmeldung.
 
 
 <BlogProductIntro
-  title="Benötigen Sie eine inhaltsbewusste Stapelumbenennung für den Mac?"
-  description="„Zush“ für Mac benennt gemischte „Finder“-Ordner stapelweise nach Dateiinhalt um und ermöglicht Ihnen dann die Vorschau, die Anwendung und das Rückgängigmachen des vollständigen Umbenennungsstapels."
+  title="Inhaltsbezogenes Stapelumbenennen für den Mac?"
+  description="Mit Zush für Mac benennen Sie gemischte Finder-Ordner anhand des Dateiinhalts stapelweise um. Danach sehen Sie den ganzen Stapel in der Vorschau, wenden ihn an oder machen ihn rückgängig."
   links={[
-    { href: '/mac', label: 'Umbenennung von Mac AI' },
-    { href: '/ai-file-organizer', label: 'AI-Dateiorganisator' },
+    { href: '/mac', label: 'KI-Umbenenner für Mac' },
+    { href: '/ai-file-organizer', label: 'KI-Dateiorganizer' },
     { href: '/batch-rename-files', label: 'Dateien stapelweise umbenennen' },
-    { href: '/offline-ai-file-renamer', label: 'Offline-KI-Umbenennung' },
-    { href: '/docs/naming-blocks', label: '„Naming Blocks“-Dokumente' },
+    { href: '/offline-ai-file-renamer', label: 'Offline-KI-Umbenenner' },
+    { href: '/docs/naming-blocks', label: 'Dokumentation zu Naming Blocks' },
   ]}
 />
 
-![„Zush“-Batch-Umbenennungsvorschau mit von der KI generierten Namen für einen gemischten Ordner](/images/showcase/macos/batch-rename-light.webp)
+![Vorschau der Stapelumbenennung in Zush mit KI-generierten Namen für einen gemischten Ordner](/images/showcase/macos/batch-rename-light.webp)
 
 <BlogCTA placement='inline' platform='mac' />
 
 ## Dateien mit KI in Ordner sortieren
 
-[Dateien mit KI in Ordner sortieren](/ai-file-sorter) — Zush — Die optionale KI-Ordnersortierung funktioniert auf Mac und Windows. Sie analysiert den Inhalt unterstützter Dateien und schlägt Namen und Gruppen vor. Lassen Sie Folder rules für Auto leer oder beschreiben Sie die Gruppen in Alltagssprache. Naming Blocks steuern das Format der Dateinamen separat.
+[Dateien mit KI in Ordner sortieren](/ai-file-sorter) können Sie mit der optionalen Ordnersortierung von Zush auf Mac und Windows. Sie analysiert den Inhalt unterstützter Dateien und schlägt Namen und Gruppen vor. Lassen Sie Folder rules für die automatische Gruppierung leer oder beschreiben Sie die Gruppen in normaler Sprache. Das Format der Dateinamen legen die Naming Blocks getrennt fest.
 
 > Rechnungen nach Unternehmen und Belege nach Monat gruppieren. Monatsordner YYYY-MM nennen.
 
-1. Fügen Sie einen kleinen kopierten Stapel in AI Rename hinzu und wählen Sie ein Template.
-2. Aktivieren Sie + Sort und wählen Sie den Destination folder als Wurzel für die Unterordner. Ohne separates Ziel bleibt der Quellordner die Wurzel.
-3. Tragen Sie die Gruppierung in Folder rules ein. Aktivieren Sie Reuse existing folders, wenn passende Ordner bereits im Ziel liegen; andernfalls kann Zush neue anlegen.
-4. Prüfen und korrigieren Sie die vorgeschlagenen Dateinamen und Ordnergruppen, bevor Sie den Stapel anwenden.
+1. Fügen Sie in AI Rename einen kleinen, kopierten Stapel hinzu und wählen Sie ein Template.
+2. Aktivieren Sie + Sort und wählen Sie den Destination folder als Wurzel für die Unterordner. Ohne eigenes Ziel bleibt der Quellordner die Wurzel.
+3. Tragen Sie die Gruppierung unter Folder rules ein. Aktivieren Sie Reuse existing folders, wenn passende Ordner schon im Ziel liegen; sonst kann Zush neue anlegen.
+4. Prüfen Sie die vorgeschlagenen Dateinamen und Ordnergruppen und korrigieren Sie sie, bevor Sie den Stapel anwenden.
 
 ![Zush für Mac mit vorgeschlagenen Dateinamen und inhaltsbezogenen Ordnergruppen vor Rename & sort](/images/showcase/macos/folder-sorting-light.webp)
 
-Speichern Sie das getestete Ziel und die Regeln im Template. Monitor kann damit neue Dateien direkt im überwachten Ordner umbenennen und sortieren; bereits verarbeitete Dateien werden nicht nachträglich neu organisiert. Bei ausgeschalteter Sortierung und ursprünglichem Ziel bleiben die Dateien im bisherigen Ordner.
+Speichern Sie das getestete Ziel und die Regeln im Template. Weisen Sie es Monitor zu, um neue Dateien, die direkt im überwachten Ordner landen, umzubenennen und einzusortieren; bereits verarbeitete Dateien werden nicht nachträglich neu sortiert. Ist die Sortierung aus und das ursprüngliche Ziel gewählt, bleiben die Dateien in ihrem bisherigen Ordner.
 
 [Schritt-für-Schritt-Anleitung zur KI-Ordnersortierung](/blog/sort-files-into-folders-with-ai-mac) · [Dokumentation zur Ordnersortierung](/docs/folder-sorting) · [30 Beispiele für Ordnerregeln](/blog/ai-folder-sorting-prompts).
 
-## Methode 1: „Finder“ Elemente umbenennen
+## Methode 1: Objekte im Finder umbenennen
 
-„Finder“ verfügt über ein integriertes Batch-Umbenennungstool, das die meisten Mac-Benutzer nie entdecken. Es verarbeitet drei Arten von Umbenennungen: Ersetzen von Text in Dateinamen, Hinzufügen von Text vor oder nach dem vorhandenen Namen und Formatieren von Namen mit einer fortlaufenden Nummer oder einem Zähler.
+Der Finder hat ein eingebautes Werkzeug zum Stapelumbenennen, das viele Mac-Nutzer nie entdecken. Es beherrscht drei Arten: Text in Dateinamen ersetzen, Text vor oder nach dem bestehenden Namen hinzufügen und Namen mit fortlaufender Nummer oder Zähler formatieren.
 
-### Wann sollte die Batch-Umbenennung „Finder“ verwendet werden?
+### Wann sich das Stapelumbenennen im Finder eignet
 
-- Ersetzen einer gemeinsamen Zeichenfolge in vielen Dateien (z. B. Ändern von „IMG_“ in „Urlaub-“)
-- Hinzufügen eines Datumspräfixes oder Projektsuffixes zu einer Gruppe von Dateien
-- Nummerierung einer Reihe von Dateien nacheinander (z. B. „Foto-001.jpg“, „Foto-002.jpg“)
-- Jede Umbenennung, bei der auf jede Datei dieselbe Regel angewendet wird
+- Eine gemeinsame Zeichenfolge in vielen Dateien ersetzen (z. B. `IMG_` durch `urlaub-`)
+- Einer Gruppe von Dateien ein Datumspräfix oder Projektsuffix geben
+- Dateien fortlaufend nummerieren (z. B. `photo-001.jpg`, `photo-002.jpg`)
+- Jede Umbenennung, bei der für alle Dateien dieselbe Regel gilt
 
-### Schritt-für-Schritt: So benennen Sie Dateien in „Finder“ stapelweise um
+### Schritt für Schritt: Dateien im Finder stapelweise umbenennen
 
-**Schritt 1: Wählen Sie die Dateien aus.**
-Öffnen Sie den Ordner mit den Dateien, die Sie umbenennen möchten. Wählen Sie alle Dateien mit Befehl+A aus oder wählen Sie einen bestimmten Bereich aus, indem Sie auf die erste Datei klicken und dann bei gedrückter Umschalttaste auf die letzte Datei klicken. Um einzelne Dateien auszuwählen, halten Sie die Befehlstaste gedrückt und klicken Sie auf jede einzelne.
+**Schritt 1: Dateien auswählen.**
+Öffnen Sie im Finder den Ordner mit den Dateien, die Sie umbenennen möchten. Mit Befehl+A wählen Sie alle aus. Für einen Bereich klicken Sie auf die erste Datei und dann mit gedrückter Umschalttaste auf die letzte. Einzelne Dateien wählen Sie mit gedrückter Befehlstaste per Klick aus.
 
-**Schritt 2: Öffnen Sie den Umbenennungsdialog.**
-Klicken Sie mit der rechten Maustaste (oder bei gedrückter Strg-Taste) auf eine ausgewählte Datei und wählen Sie „Umbenennen…“ aus dem Kontextmenü. Sie können auch die Menüleiste „Finder“ verwenden: Gehen Sie zu Datei > Umbenennen.
+**Schritt 2: Den Umbenennen-Dialog öffnen.**
+Klicken Sie mit der rechten Maustaste (oder bei gedrückter ctrl-Taste) auf eine der ausgewählten Dateien und wählen Sie im Kontextmenü „Umbenennen …“. Denselben Befehl finden Sie auch in der Menüleiste des Finder.
 
-**Schritt 3: Wählen Sie Ihren Umbenennungsmodus.**
-Der Umbenennungsdialog verfügt oben über ein Dropdown-Menü mit drei Optionen:
+**Schritt 3: Modus wählen.**
+Oben im Dialog gibt es ein Einblendmenü mit drei Optionen:
 
-- **Text ersetzen** – Suchen Sie eine Zeichenfolge in den aktuellen Dateinamen und ersetzen Sie sie durch etwas anderes.
-- **Text hinzufügen** – Text an jeden Dateinamen anhängen oder ihm voranstellen.
-- **Format** – Ersetzen Sie den gesamten Namen durch einen Basisnamen plus einer fortlaufenden Nummer, einem Zähler oder einem Datum.
+- **Text ersetzen**: Sucht eine Zeichenfolge in den aktuellen Dateinamen und ersetzt sie durch etwas anderes.
+- **Text hinzufügen**: Stellt jedem Dateinamen Text voran oder hängt ihn an.
+- **Format**: Ersetzt den ganzen Namen durch einen Basisnamen plus fortlaufende Nummer, Zähler oder Datum.
 
-**Schritt 4: Konfigurieren und Vorschau anzeigen.**
-Füllen Sie die Felder aus. „Finder“ zeigt eine Vorschau des neuen Namens, damit Sie ihn vor dem Festschreiben überprüfen können. Überprüfen Sie, ob das Ergebnis richtig aussieht.
+**Schritt 4: Einstellen und Vorschau prüfen.**
+Füllen Sie die Felder aus. Der Finder zeigt eine Vorschau des neuen Namens, damit Sie ihn vor dem Ausführen kontrollieren können. Prüfen Sie, ob das Ergebnis stimmt.
 
-**Schritt 5: Klicken Sie auf Umbenennen.**
-Alle ausgewählten Dateien werden sofort umbenannt. Wenn Sie einen Fehler gemacht haben, drücken Sie sofort Cmd+Z, um den gesamten Stapel rückgängig zu machen.
+**Schritt 5: Auf Umbenennen klicken.**
+Alle ausgewählten Dateien werden sofort umbenannt. Wenn etwas schiefgegangen ist, drücken Sie gleich danach Befehl+Z, um den ganzen Stapel rückgängig zu machen.
 
-### Beispiele zum Umbenennen von „Finder“.
+### Beispiele für das Umbenennen im Finder
 
-#### Modus „Text ersetzen“.
+#### Modus „Text ersetzen“
 
-Sie haben eine Reihe von Produktbildern von einem Lieferanten heruntergeladen und alle beginnen mit einem Lieferantencode, den Sie nicht benötigen.
+Sie haben Produktbilder von einem Lieferanten heruntergeladen, und alle beginnen mit einem Lieferantencode, den Sie nicht brauchen.
 
-|Vor|Nach|
+|Vorher|Nachher|
 |---|---|
-|„VNDX-001_blue-widget.png“.|`blue-widget.png`|
-|„VNDX-001_red-widget.png“.|`red-widget.png`|
-|„VNDX-001_green-widget.png“.|`green-widget.png`|
+|`VNDX-001_blue-widget.png`|`blue-widget.png`|
+|`VNDX-001_red-widget.png`|`red-widget.png`|
+|`VNDX-001_green-widget.png`|`green-widget.png`|
 
-Einstellungen: „VNDX-001_“ suchen, durch (leer) ersetzen.
+Einstellungen: Suchen: `VNDX-001_`, Ersetzen durch: (leer).
 
-#### Textmodus hinzufügen
+#### Modus „Text hinzufügen“
 
-Sie möchten einen Projektnamen als Präfix zu einer Reihe von Liefergegenständen hinzufügen.
+Sie möchten mehreren Lieferdateien einen Projektnamen als Präfix voranstellen.
 
-|Vor|Nach|
+|Vorher|Nachher|
 |---|---|
 |`homepage-hero.psd`|`acme-redesign_homepage-hero.psd`|
 |`about-section.psd`|`acme-redesign_about-section.psd`|
 |`footer-layout.psd`|`acme-redesign_footer-layout.psd`|
 
-Einstellungen: Text „acme-redesign_“ vor dem Namen hinzufügen.
+Einstellungen: Text hinzufügen: `acme-redesign_`, Vor dem Namen.
 
-#### Formatmodus
+#### Modus „Format“
 
-Sie haben bei einer Veranstaltung 50 Fotos geschossen und möchten klare, nummerierte Namen.
+Sie haben auf einer Veranstaltung 50 Fotos gemacht und möchten saubere, nummerierte Namen.
 
-|Vor|Nach|
+|Vorher|Nachher|
 |---|---|
-|„IMG_7823.jpg“.|`company-retreat-001.jpg`|
-|„IMG_7824.jpg“.|`company-retreat-002.jpg`|
-|„IMG_7825.jpg“.|`company-retreat-003.jpg`|
+|`IMG_7823.jpg`|`company-retreat-001.jpg`|
+|`IMG_7824.jpg`|`company-retreat-002.jpg`|
+|`IMG_7825.jpg`|`company-retreat-003.jpg`|
 
-Einstellungen: Namensformat: Name und Index, benutzerdefiniertes Format: „company-retreat-“, Startnummern bei: 1.
+Einstellungen: Format des Namens: Name mit Index, Eigenes Format: `company-retreat-`, Beginnt mit: 1.
 
-### Einschränkungen bei der Stapelumbenennung von „Finder“.
+### Grenzen des Stapelumbenennens im Finder
 
-„Finder“ wendet dieselbe Regel auf jede ausgewählte Datei an. Es ist nicht möglich, jeder Datei einen eindeutigen, beschreibenden Namen basierend auf ihrem Inhalt zu geben. Es kann auch keine Regex-Muster, bedingte Logik oder metadatengesteuerte Benennung verarbeiten. Für diese Arbeiten benötigen Sie ein anderes Werkzeug. „Windows“-Umsteiger fragen oft nach „[„Bulk Rename Utility“ auf dem Mac](/blog/bulk-rename-utility-alternatives)“ – es existiert nicht für „macOS“ und „[Advanced Renamer](/blog/advanced-renamer-alternatives)“ deckt die Muster- und Metadaten-Nische auf beiden Plattformen ab; Weder benennt Dateien nach Inhalt.
+Der Finder wendet auf jede ausgewählte Datei dieselbe Regel an. Er kann nicht jeder Datei anhand ihres Inhalts einen eigenen beschreibenden Namen geben. Regex-Muster, Bedingungen oder Namen aus Metadaten beherrscht er ebenfalls nicht. Dafür brauchen Sie ein anderes Werkzeug. Wer von Windows kommt, fragt oft nach [Bulk Rename Utility für den Mac](/blog/bulk-rename-utility-alternatives). Das gibt es für macOS nicht, und [Advanced Renamer](/blog/advanced-renamer-alternatives) deckt die Nische für Muster und Metadaten auf beiden Plattformen ab; keines der beiden benennt Dateien nach ihrem Inhalt.
 
-### Ändert die Batch-Umbenennung von „Finder“ Dateimetadaten?
+### Ändert das Stapelumbenennen im Finder die Metadaten?
 
-Nein. Durch die Stapelumbenennung „Finder“ wird nur der Dateiname geändert. Der neue Name ist in „Finder“, „Spotlight“, in den Dialogfeldern „Öffnen“ und im Dateipfad sichtbar, durch die Umbenennung werden jedoch nicht automatisch EXIF-Metadaten, „Finder“-Tags, „Finder“-Kommentare, PDF-Titelfelder oder Dokumenteigenschaften geschrieben.
+Nein. Das Stapelumbenennen im Finder ändert nur den Dateinamen. Der neue Name erscheint im Finder, in Spotlight, in Öffnen-Dialogen und im Dateipfad. EXIF-Metadaten, Tags und Kommentare im Finder, PDF-Titelfelder oder Dokumenteigenschaften schreibt die Umbenennung aber nicht automatisch.
 
-Diese Unterscheidung ist wichtig, wenn Sie möchten, dass Dateien später durchsuchbar bleiben:
+Dieser Unterschied ist wichtig, wenn Dateien später gut auffindbar bleiben sollen:
 
-|Feld|Durch Batch-Umbenennung „Finder“ geändert?|Auswirkungen auf die Suche|
+|Feld|Vom Stapelumbenennen im Finder geändert?|Auswirkung auf die Suche|
 |---|---|---|
-|Dateiname|Ja|Die Suche nach „Spotlight“ und „Finder“ kann mit dem neuen Namen übereinstimmen|
-|Dateipfad|Ja|Der Pfad spiegelt sofort den neuen Namen wider|
-|„Finder“-Tags|NEIN|Tags müssen separat hinzugefügt werden|
-|„Finder“-Kommentare|NEIN|Kommentare müssen separat hinzugefügt werden|
-|EXIF / Kamera-Metadaten|NEIN|Die Metadaten der Fotos bleiben unverändert|
-|Eigenschaften von PDF- oder Office-Dokumenten|NEIN|Die Felder „Titel/Autor“ des Dokuments bleiben unverändert|
+|Dateiname|Ja|Spotlight und die Suche im Finder finden den neuen Namen|
+|Dateipfad|Ja|Der Pfad zeigt sofort den neuen Namen|
+|Tags im Finder|Nein|Tags müssen separat hinzugefügt werden|
+|Kommentare im Finder|Nein|Kommentare müssen separat hinzugefügt werden|
+|EXIF / Kamera-Metadaten|Nein|Die Fotometadaten bleiben unverändert|
+|Eigenschaften von PDF- oder Office-Dokumenten|Nein|Titel und Autor des Dokuments bleiben unverändert|
 
-Wenn Sie nur sauberere Dateinamen benötigen, reicht „Finder“. Wenn Sie auch semantische Namen, Tags und Metadaten für gemischte Screenshots, PDFs, Fotos und Dokumente benötigen, verwenden Sie einen KI-Dateiumbenenner, der absichtlich suchfreundliche Namen und Metadaten schreibt. „Zush“ unterstützt „[„Finder“-Tags und „Spotlight“-freundliche Metadaten](/mac)“ neben KI-generierten Dateinamen.
+Wenn Sie nur aufgeräumte Dateinamen brauchen, reicht der Finder. Wenn Sie für gemischte Bildschirmfotos, PDFs, Fotos und Dokumente auch aussagekräftige Namen, Tags und Metadaten wollen, nehmen Sie einen KI-Dateiumbenenner, der gezielt suchfreundliche Namen und Metadaten schreibt. Zush setzt neben KI-generierten Dateinamen auch [Finder-Tags und Spotlight-freundliche Metadaten](/mac).
 
-Weitere Informationen zum Einrichten von Namenskonventionen, die Stapelumbenennungen wirksam machen, finden Sie unter „[Dateibenennungskonventionen: Best Practices für jeden Workflow](/blog/file-naming-conventions-best-practices)“.
+Wie Sie Namenskonventionen aufsetzen, mit denen sich das Stapelumbenennen wirklich lohnt, lesen Sie in [Konventionen für Dateinamen: Best Practices für jeden Arbeitsablauf](/blog/file-naming-conventions-best-practices).
 
 
-## Methode 2: „Automator“-Workflows
+## Methode 2: Arbeitsabläufe mit Automator
 
-„Automator“ ist ein „macOS“-Automatisierungstool, mit dem Sie mehrstufige Workflows erstellen können, ohne Code schreiben zu müssen. Beim Umbenennen von Dateien bietet es mehr Leistung als „Finder“, da Sie mehrere Umbenennungsaktionen verketten, Metadaten wie das Erstellungsdatum verwenden und den Workflow an einen Ordner anhängen können, damit er automatisch ausgeführt wird.
+Automator ist ein Automatisierungswerkzeug von macOS, mit dem Sie mehrstufige Arbeitsabläufe ohne Programmierung erstellen. Beim Umbenennen kann es mehr als der Finder: Sie können mehrere Umbenennungsaktionen hintereinander schalten, Metadaten wie das Erstellungsdatum verwenden und den Arbeitsablauf an einen Ordner hängen, damit er automatisch läuft.
 
-### Wann sollte „Automator“ verwendet werden?
+### Wann sich Automator eignet
 
-- Sie müssen regelmäßig dieselbe Umbenennungsregel anwenden (wöchentliche Exporte, wiederkehrende Berichte).
-- Sie möchten das Umbenennen mit anderen Aktionen kombinieren (Dateien verschieben, Erweiterungen ändern)
-- Sie benötigen eine metadatenbasierte Benennung (Erstellungsdatum, Dateigröße, Bildabmessungen)
-- Sie möchten eine Drag-and-Drop-Anwendung für nicht-technische Teammitglieder
+- Sie wenden regelmäßig dieselbe Umbenennungsregel an (wöchentliche Exporte, wiederkehrende Berichte)
+- Sie möchten das Umbenennen mit anderen Aktionen kombinieren (Dateien verschieben, Endungen ändern)
+- Sie brauchen Namen aus Metadaten (Erstellungsdatum, Dateigröße, Bildmaße)
+- Sie möchten Kollegen ohne Technikkenntnisse ein Programm geben, auf das sie Dateien einfach ziehen
 
-### Schritt-für-Schritt: Erstellen eines Umbenennungsworkflows in „Automator“.
+### Schritt für Schritt: einen Umbenennungs-Arbeitsablauf in Automator erstellen
 
-**Schritt 1: Öffnen Sie „Automator“.**
-Starten Sie „Automator“ über Anwendungen oder „Spotlight“ (Befehlstaste+Leertaste, geben Sie „Automator“ ein). Wählen Sie „Neues Dokument“, wenn Sie dazu aufgefordert werden.
+**Schritt 1: Automator öffnen.**
+Starten Sie Automator aus dem Ordner „Programme“ oder über Spotlight (Befehl+Leertaste, dann Automator eingeben). Legen Sie bei der Abfrage ein neues Dokument an.
 
-**Schritt 2: Wählen Sie den Workflow-Typ aus.**
-Wählen Sie je nach Anwendungsfall eine davon aus:
+**Schritt 2: Dokumenttyp wählen.**
+Je nach Zweck nehmen Sie einen dieser Typen:
 
-- **Workflow** – Manuell in „Automator“ ausführen. Gut zum testen.
-- **Anwendung** – Erstellt eine eigenständige App, auf die Sie Dateien ziehen können. Gut für den gelegentlichen Gebrauch.
-- **Ordneraktion** – An einen bestimmten Ordner angehängt. Wird automatisch ausgeführt, wenn neue Dateien hinzugefügt werden. Gut für die fortlaufende Automatisierung.
-- **Schnellaktion** – Erscheint im Kontextmenü mit der rechten Maustaste in „Finder“. Gut für den On-Demand-Einsatz.
+- **Arbeitsablauf**: Wird manuell in Automator ausgeführt. Gut zum Testen.
+- **Programm**: Erzeugt eine eigenständige App, auf die Sie Dateien ziehen. Gut für gelegentlichen Einsatz.
+- **Ordneraktion**: Hängt an einem bestimmten Ordner und läuft automatisch, sobald neue Dateien hinzukommen. Gut für dauerhafte Automatisierung.
+- **Schnellaktion**: Erscheint im Kontextmenü des Finder. Gut für den Einsatz bei Bedarf.
 
-Für die Stapelumbenennung sind **Anwendung** oder **Ordneraktion** die praktischsten Optionen.
+Zum Stapelumbenennen sind **Programm** oder **Ordneraktion** am praktischsten.
 
-**Schritt 3: Fügen Sie die Umbenennungsaktion hinzu.**
-Suchen Sie in der linken Seitenleiste nach „Finder-Elemente umbenennen“. Ziehen Sie es in den Workflow-Bereich rechts. „Automator“ fragt Sie, ob Sie zuerst den Schritt „Finder-Elemente kopieren“ hinzufügen möchten, um die Originale beizubehalten. Klicken Sie auf „Nicht hinzufügen“, wenn Sie die Datei umbenennen möchten, oder auf „Hinzufügen“, wenn Sie Backups behalten möchten.
+**Schritt 3: Die Umbenennungsaktion hinzufügen.**
+Suchen Sie in der linken Seitenleiste nach „Finder-Objekte umbenennen“ und ziehen Sie die Aktion in den Arbeitsbereich rechts. Automator fragt, ob zuerst die Aktion „Finder-Objekte kopieren“ eingefügt werden soll, damit die Originale erhalten bleiben. Lehnen Sie ab, wenn die Dateien selbst umbenannt werden sollen, oder stimmen Sie zu, wenn Sie Sicherungskopien behalten möchten.
 
-**Schritt 4: Konfigurieren Sie die Umbenennungsregel.**
-Die Aktion „Finder-Elemente umbenennen“ verfügt über mehrere Modi:
+**Schritt 4: Die Umbenennungsregel einstellen.**
+Die Aktion „Finder-Objekte umbenennen“ hat mehrere Modi:
 
-- **Datum oder Uhrzeit hinzufügen** – Das Erstellungs- oder Änderungsdatum der Datei voranstellen oder anhängen. Nützlich für die chronologische Organisation von Exporten.
-- **Groß-/Kleinschreibung ändern** – Konvertieren Sie Dateinamen in Kleinbuchstaben, Großbuchstaben oder Titelbuchstaben.
-- **Suchen und Ersetzen** – Dasselbe wie „Text ersetzen“ von „Finder“, aber mit anderen Aktionen verkettbar.
-- **Sequentiell machen** – Fügen Sie jeder Datei eine Indexnummer hinzu.
-- **Text ersetzen** – Tauschen Sie eine Zeichenfolge gegen eine andere aus.
+- **Datum oder Uhrzeit hinzufügen**: Stellt das Erstellungs- oder Änderungsdatum der Datei voran oder hängt es an. Praktisch, um Exporte chronologisch zu ordnen.
+- **Groß-/Kleinschreibung ändern**: Setzt Dateinamen in Klein- oder Großbuchstaben oder schreibt die Wortanfänge groß.
+- **Text hinzufügen**: Fügt Text vor oder nach dem Namen ein.
+- **Laufende Nummern hinzufügen**: Gibt jeder Datei eine fortlaufende Nummer.
+- **Text ersetzen**: Tauscht eine Zeichenfolge gegen eine andere.
 
-Sie können mehrere Umbenennungsaktionen nacheinander stapeln. Beispiel: Ersetzen Sie zuerst „IMG_“ durch eine leere Zeichenfolge, fügen Sie dann das Erstellungsdatum als Präfix hinzu und ändern Sie dann die Groß- und Kleinschreibung in Kleinbuchstaben.
+Sie können mehrere Umbenennungsaktionen hintereinander stapeln. Zum Beispiel: zuerst `IMG_` durch eine leere Zeichenfolge ersetzen, dann das Erstellungsdatum als Präfix hinzufügen und zum Schluss alles in Kleinbuchstaben umwandeln.
 
 **Schritt 5: Eingabe hinzufügen.**
-Wenn Sie sich für einen Workflow entschieden haben, fügen Sie oben die Aktion „Angegebene „Finder“-Elemente abrufen“ hinzu und ziehen Sie Ihre Dateien hinein. Wenn Sie eine Anwendungs- oder Ordneraktion ausgewählt haben, werden Dateien automatisch übergeben.
+Wenn Sie **Arbeitsablauf** gewählt haben, fügen Sie oben die Aktion „Angegebene Finder-Objekte abfragen“ ein und ziehen Ihre Dateien hinein. Bei **Programm** oder **Ordneraktion** werden die Dateien automatisch übergeben.
 
-**Schritt 6: Testen Sie den Workflow.**
-Klicken Sie oben rechts auf die Schaltfläche „Ausführen“. Überprüfen Sie die Ergebnisse in „Finder“. Wenn etwas schief gelaufen ist, drücken Sie Cmd+Z in „Finder“, um den Vorgang rückgängig zu machen.
+**Schritt 6: Den Arbeitsablauf testen.**
+Klicken Sie oben rechts auf **Ausführen** und prüfen Sie das Ergebnis im Finder. Wenn etwas schiefgegangen ist, drücken Sie im Finder Befehl+Z.
 
-**Schritt 7: Speichern.**
-Speichern Sie unter einem aussagekräftigen Namen wie „Client-Exporte umbenennen“. Wenn Sie eine Anwendung erstellt haben, speichern Sie sie in Ihrem Anwendungsordner oder auf Ihrem Desktop. Wenn Sie eine Ordneraktion erstellt haben, wird diese an den von Ihnen angegebenen Ordner angehängt.
+**Schritt 7: Sichern.**
+Sichern Sie unter einem eindeutigen Namen wie „Kundenexporte umbenennen“. Ein Programm legen Sie im Ordner „Programme“ oder auf dem Schreibtisch ab. Eine Ordneraktion hängt an dem Ordner, den Sie angegeben haben.
 
-### Beispiel für die Umbenennung von „Automator“: Kundenlieferungen mit Datumspräfix
+### Automator-Beispiel: Kundendateien mit Datumspräfix
 
-Ein Designer exportiert jede Woche Dateien für Kunden und möchte ihnen das Exportdatum voranstellen.
+Eine Designerin exportiert jede Woche Dateien für Kunden und möchte ihnen das Exportdatum voranstellen.
 
-|Vor|Nach|
+|Vorher|Nachher|
 |---|---|
-|`homepage-mockup-v3.pdf`|„2026-02-08_homepage-mockup-v3.pdf“.|
-|`mobile-nav-prototype.pdf`|„2026-02-08_mobile-nav-prototype.pdf“.|
-|`brand-guidelines-update.pdf`|„2026-02-08_brand-guidelines-update.pdf“.|
+|`homepage-mockup-v3.pdf`|`2026-02-08_homepage-mockup-v3.pdf`|
+|`mobile-nav-prototype.pdf`|`2026-02-08_mobile-nav-prototype.pdf`|
+|`brand-guidelines-update.pdf`|`2026-02-08_brand-guidelines-update.pdf`|
 
-Arbeitsablauf: Angegebene „Finder“-Elemente abrufen > „Finder“-Elemente umbenennen (Datum oder Uhrzeit hinzufügen, Datum hinzugefügt, Vorname, Format JJJJ-MM-TT, Trennzeichen und Unterstrich).
+Arbeitsablauf: Angegebene Finder-Objekte abfragen > Finder-Objekte umbenennen (Datum oder Uhrzeit hinzufügen, Erstellt, Vor dem Namen, Format JJJJ-MM-TT, Trennzeichen Unterstrich).
 
-### „Automator“-Einschränkungen
+### Grenzen von Automator
 
-„Automator“ ist musterbasiert. Es funktioniert gut, wenn jede Datei der gleichen Regel folgen sollte. Es kann kein PDF ansehen und entscheiden, dass der Dateiname „Steuererklärung-2025.pdf“ anstelle von „scan_003.pdf“ lauten sollte. Es verfügt außerdem über keine KI-Integration und seine Zuverlässigkeit ist bei allen „macOS“-Updates inkonsistent geworden. Apple hat seine Investitionen in Richtung „Shortcuts“ verlagert, das einige der gleichen Aufgaben übernimmt, jedoch über eine andere Schnittstelle verfügt.
+Automator arbeitet mit Mustern. Das funktioniert gut, solange jede Datei derselben Regel folgen soll. Automator kann aber kein PDF ansehen und entscheiden, dass es `steuererklaerung-2025.pdf` statt `scan_003.pdf` heißen sollte. Eine KI-Anbindung gibt es nicht, und über macOS-Updates hinweg ist Automator unzuverlässiger geworden. Apple investiert zunehmend in Kurzbefehle, das einige der gleichen Aufgaben übernimmt, aber anders bedient wird.
 
-Die vollständige Schritt-für-Schritt-Anleitung zum automatischen „[„Automator“ benennt Dateien auf dem Mac um](/blog/macos-automator-rename-files-guide)“ finden Sie in der speziellen „Automator“-Anleitung.
+Die ausführliche Schritt-für-Schritt-Anleitung, wie Sie [Dateien auf dem Mac mit Automator umbenennen](/blog/macos-automator-rename-files-guide), finden Sie im eigenen Automator-Ratgeber.
 
-### „Shortcuts“: wo Apple jetzt seine Anstrengungen unternimmt
+### Kurzbefehle: Hier steckt Apple jetzt die Arbeit hinein
 
-„Shortcuts“ wird mit „macOS“ Monterey und höher ausgeliefert und ist das Tool, das Apple aktiv entwickelt. Es lohnt sich also, es zu wissen, auch wenn Ihre bestehenden „Automator“-Workflows noch laufen. Beim Batch-Umbenennen deckt es die meisten Funktionen von „Finder-Elemente umbenennen“ mit einem anderen Baugruppenmodell ab: Sie erstellen eine kleine Schleife, anstatt eine Aktion zu konfigurieren.
+Kurzbefehle ist ab macOS Monterey dabei und das Werkzeug, das Apple aktiv weiterentwickelt. Es lohnt sich also, es zu kennen, auch wenn Ihre Automator-Abläufe noch funktionieren. Beim Stapelumbenennen deckt es das meiste ab, was „Finder-Objekte umbenennen“ kann, nur anders aufgebaut: Statt eine Aktion zu konfigurieren, bauen Sie eine kleine Schleife.
 
-Eine minimale Verknüpfung zur Stapelumbenennung sieht folgendermaßen aus:
+Ein minimaler Kurzbefehl zum Stapelumbenennen sieht so aus:
 
-1. Starten Sie eine neue Verknüpfung und legen Sie in **Schnellaktionen** die Eingabe **Empfangen** auf **Dateien** fest.
-2. Fügen Sie **Repeat with Each** hinzu und übergeben Sie **Shortcut Input**.
-3. Fügen Sie innerhalb der Schleife **Rename File** hinzu, setzen Sie die Datei auf **Repeat Item** und erstellen Sie den neuen Namen mit **Text** – zum Beispiel einem **Format Date**-Ergebnis, einem Unterstrich und dem Wiederholungsindex.
-4. Aktivieren Sie im Detailbereich der Verknüpfung die Option **Als Schnellaktion verwenden** und aktivieren Sie **Finder**.
+1. Legen Sie einen neuen Kurzbefehl an und stellen Sie die Eingabe auf **Dateien** von **Schnellaktionen** erhalten.
+2. Fügen Sie **Wiederholen mit jedem** hinzu und übergeben Sie die **Kurzbefehleingabe**.
+3. Fügen Sie in der Schleife **Datei umbenennen** hinzu, wählen Sie als Datei **Objekt wiederholen** und setzen Sie den neuen Namen mit **Text** zusammen, zum Beispiel aus einem Ergebnis von **Datum formatieren**, einem Unterstrich und **Index wiederholen**.
+4. Aktivieren Sie in den **Kurzbefehldetails** die Option **Als Schnellaktion verwenden** und markieren Sie **Finder**.
 
-Die Verknüpfung erscheint dann im Rechtsklick-Untermenü **Schnellaktionen** von „Finder“. Sie wählen also die Dateien aus, führen sie aus und der gesamte Stapel wird an Ort und Stelle umbenannt.
+Der Kurzbefehl erscheint danach im Kontextmenü des Finder unter **Schnellaktionen**. Sie wählen die Dateien im Finder aus, starten ihn, und der ganze Stapel wird an Ort und Stelle umbenannt.
 
-In der Praxis sind zwei Grenzen von Bedeutung. „Shortcuts“ ist immer noch musterbasiert – es kann einen Namen aus einem Datum, einem Zähler oder vorhandenem Text zusammensetzen, aber es kann nicht entscheiden, dass es sich bei einer PDF-Datei um einen Mietvertrag handelt. Und eine von „Shortcuts“ durchgeführte Umbenennung befindet sich nicht auf dem Rückgängig-Stapel von „Finder“, sodass Cmd+Z sie nicht rückgängig macht; Testen Sie zunächst einen kopierten Ordner.
+In der Praxis zählen zwei Grenzen. Auch Kurzbefehle arbeitet mit Mustern: Es kann einen Namen aus Datum, Zähler oder vorhandenem Text zusammensetzen, aber nicht erkennen, dass ein PDF ein Mietvertrag ist. Und eine Umbenennung durch Kurzbefehle landet nicht im Rückgängig-Verlauf des Finder, Befehl+Z hilft also nicht. Testen Sie deshalb zuerst mit einem kopierten Ordner.
 
-Wählen Sie „Automator“, wenn Sie bereits funktionierende „.workflow“-Dateien haben oder eine Ordneraktion benötigen; Wählen Sie „Shortcuts“ für alles Neue, da dies der Pfad ist, den Apple ständig aktualisiert.
+Nehmen Sie Automator, wenn Sie schon funktionierende `.workflow`-Dateien haben oder eine Ordneraktion brauchen. Für alles Neue nehmen Sie Kurzbefehle, denn diesen Weg aktualisiert Apple weiter.
 
-## Methode 3: „Terminal“-Skripte zum Massenumbenennen von Dateien auf dem Mac
+## Methode 3: Terminal-Skripte zum Massenumbenennen auf dem Mac
 
-Wenn Sie mit der Befehlszeile vertraut sind, bieten Ihnen Shell-Skripte die größte Kontrolle über die Stapelumbenennung auf dem Mac. Sie können Regex, Bedingungen, Schleifen und alle über Befehlszeilentools verfügbaren Metadaten verwenden.
+Wenn Sie sich in der Befehlszeile auskennen, haben Sie mit Shell-Skripten die meiste Kontrolle über das Stapelumbenennen am Mac. Sie können Regex, Bedingungen, Schleifen und alle Metadaten nutzen, die Befehlszeilenwerkzeuge auslesen.
 
-### Wann sollten Skripte verwendet werden?
+### Wann sich Skripte eignen
 
-- Sie benötigen einen Regex-basierten Mustervergleich (z. B. Extrahieren von Datumsangaben aus Dateinamen)
-- Sie möchten eine Datei basierend auf Metadaten (EXIF-Daten, PDF-Eigenschaften) umbenennen.
-- Sie benötigen bedingte Logik (benennen Sie nur Dateien um, die bestimmte Kriterien erfüllen)
-- Sie fühlen sich in „Terminal“ bereits wohl
+- Sie brauchen Mustervergleiche mit Regex (z. B. Datumsangaben aus Dateinamen herausziehen)
+- Sie möchten anhand von Metadaten umbenennen (EXIF-Daten, PDF-Eigenschaften)
+- Sie brauchen Bedingungen (nur Dateien umbenennen, die bestimmte Kriterien erfüllen)
+- Sie arbeiten ohnehin gern im Terminal
 
 ### Einfaches Umbenennen mit einer Schleife
 
-Benennen Sie alle „.jpeg“-Dateien in „.jpg“ um:
+Alle `.jpeg`-Dateien in `.jpg` umbenennen:
 
 ```bash
 for f in *.jpeg; do
@@ -292,9 +292,9 @@ for f in *.jpeg; do
 done
 ```
 
-### Ersetzen Sie Text in Dateinamen
+### Text in Dateinamen ersetzen
 
-Ersetzen Sie in allen Dateinamen im aktuellen Verzeichnis Leerzeichen durch Bindestriche:
+Leerzeichen in allen Dateinamen im aktuellen Verzeichnis durch Bindestriche ersetzen:
 
 ```bash
 for f in *\ *; do
@@ -302,9 +302,9 @@ for f in *\ *; do
 done
 ```
 
-### Fügen Sie ein Datumspräfix aus den Dateimetadaten hinzu
+### Datumspräfix aus den Metadaten hinzufügen
 
-Stellen Sie jedem JPEG mit „exiftool“ das EXIF-Erstellungsdatum voran:
+Jedem JPEG mit `exiftool` das EXIF-Aufnahmedatum voranstellen:
 
 ```bash
 for f in *.jpg; do
@@ -315,15 +315,15 @@ done
 
 Vorher und nachher:
 
-|Vor|Nach|
+|Vorher|Nachher|
 |---|---|
-|„IMG_4201.jpg“.|`2026-01-15_IMG_4201.jpg`|
-|„IMG_4202.jpg“.|„2026-01-15_IMG_4202.jpg“.|
-|„IMG_4203.jpg“.|`2026-01-16_IMG_4203.jpg`|
+|`IMG_4201.jpg`|`2026-01-15_IMG_4201.jpg`|
+|`IMG_4202.jpg`|`2026-01-15_IMG_4202.jpg`|
+|`IMG_4203.jpg`|`2026-01-16_IMG_4203.jpg`|
 
-### Fortlaufende Nummerierung mit Nullauffüllung
+### Fortlaufende Nummern mit führenden Nullen
 
-Benennen Sie eine Reihe von Dateien mit einem Präfix und mit Nullen aufgefüllten Zahlen um:
+Eine Reihe von Dateien mit Präfix und Nummern mit führenden Nullen umbenennen:
 
 ```bash
 counter=1
@@ -333,25 +333,25 @@ for f in *.png; do
 done
 ```
 
-|Vor|Nach|
+|Vorher|Nachher|
 |---|---|
-|„Screenshot 2026-02-01.png“.|`slide-001.png`|
-|„Screenshot 2026-02-02.png“.|`slide-002.png`|
-|„Screenshot 2026-02-03.png“.|`slide-003.png`|
+|`Bildschirmfoto 2026-02-01.png`|`slide-001.png`|
+|`Bildschirmfoto 2026-02-02.png`|`slide-002.png`|
+|`Bildschirmfoto 2026-02-03.png`|`slide-003.png`|
 
-### Verwenden des Befehls „rename“ (Perl-basiert)
+### Der Befehl `rename` (Perl-basiert)
 
-Wenn Sie das Perl-Dienstprogramm „rename“ über Homebrew („brew install rename“) installieren, erhalten Sie Regex-Unterstützung in einem einzigen Befehl:
+Wenn Sie das Perl-Werkzeug `rename` über Homebrew installieren (`brew install rename`), bekommen Sie Regex in einem einzigen Befehl:
 
 ```bash
 rename 's/IMG_/vacation-/' *.jpg
 ```
 
-Dadurch wird „IMG_“ durch „vacation-“ in jedem „.jpg“-Dateinamen im aktuellen Verzeichnis ersetzt.
+Das ersetzt `IMG_` durch `vacation-` in jedem `.jpg`-Dateinamen im aktuellen Verzeichnis.
 
-### Skriptbeschränkungen
+### Grenzen von Skripten
 
-Skripte sind leistungsstark, erfordern jedoch technische Kenntnisse. Ein Tippfehler in einem Umbenennungsskript kann Dateinamen im gesamten Verzeichnis beschädigen, ohne dass ein Rückgängigmachen erforderlich ist. Testen Sie immer zuerst eine Kopie Ihrer Dateien oder verwenden Sie „echo“ vor „mv“, um eine Vorschau zu erhalten, was passieren wird. Das vollständige „[Anleitung zum sicheren Umbenennen von Batchdateien](/blog/how-to-safely-batch-rename-files)“ erklärt Probeläufe, Erweiterungs- und Kollisionsprüfungen, Risiken verknüpfter Dateien und Wiederherstellungsoptionen für alle GUI-Tools und Skripte:
+Skripte sind mächtig, setzen aber technisches Wissen voraus. Ein Tippfehler im Umbenennungsskript kann die Dateinamen eines ganzen Verzeichnisses zerstören, ohne dass es ein Rückgängig gibt. Testen Sie immer zuerst mit einer Kopie Ihrer Dateien oder setzen Sie `echo` vor `mv`, um zu sehen, was passieren würde. Die [Anleitung zum sicheren Stapelumbenennen](/blog/how-to-safely-batch-rename-files) erklärt Probeläufe, Prüfungen von Endungen und Namenskonflikten, Risiken bei verknüpften Dateien und Wiederherstellung für grafische Werkzeuge und Skripte:
 
 ```bash
 for f in *.jpg; do
@@ -359,181 +359,181 @@ for f in *.jpg; do
 done
 ```
 
-Skripte haben auch die gleiche grundlegende Einschränkung wie „Finder“ und „Automator“: Sie wenden Regeln an, nicht Verständnis. Ein Skript kann ein Bild nicht betrachten und entscheiden, was es zeigt. Für inhaltsbewusstes Umbenennen benötigen Sie KI.
+Skripte haben dieselbe grundsätzliche Grenze wie Finder und Automator: Sie wenden Regeln an, verstehen aber nichts. Ein Skript kann kein Bild ansehen und entscheiden, was darauf zu sehen ist. Für inhaltsbezogenes Umbenennen brauchen Sie KI.
 
-## Methode 4: KI-gestützte inhaltsbewusste Umbenennung
+## Methode 4: Inhaltsbezogenes Umbenennen mit KI
 
-Die KI-Umbenennung unterscheidet sich von allen oben genannten Methoden. Anstatt ein Muster oder eine Regel auf Dateinamen anzuwenden, analysiert es den tatsächlichen Inhalt jeder Datei und generiert basierend auf dem, was es findet, einen beschreibenden Namen. Ein Screenshot eines Stripe-Dashboards wird zu „stripe-monthly-revenue-chart.png“. Aus einem gescannten PDF wird „Wohnungsmietvertrag-2026.pdf“. Ein heruntergeladenes Foto wird zu „golden-gate-bridge-foggy-morning.jpg“.
+KI-Umbenennung funktioniert anders als alle bisherigen Methoden. Statt ein Muster oder eine Regel auf Dateinamen anzuwenden, analysiert sie den tatsächlichen Inhalt jeder Datei und erzeugt daraus einen beschreibenden Namen. Ein Bildschirmfoto eines Stripe-Dashboards wird zu `stripe-monthly-revenue-chart.png`. Ein gescanntes PDF wird zu `wohnungsmietvertrag-2026.pdf`. Ein heruntergeladenes Foto wird zu `golden-gate-bridge-foggy-morning.jpg`.
 
 
-### Wann sollte die KI-Umbenennung verwendet werden?
+### Wann sich KI-Umbenennung eignet
 
-- Screenshots mit Zeitstempelnamen, die nichts über den Inhalt verraten
-- Gescannte Dokumente und PDFs mit Namen wie „scan_001.pdf“.
-- Heruntergeladene Bilder mit bedeutungslosen Namen wie „download.jpg“ oder „IMG_4392.heic“.
-– Jeder Ordner, dessen Dateinamen beschreiben sollen, was die Datei tatsächlich enthält
+- Bildschirmfotos mit Zeitstempel im Namen, die nichts über den Inhalt verraten
+- Gescannte Dokumente und PDFs mit Namen wie `scan_001.pdf`
+- Heruntergeladene Bilder mit nichtssagenden Namen wie `download.jpg` oder `IMG_4392.heic`
+- Jeder Ordner, in dem die Dateinamen beschreiben sollen, was tatsächlich in der Datei steckt
 
-### Wie es funktioniert
+### So funktioniert es
 
-1. Sie wählen Dateien aus oder richten das Tool auf einen Ordner
-2. Die KI analysiert jede Datei: Sie liest Text in Dokumenten, erkennt Objekte und Szenen in Bildern, nimmt Videobilder auf und versteht UI-Elemente in Screenshots
-3. Für jede Datei wird basierend auf dem Inhalt ein beschreibender Dateiname generiert
-4. Dateien werden einzeln umbenannt, jede mit einem eindeutigen Namen, der ihren Inhalt widerspiegelt
+1. Sie wählen Dateien aus oder geben dem Werkzeug einen Ordner vor
+2. Die KI analysiert jede Datei: Sie liest Text in Dokumenten, erkennt Objekte und Szenen in Bildern, wertet einzelne Videobilder aus und versteht Oberflächenelemente in Bildschirmfotos
+3. Für jede Datei entsteht aus dem Inhalt ein beschreibender Dateiname
+4. Die Dateien werden einzeln umbenannt, jede mit einem eigenen Namen, der ihren Inhalt wiedergibt
 
-Dies ist der Hauptunterschied zu allen anderen Methoden: Jede Datei erhält einen eigenen Namen, der auf ihrem eigenen Inhalt basiert, und nicht auf einem gemeinsamen Muster, das auf die Gruppe angewendet wird.
+Das ist der entscheidende Unterschied zu allen anderen Methoden: Jede Datei bekommt einen eigenen Namen aus ihrem eigenen Inhalt statt eines gemeinsamen Musters für die ganze Gruppe.
 
-### Vorher und nachher: ​​KI-Umbenennung realer Beispiele
+### Vorher und nachher: KI-Umbenennung an echten Beispielen
 
-#### Screenshots
+#### Bildschirmfotos
 
-|Vor|Nach|
+|Vorher|Nachher|
 |---|---|
-|„Screenshot 2026-02-08 am 14.09.22.png“.|`figma-checkout-page-mobile-wireframe.png`|
-|„Screenshot 2026-02-08 am 09.18.44.png“.|„stripe-dashboard-monthly-revenue.png“.|
-|„Screenshot 2026-02-08 am 10.02.11.png“.|`slack-design-team-feedback-thread.png`|
-|„Screenshot 2026-02-08 um 10.45.33.png“.|`vscode-typescript-build-error-log.png`|
-|„Screenshot 2026-02-08 am 14.05.19.png“.|`notion-sprint-planning-board-week-6.png`|
+|`Bildschirmfoto 2026-02-08 um 09.14.22.png`|`figma-checkout-page-mobile-wireframe.png`|
+|`Bildschirmfoto 2026-02-08 um 09.18.44.png`|`stripe-dashboard-monthly-revenue.png`|
+|`Bildschirmfoto 2026-02-08 um 10.02.11.png`|`slack-design-team-feedback-thread.png`|
+|`Bildschirmfoto 2026-02-08 um 10.45.33.png`|`vscode-typescript-build-error-log.png`|
+|`Bildschirmfoto 2026-02-08 um 14.05.19.png`|`notion-sprint-planning-board-week-6.png`|
 
 #### Dokumente und PDFs
 
-|Vor|Nach|
+|Vorher|Nachher|
 |---|---|
-|`scan_001.pdf`|„Wohnungsmietvertrag-2026.pdf“.|
-|`download.pdf`|„w9-tax-form-acme-consulting.pdf“.|
-|„Dokument (3).pdf“.|„quartals-sales-report-q4-2025.pdf“.|
+|`scan_001.pdf`|`wohnungsmietvertrag-2026.pdf`|
+|`download.pdf`|`w9-tax-form-acme-consulting.pdf`|
+|`Dokument (3).pdf`|`quartalsbericht-vertrieb-q4-2025.pdf`|
 |`Anhang.pdf`|`invoice-7842-webdesign-services.pdf`|
 
 #### Fotos und Bilder
 
-|Vor|Nach|
+|Vorher|Nachher|
 |---|---|
-|„IMG_4201.jpg“.|`golden-gate-bridge-sunset-view.jpg`|
-|„IMG_4202.jpg“.|`fishermans-wharf-street-performer.jpg`|
-|„DSC_0087.jpg“.|`team-dinner-italian-restaurant.jpg`|
+|`IMG_4201.jpg`|`golden-gate-bridge-sunset-view.jpg`|
+|`IMG_4202.jpg`|`fishermans-wharf-street-performer.jpg`|
+|`DSC_0087.jpg`|`team-dinner-italian-restaurant.jpg`|
 |`photo_2026.heic`|`wanderweg-redwood-forest.heic`|
-|`download (1).jpg`|„blue-mid-century-modern-sofa.jpg“.|
+|`download (1).jpg`|`blue-mid-century-modern-sofa.jpg`|
 
 
-### KI-Umbenennung mit „Zush“.
+### KI-Umbenennung mit Zush
 
-„[KI-Dateiumbenenner für Mac](/mac)“ wurde speziell für diese Art der Umbenennung auf dem Mac entwickelt. Es verarbeitet Bilder, Screenshots, Videos, PDFs und Dokumente mit KI-gestützter Inhaltsanalyse. Sie können Dateien im Stapel umbenennen, die Ordnerüberwachung für die automatische Umbenennung neuer Dateien einrichten und das Benennungsmuster anpassen, um Datumsangaben, Kategorien oder benutzerdefinierte Präfixe einzubeziehen.
+Der [KI-Dateiumbenenner für Mac](/mac) ist genau für diese Art des Umbenennens am Mac gebaut. Er verarbeitet Bilder, Bildschirmfotos, Videos, PDFs und Dokumente mit KI-gestützter Inhaltsanalyse. Sie können Dateien im Stapel umbenennen, Ordner überwachen lassen, damit neue Dateien automatisch umbenannt werden, und das Namensmuster um Datum, Kategorie oder eigene Präfixe erweitern.
 
-Für eine fortlaufende Automatisierung gleicht „[KI-Dateiumbenenner für Mac](/mac)“ Ihrem Desktop oder lädt neue Dateien herunter und benennt sie um, sobald sie eintreffen. Dadurch wird die Stapelumbenennung zu einem Hintergrundprozess, der Ihre Dateien ohne manuellen Aufwand organisiert.
+Für dauerhafte Automatisierung kann der [KI-Dateiumbenenner für Mac](/mac) Ordner wie Schreibtisch oder Downloads überwachen und neue Dateien umbenennen, sobald sie ankommen. So wird das Stapelumbenennen zu einem Hintergrundprozess, der Ihre Dateien ohne Handarbeit ordentlich hält.
 
-Einen detaillierten Vergleich der KI-Umbenennungstools finden Sie unter „[Vergleich der Mac AI-Renamer-Tools](/blog/best-ai-file-renamer-tools-mac-compared)“. Wenn Datenschutz oder Anbieterkontrolle der entscheidende Faktor sind, vergleichen Sie „[Cloud AI vs. lokale AI-Dateiumbenennung](/blog/cloud-vs-local-ai-file-renaming)“, bevor Sie einen Workflow auswählen.
+Einen ausführlichen Vergleich von KI-Umbenennungswerkzeugen finden Sie unter [KI-Umbenenner für den Mac im Vergleich](/blog/best-ai-file-renamer-tools-mac-compared). Wenn Datenschutz oder die Kontrolle über den Anbieter den Ausschlag gibt, vergleichen Sie [Cloud-KI und lokale KI beim Umbenennen](/blog/cloud-vs-local-ai-file-renaming), bevor Sie sich für einen Ablauf entscheiden.
 
 <BlogCTA placement='inline' platform='mac' />
 
-## Vergleich: Batch-Umbenennungsmethoden für Mac
+## Vergleich: Methoden zum Stapelumbenennen am Mac
 
-|Besonderheit| Finder | Automator | Shortcuts |Skripte|KI („Zush“)|
+|Funktion| Finder | Automator | Kurzbefehle |Skripte|KI (Zush)|
 |---|---|---|---|---|---|
-|Schwierigkeit|Einfach|Medium|Medium|Hart|Einfach|
+|Schwierigkeit|Leicht|Mittel|Mittel|Schwer|Leicht|
 |Text ersetzen|Ja|Ja|Ja|Ja|Ja|
 |Präfix/Suffix hinzufügen|Ja|Ja|Ja|Ja|Ja|
 |Fortlaufende Nummerierung|Ja|Ja|Ja (Index wiederholen)|Ja|Ja|
-|Regex-Unterstützung|NEIN|NEIN|NEIN|Ja|NEIN|
-|Metadatenbasierte Benennung|NEIN|Ja|Ja (Dateidaten)|Ja|Beschränkt|
-|Inhaltsbewusste Benennung|NEIN|NEIN|NEIN|NEIN|Ja|
-|Ordnerüberwachung|NEIN|Ja (Ordneraktionen)|Nein (eine Ordneraktion verwenden)|Ja (mit cron/launchd)|Ja|
-|Unterstützung rückgängig machen|Ja (Befehl+Z)|Ja (falls Kopierschritt hinzugefügt)|NEIN|Nein (ohne Backup)|Ja|
-|Funktioniert mit Bildern|Nur Muster|Nur Muster|Nur Muster|Nur Muster|Liest Bildinhalte|
-|Funktioniert mit PDFs|Nur Muster|Nur Muster|Nur Muster|Nur Muster|Liest PDF-Text|
-|Behandelt gemischte Dateitypen|Gleiche Regel für alle|Gleiche Regel für alle|Gleiche Regel für alle|Bedingte Logik möglich|Jede Datei einzeln benannt|
-|Kosten|Frei|Frei|Frei|Frei|Kostenloses Kontingent + kostenpflichtige Pläne|
+|Regex|Nein|Nein|Nein|Ja|Nein|
+|Namen aus Metadaten|Nein|Ja|Ja (Dateidaten)|Ja|Eingeschränkt|
+|Inhaltsbezogene Namen|Nein|Nein|Nein|Nein|Ja|
+|Ordnerüberwachung|Nein|Ja (Ordneraktionen)|Nein (Ordneraktion verwenden)|Ja (mit cron/launchd)|Ja|
+|Rückgängig|Ja (Befehl+Z)|Ja (mit Kopierschritt)|Nein|Nein (ohne Backup)|Ja|
+|Bilder|Nur Muster|Nur Muster|Nur Muster|Nur Muster|Liest den Bildinhalt|
+|PDFs|Nur Muster|Nur Muster|Nur Muster|Nur Muster|Liest den PDF-Text|
+|Gemischte Dateitypen|Eine Regel für alle|Eine Regel für alle|Eine Regel für alle|Bedingungen möglich|Jede Datei einzeln benannt|
+|Kosten|Kostenlos|Kostenlos|Kostenlos|Kostenlos|Kostenloses Kontingent + kostenpflichtige Pläne|
 
-„Zush“ ist die allgemeine Empfehlung, da es eindeutige inhaltsbewusste Namen und dieselben allgemeinen Textoperationen in einem überprüfbaren Workflow verarbeitet. „Finder“ ist nur die schnellere Ausnahme, wenn für jede Datei eine identische Änderung erforderlich ist und keine Überwachung oder dauerhafte Historie erforderlich ist.
+Zush ist die allgemeine Empfehlung, weil es eindeutige, inhaltsbezogene Namen und die üblichen Textoperationen in einem Ablauf erledigt, den Sie vorher prüfen können. Der Finder ist nur dann die schnellere Ausnahme, wenn jede Datei dieselbe Änderung braucht und weder Überwachung noch dauerhafter Verlauf nötig sind.
 
-## Häufige Fehler beim Batch-Umbenennen
+## Häufige Fehler beim Stapelumbenennen
 
-### Vergessen, die Dateierweiterung anzugeben
+### Die Dateiendung vergessen
 
-Bei der Verwendung von Skripten ist das versehentliche Entfernen oder Überschreiben von Dateierweiterungen ein häufiger Fehler. Eine Datei, die von „report.pdf“ in „quarterly-report“ (ohne „.pdf“) umbenannt wurde, wird bei einem Doppelklick nicht korrekt geöffnet. Behalten Sie die Erweiterung immer in Ihrer Umbenennungslogik bei.
+Bei Skripten passiert es leicht, dass Dateiendungen versehentlich entfernt oder überschrieben werden. Eine Datei, die von `report.pdf` in `quarterly-report` (ohne `.pdf`) umbenannt wurde, öffnet sich per Doppelklick nicht mehr richtig. Behalten Sie die Endung in Ihrer Umbenennungslogik immer bei.
 
 ### Nicht zuerst an einer Kopie testen
 
-Umbenennen ist destruktiv. Wenn Sie ein fehlerhaftes Muster auf 500 Dateien anwenden, kann das Rückgängigmachen schmerzhaft oder unmöglich sein (insbesondere bei Skripten). Kopieren Sie eine kleine Auswahl von Dateien in einen Testordner, führen Sie dort die Umbenennung durch und überprüfen Sie die Ergebnisse, bevor Sie die Originale berühren.
+Umbenennen lässt sich nicht immer zurückholen. Wenden Sie ein falsches Muster auf 500 Dateien an, kann das Rückgängigmachen mühsam oder unmöglich sein (vor allem bei Skripten). Kopieren Sie eine kleine Auswahl in einen Testordner, benennen Sie dort um und prüfen Sie das Ergebnis, bevor Sie die Originale anfassen.
 
-### Verwendung von Zeichen, die Probleme verursachen
+### Problematische Zeichen verwenden
 
-Vermeiden Sie diese Zeichen in Dateinamen auf „macOS“: „/“, „:“ und Nullbytes. Während „macOS“ freizügiger ist als „Windows“, können Dateinamen mit Sonderzeichen Probleme bei der Synchronisierung mit Cloud-Speicher, der Übertragung auf externe Laufwerke oder der Freigabe für „Windows“- oder Linux-Benutzer verursachen. Halten Sie sich an Buchstaben, Zahlen, Bindestriche und Unterstriche.
+Vermeiden Sie in Dateinamen unter macOS diese Zeichen: `/`, `:` und Nullbytes. macOS ist zwar großzügiger als Windows, aber Sonderzeichen in Dateinamen können Probleme machen, wenn Sie mit einem Cloudspeicher synchronisieren, Dateien auf externe Laufwerke kopieren oder mit Windows- oder Linux-Nutzern teilen. Bleiben Sie bei Buchstaben, Ziffern, Bindestrichen und Unterstrichen.
 
-### Die falsche Methode auf das Problem anwenden
+### Die falsche Methode für das Problem
 
-Die Verwendung von Finders „Text ersetzen“, um einen Ordner mit gemischten Screenshots umzubenennen, ist Zeitverschwendung, da jeder Screenshot etwas anderes zeigt. Umgekehrt ist die Verwendung von KI zum Umbenennen eines Stapels von Dateien, bei denen lediglich „IMG_“ in „Urlaub-“ geändert werden muss, übertrieben. Passen Sie das Werkzeug an die tatsächliche Aufgabe an.
+Einen Ordner voller unterschiedlicher Bildschirmfotos mit „Text ersetzen“ im Finder umzubenennen ist Zeitverschwendung, weil jedes Bildschirmfoto etwas anderes zeigt. Umgekehrt ist KI übertrieben, wenn in einem Stapel nur `IMG_` durch `urlaub-` ersetzt werden muss. Wählen Sie das Werkzeug passend zur Aufgabe.
 
-### Sortierreihenfolge wird ignoriert
+### Die Sortierreihenfolge ignorieren
 
-Wenn Sie Dateien in einer bestimmten Reihenfolge benötigen, verwenden Sie mit Nullen aufgefüllte Zahlen („001“, „002“, nicht „1“, „2“). Ohne Auffüllung wird die Datei „10“ in „Finder“ zwischen „1“ und „2“ sortiert, da sie alphabetisch und nicht numerisch sortiert wird. Verwenden Sie für Sammlungen mit weniger als 1000 Dateien mindestens drei Ziffern.
+Wenn die Dateien in einer bestimmten Reihenfolge stehen sollen, verwenden Sie Nummern mit führenden Nullen (`001`, `002` statt `1`, `2`). Ohne Nullen landet Datei `10` im Finder zwischen `1` und `2`, weil alphabetisch statt numerisch sortiert wird. Nehmen Sie bei Sammlungen mit weniger als 1000 Dateien mindestens drei Stellen.
 
-## Tipps für bessere Ergebnisse beim Batch-Umbenennen
+## Tipps für bessere Ergebnisse
 
-### Legen Sie zunächst eine Namenskonvention fest
+### Zuerst eine Namenskonvention festlegen
 
-Bevor Sie etwas umbenennen, entscheiden Sie sich für Ihre Konvention. Werden Bindestriche oder Unterstriche verwendet? Kleinschreibung oder gemischte Schreibweise? Datumspräfix oder nicht? Wenn eine Konvention vorhanden ist, bedeutet das, dass Sie sie einmal umbenennen müssen und die Namen weiterhin nützlich bleiben. Zur Orientierung lesen Sie „[Dateibenennungskonventionen: Best Practices für jeden Workflow](/blog/file-naming-conventions-best-practices)“.
+Bevor Sie umbenennen, legen Sie Ihre Konvention fest. Bindestriche oder Unterstriche? Kleinschreibung oder gemischt? Datumspräfix oder nicht? Mit einer festen Konvention benennen Sie einmal um, und die Namen bleiben brauchbar. Hilfe dazu bietet [Konventionen für Dateinamen: Best Practices für jeden Arbeitsablauf](/blog/file-naming-conventions-best-practices).
 
-### Gruppieren Sie Dateien vor dem Umbenennen
+### Dateien vor dem Umbenennen gruppieren
 
-Versuchen Sie nicht, einen ganzen Ordner mit gemischten Dateitypen in einem einzigen Durchgang umzubenennen. Trennen Sie Fotos von Dokumenten und Screenshots und benennen Sie dann jede Gruppe stapelweise mit dem entsprechenden Werkzeug und Muster um. Dadurch wird vermieden, dass ein Fotobenennungsschema auf eine PDF-Datei angewendet wird oder umgekehrt.
+Versuchen Sie nicht, einen ganzen Ordner mit gemischten Dateitypen in einem Durchgang umzubenennen. Trennen Sie Fotos, Dokumente und Bildschirmfotos und benennen Sie jede Gruppe mit dem passenden Werkzeug und Muster um. So bekommt kein PDF ein Namensschema für Fotos und umgekehrt.
 
-### Verwenden Sie die Rückgängig-Funktion von „Finder“ sofort
+### Das Rückgängig im Finder sofort nutzen
 
-Die Batch-Umbenennung von „Finder“ unterstützt das Rückgängigmachen mit Befehl+Z, jedoch nur unmittelbar nach der Umbenennung. Wenn Sie zuerst andere „Finder“-Aktionen ausführen, wird der Rückgängig-Verlauf fortgesetzt. Überprüfen Sie Ihre Ergebnisse direkt nach dem Umbenennen und machen Sie den Vorgang sofort rückgängig, wenn etwas nicht stimmt.
+Das Stapelumbenennen im Finder lässt sich mit Befehl+Z rückgängig machen, aber nur direkt danach. Wenn Sie zwischendurch andere Aktionen im Finder ausführen, ist der Schritt aus dem Rückgängig-Verlauf verschwunden. Prüfen Sie das Ergebnis also gleich nach dem Umbenennen und machen Sie es sofort rückgängig, wenn etwas nicht stimmt.
 
-### Kombinieren Sie Methoden für komplexe Aufgaben
+### Methoden für komplexe Aufgaben kombinieren
 
-Für reale Ordner ist oft mehr als ein Ansatz erforderlich. Sie können „Finder“ verwenden, um ein gemeinsames Präfix zu entfernen, dann „[KI-Dateiumbenenner für Mac](/mac)“ verwenden und beschreibende Namen für die Dateien generieren, die inhaltsorientiert umbenannt werden müssen. Sequentielles Umbenennen für Veranstaltungsfotos, KI-Umbenennung für Screenshots und „Automator“ für wiederkehrende Exporte können alle im selben Workflow nebeneinander bestehen.
+Echte Ordner brauchen oft mehr als einen Ansatz. Sie können zum Beispiel im Finder ein gemeinsames Präfix entfernen und dann mit dem [KI-Dateiumbenenner für Mac](/mac) beschreibende Namen für die Dateien erzeugen, die nach Inhalt benannt werden sollen. Fortlaufende Nummern für Veranstaltungsfotos, KI-Umbenennung für Bildschirmfotos und Automator für wiederkehrende Exporte lassen sich problemlos im selben Ablauf kombinieren.
 
-### Halten Sie Ihren Download-Ordner sauber
+### Den Downloads-Ordner sauber halten
 
-Der Ordner „Downloads“ ist die häufigste Quelle für Dateien mit falschen Namen. Das Einrichten der automatischen Umbenennung für Downloads verhindert, dass sich das Chaos ansammelt. Eine vollständige Strategie finden Sie unter „[So organisieren Sie Ihren Download-Ordner auf dem Mac](/blog/how-to-organize-downloads-folder-mac)“.
+Im Downloads-Ordner landen die meisten schlecht benannten Dateien. Wenn Sie dort automatisches Umbenennen einrichten, sammelt sich das Chaos gar nicht erst an. Eine vollständige Strategie finden Sie unter [Den Downloads-Ordner auf dem Mac organisieren](/blog/how-to-organize-downloads-folder-mac).
 
 ## FAQ
 
-### Was ist der schnellste Weg, Dateien auf dem Mac stapelweise umzubenennen?
+### Wie benenne ich auf dem Mac am schnellsten mehrere Dateien um?
 
-„Finder“ ist der schnellste Weg, wenn jede Datei die gleiche Änderung erhält: Wählen Sie die Dateien aus, klicken Sie mit der rechten Maustaste, wählen Sie „Umbenennen“, wählen Sie „Text ersetzen“, „Text hinzufügen“ oder „Format“ und übernehmen Sie. Das dauert etwa zehn Sekunden für eine beliebige Anzahl von Dateien und erfordert keine Einrichtung oder Downloads. Am schnellsten geht es nur, wenn eine Regel für den gesamten Stapel gilt – wenn jede Datei einen anderen beschreibenden Namen benötigt, kann „Finder“ die Aufgabe überhaupt nicht erfüllen und ein KI-Renamer, der den Dateiinhalt liest, ist trotz der zusätzlichen Installation der schnellere Weg.
+Am schnellsten geht es mit dem Finder, wenn jede Datei dieselbe Änderung bekommt: Dateien auswählen, rechts klicken, „Umbenennen …“ wählen, dann „Text ersetzen“, „Text hinzufügen“ oder „Format“ einstellen und anwenden. Das dauert für beliebig viele Dateien etwa zehn Sekunden, ohne Einrichtung oder Download. Das gilt aber nur, wenn eine Regel für den ganzen Stapel passt. Braucht jede Datei einen anderen beschreibenden Namen, kann der Finder die Aufgabe gar nicht lösen, und ein KI-Umbenenner, der den Dateiinhalt liest, ist trotz Installation der schnellere Weg.
 
-### Wie kann ich Dateien auf dem Mac stapelweise umbenennen, ohne etwas zu installieren?
+### Wie benenne ich Dateien auf dem Mac stapelweise um, ohne etwas zu installieren?
 
-Verwenden Sie das integrierte Umbenennungstool von „Finder“. Wählen Sie die Dateien aus, die Sie umbenennen möchten, klicken Sie mit der rechten Maustaste und wählen Sie „Umbenennen…“ aus dem Kontextmenü. Sie können Text ersetzen, Text hinzufügen oder Namen durch fortlaufende Nummern formatieren. Dies funktioniert auf jedem Mac mit „macOS“ Yosemite (10.10) oder höher, ohne dass Downloads erforderlich sind.
+Mit dem eingebauten Umbenennen-Werkzeug des Finder. Wählen Sie die Dateien aus, klicken Sie mit der rechten Maustaste und wählen Sie im Kontextmenü „Umbenennen …“. Sie können Text ersetzen, Text hinzufügen oder Namen mit fortlaufenden Nummern formatieren. Das funktioniert auf jedem Mac ab macOS Yosemite (10.10), ganz ohne Download.
 
-### Kann „Finder“ Dateien basierend auf ihrem Inhalt umbenennen?
+### Kann der Finder Dateien nach ihrem Inhalt umbenennen?
 
-Nein. Die Batch-Umbenennung von „Finder“ erfolgt ausschließlich musterbasiert. Es kann Textzeichenfolgen ersetzen, Präfixe oder Suffixe hinzufügen und eine fortlaufende Nummerierung anwenden, aber es kann nicht analysieren, was eine Datei enthält. Für eine inhaltsbasierte Umbenennung, bei der jede Datei einen eindeutigen, beschreibenden Namen erhält, benötigen Sie ein KI-gestütztes Tool, das Bilder, Videos und Dokumente lesen kann.
+Nein. Das Stapelumbenennen im Finder arbeitet ausschließlich mit Mustern. Es kann Text ersetzen, Präfixe oder Suffixe hinzufügen und fortlaufend nummerieren, aber nicht analysieren, was in einer Datei steckt. Wenn jede Datei einen eigenen beschreibenden Namen nach ihrem Inhalt bekommen soll, brauchen Sie ein KI-Werkzeug, das Bilder, Videos und Dokumente lesen kann.
 
-![Aktivitätsregisterkarte „Zush“ mit Umbenennungsverlauf und Rückgängig-Schaltflächen für jede umbenannte Datei](/images/showcase/macos/activity-light.webp)
+![Aktivitäten-Tab in Zush mit Umbenennungsverlauf und Rückgängig-Schaltfläche für jede umbenannte Datei](/images/showcase/macos/activity-light.webp)
 
-### Fügt „Finder“ Name und Index Metadaten auf dem Mac hinzu?
+### Fügt „Name mit Index“ im Finder auf dem Mac Metadaten hinzu?
 
-Nein. „Finder“ Name und Index ändert nur den Dateinamen und den sichtbaren Dateipfad. Es werden keine „Finder“-Tags, „Finder“-Kommentare, EXIF-Metadaten, PDF-Metadaten oder Office-Dokumenteigenschaften hinzugefügt. „Spotlight“ kann den neuen Dateinamen durchsuchen, für tiefere Metadaten ist jedoch ein separates Tool erforderlich.
+Nein. „Name mit Index“ im Finder ändert nur den Dateinamen und den sichtbaren Dateipfad. Tags und Kommentare im Finder, EXIF-Metadaten, PDF-Metadaten oder Eigenschaften von Office-Dokumenten kommen nicht hinzu. Spotlight findet den neuen Dateinamen, für weitergehende Metadaten brauchen Sie ein eigenes Werkzeug.
 
-### Gibt es eine Möglichkeit, eine Stapelumbenennung auf dem Mac rückgängig zu machen?
+### Lässt sich ein Stapelumbenennen auf dem Mac rückgängig machen?
 
-Ja, wenn Sie „Finder“ verwenden. Drücken Sie unmittelbar nach einer Stapelumbenennung Cmd+Z, um den gesamten Vorgang rückgängig zu machen. Alle Dateien werden auf ihre ursprünglichen Namen zurückgesetzt. Dieses Rückgängigmachen ist nur als nächste Aktion verfügbar. Wenn Sie „Terminal“-Skripte verwenden, gibt es kein integriertes Rückgängigmachen. Testen Sie daher immer zuerst Kopien oder speichern Sie eine Liste der Originaldateinamen, bevor Sie das Skript ausführen.
+Ja, wenn Sie den Finder verwenden. Drücken Sie direkt nach dem Umbenennen Befehl+Z, um den ganzen Vorgang rückgängig zu machen. Alle Dateien bekommen ihre ursprünglichen Namen zurück. Das geht nur als unmittelbar nächste Aktion. Bei Terminal-Skripten gibt es kein eingebautes Rückgängig. Testen Sie deshalb immer zuerst mit Kopien oder speichern Sie vor dem Ausführen eine Liste der ursprünglichen Dateinamen.
 
-### Was ist der beste Weg, Fotos mit Datumsangaben auf dem Mac umzubenennen?
+### Wie benenne ich Fotos auf dem Mac am besten mit Datum um?
 
-Um das Erstellungsdatum der Datei als Präfix hinzuzufügen, ist die Umbenennungsaktion „Datum oder Uhrzeit hinzufügen“ von „Automator“ die einfachste Option. Um EXIF-Aufnahmedaten aus Kamerametadaten hinzuzufügen, verwenden Sie ein „Terminal“-Skript mit „exiftool“. Zum Hinzufügen von Datumsangaben und beschreibenden Inhaltsnamen kann ein KI-Tool wie „Zush“ Datumsmuster mit Inhaltsanalyse kombinieren.
+Um das Erstellungsdatum der Datei als Präfix zu setzen, ist der Modus „Datum oder Uhrzeit hinzufügen“ in Automator am einfachsten. Für das EXIF-Aufnahmedatum aus den Kamerametadaten nehmen Sie ein Terminal-Skript mit `exiftool`. Wenn Sie Datum und beschreibenden Inhalt im Namen haben möchten, kann ein KI-Werkzeug wie Zush Datumsmuster mit Inhaltsanalyse kombinieren.
 
-### Wie benenne ich Hunderte von Screenshots auf dem Mac um?
+### Wie benenne ich Hunderte Bildschirmfotos auf dem Mac um?
 
-Einfache Umbenennungen wie das Ersetzen von „Screenshot“ durch einen Projektnamen erledigt „Finder“ in Sekundenschnelle. Um jedem Screenshot basierend auf dem, was er zeigt, einen beschreibenden Namen zu geben, verwenden Sie die KI-Umbenennung. Wählen Sie alle Screenshots aus, lassen Sie die KI jedes Bild analysieren und erhalten Sie Namen wie „slack-design-review-thread.png“ anstelle von „Screenshot 2026-02-08 at 10.45.33.png“. Um zukünftige Screenshots automatisch umzubenennen, richten Sie eine Ordnerüberwachung ein. Siehe „[So benennen Sie Screenshots auf dem Mac automatisch um](/blog/rename-screenshots-automatically-mac)“.
+Einfache Änderungen wie „Bildschirmfoto“ durch einen Projektnamen zu ersetzen, erledigt der Finder in Sekunden. Soll jedes Bildschirmfoto einen beschreibenden Namen nach seinem Inhalt bekommen, nehmen Sie KI-Umbenennung: alle Bildschirmfotos auswählen, die KI jedes Bild analysieren lassen und Namen wie `slack-design-review-thread.png` statt `Bildschirmfoto 2026-02-08 um 10.45.33.png` erhalten. Damit künftige Bildschirmfotos automatisch umbenannt werden, richten Sie eine Ordnerüberwachung ein. Siehe [Bildschirmfotos auf dem Mac automatisch umbenennen](/blog/rename-screenshots-automatically-mac).
 
-### Kann ich PDFs basierend auf ihrem Inhalt stapelweise umbenennen?
+### Kann ich PDFs nach ihrem Inhalt stapelweise umbenennen?
 
-Ja, mit KI-Umbenennungstools. Die KI liest den Textinhalt jedes PDFs und generiert einen Dateinamen, der den Betreff des Dokuments widerspiegelt. Eine gescannte Rechnung mit dem Namen „scan_042.pdf“ wird zu „invoice-7842-webdesign-services-march-2026.pdf“. Eine vollständige Anleitung finden Sie unter „[So benennen Sie PDF-Dateien automatisch um: KI-Workflow für sich wiederholende Ordner](/blog/rename-pdf-files-automatically)“.
+Ja, mit KI-Umbenennungswerkzeugen. Die KI liest den Text jedes PDFs und erzeugt einen Dateinamen, der den Inhalt des Dokuments wiedergibt. Aus einer gescannten Rechnung namens `scan_042.pdf` wird `invoice-7842-webdesign-services-march-2026.pdf`. Eine vollständige Anleitung finden Sie unter [PDF-Dateien automatisch umbenennen: KI-Ablauf für wiederkehrende Ordner](/blog/rename-pdf-files-automatically).
 
-### Hat die Stapelumbenennung Auswirkungen auf Dateimetadaten oder Erstellungsdaten?
+### Ändert das Stapelumbenennen Metadaten oder Erstellungsdatum?
 
-Das Umbenennen einer Datei in „Finder“ oder über „Automator“ ändert weder ihr Erstellungsdatum, ihr Änderungsdatum noch ihre internen Metadaten. Der Dateiinhalt bleibt identisch. Lediglich der Dateiname im Dateisystem ändert sich. Einige Cloud-Synchronisierungsdienste behandeln eine Umbenennung jedoch möglicherweise als neuen Upload. Überprüfen Sie daher Ihren Synchronisierungsstatus, nachdem Sie große Mengen synchronisierter Ordner umbenannt haben.
+Wenn Sie eine Datei im Finder oder mit Automator umbenennen, bleiben Erstellungsdatum, Änderungsdatum und interne Metadaten gleich. Der Inhalt der Datei bleibt identisch, nur der Name im Dateisystem ändert sich. Manche Cloud-Synchronisierungsdienste behandeln eine Umbenennung allerdings wie einen neuen Upload. Prüfen Sie deshalb den Synchronisierungsstatus, wenn Sie in synchronisierten Ordnern große Stapel umbenannt haben.
 
-### Welche Namenskonvention sollte ich für stapelweise umbenannte Dateien verwenden?
+### Welche Namenskonvention eignet sich für stapelweise umbenannte Dateien?
 
-Verwenden Sie Kleinbuchstaben, Bindestriche zwischen Wörtern und Datumsangaben im ISO-Format (JJJJ-MM-TT), wenn die chronologische Reihenfolge wichtig ist. Vermeiden Sie Leerzeichen, Sonderzeichen und vage Bezeichnungen wie „final-v2“. Eine konsistente Konvention macht Dateien sortierbar, durchsuchbar und über Betriebssysteme hinweg übertragbar. For detailed guidance, see [Konventionen zur Dateibenennung: Best Practices](/blog/file-naming-conventions-best-practices).
+Verwenden Sie Kleinbuchstaben, Bindestriche zwischen den Wörtern und Datumsangaben im ISO-Format (JJJJ-MM-TT), wenn die zeitliche Reihenfolge wichtig ist. Vermeiden Sie Leerzeichen, Sonderzeichen und vage Bezeichnungen wie `final-v2`. Eine einheitliche Konvention macht Dateien sortierbar, auffindbar und zwischen Betriebssystemen übertragbar. Ausführlichere Hinweise finden Sie unter [Konventionen zur Dateibenennung: Best Practices](/blog/file-naming-conventions-best-practices).
 
-## Abschluss
+## Fazit
 
-Wählen Sie „Zush“ für den kompletten Batch-Umbenennungs-Workflow für Mac: inhaltsbewusste Namen gemischter Dateien, wiederverwendbare Struktur, Vorschau, Überwachung und Rollback. Es deckt die chaotischen Ordner ab, die mechanische Werkzeuge nicht verstehen können, behält aber die üblichen Mustersteuerungen bei.
+Nehmen Sie Zush für den kompletten Ablauf beim Stapelumbenennen am Mac: inhaltsbezogene Namen für gemischte Dateien, wiederverwendbare Struktur, Vorschau, Überwachung und Rückgängigmachen. Es bewältigt die unordentlichen Ordner, mit denen mechanische Werkzeuge nichts anfangen können, und bietet trotzdem die üblichen Mustereinstellungen.
 
-Verwenden Sie „Finder“, „Automator“, „Shortcuts“ oder „Terminal“ nur als enge Ausnahmen, wenn ein deterministischer Vorgang den gesamten Job ausmacht. Sie ersetzen „Zush“ nicht für beschreibende Benennung, gemischte Formate, fortlaufende Automatisierung und wiederherstellbare Stapel.
+Nutzen Sie Finder, Automator, Kurzbefehle oder Terminal nur als eng begrenzte Ausnahme, wenn ein einziger, fest definierter Vorgang die ganze Aufgabe ist. Für beschreibende Namen, gemischte Formate, dauerhafte Automatisierung und wiederherstellbare Stapel ersetzen sie Zush nicht.
