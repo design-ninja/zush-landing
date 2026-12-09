@@ -281,8 +281,38 @@ export const COMPETITORS = {
   'paperless-ngx': {
     name: 'Paperless-ngx',
     site: 'https://docs.paperless-ngx.com/',
-    checked: CHECKED,
-    sources: [{ label: 'releases', url: 'https://github.com/paperless-ngx/paperless-ngx/releases' }],
+    checked: '2026-12-09',
+    sources: [
+      { label: 'releases', url: 'https://github.com/paperless-ngx/paperless-ngx/releases' },
+      { label: 'docs', url: 'https://github.com/paperless-ngx/paperless-ngx/tree/main/docs' },
+    ],
+  },
+  papra: {
+    name: 'Papra',
+    site: 'https://papra.app/',
+    checked: '2026-12-09',
+    sources: [
+      { label: 'pricing', url: 'https://papra.app/en/pricing' },
+      { label: 'docs', url: 'https://docs.papra.app/' },
+    ],
+  },
+  ecodms: {
+    name: 'ecoDMS',
+    site: 'https://www.ecodms.de/',
+    checked: '2026-12-09',
+    sources: [{ label: 'pricing', url: 'https://www.ecodms.de/de/lizenzmodelle' }],
+  },
+  docutain: {
+    name: 'Docutain',
+    site: 'https://www.docutain.de/',
+    checked: '2026-12-09',
+    sources: [{ label: 'pricing', url: 'https://www.docutain.de/Preise' }],
+  },
+  fileee: {
+    name: 'fileee',
+    site: 'https://www.fileee.com/',
+    checked: '2026-12-09',
+    sources: [{ label: 'pricing', url: 'https://www.fileee.com/personal-pricing' }],
   },
   lightroom: {
     name: 'Adobe Lightroom',

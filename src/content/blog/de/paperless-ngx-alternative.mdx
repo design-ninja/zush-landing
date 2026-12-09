@@ -1,0 +1,159 @@
+---
+title: "Paperless-ngx Alternative ohne Server: 6 Wege (2026)"
+description: "Paperless-ngx Alternative gesucht? 6 Optionen ohne eigenen Server im Vergleich: Zush, Papra, ecoDMS, DEVONthink, Docutain und fileee, mit Preisen und Speicherort."
+date: "2026-12-09"
+slug: "paperless-ngx-alternative"
+locale: "de"
+translationOf: "ai-document-renamer-guide"
+platform: "general"
+topic: "comparisons"
+tags:
+  - "Dokumentenverwaltung"
+  - "Tool-Vergleiche"
+  - "Papierloses Büro"
+  - "Dateiorganisation"
+tldr: "Paperless-ngx ist ein kostenloses Dokumentenarchiv, das Sie selbst mit Docker, Datenbank und Backups betreiben. Wer das nicht möchte, hat zwei Richtungen: ein anderes Archiv (Papra, ecoDMS, DEVONthink, Docutain, fileee) oder gar kein Archiv, sondern Ordnung im normalen Dateisystem. Dafür liest Zush jedes Dokument, benennt es nach Datum, Absender und Art und sortiert es in Ordner, auf Mac und Windows, mit 50 kostenlosen Umbenennungen."
+earlyTaskExample: false
+reviewed: "2026-12-09"
+---
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogHighlight from '@/components/blog/BlogHighlight.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+import BlogSources from '@/components/blog/BlogSources.astro';
+
+Kurze Antwort: Die passende **Paperless-ngx Alternative** hängt davon ab, was Sie an Paperless-ngx stört. Wenn es der Server ist, also Docker, Datenbank, Updates und Backups, dann brauchen Sie vielleicht gar kein Archivsystem: [Zush](/de/ai-file-organizer) liest PDFs und Scans, gibt ihnen Namen wie `2026-11-03_Stadtwerke_Rechnung.pdf` und sortiert sie in normale Ordner auf Ihrem Mac oder PC. Wenn Sie ein Archiv mit Tags und Volltextsuche behalten möchten, nur ohne Administration, passen Papra (gehostet), ecoDMS, DEVONthink, Docutain oder fileee.
+
+**So haben wir geprüft:** Verfasst vom Team hinter [Zush](/de). Funktionen und Preise der anderen Tools haben wir am 9. Dezember 2026 auf den Websites der Anbieter und im GitHub-Repository von Paperless-ngx nachgelesen ([Quellen unten](#quellen-und-wie-wir-geprüft-haben)). Der Artikel vergleicht dokumentierte Funktionen. Die Zahlen zu Zush stammen aus unserem eigenen Test vom 1. Dezember 2026.
+
+## Die Alternativen im Überblick
+
+| Tool | Ansatz | Läuft auf | Dokumente liegen | Preis |
+|---|---|---|---|---|
+| **Zush** | <BlogHighlight>Kein Archiv: KI benennt Dateien und sortiert sie in normale Ordner</BlogHighlight> | Mac (macOS 15+), Windows 10/11 | In Ihren eigenen Ordnern | 50 kostenlose Umbenennungen ohne Konto; 10 $/Monat oder 48 $ einmalig |
+| Papra | Schlankes Open-Source-Archiv, auch gehostet | Browser; selbst gehostet per Docker oder als Cloud-Dienst | Auf Ihrem Server oder in der Papra-Cloud (Europa) | Kostenlos bis 512 MB; Plus 9 $/Monat |
+| ecoDMS | Klassisches DMS aus Aachen | Windows, Linux, macOS, NAS | Auf Ihrem Rechner, Server oder NAS | Ab 89 € inkl. MwSt. |
+| DEVONthink | Dokumentendatenbank für den Mac | Mac, dazu iPhone und iPad | Lokal in Datenbanken auf dem Mac | 99 $ (Standard), 199 $ (Pro) |
+| Docutain | Scanner-App mit Ablage | iOS, Android, Windows | Lokal auf dem Gerät, Cloud optional | Mobil kostenlos; Windows ab 2,08 €/Monat |
+| fileee | Cloud-Assistent für Papierkram | iOS, Android, Web | Bei einem deutschen Serveranbieter | 10 Dokumente/Monat kostenlos; ab 3,99 €/Monat |
+| Paperless-ngx | Selbst gehostetes Archiv mit Weboberfläche | Eigener Server oder NAS, meist Docker | Auf Ihrem Server | Kostenlos, Open Source (GPL-3.0) |
+
+## Was Paperless-ngx gut kann
+
+Paperless-ngx (Version 3.5.1 vom 18. November 2026) ist ein quelloffenes Dokumentenarchiv mit Weboberfläche. Es erkennt Text mit Tesseract in mehr als 100 Sprachen und speichert jedes Dokument als PDF/A neben dem unveränderten Original. Per maschinellem Lernen schlägt es Tags, Korrespondenten und Dokumenttypen vor. Dazu kommen Volltextsuche, Import aus E-Mail-Postfächern, Benutzerrechte und Workflows.
+
+Alles bleibt auf Ihrem eigenen Server. Für viele ist genau das der Grund, Paperless-ngx zu nutzen, und für ein Archiv mit Tausenden Dokumenten, das mehrere Personen im Browser durchsuchen, ist es eine sehr gute Wahl.
+
+## Warum Leute nach einer Alternative suchen
+
+- **Der Betrieb.** Die Dokumentation empfiehlt Docker Compose. Dazu gehören eine Datenbank (empfohlen wird PostgreSQL) und ein Redis-kompatibler Broker. Updates und Backups liegen bei Ihnen.
+- **Die Hardware.** Ein Server oder NAS muss laufen, damit das Archiv erreichbar ist.
+- **Die Dateien gehören dem System.** Paperless-ngx legt die Dokumente zwar als normale Dateien ab, Namen und Ordner verwaltet es aber selbst. Wer einfach im Finder oder Explorer arbeiten will, arbeitet am Archiv vorbei.
+- **Der Umfang.** Für ein paar Hundert Rechnungen, Verträge und Briefe im Jahr ist ein Dokumentenserver oft mehr, als man braucht.
+
+## 1. Zush: Ordnung ohne Archiv
+
+Zush geht einen anderen Weg als Paperless-ngx. Es gibt keine Datenbank und keinen Import. Die App liest jede Datei, schlägt einen Namen aus Datum, Absender und Dokumentart vor und kann den ganzen Stapel nach einer Anweisung in Ordner sortieren, zum Beispiel:
+
+> Rechnungen nach Unternehmen und Belege nach Monat gruppieren.
+
+Die Dateien bleiben, wo Sie sie haben wollen: in Dokumente, auf dem NAS, in iCloud oder OneDrive. Gefunden werden sie über Spotlight oder die Windows-Suche, weil der Name schon sagt, was drin ist. Scans ohne Textebene liest Zush ebenfalls.
+
+**Was Sie von Paperless-ngx wiederfinden:**
+
+- **Den Eingangsordner.** Ein überwachter Ordner (Monitor) übernimmt neue Dateien automatisch, etwa das Ziel Ihres Scanners.
+- **Lokale Verarbeitung.** Mit Ollama oder LM Studio läuft die Analyse auf Ihrem Rechner. Zush führt durch die Ollama-Einrichtung, ein Terminal brauchen Sie nicht.
+- **Duplikate.** Exakte Kopien erkennt Zush am Inhalt und markiert sie.
+- **Kontrolle.** Vor jeder Änderung sehen Sie alle neuen Namen und Zielordner. Die Rename History macht ganze Stapel wieder rückgängig.
+
+In unserem Test vom 1. Dezember 2026 sortierte Zush 3.28.0 auf dem Mac einen Ordner mit 33 Dateien, darunter 4 Scans ohne Textebene, in 5 Ordner, benannte alle 33 im selben Durchgang um und markierte die 3 exakten Kopien. Die Namen standen nach weniger als 8 Sekunden, der Ordnerplan nach etwa 21 Sekunden. Den ganzen Ablauf zeigt der [Vergleich der KI-Dateisortierer](/blog/best-ai-file-sorters#hands-on-test-four-sorters-the-same-33-files).
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Sortiervorschau von Zush für Mac: 33 Dateien unter Financial Documents und weiteren Ordnern gruppiert, Kopien als DUPLICATE markiert." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Zush im Test: Jeder neue Name und jeder Zielordner steht fest, bevor sich etwas bewegt.</figcaption>
+</figure>
+
+**Nehmen Sie Zush, wenn** Sie Ihre Dokumente in normalen Ordnern behalten und nur das Benennen und Einsortieren loswerden wollen. Die Einmallizenz für 48 $ gilt für bis zu drei Macs und PCs.
+
+<BlogCTA placement='inline' platform='general' />
+
+## 2. Papra: das schlanke Archiv, auch ohne eigenen Server
+
+Papra ist eine quelloffene Dokumentenplattform (AGPL-3.0), die Paperless-ngx im Aufbau am nächsten kommt: Tags, Tagging-Regeln, Volltextsuche, Textextraktion aus Scans und Import per E-Mail. Sie können Papra selbst per Docker betreiben oder den gehosteten Dienst nutzen, dessen Daten laut Anbieter in Europa liegen.
+
+Der kostenlose Plan umfasst 512 MB Speicher und drei Mitglieder. Plus kostet 9 $ im Monat oder 90 $ im Jahr und bietet 5 GB.
+
+**Nehmen Sie Papra, wenn** Sie das Archivprinzip mögen und den Betrieb abgeben wollen.
+
+## 3. ecoDMS: das klassische DMS zum Festpreis
+
+ecoDMS aus Aachen läuft auf Windows, Linux, macOS und NAS-Systemen und bringt Texterkennung und Volltextsuche mit. Die Lizenz kostet ab 89 € inklusive Mehrwertsteuer. Vor dem Kauf lässt sich die Software kostenlos testen.
+
+**Nehmen Sie ecoDMS, wenn** Sie ein deutschsprachiges DMS mit Support suchen und es selbst installieren.
+
+## 4. DEVONthink: die Dokumentendatenbank für den Mac
+
+DEVONthink 4 speichert Dokumente in Datenbanken, die lokal auf dem Mac liegen, und synchronisiert sie auf Wunsch verschlüsselt mit iPhone und iPad. Gescannte Dokumente macht es durchsuchbar. Die Standard-Edition kostet 99 $, Pro 199 $, jeweils mit zwei Plätzen und einem Jahr Updates.
+
+**Nehmen Sie DEVONthink, wenn** Sie nur am Mac arbeiten und ein vollständiges Recherche- und Ablagesystem möchten.
+
+## 5. Docutain: scannen und ablegen mit dem Handy
+
+Docutain kommt aus Koblenz und beginnt beim Scannen: Die App für iOS und Android ist kostenlos, Texterkennung und Ablage laufen laut Anbieter auf dem Gerät, eine Cloud-Synchronisation ist optional. Die Windows-Version kostet 2,08 € im Monat bei jährlicher Zahlung und gilt für bis zu drei Geräte.
+
+**Nehmen Sie Docutain, wenn** Ihre Dokumente vor allem auf Papier ankommen und Sie mit dem Smartphone scannen.
+
+## 6. fileee: der Cloud-Assistent
+
+fileee sortiert gescannte oder importierte Dokumente automatisch, mit Tags, Erinnerungen und Textsuche. Die Daten liegen laut Anbieter bei einem deutschen Serveranbieter. Kostenlos sind 10 Dokumente im Monat. Basic kostet 3,99 € im Monat bei jährlicher Zahlung und umfasst 50 Dokumente im Monat. Die Privattarife sind für private Nutzung gedacht, für Unternehmen gibt es eigene Tarife.
+
+**Nehmen Sie fileee, wenn** Sie sich um nichts kümmern wollen und ein Cloud-Dienst für Sie in Ordnung ist.
+
+<BlogProductIntro
+  title="Ein Dokumentenserver ist eine Lösung. Ordentliche Dateinamen sind eine andere."
+  description="Zush liest PDFs, Scans und Office-Dateien, benennt sie nach Inhalt und sortiert sie in die Ordner, die Sie ohnehin nutzen. Auf Wunsch komplett lokal mit Ollama."
+  links={[
+    { href: '/de/mac', label: 'Zush für Mac' },
+    { href: '/de/windows', label: 'Zush für Windows' },
+    { href: '/de/ai-file-sorter', label: 'KI-Dateisortierer' },
+  ]}
+/>
+
+## Paperless-ngx behalten oder wechseln?
+
+**Bleiben Sie bei Paperless-ngx, wenn** der Server läuft, Sie gern daran schrauben und mehrere Personen ein großes Archiv im Browser durchsuchen.
+
+**Wechseln Sie zu einem anderen Archiv, wenn** Sie Tags und Volltextsuche brauchen, die Administration aber abgeben möchten. Papra und fileee übernehmen den Betrieb, ecoDMS und DEVONthink laufen ohne Docker auf dem eigenen Rechner.
+
+**Wechseln Sie zu Zush, wenn** Ihnen normale Ordner reichen und die eigentliche Arbeit das Benennen und Einsortieren ist. Beides lässt sich auch kombinieren: Zush benennt die Dateien, bevor sie in den Eingangsordner eines Archivs wandern.
+
+Mehr zum Arbeiten mit Scans steht in der Anleitung [Gescannte Dokumente automatisch umbenennen](/de/blog/gescannte-dokumente-automatisch-umbenennen), mehr zu Rechnungen in [Rechnungen automatisch umbenennen](/de/blog/rechnungen-automatisch-umbenennen). Einen breiteren Vergleich bietet die Übersicht der [KI-Tools zur Dokumentenorganisation](/de/blog/best-ai-document-organizers-de).
+
+## Quellen und wie wir geprüft haben
+
+<BlogSources ids={['paperless-ngx', 'papra', 'ecodms', 'devonthink', 'docutain', 'fileee']} />
+
+## FAQ
+
+### Gibt es eine Paperless-ngx Alternative ohne Docker?
+
+Ja. ecoDMS und DEVONthink werden wie normale Programme installiert, Docutain und fileee sind Apps, und Papra gibt es als gehosteten Dienst. Zush ist eine Desktop-App für Mac und Windows und kommt ganz ohne Archivserver aus: Die Dateien bleiben in Ihren Ordnern.
+
+### Welche Alternative ist kostenlos?
+
+Papra ist bis 512 MB kostenlos, die mobile App von Docutain ebenfalls, und fileee verarbeitet 10 Dokumente im Monat gratis. Zush benennt die ersten 50 Dateien kostenlos, ohne Konto und ohne Karte. Paperless-ngx selbst bleibt kostenlos, wenn Sie den Server betreiben.
+
+### Bleiben meine Dokumente bei diesen Tools auf meinem Rechner?
+
+Bei ecoDMS, DEVONthink und Docutain liegen die Dokumente lokal. Papra und fileee speichern sie beim Anbieter, sofern Sie Papra nicht selbst hosten. Bei Zush bleiben die Dateien immer in Ihren Ordnern. Für die Analyse hängt es vom Modus ab: Mit Ollama oder LM Studio läuft sie auf Ihrem Rechner, mit Zush Cloud AI oder einem eigenen API-Schlüssel geht der Dateiinhalt an das gewählte Cloud-Modell.
+
+### Kann Zush Paperless-ngx ersetzen?
+
+Für viele private Ablagen und kleine Büros ja, weil Namen wie `2026-11-03_Stadtwerke_Rechnung.pdf` in sortierten Ordnern über die Systemsuche schnell zu finden sind. Wer Tags, eine Weboberfläche für mehrere Nutzer und eine eigene Volltextsuche über das Archiv braucht, ist mit einem Archivsystem wie Paperless-ngx oder Papra besser bedient.
+
+### Kann ich Zush zusammen mit Paperless-ngx nutzen?
+
+Ja. Zush kann einen Scan-Ordner überwachen, die Dateien benennen und in einen Zielordner legen. Wenn dieser Zielordner der Eingangsordner von Paperless-ngx ist, kommen die Dokumente dort schon mit einem lesbaren Namen an.
+
+### Liest Zush auch gescannte Dokumente?
+
+Ja. Zush liest PDFs ohne Textebene, Fotos von Belegen und Screenshots und leitet den Namen aus dem Inhalt ab. Im Test vom 1. Dezember 2026 waren 4 der 33 Dateien solche Scans, und alle bekamen einen passenden Namen.
