@@ -42,7 +42,11 @@ Antes de cualquier renombrado por lotes, copia unos cuantos archivos a una carpe
 2. Pulsa **F2** (o haz clic derecho y elige **Cambiar nombre**, el icono de un cursor de texto en Windows 11).
 3. Escribe el nuevo nombre, por ejemplo `Lisbon trip`, y pulsa **Intro**.
 
+![Ocho fotos seleccionadas en el File Explorer de Windows 11, con el nuevo nombre Lisbon trip escrito en el cuadro de cambio de nombre del primer archivo tras pulsar F2](/images/blog/batch-rename-windows-11/file-explorer-f2-rename.webp)
+
 Obtendrás `Lisbon trip (1).jpg`, `Lisbon trip (2).jpg`, etc. La numeración sigue el orden actual, así que ordena primero por **Fecha** si el orden importa. Pulsa **Ctrl+Z** inmediatamente para deshacer.
+
+![Las mismas ocho fotos tras pulsar Enter, renombradas de Lisbon trip (1) a Lisbon trip (8) por orden de fecha](/images/blog/batch-rename-windows-11/file-explorer-f2-result.webp)
 
 **Consejo:** para renombrar archivos uno tras otro, pulsa F2 en el primero, escribe su nombre y luego pulsa **Tab** para saltar al siguiente archivo.
 
@@ -86,6 +90,10 @@ Añadir un prefijo a todos los JPG:
 ```powershell
 (Get-ChildItem *.jpg) | Rename-Item -NewName { "Lisbon_" + $_.Name }
 ```
+
+Con `-WhatIf`, PowerShell muestra cada cambio de nombre que haría y no modifica nada:
+
+![Windows Terminal ejecutando el comando Rename-Item para añadir un prefijo con -WhatIf: una línea What if con el nombre antiguo y el nuevo para cada una de las ocho fotos](/images/blog/batch-rename-windows-11/powershell-rename-whatif.webp)
 
 Reemplazar los espacios por guiones:
 
@@ -169,6 +177,14 @@ Pulsa Ctrl+Z en File Explorer justo después de renombrar; esto funciona con F2 
 ### ¿Puedo renombrar archivos por lotes sin instalar nada?
 
 Sí. File Explorer (F2), el Símbolo del sistema (`ren`) y PowerShell (`Rename-Item`) vienen integrados en Windows 11 y 10.
+
+### ¿Hay alguna herramienta gratuita para renombrar archivos por lotes en Windows 11?
+
+Sí. PowerRename, de Microsoft, es gratis dentro de PowerToys y añade buscar y reemplazar, expresiones regulares y vista previa en directo. Bulk Rename Utility es gratis para uso personal y tiene muchas más opciones, a cambio de una ventana más recargada. Si te basta la numeración de F2 que trae Windows, no hace falta instalar nada. Zush ofrece 50 renombrados con IA gratis.
+
+### ¿Por qué Windows 11 no me deja cambiar el nombre de los archivos?
+
+Lo más habitual es que otra aplicación tenga el archivo abierto. Ciérrala, o cierra el panel de vista previa del File Explorer, y vuelve a intentarlo. Windows también rechaza nombres que contienen `\ / : * ? " < > |` y rutas de más de 260 caracteres. Los archivos de carpetas del sistema como `C:\Program Files` necesitan permisos de administrador para cambiarles el nombre.
 
 ### ¿Cómo renombro archivos según su contenido en Windows?
 

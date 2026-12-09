@@ -42,7 +42,11 @@ Herhangi bir toplu yeniden adlandırmadan önce birkaç dosyayı bir test klasö
 2. **F2**'ye basın (veya sağ tıklayıp **Yeniden adlandır**'ı seçin; Windows 11'de bu, bir metin imleci simgesidir).
 3. Yeni adı yazın, örneğin `Lisbon trip`, ve **Enter**'a basın.
 
+![Windows 11 File Explorer içinde seçili sekiz fotoğraf; F2 tuşuna basıldıktan sonra ilk dosyanın ad kutusuna Lisbon trip yazılmış](/images/blog/batch-rename-windows-11/file-explorer-f2-rename.webp)
+
 `Lisbon trip (1).jpg`, `Lisbon trip (2).jpg` gibi adlar elde edersiniz. Numaralandırma geçerli sıralama düzenini izler; bu yüzden sıra önemliyse önce **Tarih**'e göre sıralayın. Geri almak için hemen **Ctrl+Z**'ye basın.
+
+![Enter tuşundan sonra aynı sekiz fotoğraf, tarih sırasına göre Lisbon trip (1) ile Lisbon trip (8) arasında yeniden adlandırılmış](/images/blog/batch-rename-windows-11/file-explorer-f2-result.webp)
 
 **İpucu:** Dosyaları art arda yeniden adlandırmak için ilkinde F2'ye basın, adını yazın, ardından bir sonraki dosyaya geçmek için **Tab**'a basın.
 
@@ -86,6 +90,10 @@ Her JPG dosyasına önek ekleme:
 ```powershell
 (Get-ChildItem *.jpg) | Rename-Item -NewName { "Lisbon_" + $_.Name }
 ```
+
+`-WhatIf` eklendiğinde PowerShell yapacağı her yeniden adlandırmayı listeler ve hiçbir şeyi değiştirmez:
+
+![Windows Terminal içinde ön ek ekleyen Rename-Item komutu -WhatIf ile çalıştırılmış; sekiz fotoğrafın her biri için eski ve yeni adı gösteren bir What if satırı](/images/blog/batch-rename-windows-11/powershell-rename-whatif.webp)
 
 Boşlukları tire ile değiştirme:
 
@@ -169,6 +177,14 @@ Yeniden adlandırmanın hemen ardından File Explorer'da Ctrl+Z'ye basın; bu, F
 ### Hiçbir şey yüklemeden dosyaları toplu olarak yeniden adlandırabilir miyim?
 
 Evet. File Explorer (F2), Komut İstemi (`ren`) ve PowerShell (`Rename-Item`) Windows 11 ve 10'a yerleşik olarak gelir.
+
+### Windows 11’de dosyaları toplu yeniden adlandırmak için ücretsiz bir araç var mı?
+
+Evet. Microsoft’un PowerRename aracı PowerToys içinde ücretsizdir; bul ve değiştir, düzenli ifadeler ve canlı önizleme sunar. Bulk Rename Utility kişisel kullanımda ücretsizdir ve çok daha fazla seçeneğe sahiptir, ama penceresi de o kadar kalabalıktır. F2 ile gelen yerleşik numaralandırma yetiyorsa hiçbir şey yüklemeniz gerekmez. Zush, 50 yapay zekâ ile yeniden adlandırmayı ücretsiz verir.
+
+### Windows 11 dosyaları yeniden adlandırmama neden izin vermiyor?
+
+Çoğu zaman dosya başka bir uygulamada açıktır. O uygulamayı ya da File Explorer’daki önizleme bölmesini kapatıp yeniden deneyin. Windows ayrıca `\ / : * ? " < > |` içeren adları ve 260 karakterden uzun yolları kabul etmez. `C:\Program Files` gibi sistem klasörlerindeki dosyaları yeniden adlandırmak için yönetici hakları gerekir.
 
 ### Windows'ta dosyaları içeriğine göre nasıl yeniden adlandırırım?
 

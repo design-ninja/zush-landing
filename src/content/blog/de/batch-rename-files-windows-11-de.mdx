@@ -42,7 +42,11 @@ Kopieren Sie vor jeder Stapelumbenennung ein paar Dateien in einen Testordner un
 2. Drücken Sie **F2** (oder klicken Sie mit der rechten Maustaste und wählen Sie **Umbenennen**, in Windows 11 das Symbol mit einem Textcursor).
 3. Geben Sie den neuen Namen ein, zum Beispiel `Lisbon trip`, und drücken Sie **Enter**.
 
+![Acht ausgewählte Fotos im Windows 11 File Explorer; nach F2 steht der neue Name Lisbon trip im Umbenennungsfeld der ersten Datei](/images/blog/batch-rename-windows-11/file-explorer-f2-rename.webp)
+
 Sie erhalten `Lisbon trip (1).jpg`, `Lisbon trip (2).jpg` und so weiter. Die Nummerierung folgt der aktuellen Sortierreihenfolge. Sortieren Sie daher zuerst nach **Datum**, wenn die Reihenfolge wichtig ist. Drücken Sie sofort **Strg+Z**, um den Vorgang rückgängig zu machen.
+
+![Dieselben acht Fotos nach Enter, nach Datum umbenannt in Lisbon trip (1) bis Lisbon trip (8)](/images/blog/batch-rename-windows-11/file-explorer-f2-result.webp)
 
 **Tipp:** Um Dateien nacheinander umzubenennen, drücken Sie bei der ersten Datei F2, geben ihren Namen ein und springen dann mit **Tab** zur nächsten Datei.
 
@@ -86,6 +90,10 @@ Ein Präfix zu jeder JPG-Datei hinzufügen:
 ```powershell
 (Get-ChildItem *.jpg) | Rename-Item -NewName { "Lisbon_" + $_.Name }
 ```
+
+Mit `-WhatIf` zeigt PowerShell jede geplante Umbenennung an und ändert nichts:
+
+![Windows Terminal mit dem Rename-Item-Befehl für ein Präfix und -WhatIf: für jedes der acht Fotos eine What-if-Zeile mit altem und neuem Namen](/images/blog/batch-rename-windows-11/powershell-rename-whatif.webp)
 
 Leerzeichen durch Bindestriche ersetzen:
 
@@ -169,6 +177,14 @@ Drücken Sie direkt nach dem Umbenennen Strg+Z im File Explorer; das funktionier
 ### Kann ich Dateien im Stapel umbenennen, ohne etwas zu installieren?
 
 Ja. File Explorer (F2), Eingabeaufforderung (`ren`) und PowerShell (`Rename-Item`) sind alle in Windows 11 und 10 integriert.
+
+### Gibt es ein kostenloses Tool zum Stapelumbenennen in Windows 11?
+
+Ja. PowerRename von Microsoft ist als Teil von PowerToys kostenlos und bringt Suchen und Ersetzen, reguläre Ausdrücke und eine Live-Vorschau mit. Bulk Rename Utility ist für die private Nutzung kostenlos und hat deutlich mehr Optionen, dafür ein volleres Fenster. Reicht die eingebaute Nummerierung mit F2, müssen Sie nichts installieren. Zush bietet 50 KI-Umbenennungen kostenlos.
+
+### Warum lässt Windows 11 mich Dateien nicht umbenennen?
+
+Meist hat ein anderes Programm die Datei geöffnet. Schließen Sie es oder den Vorschaubereich im File Explorer und versuchen Sie es erneut. Windows lehnt außerdem Namen mit `\ / : * ? " < > |` ab, ebenso Pfade über 260 Zeichen. Dateien in Systemordnern wie `C:\Program Files` lassen sich nur mit Administratorrechten umbenennen.
 
 ### Wie benenne ich Dateien in Windows anhand ihres Inhalts um?
 

@@ -42,7 +42,11 @@ Kopieer vóór elke bulkhernoeming een paar bestanden naar een testmap en probee
 2. Druk op **F2** (of klik met de rechtermuisknop en kies **Naam wijzigen**, het pictogram van een tekstcursor in Windows 11).
 3. Typ de nieuwe naam, bijvoorbeeld `Lisbon trip`, en druk op **Enter**.
 
+![Acht geselecteerde foto’s in de File Explorer van Windows 11; na F2 staat de nieuwe naam Lisbon trip in het naamvak van het eerste bestand](/images/blog/batch-rename-windows-11/file-explorer-f2-rename.webp)
+
 Je krijgt `Lisbon trip (1).jpg`, `Lisbon trip (2).jpg`, enzovoort. De nummering volgt de huidige sorteervolgorde, dus sorteer eerst op **Datum** als de volgorde ertoe doet. Druk direct op **Ctrl+Z** om ongedaan te maken.
+
+![Dezelfde acht foto’s na Enter, op datum hernoemd tot Lisbon trip (1) tot en met Lisbon trip (8)](/images/blog/batch-rename-windows-11/file-explorer-f2-result.webp)
 
 **Tip:** om bestanden na elkaar te hernoemen, druk je op F2 bij het eerste bestand, typ je de naam en druk je op **Tab** om naar het volgende bestand te springen.
 
@@ -86,6 +90,10 @@ Een voorvoegsel toevoegen aan elke JPG:
 ```powershell
 (Get-ChildItem *.jpg) | Rename-Item -NewName { "Lisbon_" + $_.Name }
 ```
+
+Met `-WhatIf` toont PowerShell elke naamswijziging die het zou doen, zonder iets te veranderen:
+
+![Windows Terminal met het Rename-Item-commando voor een voorvoegsel en -WhatIf: per foto een What if-regel met de oude en de nieuwe naam](/images/blog/batch-rename-windows-11/powershell-rename-whatif.webp)
 
 Spaties vervangen door koppeltekens:
 
@@ -169,6 +177,14 @@ Druk direct na het hernoemen op Ctrl+Z in File Explorer; dit werkt voor F2 en Po
 ### Kan ik bestanden in bulk hernoemen zonder iets te installeren?
 
 Ja. File Explorer (F2), de opdrachtprompt (`ren`) en PowerShell (`Rename-Item`) zijn allemaal ingebouwd in Windows 11 en 10.
+
+### Is er een gratis tool om bestanden in bulk te hernoemen in Windows 11?
+
+Ja. PowerRename van Microsoft is gratis als onderdeel van PowerToys en voegt zoeken en vervangen, reguliere expressies en een live voorbeeld toe. Bulk Rename Utility is gratis voor persoonlijk gebruik en heeft veel meer opties, met een drukker venster als prijs. Is de ingebouwde nummering met F2 genoeg, dan hoeft u niets te installeren. Zush geeft 50 AI-hernoemingen gratis.
+
+### Waarom laat Windows 11 me geen bestanden hernoemen?
+
+Meestal heeft een andere app het bestand open. Sluit die app, of sluit het voorbeeldvenster in File Explorer, en probeer het opnieuw. Windows weigert ook namen met `\ / : * ? " < > |` en paden langer dan 260 tekens. Bestanden in systeemmappen zoals `C:\Program Files` kunt u alleen met beheerdersrechten hernoemen.
 
 ### Hoe hernoem ik bestanden op basis van hun inhoud in Windows?
 

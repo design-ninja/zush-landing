@@ -10,7 +10,7 @@ tags:
   - "File Explorer"
   - "Automation"
 tldr: "Select files in File Explorer and press F2 for a quick numbered sequence. Use PowerRename for find-and-replace, dates, and regex with a preview. Use PowerShell for anything scriptable. Use an AI renamer like Zush when each file needs its own descriptive name based on its content."
-reviewed: "2026-09-22"
+reviewed: "2026-12-09"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -40,7 +40,11 @@ Before any batch rename, copy a few files into a test folder and try the method 
 2. Press **F2** (or right-click and choose **Rename**, the icon of a text cursor in Windows 11).
 3. Type the new name, for example `Lisbon trip`, and press **Enter**.
 
+![Eight selected photos in Windows 11 File Explorer, with the new name Lisbon trip typed into the rename box of the first file after pressing F2](/images/blog/batch-rename-windows-11/file-explorer-f2-rename.webp)
+
 You get `Lisbon trip (1).jpg`, `Lisbon trip (2).jpg`, and so on. The numbering follows the current sort order, so sort by **Date** first if order matters. Press **Ctrl+Z** immediately to undo.
+
+![The same eight photos after pressing Enter, renamed Lisbon trip (1) to Lisbon trip (8) in date order](/images/blog/batch-rename-windows-11/file-explorer-f2-result.webp)
 
 **Tip:** to rename files one after another, press F2 on the first, type its name, then press **Tab** to jump to the next file.
 
@@ -84,6 +88,10 @@ Add a prefix to every JPG:
 ```powershell
 (Get-ChildItem *.jpg) | Rename-Item -NewName { "Lisbon_" + $_.Name }
 ```
+
+With `-WhatIf` added, PowerShell lists each rename it would make and changes nothing:
+
+![Windows Terminal running the Rename-Item prefix command with -WhatIf, listing a What if line with the old and new name for each of eight photos](/images/blog/batch-rename-windows-11/powershell-rename-whatif.webp)
 
 Replace spaces with hyphens:
 
@@ -167,6 +175,14 @@ Press Ctrl+Z in File Explorer right after renaming; this works for F2 and PowerR
 ### Can I batch rename files without installing anything?
 
 Yes. File Explorer (F2), Command Prompt (`ren`), and PowerShell (`Rename-Item`) are all built into Windows 11 and 10.
+
+### Is there a free tool for batch renaming files in Windows 11?
+
+Yes. Microsoft's PowerRename is free as part of PowerToys and adds find-and-replace, regular expressions, and a live preview. Bulk Rename Utility is free for personal use and has far more options, at the cost of a busier window. If the built-in F2 numbering is enough, you don't need to install anything. Zush gives 50 AI renames free.
+
+### Why won't Windows 11 let me rename files?
+
+Most often another app has the file open. Close it, or close the preview pane in File Explorer, and try again. Windows also refuses names that contain `\ / : * ? " < > |`, and paths longer than 260 characters. Files in system folders such as `C:\Program Files` need administrator rights to rename.
 
 ### How do I rename files by their content in Windows?
 

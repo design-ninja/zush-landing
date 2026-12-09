@@ -42,7 +42,11 @@ Prima di qualsiasi ridenominazione in blocco, copia alcuni file in una cartella 
 2. Premi **F2** (oppure fai clic con il pulsante destro e scegli **Rinomina**, l'icona con il cursore di testo in Windows 11).
 3. Digita il nuovo nome, ad esempio `Lisbon trip`, e premi **Invio**.
 
+![Otto foto selezionate nel File Explorer di Windows 11, con il nuovo nome Lisbon trip digitato nella casella di rinomina del primo file dopo F2](/images/blog/batch-rename-windows-11/file-explorer-f2-rename.webp)
+
 Otterrai `Lisbon trip (1).jpg`, `Lisbon trip (2).jpg` e così via. La numerazione segue l'ordinamento corrente, quindi se l'ordine conta ordina prima per **Data**. Premi subito **Ctrl+Z** per annullare.
+
+![Le stesse otto foto dopo Enter, rinominate da Lisbon trip (1) a Lisbon trip (8) in ordine di data](/images/blog/batch-rename-windows-11/file-explorer-f2-result.webp)
 
 **Suggerimento:** per rinominare i file uno dopo l'altro, premi F2 sul primo, digita il suo nome, poi premi **Tab** per passare al file successivo.
 
@@ -86,6 +90,10 @@ Aggiungere un prefisso a ogni JPG:
 ```powershell
 (Get-ChildItem *.jpg) | Rename-Item -NewName { "Lisbon_" + $_.Name }
 ```
+
+Con `-WhatIf`, PowerShell elenca ogni rinomina che farebbe senza modificare nulla:
+
+![Windows Terminal che esegue il comando Rename-Item per aggiungere un prefisso con -WhatIf: una riga What if con il nome vecchio e quello nuovo per ciascuna delle otto foto](/images/blog/batch-rename-windows-11/powershell-rename-whatif.webp)
 
 Sostituire gli spazi con trattini:
 
@@ -169,6 +177,14 @@ Premi Ctrl+Z in File Explorer subito dopo la ridenominazione; funziona per F2 e 
 ### Posso rinominare file in blocco senza installare nulla?
 
 Sì. File Explorer (F2), Prompt dei comandi (`ren`) e PowerShell (`Rename-Item`) sono tutti integrati in Windows 11 e 10.
+
+### Esiste uno strumento gratuito per rinominare file in blocco su Windows 11?
+
+Sì. PowerRename di Microsoft è gratuito all’interno di PowerToys e aggiunge trova e sostituisci, espressioni regolari e anteprima in tempo reale. Bulk Rename Utility è gratuito per uso personale e ha molte più opzioni, al prezzo di una finestra più affollata. Se ti basta la numerazione integrata con F2, non devi installare nulla. Zush offre 50 rinomine con IA gratis.
+
+### Perché Windows 11 non mi lascia rinominare i file?
+
+Di solito un’altra app ha il file aperto. Chiudila, oppure chiudi il riquadro di anteprima del File Explorer, e riprova. Windows rifiuta anche i nomi che contengono `\ / : * ? " < > |` e i percorsi oltre i 260 caratteri. Per rinominare i file nelle cartelle di sistema come `C:\Program Files` servono i diritti di amministratore.
 
 ### Come rinomino i file in base al loro contenuto in Windows?
 

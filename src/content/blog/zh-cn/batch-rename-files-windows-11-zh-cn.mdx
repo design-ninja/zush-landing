@@ -42,7 +42,11 @@ import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 2. 按 **F2**（或右键单击并选择 **重命名**，在 Windows 11 中是一个文本光标图标）。
 3. 输入新名称，例如 `Lisbon trip`，然后按 **Enter**。
 
+![在 Windows 11 File Explorer 中选中 8 张照片，按 F2 后在第一个文件的重命名框中输入 Lisbon trip](/images/blog/batch-rename-windows-11/file-explorer-f2-rename.webp)
+
 你会得到 `Lisbon trip (1).jpg`、`Lisbon trip (2).jpg`，依此类推。编号遵循当前的排序顺序，因此如果顺序很重要，请先按 **日期** 排序。如需撤销，请立即按 **Ctrl+Z**。
+
+![按 Enter 后的同样 8 张照片，已按日期顺序重命名为 Lisbon trip (1) 到 Lisbon trip (8)](/images/blog/batch-rename-windows-11/file-explorer-f2-result.webp)
 
 **提示：** 若要逐个重命名文件，先对第一个文件按 F2，输入其名称，然后按 **Tab** 跳转到下一个文件。
 
@@ -86,6 +90,10 @@ PowerShell 可以实现任何你能描述出来的命名模式。打开 **终端
 ```powershell
 (Get-ChildItem *.jpg) | Rename-Item -NewName { "Lisbon_" + $_.Name }
 ```
+
+加上 `-WhatIf` 后，PowerShell 只列出每一项将要进行的重命名，不做任何更改：
+
+![在 Windows Terminal 中运行带 -WhatIf 的 Rename-Item 加前缀命令，为 8 张照片逐一列出带旧名和新名的 What if 行](/images/blog/batch-rename-windows-11/powershell-rename-whatif.webp)
 
 将空格替换为连字符：
 
@@ -169,6 +177,14 @@ Get-ChildItem *.jpg | Sort-Object LastWriteTime | ForEach-Object {
 ### 不安装任何软件也能批量重命名文件吗？
 
 可以。File Explorer (F2)、命令提示符 (`ren`) 和 PowerShell (`Rename-Item`) 都内置于 Windows 11 和 10 中。
+
+### Windows 11 有免费的批量重命名工具吗？
+
+有。微软的 PowerRename 包含在 PowerToys 中，免费使用，支持查找和替换、正则表达式和实时预览。Bulk Rename Utility 个人使用免费，选项多得多，但界面也更复杂。如果 F2 自带的编号就够用，什么都不必安装。Zush 提供 50 次免费的 AI 重命名。
+
+### 为什么 Windows 11 不让我重命名文件？
+
+最常见的原因是另一个应用正打开着这个文件。关闭该应用，或关闭 File Explorer 的预览窗格，然后再试。Windows 也不接受包含 `\ / : * ? " < > |` 的名称，以及超过 260 个字符的路径。`C:\Program Files` 等系统文件夹中的文件需要管理员权限才能重命名。
 
 ### 如何在 Windows 中按文件内容重命名文件？
 

@@ -42,7 +42,11 @@ import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 2. **F2**를 누릅니다. 또는 마우스 오른쪽 버튼을 클릭하고 **이름 바꾸기**를 선택합니다. Windows 11에서는 텍스트 커서 아이콘입니다.
 3. 새 이름을 입력하고(예: `Lisbon trip`) **Enter**를 누릅니다.
 
+![Windows 11 File Explorer에서 사진 8장을 선택하고 F2를 누른 뒤 첫 파일의 이름 칸에 Lisbon trip을 입력한 화면](/images/blog/batch-rename-windows-11/file-explorer-f2-rename.webp)
+
 그러면 `Lisbon trip (1).jpg`, `Lisbon trip (2).jpg` 같은 이름이 만들어집니다. 번호는 현재 정렬 순서를 따르므로 순서가 중요하다면 먼저 **날짜**순으로 정렬하세요. 바로 **Ctrl+Z**를 누르면 실행 취소됩니다.
+
+![Enter를 누른 뒤의 같은 사진 8장. 날짜순으로 Lisbon trip (1)부터 Lisbon trip (8)까지 이름이 바뀌었다](/images/blog/batch-rename-windows-11/file-explorer-f2-result.webp)
 
 **팁:** 파일 이름을 차례로 바꾸려면 첫 번째 파일에서 F2를 누르고 이름을 입력한 다음 **Tab**을 눌러 다음 파일로 이동하세요.
 
@@ -86,6 +90,10 @@ PowerShell은 설명할 수 있는 모든 패턴을 처리할 수 있습니다. 
 ```powershell
 (Get-ChildItem *.jpg) | Rename-Item -NewName { "Lisbon_" + $_.Name }
 ```
+
+`-WhatIf`를 붙이면 PowerShell은 바꿀 이름을 하나씩 보여 주기만 하고 아무것도 바꾸지 않습니다.
+
+![Windows Terminal에서 접두사를 붙이는 Rename-Item 명령을 -WhatIf와 함께 실행해 사진 8장 각각의 이전 이름과 새 이름이 What if 줄로 표시된 화면](/images/blog/batch-rename-windows-11/powershell-rename-whatif.webp)
 
 공백을 하이픈으로 바꾸기:
 
@@ -170,6 +178,14 @@ File Explorer에서 파일을 선택하고 F2를 누른 다음 이름을 입력�
 ### 아무것도 설치하지 않고 파일 이름을 일괄 변경할 수 있나요?
 
 네. File Explorer(F2), 명령 프롬프트(`ren`), PowerShell(`Rename-Item`)은 모두 Windows 11과 10에 기본 내장되어 있습니다.
+
+### Windows 11에서 파일 이름을 일괄 변경하는 무료 도구가 있나요?
+
+있습니다. Microsoft의 PowerRename은 PowerToys에 포함된 무료 도구로, 찾아 바꾸기, 정규식, 실시간 미리 보기를 지원합니다. Bulk Rename Utility는 개인 용도로 무료이며 옵션이 훨씬 많지만 창이 그만큼 복잡합니다. F2 기본 번호 매기기로 충분하다면 아무것도 설치할 필요가 없습니다. Zush는 AI 이름 변경 50회를 무료로 제공합니다.
+
+### Windows 11에서 파일 이름이 바뀌지 않는 이유는 무엇인가요?
+
+대부분 다른 앱이 그 파일을 열어 두고 있기 때문입니다. 그 앱을 닫거나 File Explorer의 미리 보기 창을 닫은 뒤 다시 시도하세요. Windows는 `\ / : * ? " < > |`가 들어간 이름과 260자를 넘는 경로도 허용하지 않습니다. `C:\Program Files` 같은 시스템 폴더의 파일은 관리자 권한이 있어야 이름을 바꿀 수 있습니다.
 
 ### Windows에서 파일 내용을 기준으로 이름을 바꾸려면 어떻게 하나요?
 

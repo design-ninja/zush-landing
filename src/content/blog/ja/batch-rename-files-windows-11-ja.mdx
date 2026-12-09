@@ -42,7 +42,11 @@ import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 2. **F2** を押します(または右クリックして **名前の変更** を選びます。Windows 11 ではテキストカーソルのアイコンです)。
 3. 新しい名前(例:`Lisbon trip`)を入力し、**Enter** を押します。
 
+![Windows 11 の File Explorer で 8 枚の写真を選択し、F2 を押して先頭ファイルの名前欄に Lisbon trip と入力した状態](/images/blog/batch-rename-windows-11/file-explorer-f2-rename.webp)
+
 `Lisbon trip (1).jpg`、`Lisbon trip (2).jpg` のようになります。番号は現在の並べ替え順に従うため、順序が重要な場合は先に **更新日時** で並べ替えてください。元に戻すには、すぐに **Ctrl+Z** を押します。
+
+![Enter を押した後の同じ 8 枚。日付順に Lisbon trip (1) から Lisbon trip (8) へ変わっている](/images/blog/batch-rename-windows-11/file-explorer-f2-result.webp)
 
 **ヒント:** ファイル名を1つずつ続けて変更するには、最初のファイルで F2 を押して名前を入力し、**Tab** を押して次のファイルに移動します。
 
@@ -86,6 +90,10 @@ PowerShell なら、言葉で説明できるパターンはどんなものでも
 ```powershell
 (Get-ChildItem *.jpg) | Rename-Item -NewName { "Lisbon_" + $_.Name }
 ```
+
+`-WhatIf` を付けると、PowerShell は行う予定の名前変更を一覧表示するだけで、何も変更しません。
+
+![Windows Terminal で接頭辞を付ける Rename-Item コマンドを -WhatIf 付きで実行し、8 枚それぞれの旧名と新名が What if 行で表示された画面](/images/blog/batch-rename-windows-11/powershell-rename-whatif.webp)
 
 スペースをハイフンに置き換える:
 
@@ -170,6 +178,14 @@ File Explorer でファイルを選択して F2 を押し、名前を入力し�
 ### 何もインストールせずにファイル名を一括変更できますか?
 
 はい。File Explorer (F2)、コマンドプロンプト(`ren`)、PowerShell(`Rename-Item`)は、いずれも Windows 11 と 10 に標準搭載されています。
+
+### Windows 11 でファイル名を一括変更できる無料ツールはありますか？
+
+あります。Microsoft の PowerRename は PowerToys に含まれる無料ツールで、検索と置換、正規表現、リアルタイムのプレビューが使えます。Bulk Rename Utility は個人利用なら無料で、設定項目はずっと多いものの、画面はそのぶん複雑です。F2 による標準の連番で足りるなら、何もインストールする必要はありません。Zush は AI によるリネームを 50 件まで無料で試せます。
+
+### Windows 11 でファイル名を変更できないのはなぜですか？
+
+多くの場合、別のアプリがそのファイルを開いています。そのアプリを閉じるか、File Explorer のプレビューウィンドウを閉じてから、もう一度試してください。また Windows は `\ / : * ? " < > |` を含む名前や、260 文字を超えるパスを受け付けません。`C:\Program Files` などのシステムフォルダー内のファイルは、管理者権限がないと名前を変更できません。
 
 ### Windows でファイルの内容に基づいて名前を変更するには?
 
