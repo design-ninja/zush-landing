@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.23.2.0] - 2026-12-10
+
+### Improved
+- The link for buyers in the PRO window and in About is now called "Restore purchase". When the PRO window opens because the free credits ran out, it shows only the plans.
+
+### Fixed
+- When the free credits ran out while renaming from the File Explorer context menu or a monitored folder, the PRO window now opens, and monitoring no longer stops until Zush is restarted.
+- A batch of PDF files no longer gets stuck when Windows does not finish drawing a PDF page. That file is analyzed without its page images.
+- A PDF that Windows cannot draw no longer stops thumbnails from appearing for other files in AI Rename and Activity.
+
+
 ## [3.23.1.0] - 2026-12-08
 
 ### Improved
