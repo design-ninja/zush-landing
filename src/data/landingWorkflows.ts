@@ -7,7 +7,7 @@ export interface LandingWorkflow {
   steps: string[];
   example?: { before: string; after: string; caption: string };
   setupOptions?: Array<{ title: string; instructions: string; href: string; label: string }>;
-  image?: { src: string; alt: string; caption: string };
+  image?: { src: string; alt: string; caption: string; width?: number; height?: number };
   limit: string;
   links: Array<{ href: string; label: string }>;
 }
@@ -113,10 +113,19 @@ const workflows: Record<string, LandingWorkflow> = {
     heading: 'Turn scanner output into names you can verify',
     answer: 'Zush uses AI vision to suggest names from image-only scans without requiring a separate OCR pass. Start with the folder where your scanner saves PDFs or images, then choose document type, sender, and document date as naming fields.',
     steps: [
-      'Add a few representative scans, including a clear page, a multi-page document, and a poor-quality sample. Choose an AI mode that supports image analysis.',
-      'Build a Template and compare each proposed field with the scan. Distinguish the document date from the scan date; correct or set aside unreadable identifiers.',
-      'Apply the reviewed names and check rename history. Enable folder monitoring only after testing newly arriving scans and the naming convention.',
+      'Find the folder where your scanner saves files and copy a few scans into a test folder: a clear page, a multi-page document, and a poor-quality sample.',
+      'Add the test scans to Zush and choose an AI mode that supports image analysis. Zush reads each page image, so the PDFs do not need an OCR text layer.',
+      'Build a Template from the fields you search by, such as document date, sender, and document type.',
+      'Compare every proposed name with the scan. Check that the date is the one printed on the document and not the scan date; correct or set aside unreadable identifiers.',
+      'Apply the reviewed names and check rename history. Once the Template holds up on newly arriving scans, assign it to folder monitoring so each new scan is named as it lands.',
     ],
+    image: {
+      src: '/images/landing/scans/zush-windows-scanned-pdf-names.webp',
+      width: 1920,
+      height: 783,
+      alt: 'Zush for Windows listing four scanned PDFs, such as scan0001.pdf and doc04512320261113.pdf, each with a proposed descriptive name like Riverside Energy Co Electricity Statement October 2026.',
+      caption: 'Zush for Windows with four image-only scanned PDFs from our test set and the names it proposed. Nothing is renamed until you apply the batch.',
+    },
     example: { before: 'Scan0001.pdf', after: '2026-09-01_Acme_Statement.pdf', caption: 'Illustrative pattern: verified document date + sender + document type. The scan itself is unchanged.' },
     limit: 'Blurred text, handwriting, and conflicting dates can produce plausible but incorrect suggestions. Renaming a scan does not add a searchable OCR text layer to the PDF.',
     links: [{ href: '/blog/rename-scanned-documents-automatically', label: 'Compare scanner settings, OCR rules, and AI' }, { href: '/docs/folder-monitoring', label: 'Configure the scanner intake folder' }],
