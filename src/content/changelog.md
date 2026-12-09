@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.32.1] - 2026-12-09
+### Improved
+- Speech from audio and video files is uploaded in a smaller format, so cloud analysis is faster on slow connections.
+- Zush now reads web pages, XML and plain text saved with a .doc, .xls or .ppt extension.
+- The link for an earlier purchase is now called "Restore purchase", and the PRO window no longer shows it when it opens at the free credit limit.
+### Fixed
+- If the connection drops during analysis, files that already got results keep them, and the rest show "The network connection was lost" and can be retried.
+- When too many new installations from your network were registered in the last 24 hours, Zush shows one clear message instead of failing every file.
+- Folder sorting with your own Claude API key no longer fails on larger batches.
+
 ## [3.32.0] - 2026-12-06
 ### Improved
 - Auto folder sorting now splits the largest folder into subfolders, such as by vendor, even when some files went to other folders or a vendor appears only once.
