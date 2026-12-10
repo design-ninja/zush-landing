@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.23.3.0] - 2026-12-11
+
+### Improved
+- Scanned PDFs are read at full resolution, and up to five of their pages are used, so their names are more accurate. Japanese and Chinese text recognized in images no longer gets spaces between characters.
+- Text files, CSV files and music tags saved in older Japanese, Korean and Chinese encodings are now read correctly.
+- In names with Japanese, Korean or Chinese text, Title Case keeps Latin capitals, as in "国内EC市場", and the hyphens in codes such as "AP-500".
+- Quitting Zush while Rename All is running now waits for the files being renamed, so Activity keeps a record of every change. Stop and Quit skips the files that have not started yet.
+
+### Fixed
+- Undo for a file on a disconnected drive or network folder now asks you to reconnect it and keeps its record, instead of saying the file no longer exists. Undo All shows these files as skipped.
+- PRO subscribers no longer lose PRO for a while when their subscription renews.
+
+
 ## [3.23.2.0] - 2026-12-10
 
 ### Improved
