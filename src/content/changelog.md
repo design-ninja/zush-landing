@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.32.2] - 2026-12-10
+### Improved
+- Japanese, Chinese and Korean titles now stay whole in Title Case, and Latin words in them keep their capitals.
+- If you quit Zush while files are being renamed, it now explains the short wait and offers Stop and Quit.
+- When the AI declines part of a folder sorting plan, the rest of the files are still sorted.
+### Fixed
+- Each renamed file is recorded in Activity right after it moves, so quitting in the middle of a batch no longer loses its history.
+- Activity keeps the records of files on a disconnected drive, so you can undo them once the drive is back.
+- A naming pattern with the title followed by the date is no longer reset when Zush starts.
+- A PRO subscription no longer switches to the free plan for a moment while it renews.
+- Files sent for cloud analysis right after Zush starts no longer fail while the license check is still running.
+- If an App Store purchase is already used on the maximum number of Macs, Zush now shows why cloud analysis is limited.
+
 ## [3.32.1] - 2026-12-09
 ### Improved
 - Speech from audio and video files is uploaded in a smaller format, so cloud analysis is faster on slow connections.
