@@ -71,6 +71,7 @@ export interface FooterProductLinks {
   press: string;
   author: string;
   homebrew: string;
+  chocolatey: string;
   hazelAlternative: string;
   renameInvoices: string;
   renameReceipts: string;
@@ -1061,6 +1062,7 @@ const EN_COPY: LocaleCopy = {
       press: 'Press Kit',
       author: 'Author',
       homebrew: 'Zush on Homebrew',
+      chocolatey: 'Zush on Chocolatey',
       hazelAlternative: 'Hazel Alternative',
       renameInvoices: 'Rename Invoices',
       renameReceipts: 'Rename Receipts',
@@ -2095,6 +2097,7 @@ const localizedFooterDetails: Record<Exclude<Locale, 'en'>, FooterVisibleCopy> =
       press: 'Pressebereich',
       author: 'Autor',
       homebrew: 'Zush auf Homebrew',
+      chocolatey: 'Zush auf Chocolatey',
       hazelAlternative: 'Hazel-Alternative',
       renameInvoices: 'Rechnungen umbenennen',
       renameReceipts: 'Belege umbenennen',
@@ -2143,6 +2146,7 @@ const localizedFooterDetails: Record<Exclude<Locale, 'en'>, FooterVisibleCopy> =
       press: 'Espace presse',
       author: 'Auteur',
       homebrew: 'Zush sur Homebrew',
+      chocolatey: 'Zush sur Chocolatey',
       hazelAlternative: 'Alternative à Hazel',
       renameInvoices: 'Renommer les factures',
       renameReceipts: 'Renommer les reçus',
@@ -2191,6 +2195,7 @@ const localizedFooterDetails: Record<Exclude<Locale, 'en'>, FooterVisibleCopy> =
       press: 'Kit de imprensa',
       author: 'Autor',
       homebrew: 'Zush no Homebrew',
+      chocolatey: 'Zush no Chocolatey',
       hazelAlternative: 'Alternativa ao Hazel',
       renameInvoices: 'Renomear faturas',
       renameReceipts: 'Renomear recibos',
@@ -2239,6 +2244,7 @@ const localizedFooterDetails: Record<Exclude<Locale, 'en'>, FooterVisibleCopy> =
       press: 'Kit de prensa',
       author: 'Autor',
       homebrew: 'Zush en Homebrew',
+      chocolatey: 'Zush en Chocolatey',
       hazelAlternative: 'Alternativa a Hazel',
       renameInvoices: 'Renombrar facturas',
       renameReceipts: 'Renombrar recibos',
@@ -2287,6 +2293,7 @@ const localizedFooterDetails: Record<Exclude<Locale, 'en'>, FooterVisibleCopy> =
       press: 'Perskit',
       author: 'Auteur',
       homebrew: 'Zush op Homebrew',
+      chocolatey: 'Zush op Chocolatey',
       hazelAlternative: 'Hazel-alternatief',
       renameInvoices: 'Facturen hernoemen',
       renameReceipts: 'Bonnen hernoemen',
@@ -2335,6 +2342,7 @@ const localizedFooterDetails: Record<Exclude<Locale, 'en'>, FooterVisibleCopy> =
       press: 'Kit stampa',
       author: 'Autore',
       homebrew: 'Zush su Homebrew',
+      chocolatey: 'Zush su Chocolatey',
       hazelAlternative: 'Alternativa a Hazel',
       renameInvoices: 'Rinomina fatture',
       renameReceipts: 'Rinomina ricevute',
@@ -2383,6 +2391,7 @@ const localizedFooterDetails: Record<Exclude<Locale, 'en'>, FooterVisibleCopy> =
       press: 'プレスキット',
       author: '著者',
       homebrew: 'Homebrew の Zush',
+      chocolatey: 'Chocolatey の Zush',
       hazelAlternative: 'Hazel の代替',
       renameInvoices: '請求書をリネーム',
       renameReceipts: '領収書をリネーム',
@@ -2431,6 +2440,7 @@ const localizedFooterDetails: Record<Exclude<Locale, 'en'>, FooterVisibleCopy> =
       press: '프레스 킷',
       author: '작성자',
       homebrew: 'Homebrew의 Zush',
+      chocolatey: 'Chocolatey의 Zush',
       hazelAlternative: 'Hazel 대안',
       renameInvoices: '송장 이름 변경',
       renameReceipts: '영수증 이름 변경',
@@ -2479,6 +2489,7 @@ const localizedFooterDetails: Record<Exclude<Locale, 'en'>, FooterVisibleCopy> =
       press: '媒体资料',
       author: '作者',
       homebrew: 'Homebrew 上的 Zush',
+      chocolatey: 'Chocolatey 上的 Zush',
       hazelAlternative: 'Hazel 替代方案',
       renameInvoices: '重命名发票',
       renameReceipts: '重命名收据',
@@ -2527,6 +2538,7 @@ const localizedFooterDetails: Record<Exclude<Locale, 'en'>, FooterVisibleCopy> =
       press: 'Basın kiti',
       author: 'Yazar',
       homebrew: 'Homebrew’da Zush',
+      chocolatey: 'Chocolatey’de Zush',
       hazelAlternative: 'Hazel alternatifi',
       renameInvoices: 'Faturaları yeniden adlandır',
       renameReceipts: 'Makbuzları yeniden adlandır',

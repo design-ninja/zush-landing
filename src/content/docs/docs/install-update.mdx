@@ -1,7 +1,7 @@
 ---
 title: Install and Update Zush
 description: Install and update Zush on Mac or Windows, choose between direct downloads and app stores, and check requirements for Cloud AI, BYOK, Ollama, and LM Studio.
-lastUpdated: 2026-10-25
+lastUpdated: 2026-12-12
 sidebar:
   order: 3
   label: Install and update
@@ -9,7 +9,7 @@ sidebar:
 
 The app runs on Mac and Windows. Install it from the product page for your operating system, then use the same core AI file renaming workflow on either platform.
 
-Quick links: [download for Mac](/download/mac), open the [Mac App Store listing](https://apps.apple.com/app/zush/id6758432449), install with [Homebrew](https://formulae.brew.sh/cask/zush), or open the [Microsoft Store listing](https://apps.microsoft.com/detail/9ND4WVZSDQ3X).
+Quick links: [download for Mac](/download/mac), open the [Mac App Store listing](https://apps.apple.com/app/zush/id6758432449), install with [Homebrew](https://formulae.brew.sh/cask/zush), open the [Microsoft Store listing](https://apps.microsoft.com/detail/9ND4WVZSDQ3X), or install on Windows with [winget](https://winstall.app/apps/Lirikpro.Zush), [Scoop](https://github.com/design-ninja/scoop-zush) or [Chocolatey](https://community.chocolatey.org/packages/zush).
 
 ## Install on Mac
 
@@ -22,6 +22,18 @@ The Mac app supports macOS 15.0 and newer. Folder access is granted by the user 
 Install from the [Microsoft Store listing](https://apps.microsoft.com/detail/9ND4WVZSDQ3X) for Store-managed installation and updates. The [Windows product page](/windows) links to the Store.
 
 For a portable installation, download a ZIP for your architecture from the [official Windows releases](https://github.com/design-ninja/zush-windows-releases/releases/latest), extract it, and run Zush. Portable builds are updated separately from the Microsoft Store; download a newer portable release when needed.
+
+### Install with a package manager
+
+winget, Scoop and Chocolatey install the same portable build for x64 or ARM64 and update it with their own upgrade command:
+
+| Package manager | Install | Update |
+| --- | --- | --- |
+| [winget](https://winstall.app/apps/Lirikpro.Zush) | `winget install Lirikpro.Zush` | `winget upgrade Lirikpro.Zush` |
+| [Scoop](https://github.com/design-ninja/scoop-zush) | `scoop bucket add zush https://github.com/design-ninja/scoop-zush`, then `scoop install zush` | `scoop update zush` |
+| [Chocolatey](https://community.chocolatey.org/packages/zush) | `choco install zush` (from an administrator shell) | `choco upgrade zush` |
+
+Scoop and Chocolatey add a Start menu shortcut and a `zush` command. A winget install adds no Start menu shortcut; open a new terminal and run `Zush.Windows.App`. Chocolatey moderators review every version before it is listed, so a new release can reach Chocolatey a few days after the other channels.
 
 The Windows app supports Windows 10 and Windows 11.
 
@@ -37,7 +49,7 @@ The Windows app supports Windows 10 and Windows 11.
 
 ## Update behavior
 
-Store builds update through the platform store. The direct Mac app uses its signed update flow; Homebrew users can also update through Homebrew. Windows portable builds use the separate release download. Keep the app current before testing new file types, [AI modes](/docs/ai-modes), or [monitored folder workflows](/docs/folder-monitoring).
+Store builds update through the platform store. The direct Mac app uses its signed update flow; Homebrew users can also update through Homebrew. Windows portable builds update through winget, Scoop or Chocolatey when installed with one of them, or through a new release download. Keep the app current before testing new file types, [AI modes](/docs/ai-modes), or [monitored folder workflows](/docs/folder-monitoring).
 
 ## Related docs
 

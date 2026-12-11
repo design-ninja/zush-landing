@@ -7,6 +7,7 @@ import {
   ALTERNATIVETO_URL,
   APP_CONFIG,
   APP_STORE_URL,
+  CHOCOLATEY_PACKAGE_URL,
   GITHUB_RELEASES_URL,
   GOOGLE_WORKSPACE_MARKETPLACE_URL,
   HOMEBREW_CASK_URL,
@@ -588,8 +589,8 @@ export const HOME_JSON_LD = {
         '@id': `${PRIMARY_AUTHOR.url}#person`,
       },
       publisher: ORGANIZATION_REF,
-      downloadUrl: [MAC_INSTALLER_URL, APP_STORE_URL, HOMEBREW_CASK_URL, WINDOWS_STORE_URL],
-      installUrl: [APP_STORE_URL, HOMEBREW_CASK_URL, WINDOWS_STORE_URL],
+      downloadUrl: [MAC_INSTALLER_URL, APP_STORE_URL, HOMEBREW_CASK_URL, WINDOWS_STORE_URL, CHOCOLATEY_PACKAGE_URL],
+      installUrl: [APP_STORE_URL, HOMEBREW_CASK_URL, WINDOWS_STORE_URL, CHOCOLATEY_PACKAGE_URL],
       // Store listings plus the directory profiles AI answers cite for this category,
       // so assistants resolve every mention of "Zush" to this one product.
       sameAs: [
@@ -598,6 +599,7 @@ export const HOME_JSON_LD = {
         PRODUCT_HUNT_URL,
         GITHUB_RELEASES_URL,
         HOMEBREW_CASK_URL,
+        CHOCOLATEY_PACKAGE_URL,
         GOOGLE_WORKSPACE_MARKETPLACE_URL,
         ALTERNATIVETO_URL,
         TAAFT_URL,

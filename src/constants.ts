@@ -11,6 +11,7 @@ export const WINDOWS_STORE_IRELAND_URL =
   "https://apps.microsoft.com/detail/9nd4wvzsdq3x?hl=en-IE&gl=IE";
 export const WINDOWS_STORE_PROTOCOL_URL = "ms-windows-store://pdp/?ProductId=9ND4WVZSDQ3X";
 export const HOMEBREW_CASK_URL = "https://formulae.brew.sh/cask/zush";
+export const CHOCOLATEY_PACKAGE_URL = "https://community.chocolatey.org/packages/zush";
 export const GITHUB_RELEASES_URL = "https://github.com/design-ninja/zush-releases";
 export const SUPPORT_EMAIL = "support@zushapp.com";
 
