@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.23.4.0] - 2026-12-11
+
+### Improved
+- AI Rename now prepares a batch in list order, so the files at the top of the list get their names first.
+- Batches with scanned PDFs are analyzed much faster, especially on displays scaled above 100%.
+- Large photos without text are prepared for analysis faster.
+
+
 ## [3.23.3.0] - 2026-12-11
 
 ### Improved
