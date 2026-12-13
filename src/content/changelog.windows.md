@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.23.5.0] - 2026-12-14
+
+### Fixed
+- A file that was edited or replaced after its analysis is no longer renamed with a name for its old content. In AI Rename it is marked so you can choose Retry analysis, and in monitored folders it is analyzed again.
+- Writing properties to PNG and PDF files now keeps the other details that apps stored in them, such as author, copyright and rating, and XMP sidecar files made by other apps are no longer removed.
+- If another program saves a file while Zush writes its properties, during a rename or an Undo, Zush keeps that program's version. Undo and Restore with New Name now tell you when they kept such a version instead of restoring the properties.
+- Undo All now restores every step of a file with embedded properties that was renamed several times.
+- When properties cannot be written to a PNG or PDF file, Zush now shows a warning instead of skipping it silently, and properties are now written to files with very long names.
+- Long generated names now leave room for the XMP file that is renamed together with the file.
+- Monitoring no longer skips a new file saved under a name that Zush gave to an earlier file.
+- After a switch to Offline AI or a pause, files that were already prepared are no longer sent to a cloud provider, and the folders for files waiting to be sorted are planned with the AI mode you use now.
+- Resuming monitoring after a provider problem no longer renames files in a folder you removed from monitoring in the meantime.
+- If Ollama cannot be turned on, Zush keeps the AI mode you used before.
+- Zush no longer applies an outdated account state when several account checks finish out of order.
+
+
 ## [3.23.4.0] - 2026-12-11
 
 ### Improved
