@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.32.3] - 2026-12-13
+### Fixed
+- If a file is replaced or edited after Zush analyzed it, including Pages, Numbers and Keynote documents, Zush analyzes it again instead of giving it a name meant for the old content.
+- Tags and comments that arrive while a batch is being renamed are now written to the renamed files.
+- The batch list stays in step when you undo a rename in Activity or remove its record there.
+- Rename credits are set aside from the moment a batch is checked until the rename finishes, so two renames at once can't use the same credits.
+- The AI method you choose stays selected when saving an API key takes a while.
+- An App Store subscription keeps PRO while Apple retries a failed payment.
+- A checkout in the browser that failed and timed out now shows as expired instead of waiting.
+
 ## [3.32.2] - 2026-12-10
 ### Improved
 - Japanese, Chinese and Korean titles now stay whole in Title Case, and Latin words in them keep their capitals.
