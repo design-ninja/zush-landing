@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.32.4] - 2026-12-15
+### Improved
+- LM Studio and Ollama now get up to 5 minutes per reply, so larger local models no longer time out.
+### Fixed
+- Zush now reads frames from more MKV videos in HEVC (H.265).
+- If Zush can't confirm access for this Mac, the batch stops right away instead of failing file by file, and you can retry the files afterwards.
+
 ## [3.32.3] - 2026-12-13
 ### Fixed
 - If a file is replaced or edited after Zush analyzed it, including Pages, Numbers and Keynote documents, Zush analyzes it again instead of giving it a name meant for the old content.
