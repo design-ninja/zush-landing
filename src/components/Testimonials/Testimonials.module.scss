@@ -88,14 +88,11 @@
     }
   }
 
-  // margin-top auto; padding-top 12px; 13px faint; name bold; link accent
+  // Directly under the quote: name on the first row, date and link on the second
   &__Author {
-    margin-top: auto;
-    padding-top: 0.75rem;
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem 0.625rem;
+    flex-direction: column;
+    gap: 0.25rem;
 
     p {
       margin: 0;
