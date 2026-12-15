@@ -294,7 +294,7 @@ const relatedPageTitle = (href: string, fallback: string) =>
       <FeatureFAQ faqItems={pageCopy?.faqItems ?? faqItems} />
       {currentLocale === DEFAULT_LOCALE && (
         <p class={styles.FactsReviewed}>
-          Product facts checked <time datetime={PRODUCT_FACTS_REVIEWED_AT}>{new Date(`${PRODUCT_FACTS_REVIEWED_AT}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time>.
+          Product facts checked <time data-lastmod-ignore datetime={PRODUCT_FACTS_REVIEWED_AT}>{new Date(`${PRODUCT_FACTS_REVIEWED_AT}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time>.
         </p>
       )}
     </div>
