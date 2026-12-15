@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.23.6.0] - 2026-12-16
+
+### Fixed
+- A batch no longer gets stuck when Windows stops responding while it reads the sound of a video. That video is analyzed from its frames and name, and the other files continue.
+- Cancel now works right away even when Windows does not finish reading a file.
+- Undo now also removes an empty folder that sorting created when the folder is marked read-only.
+
+
 ## [3.23.5.0] - 2026-12-14
 
 ### Fixed
