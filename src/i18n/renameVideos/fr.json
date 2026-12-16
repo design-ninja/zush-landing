@@ -1,0 +1,40 @@
+{
+  "definitionText": "Zush nomme vos enregistrements d’écran, vos vidéos et vos exports d’après ce qu’on y voit et ce qu’on y entend. Vous vérifiez chaque nom avant de l’appliquer.",
+  "workflow": {
+    "heading": "Retrouvez la bonne vidéo sans ouvrir tout le dossier",
+    "answer": "IMG_4382, DJI_0042, export_final(2) : ces noms ne disent rien du contenu. Zush examine des images extraites de la vidéo, lit les sous-titres s’il y en a et s’appuie sur un court extrait de la parole. Il propose ensuite un nom que vous pourrez rechercher dans le Finder ou l’Explorateur de fichiers.",
+    "steps": [
+      "Déposez dans Zush quelques vidéos représentatives, ou le dossier entier. Si vous avez des fichiers SRT ou VTT, ajoutez-les en même temps.",
+      "Choisissez un modèle, par exemple date et sujet. Zush propose un nom différent pour chaque clip et conserve l’extension.",
+      "Parcourez la liste, corrigez ce qui doit l’être, puis appliquez le lot. L’historique permet de revenir aux anciens noms."
+    ],
+    "setupOptions": [
+      { "title": "Enregistrements d’écran", "instructions": "L’interface visible suffit souvent à comprendre le sujet. « Enregistrement de l’écran 2026-09-01 à 10.32.14.mov » peut devenir « erreur-paiement-panier.mov ».", "href": "/rename-screenshots-with-ai", "label": "Renommer des captures d’écran avec l’IA" },
+      { "title": "Téléphone, caméra et drone", "instructions": "Placez la date de tournage avant le sujet, comme dans « 2026-08-14_mariage-entree-mairie.mp4 ». Vos vacances et vos tournages restent dans l’ordre.", "href": "/rename-photos-with-ai", "label": "Renommer des photos avec l’IA" },
+      { "title": "Conférences et interviews", "instructions": "Quand l’image montre seulement une personne qui parle, les sous-titres et la parole donnent le sujet : « interview-apiculture-urbaine-lyon.mp4 ».", "href": "/rename-audio-with-ai", "label": "Renommer de l’audio avec l’IA" }
+    ],
+    "limit": "Zush travaille sur une sélection d’images : pour une longue vidéo, relisez la proposition avec attention. Si vos rushes sont déjà utilisés dans un projet de montage, essayez d’abord sur des copies, car le logiciel peut vous demander de relier les médias renommés.",
+    "links": [
+      { "href": "/ai-file-sorter", "label": "Classer aussi les vidéos dans des dossiers" },
+      { "href": "/docs/audio-video", "label": "Comment Zush analyse l’audio et la vidéo (en anglais)" }
+    ]
+  },
+  "examples": {
+    "eyebrow": "Tiré de nos démos",
+    "title": "Six vidéos, avant et après",
+    "intro": "Voici les noms que Zush a donnés dans la démo en haut de cette page, une fois sur Mac et une fois sur Windows. Les six clips ont été traités en un seul lot, avec Zush Cloud AI et le modèle « Smart ».",
+    "columns": ["Nom d’origine", "Zush sur Mac", "Zush sur Windows"],
+    "note": "La démo a été enregistrée en anglais ; dans le modèle, vous pouvez choisir le français pour les noms de fichiers. Un même clip peut recevoir un nom un peu différent d’une analyse à l’autre, d’où l’aperçu avant chaque renommage.",
+    "linkLabel": "Voir les deux démos dans la documentation (en anglais)"
+  },
+  "faqItems": [
+    { "question": "Quels formats vidéo Zush peut-il renommer ?", "answer": "MP4, MOV, M4V, MKV, AVI, WMV, MPEG, MPG, 3GP, TS, MTS, M2TS, DV, VOB et quelques formats proches, sur Mac comme sur Windows. La lecture dépend aussi du codec : avant de traiter toute une vidéothèque, faites un essai avec quelques fichiers typiques." },
+    { "question": "Comment renommer plusieurs vidéos MP4 à la fois ?", "answer": "Déposez les fichiers ou le dossier dans Zush, choisissez un modèle et lancez l’analyse. Un lot peut contenir jusqu’à 1 000 fichiers. Vous relisez la liste, puis vous renommez le tout en un clic." },
+    { "question": "Comment Zush comprend-il le contenu d’une vidéo ?", "answer": "Il croise quatre sources : des images extraites du clip, les sous-titres (y compris les pistes compatibles intégrées aux fichiers MKV), un extrait de la parole au début de la vidéo et les métadonnées. Selon les clips, telle ou telle source sera plus parlante." },
+    { "question": "Ma vidéo entière est-elle envoyée sur Internet ?", "answer": "Non. En mode cloud, Zush envoie des images extraites, les sous-titres, un court extrait de la parole et des informations sur le fichier. La vidéo d’origine reste sur votre ordinateur." },
+    { "question": "Peut-on renommer des vidéos hors ligne ?", "answer": "Oui, avec Ollama ou LM Studio. L’analyse se fait alors sur votre ordinateur et Zush ne bascule pas de lui-même vers le cloud. Le modèle d’IA local utilise les images, le texte et les métadonnées disponibles." },
+    { "question": "Zush fonctionne-t-il sur Windows ?", "answer": "Oui, sur Windows 10 et 11. L’application s’installe depuis le Microsoft Store et offre les mêmes modèles et le même aperçu que la version Mac." },
+    { "question": "La vidéo est-elle modifiée ?", "answer": "L’image, le son et la qualité restent identiques, seul le nom du fichier change. Vous pouvez rétablir le nom d’origine depuis l’historique." },
+    { "question": "Puis-je essayer gratuitement ?", "answer": "Oui. Vous disposez de 50 renommages par IA gratuits, sans compte ni carte bancaire. C’est assez pour tester un vrai dossier de vidéos." }
+  ]
+}

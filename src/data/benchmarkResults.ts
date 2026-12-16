@@ -11,6 +11,8 @@ export interface BenchmarkTable {
   intro: string;
   columns: string[];
   rows: string[][];
+  /** Rows are files rather than apps: no highlighted first row, long names may wrap. */
+  fileRows?: boolean;
   note: string;
   links: Array<{ label: string; href: string }>;
   /** Independent editorial quote shown under our own test. */

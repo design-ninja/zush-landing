@@ -1,0 +1,40 @@
+{
+  "definitionText": "Zush dà un nome a registrazioni dello schermo, clip e video esportati in base a ciò che si vede e si sente. Controlli ogni nome prima di applicarlo.",
+  "workflow": {
+    "heading": "Trova il video giusto senza aprirli tutti",
+    "answer": "IMG_4382, DJI_0042, export_final(2): da nomi così non si capisce cosa contiene il file. Zush guarda alcuni fotogrammi del video, legge i sottotitoli quando ci sono e usa un breve estratto del parlato. Poi propone un nome che potrai cercare nel Finder o in Esplora file.",
+    "steps": [
+      "Trascina in Zush qualche video rappresentativo oppure l’intera cartella. Se hai file SRT o VTT, aggiungi anche quelli.",
+      "Scegli un modello, per esempio data e argomento. Zush suggerisce un nome per ogni clip e mantiene l’estensione.",
+      "Scorri l’elenco, correggi dove serve e applica. Dalla cronologia puoi tornare ai nomi di partenza."
+    ],
+    "setupOptions": [
+      { "title": "Registrazioni dello schermo", "instructions": "Di solito basta l’interfaccia visibile per capire l’argomento. «Registrazione schermo 2026-09-01 alle 10.32.14.mov» può diventare «errore-pagamento-carrello.mov».", "href": "/rename-screenshots-with-ai", "label": "Rinominare screenshot con l’IA" },
+      { "title": "Telefono, videocamera e drone", "instructions": "Metti la data di ripresa prima del soggetto, come in «2026-08-14_matrimonio-ingresso-sposi.mp4». Viaggi e giornate di riprese restano in ordine.", "href": "/rename-photos-with-ai", "label": "Rinominare foto con l’IA" },
+      { "title": "Conferenze e interviste", "instructions": "Se nell’inquadratura c’è solo una persona che parla, l’argomento si ricava da sottotitoli e parlato: «intervista-vigneti-piemonte.mp4».", "href": "/rename-audio-with-ai", "label": "Rinominare audio con l’IA" }
+    ],
+    "limit": "Zush lavora su una selezione di fotogrammi, quindi per le registrazioni lunghe leggi il suggerimento con più attenzione. Se le clip sono già in un progetto di montaggio, fai prima una prova con delle copie: il programma potrebbe chiederti di ricollegare i file rinominati.",
+    "links": [
+      { "href": "/ai-file-sorter", "label": "Ordinare i video anche in cartelle" },
+      { "href": "/docs/audio-video", "label": "Come Zush analizza audio e video (in inglese)" }
+    ]
+  },
+  "examples": {
+    "eyebrow": "Dalle nostre demo",
+    "title": "Sei video, prima e dopo",
+    "intro": "Sono i nomi che Zush ha assegnato nella demo in cima a questa pagina, una volta su Mac e una su Windows. Le sei clip sono state elaborate in un unico passaggio con Zush Cloud AI e il modello «Smart».",
+    "columns": ["Nome originale", "Zush su Mac", "Zush su Windows"],
+    "note": "La demo è stata registrata in inglese; nel modello puoi scegliere l’italiano per i nomi dei file. La stessa clip può ricevere un nome un po’ diverso a ogni analisi: per questo l’anteprima viene sempre prima della modifica.",
+    "linkLabel": "Guarda le due demo nella documentazione (in inglese)"
+  },
+  "faqItems": [
+    { "question": "Quali formati video può rinominare Zush?", "answer": "MP4, MOV, M4V, MKV, AVI, WMV, MPEG, MPG, 3GP, TS, MTS, M2TS, DV, VOB e alcuni formati affini, su Mac e su Windows. Conta anche il codec: prima di elaborare un intero archivio, prova con qualche file tipico." },
+    { "question": "Come si rinominano tanti video MP4 insieme?", "answer": "Trascina i file o la cartella in Zush, scegli un modello e genera i suggerimenti. Ogni volta puoi aggiungere fino a 1.000 file. Controlli l’elenco e rinomini tutto con un clic." },
+    { "question": "Come fa Zush a capire di cosa parla un video?", "answer": "Mette insieme quattro elementi: fotogrammi della clip, sottotitoli (anche le tracce compatibili dentro i file MKV), un estratto del parlato dall’inizio del video e metadati. A seconda della clip, uno può essere più utile degli altri." },
+    { "question": "Il video viene caricato per intero?", "answer": "No. In modalità cloud Zush invia fotogrammi, sottotitoli, un breve estratto del parlato e informazioni sul file. Il video originale resta sul tuo computer." },
+    { "question": "Posso rinominare i video offline?", "answer": "Sì, con Ollama o LM Studio. L’analisi avviene sul tuo computer e Zush non passa al cloud da solo. Il modello di IA locale usa i fotogrammi, il testo e i metadati disponibili." },
+    { "question": "Funziona anche su Windows?", "answer": "Sì, su Windows 10 e 11. Si installa dal Microsoft Store e ha gli stessi modelli e la stessa anteprima dell’app per Mac." },
+    { "question": "Il contenuto del video cambia?", "answer": "Immagine, audio e qualità restano identici: cambia solo il nome del file. Il nome originale si ripristina dalla cronologia." },
+    { "question": "Posso provarlo gratis?", "answer": "Sì. Hai 50 rinomine con l’IA gratuite, senza account e senza carta. Bastano per provare con una vera cartella di video." }
+  ]
+}

@@ -1,5 +1,6 @@
 import { getLocalizedPath, isLocalizedRoute, type Locale } from '@/i18n/config';
 import { AI_FILE_ORGANIZER_LOCALIZED } from '@/i18n/aiFileOrganizerLocalized';
+import { RENAME_VIDEOS_LOCALIZED } from '@/i18n/renameVideosLocalized';
 
 export interface LandingWorkflow {
   heading: string;
@@ -233,8 +234,8 @@ const germanBatch: LandingWorkflow = {
 };
 
 export function getLandingWorkflow(route: string, locale: Locale): LandingWorkflow | undefined {
-  if (route === '/ai-file-organizer' && locale !== 'en') {
-    const workflow = AI_FILE_ORGANIZER_LOCALIZED[locale].workflow;
+  if (locale !== 'en' && (route === '/ai-file-organizer' || route === '/rename-videos-with-ai')) {
+    const { workflow } = (route === '/ai-file-organizer' ? AI_FILE_ORGANIZER_LOCALIZED : RENAME_VIDEOS_LOCALIZED)[locale];
     const localize = (href: string) => isLocalizedRoute(href) ? getLocalizedPath(href, locale) : href;
     return {
       ...workflow,

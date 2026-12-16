@@ -3,6 +3,7 @@ import { LOCALIZED_TOUR_EXTRAS } from './tourItems';
 import type { Locale, LocalizedRoute } from '@/i18n/config';
 import { AI_FILE_SORTER_LOCALIZED, buildAiFileSorterSlides } from '@/i18n/aiFileSorterLocalized';
 import { AI_FILE_ORGANIZER_LOCALIZED } from '@/i18n/aiFileOrganizerLocalized';
+import { RENAME_VIDEOS_LOCALIZED } from '@/i18n/renameVideosLocalized';
 import { HOME_FAQ_DATA } from '@/data/homeFaq';
 import { VIDEO_PREVIEW_IMAGES } from '@/data/videoPreviewImages';
 import type { Slide } from '@/components/FileShowcase';
@@ -4826,12 +4827,17 @@ export function getCopy(locale: Locale): LocaleCopy {
   const organization = ORGANIZATION_FEATURES[locale];
   const sorter = locale === 'en' ? undefined : AI_FILE_SORTER_LOCALIZED[locale];
   const organizer = locale === 'en' ? undefined : AI_FILE_ORGANIZER_LOCALIZED[locale];
+  const videoPage = copy.featurePages['/rename-videos-with-ai'];
+  const videos = locale === 'en' ? undefined : RENAME_VIDEOS_LOCALIZED[locale];
   return {
     ...copy,
     ...(sorter && {
       featurePages: {
         ...copy.featurePages,
         ...(organizer && { '/ai-file-organizer': organizer }),
+        ...(videoPage && videos && {
+          '/rename-videos-with-ai': { ...videoPage, definitionText: videos.definitionText, faqItems: videos.faqItems },
+        }),
         '/ai-file-sorter': {
           h1: sorter.h1,
           accent: sorter.accent,

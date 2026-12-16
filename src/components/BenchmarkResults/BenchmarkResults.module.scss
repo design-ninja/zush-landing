@@ -65,3 +65,24 @@ table.Table {
     }
   }
 }
+
+table.Table_files {
+  tbody tr > :not(:first-child) {
+    color: var(--foreground);
+  }
+
+  tbody tr > :first-child,
+  tbody tr:first-child > :first-child {
+    color: var(--muted-foreground);
+    font-weight: 500;
+  }
+
+  @include mobile {
+    table-layout: fixed;
+
+    th,
+    td {
+      overflow-wrap: anywhere;
+    }
+  }
+}

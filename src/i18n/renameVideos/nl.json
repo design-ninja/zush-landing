@@ -1,0 +1,40 @@
+{
+  "definitionText": "Zush geeft schermopnames, cameraclips en exports een naam op basis van wat er te zien en te horen is. Je controleert elke naam voordat er iets verandert.",
+  "workflow": {
+    "heading": "Vind de juiste video zonder ze allemaal te openen",
+    "answer": "Aan IMG_4382, DJI_0042 of export_final(2) zie je niet wat erin zit. Zush bekijkt een aantal beelden uit de video, leest ondertitels als die er zijn en gebruikt een kort stukje van de spraak. Daarna stelt het een naam voor waarop je later kunt zoeken in Finder of Verkenner.",
+    "steps": [
+      "Sleep een paar typische video’s of meteen de hele map naar Zush. Heb je er SRT- of VTT-bestanden bij, voeg die dan ook toe.",
+      "Kies een sjabloon, bijvoorbeeld datum plus onderwerp. Zush stelt voor elke clip een eigen naam voor en laat de extensie staan.",
+      "Loop de lijst na, pas namen aan waar nodig en voer de batch uit. Via de geschiedenis zet je de oude namen terug."
+    ],
+    "setupOptions": [
+      { "title": "Schermopnames", "instructions": "Wat er op het scherm staat, verraadt meestal het onderwerp. “Schermopname 2026-09-01 om 10.32.14.mov” kan “foutmelding-bij-afrekenen.mov” worden.", "href": "/rename-screenshots-with-ai", "label": "Screenshots hernoemen met AI" },
+      { "title": "Telefoon, camera en drone", "instructions": "Zet de opnamedatum voor het onderwerp, zoals in “2026-08-14_bruiloft-binnenkomst.mp4”. Vakanties en draaidagen blijven dan op volgorde staan.", "href": "/rename-photos-with-ai", "label": "Foto’s hernoemen met AI" },
+      { "title": "Lezingen en interviews", "instructions": "Bij iemand die alleen praat, zegt het beeld weinig. Ondertitels en spraak geven dan het onderwerp: “interview-stadslandbouw-utrecht.mp4”.", "href": "/rename-audio-with-ai", "label": "Audio hernoemen met AI" }
+    ],
+    "limit": "Zush kijkt naar een selectie van beelden, dus lees het voorstel bij lange opnames extra goed na. Gebruik je de clips al in een montageproject, test dan eerst met kopieën: mogelijk moet je de hernoemde bestanden daar opnieuw koppelen.",
+    "links": [
+      { "href": "/ai-file-sorter", "label": "Video’s ook in mappen sorteren" },
+      { "href": "/docs/audio-video", "label": "Zo analyseert Zush audio en video (Engels)" }
+    ]
+  },
+  "examples": {
+    "eyebrow": "Uit onze demo’s",
+    "title": "Zes video’s, voor en na",
+    "intro": "Deze namen gaf Zush in de demo bovenaan deze pagina, één keer op de Mac en één keer in Windows. De zes clips gingen in één batch door Zush Cloud AI, met het sjabloon “Smart”.",
+    "columns": ["Oorspronkelijke naam", "Zush op de Mac", "Zush in Windows"],
+    "note": "De demo is in het Engels opgenomen; in het sjabloon kun je Nederlands kiezen voor de bestandsnamen. Dezelfde clip kan bij een volgende analyse een iets andere naam krijgen. Daarom zie je altijd eerst een voorbeeld van de nieuwe namen.",
+    "linkLabel": "Bekijk beide demo’s in de documentatie (Engels)"
+  },
+  "faqItems": [
+    { "question": "Welke videoformaten kan Zush hernoemen?", "answer": "MP4, MOV, M4V, MKV, AVI, WMV, MPEG, MPG, 3GP, TS, MTS, M2TS, DV, VOB en enkele verwante formaten, op Mac en Windows. De codec speelt ook mee, dus probeer bij een groot archief eerst een paar typische bestanden." },
+    { "question": "Hoe hernoem ik veel MP4-bestanden tegelijk?", "answer": "Sleep de bestanden of de map naar Zush, kies een sjabloon en laat de voorstellen maken. Per batch kun je tot 1.000 bestanden toevoegen. Je controleert de lijst en hernoemt alles met één klik." },
+    { "question": "Hoe weet Zush waar een video over gaat?", "answer": "Zush combineert vier bronnen: beelden uit de clip, ondertitels (ook ondersteunde sporen in MKV-bestanden), een stukje spraak uit het begin van de video en de metadata. Per clip verschilt het welke bron het meeste zegt." },
+    { "question": "Wordt mijn hele video geüpload?", "answer": "Nee. In de cloudmodus stuurt Zush losse beelden, ondertitels, een kort stukje spraak en bestandsgegevens. De originele video blijft op je computer." },
+    { "question": "Kan ik video’s offline hernoemen?", "answer": "Ja, met Ollama of LM Studio. De analyse draait dan op je eigen computer en Zush schakelt niet uit zichzelf over naar de cloud. Het lokale model werkt met de beschikbare beelden, tekst en metadata." },
+    { "question": "Werkt het ook in Windows?", "answer": "Ja, in Windows 10 en 11. Je installeert Zush via de Microsoft Store en krijgt dezelfde sjablonen en dezelfde voorbeeldweergave als in de Mac-app." },
+    { "question": "Verandert er iets aan de video zelf?", "answer": "Beeld, geluid en kwaliteit blijven gelijk; alleen de bestandsnaam is nieuw. De oorspronkelijke naam zet je terug via de geschiedenis." },
+    { "question": "Kan ik het gratis proberen?", "answer": "Ja. Je krijgt 50 gratis AI-hernoemingen, zonder account en zonder creditcard. Genoeg om een echte map met video’s te testen." }
+  ]
+}

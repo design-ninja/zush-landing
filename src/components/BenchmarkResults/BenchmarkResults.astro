@@ -4,7 +4,7 @@ import type { BenchmarkTable } from '@/data/benchmarkResults';
 import styles from '@/components/ComparisonTable/ComparisonTable.module.scss';
 import own from './BenchmarkResults.module.scss';
 
-const { id, eyebrow, title, intro, columns, rows, note, links, quote } = Astro.props as BenchmarkTable;
+const { id, eyebrow, title, intro, columns, rows, note, links, quote, fileRows } = Astro.props as BenchmarkTable;
 ---
 
 <section id={id} class={styles.Comparison} aria-labelledby={`${id}-title`}>
@@ -16,7 +16,7 @@ const { id, eyebrow, title, intro, columns, rows, note, links, quote } = Astro.p
     </div>
 
     <div class={styles.Comparison__Scroll} tabindex='0' role='region' aria-labelledby={`${id}-title`}>
-      <table class:list={[styles.Comparison__Table, own.Table]}>
+      <table class:list={[styles.Comparison__Table, own.Table, fileRows && own.Table_files]}>
         <caption class={styles.Comparison__Caption}>{title}</caption>
         <thead>
           <tr>{columns.map((column) => <th scope='col'>{column}</th>)}</tr>

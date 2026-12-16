@@ -1,0 +1,40 @@
+{
+  "definitionText": "O Zush dá nome a gravações de tela, clipes de câmera e exportações pelo que aparece e pelo que é falado no vídeo. Você confere cada nome antes de aplicar.",
+  "workflow": {
+    "heading": "Ache o vídeo certo sem abrir um por um",
+    "answer": "IMG_4382, DJI_0042, export_final(2): nomes assim não contam o que tem no vídeo. O Zush olha alguns quadros do clipe, lê as legendas quando existem e usa um trecho curto da fala. Com isso, sugere um nome que você consegue buscar depois no Finder ou no Explorador de Arquivos.",
+    "steps": [
+      "Arraste para o Zush alguns vídeos típicos ou a pasta inteira. Se tiver arquivos SRT ou VTT, inclua-os também.",
+      "Escolha um modelo, como data e assunto. O Zush sugere um nome para cada clipe e mantém a extensão.",
+      "Leia a lista, ajuste o que precisar e aplique o lote. Pelo histórico, dá para voltar aos nomes antigos."
+    ],
+    "setupOptions": [
+      { "title": "Gravações de tela", "instructions": "O que está na tela quase sempre revela o assunto. “Gravação de Tela 2026-09-01 às 10.32.14.mov” pode virar “erro-no-pagamento-carrinho.mov”.", "href": "/rename-screenshots-with-ai", "label": "Renomear capturas de tela com IA" },
+      { "title": "Celular, câmera e drone", "instructions": "Coloque a data da gravação antes do assunto, como em “2026-08-14_casamento-entrada-da-noiva.mp4”. Viagens e dias de filmagem ficam em ordem.", "href": "/rename-photos-with-ai", "label": "Renomear fotos com IA" },
+      { "title": "Palestras e entrevistas", "instructions": "Quando a imagem mostra só uma pessoa falando, as legendas e a fala indicam o tema: “entrevista-cafe-organico-minas.mp4”.", "href": "/rename-audio-with-ai", "label": "Renomear áudio com IA" }
+    ],
+    "limit": "O Zush analisa uma seleção de quadros, então vale ler com atenção a sugestão para gravações longas. Se os clipes já fazem parte de um projeto de edição, teste antes com cópias: o editor pode pedir que você vincule de novo os arquivos renomeados.",
+    "links": [
+      { "href": "/ai-file-sorter", "label": "Separar também os vídeos em pastas" },
+      { "href": "/docs/audio-video", "label": "Como o Zush analisa áudio e vídeo (em inglês)" }
+    ]
+  },
+  "examples": {
+    "eyebrow": "Direto das nossas demos",
+    "title": "Seis vídeos, antes e depois",
+    "intro": "Estes são os nomes que o Zush deu na demonstração do topo desta página, uma vez no Mac e outra no Windows. Os seis clipes foram processados em um único lote, com o Zush Cloud AI e o modelo “Smart”.",
+    "columns": ["Nome original", "Zush no Mac", "Zush no Windows"],
+    "note": "A demo foi gravada em inglês; no modelo, você pode escolher português para os nomes dos arquivos. O mesmo clipe pode receber um nome um pouco diferente em outra análise, por isso a prévia sempre vem antes da mudança.",
+    "linkLabel": "Ver as duas demos na documentação (em inglês)"
+  },
+  "faqItems": [
+    { "question": "Quais formatos de vídeo o Zush renomeia?", "answer": "MP4, MOV, M4V, MKV, AVI, WMV, MPEG, MPG, 3GP, TS, MTS, M2TS, DV, VOB e alguns formatos semelhantes, no Mac e no Windows. O codec também conta: antes de processar um acervo inteiro, teste com alguns arquivos típicos." },
+    { "question": "Como renomear vários vídeos MP4 de uma vez?", "answer": "Arraste os arquivos ou a pasta para o Zush, escolha um modelo e gere as sugestões. Cada lote aceita até 1.000 arquivos. Você confere a lista e renomeia tudo com um clique." },
+    { "question": "Como o Zush descobre o assunto do vídeo?", "answer": "Ele junta quatro fontes: quadros do clipe, legendas (inclusive faixas compatíveis dentro de arquivos MKV), um trecho da fala no começo do vídeo e os metadados. Em cada clipe, uma delas pode pesar mais." },
+    { "question": "O vídeo inteiro é enviado para a nuvem?", "answer": "Não. No modo em nuvem, o Zush envia quadros, legendas, um trecho curto da fala e informações sobre o arquivo. O vídeo original continua no seu computador." },
+    { "question": "Dá para renomear vídeos offline?", "answer": "Sim, com o Ollama ou o LM Studio. A análise roda no seu computador e o Zush não muda para a nuvem por conta própria. O modelo de IA local usa os quadros, o texto e os metadados disponíveis." },
+    { "question": "Funciona no Windows?", "answer": "Sim, no Windows 10 e 11. A instalação é pela Microsoft Store, com os mesmos modelos e a mesma prévia do app para Mac." },
+    { "question": "O vídeo em si é alterado?", "answer": "Imagem, som e qualidade continuam iguais; só o nome do arquivo muda. O nome original pode ser recuperado no histórico." },
+    { "question": "Posso testar de graça?", "answer": "Sim. São 50 renomeações com IA grátis, sem conta e sem cartão. É o bastante para testar com uma pasta de vídeos de verdade." }
+  ]
+}

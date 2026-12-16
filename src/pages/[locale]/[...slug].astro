@@ -40,6 +40,7 @@ import { getLocalizedProfessionKeyForRoute } from '@/i18n/professions/types';
 import { enhanceLocalizedProfessionPage } from '@/i18n/professions/seoAdditions';
 import { AI_FILE_SORTER_LOCALIZED } from '@/i18n/aiFileSorterLocalized';
 import { AI_FILE_ORGANIZER_LOCALIZED } from '@/i18n/aiFileOrganizerLocalized';
+import { RENAME_VIDEOS_GUIDES } from '@/i18n/renameVideosLocalized';
 import { getTranslationsBySlug } from '@/data/blog';
 
 const FEATURE_VIEWS = {
@@ -140,6 +141,12 @@ const organizerBlogPosts = organizer
       title: post.title,
       href: await localizedBlogHref(post.href),
     })))
+  : undefined;
+const videoGuides = route === '/rename-videos-with-ai'
+  ? (await Promise.all(RENAME_VIDEOS_GUIDES.map(async (englishSlug) => {
+      const translation = (await getTranslationsBySlug(englishSlug))[locale];
+      return translation ? [{ title: translation.title, href: `/${locale}/blog/${translation.slug}` }] : [];
+    }))).flat()
   : undefined;
 const organizerContextualLink = organizer
   ? { ...organizer.contextualGuideLink, href: await localizedBlogHref('best-ai-file-organizers-mac') }
@@ -482,6 +489,7 @@ const professionHeaderNav = professionPage
       >
         <FeatureLandingPageShell
           {...featurePage}
+          localizedBlogPosts={videoGuides}
           locale={locale}
           localizedCopy={localizedCopy}
         />
