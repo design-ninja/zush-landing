@@ -116,7 +116,7 @@ export async function GET() {
     '## AI Folder Sorting',
     '',
     '- Zush is an AI file sorter for Mac and Windows: it reads each file (PDFs, scans, photos, screenshots, documents, design files, videos, audio), renames it with a Template, and moves it into a folder in the same reviewed batch.',
-    '- Auto mode groups files by content into a few broad, reusable folders. Custom Folder rules follow a natural-language prompt of up to 2,000 characters, for example: “Group invoices by company and receipts by month.”',
+    '- Auto mode groups files by content into a few broad, reusable folders. Custom Folder rules follow a natural-language prompt of up to 5,000 characters, for example: “Group invoices by company and receipts by month.”',
     '- Review proposed names and folders before applying a batch. Choose a destination and optionally reuse suitable existing folders.',
     '- Save folder rules in a Template for Monitor to organize newly arriving files; Monitor remembers the folders it created. Templates can be exported and imported between Mac and Windows; destination paths and permissions stay local.',
     '- With LM Studio or Ollama selected, both file analysis and folder planning run on the computer. Undo moves a sorted file back to its original folder and name. Folders are created inside the chosen destination; nested folders such as year and then month come from an explicit folder rule.',

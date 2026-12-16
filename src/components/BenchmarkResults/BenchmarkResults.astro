@@ -1,0 +1,49 @@
+---
+import Heading from '@/components/Heading';
+import type { BenchmarkTable } from '@/data/benchmarkResults';
+import styles from '@/components/ComparisonTable/ComparisonTable.module.scss';
+import own from './BenchmarkResults.module.scss';
+
+const { id, eyebrow, title, intro, columns, rows, note, links, quote } = Astro.props as BenchmarkTable;
+---
+
+<section id={id} class={styles.Comparison} aria-labelledby={`${id}-title`}>
+  <div class={styles.Comparison__Container}>
+    <div class={styles.Comparison__Header}>
+      <p class={styles.Comparison__Eyebrow}>{eyebrow}</p>
+      <Heading as='h2' id={`${id}-title`}>{title}</Heading>
+      <p class={styles.Comparison__Intro}>{intro}</p>
+    </div>
+
+    <div class={styles.Comparison__Scroll} tabindex='0' role='region' aria-labelledby={`${id}-title`}>
+      <table class:list={[styles.Comparison__Table, own.Table]}>
+        <caption class={styles.Comparison__Caption}>{title}</caption>
+        <thead>
+          <tr>{columns.map((column) => <th scope='col'>{column}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map(([app, ...cells]) => (
+            <tr>
+              <th scope='row'>{app}</th>
+              {cells.map((cell) => <td>{cell}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class={own.Note}>{note}</p>
+    <ul class={own.Links}>
+      {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+    </ul>
+
+    {quote && (
+      <figure class={own.Quote}>
+        <blockquote cite={quote.href}>“{quote.text}”</blockquote>
+        <figcaption>
+          {quote.author}, <a href={quote.href} target='_blank' rel='noopener noreferrer external'>{quote.publication}</a>. Verdict: {quote.verdict}
+        </figcaption>
+      </figure>
+    )}
+  </div>
+</section>

@@ -32,6 +32,9 @@ import TaskWorkflow from './TaskWorkflow.astro';
 import LandingWorkflow from './LandingWorkflow.astro';
 import PdfScenarios from './PdfScenarios.astro';
 import DuplicateModes from './DuplicateModes.astro';
+import BenchmarkResults from '@/components/BenchmarkResults/BenchmarkResults.astro';
+import Testimonials from '@/components/Testimonials/Testimonials.astro';
+import { MAC_SORTER_RESULTS, WINDOWS_SORTER_RESULTS, type BenchmarkTable } from '@/data/benchmarkResults';
 import { getLandingWorkflow } from '@/data/landingWorkflows';
 import {
   DEFAULT_LOCALE,
@@ -127,6 +130,12 @@ const HERO_DEMO_VIDEOS: Record<string, { mac: DemoVideoAsset; windows?: DemoVide
   },
 };
 const heroDemoVideo = HERO_DEMO_VIDEOS[currentRoute];
+// First-hand sorter tests, English only. Each page leads with a different run.
+const BENCHMARKS: Record<string, BenchmarkTable> = {
+  '/ai-file-organizer': MAC_SORTER_RESULTS,
+  '/ai-file-sorter': WINDOWS_SORTER_RESULTS,
+};
+const benchmark = currentLocale === DEFAULT_LOCALE ? BENCHMARKS[currentRoute] : undefined;
 const macVersion = parseLatestVersion(macChangelogSource) ?? undefined;
 const windowsVersion = parseLatestVersion(windowsChangelogSource) ?? undefined;
 const relatedPageHref = (href: string) =>
@@ -212,6 +221,7 @@ const relatedPageTitle = (href: string, fallback: string) =>
   {currentRoute === '/remove-duplicate-files' && <DuplicateModes />}
 
   <Tour copy={currentCopy.home.showcase} />
+  {benchmark && <BenchmarkResults {...benchmark} />}
   <Features title={currentCopy.home.featuresTitle} description={currentCopy.home.featuresDescription} copy={currentCopy.home.featureCards} locale={currentLocale} sorting={sortingRoute} sorterLink={false} />
   <WaysToRun copy={currentCopy.home.featureCards} />
   <SupportedFormats
@@ -223,6 +233,7 @@ const relatedPageTitle = (href: string, fallback: string) =>
     videosLabel={currentCopy.home.videosLabel}
     audioLabel={currentCopy.home.audioLabel}
   />
+  {benchmark && <Testimonials topic='sorting' />}
   <DownloadCTA
     forceOS={forceOS}
     title={currentCopy.home.downloadTitle}

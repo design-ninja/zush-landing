@@ -15,6 +15,8 @@ import styles from './Testimonials.module.scss';
 interface Props {
   locale?: Locale;
   platform?: DownloadOS;
+  /** 'sorting': a short set; Neat Net Tricks is quoted under the test on those pages. */
+  topic?: 'sorting';
 }
 
 interface Testimonial {
@@ -27,7 +29,7 @@ interface Testimonial {
   sourceLabel: string;
 }
 
-const { locale = DEFAULT_LOCALE, platform } = Astro.props as Props;
+const { locale = DEFAULT_LOCALE, platform, topic } = Astro.props as Props;
 
 const neatNetTricksTestimonial: Testimonial = {
   name: NEAT_NET_TRICKS_REVIEW.author,
@@ -51,24 +53,33 @@ const microsoftStoreTestimonials: Testimonial[] = [
   MICROSOFT_STORE_IRELAND_REVIEW,
   ...MICROSOFT_STORE_REVIEWS.map((review) => ({
     ...review,
+    // Long reviews stay readable next to one-line ones on the product pages.
+    quote: (topic || platform) && 'excerpt' in review ? review.excerpt : review.quote,
     sourceLabel: 'Microsoft Store (US)',
   })),
 ].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
-const testimonials: Testimonial[] = [
-  ...(platform === 'windows' ? [] : [brettTerpstraTestimonial]),
-  ...microsoftStoreTestimonials,
-  {
-    name: SOFTPEDIA_REVIEW.author,
-    title: 'Independent editorial review',
-    quote: SOFTPEDIA_REVIEW.quote,
-    rating: 4.5,
-    publishedAt: '2026-08-06',
-    source: SOFTPEDIA_REVIEW.href,
-    sourceLabel: SOFTPEDIA_REVIEW.publication,
-  },
-  ...(platform === 'windows' ? [neatNetTricksTestimonial] : []),
-];
+const softpediaTestimonial: Testimonial = {
+  name: SOFTPEDIA_REVIEW.author,
+  title: 'Independent editorial review',
+  quote: SOFTPEDIA_REVIEW.quote,
+  rating: 4.5,
+  publishedAt: '2026-08-06',
+  source: SOFTPEDIA_REVIEW.href,
+  sourceLabel: SOFTPEDIA_REVIEW.publication,
+};
+
+const testimonials: Testimonial[] = topic === 'sorting'
+  ? [
+      brettTerpstraTestimonial,
+      softpediaTestimonial,
+      ...microsoftStoreTestimonials.filter(({ name }) => ['Deanna', 'Arthur', 'Lennox', 'Lori Jean'].includes(name)),
+    ]
+  : [
+      ...(platform === 'windows' ? [neatNetTricksTestimonial, softpediaTestimonial] : [brettTerpstraTestimonial]),
+      ...microsoftStoreTestimonials,
+      ...(platform === 'windows' ? [] : [softpediaTestimonial]),
+    ];
 
 const copyByLocale: Partial<Record<Locale, { title: string; description: string; sourcePrefix: string; dateLocale: string; storeLink: string }>> = {
   en: { title: 'What people say about', description: 'Published reviews from Microsoft Store, plus independent editorial reviews.', sourcePrefix: 'Read on', dateLocale: 'en-US', storeLink: 'See all reviews on Microsoft Store' },

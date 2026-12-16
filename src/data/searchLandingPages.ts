@@ -321,7 +321,7 @@ const fileOrganizerFaq = [
   {
     question: 'What is the best AI file organizer for Windows?',
     answer:
-      'For mixed folders on Windows 10 and 11 we recommend Zush, which we make. It reads PDFs, scans, photos, Office files, video, and audio, names each file by content, and sorts it into folders by Auto or your own rule, with a preview and undo. It installs from the Microsoft Store, where it has 5.0 from 8 US ratings as of November 17, 2026. Sortio suits you if you also need Linux; File Juggler suits fixed rules that do not need AI.',
+      'For mixed folders on Windows 10 and 11 we recommend Zush, which we make. It reads PDFs, scans, photos, Office files, video, and audio, names each file by content, and sorts it into folders by Auto or your own rule, with a preview and undo. It installs from the Microsoft Store, where it has 5.0 from 9 US ratings as of December 16, 2026. Sortio suits you if you also need Linux; File Juggler suits fixed rules that do not need AI.',
   },
   {
     question: 'What is the best AI file organizer for Mac?',
@@ -409,7 +409,7 @@ const fileSorterFaq = [
   {
     question: 'Can I tell Zush how to sort my files in my own words?',
     answer:
-      'Yes. Write Folder rules in plain language, up to 2,000 characters, for example “Group invoices by company and receipts by month, name month folders YYYY-MM.” Leave the field empty to use Auto, which groups files by content into a few broad, reusable folders. No conditions, regex, or scripts are needed.',
+      'Yes. Write Folder rules in plain language, up to 5,000 characters, for example “Group invoices by company and receipts by month, name month folders YYYY-MM.” Leave the field empty to use Auto, which groups files by content into a few broad, reusable folders. No conditions, regex, or scripts are needed.',
   },
   {
     question: 'Does Zush sort files into folders that already exist?',
@@ -864,7 +864,7 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
     category: 'general',
     definitionTitle: 'What Is an AI File Sorter?',
     definitionText:
-      'Zush is an AI file sorter for Mac and Windows that automatically organizes messy Downloads, Desktop, and project folders. Describe the folders you want in plain language (up to 2,000 characters), such as “Group invoices by company and receipts by month,” or let Auto group files by content. Zush reads each file, renames it, and moves it into the right folder after you review the plan—with Monitor for newly arriving files, 50 free renames, and full batch undo.',
+      'Zush is an AI file sorter for Mac and Windows that automatically organizes messy Downloads, Desktop, and project folders. Describe the folders you want in plain language (up to 5,000 characters), such as “Group invoices by company and receipts by month,” or let Auto group files by content. Zush reads each file, renames it, and moves it into the right folder after you review the plan—with Monitor for newly arriving files, 50 free renames, and full batch undo.',
     showcaseSlides: fileSorterSlides,
     faqItems: fileSorterFaq,
     comparison: {
@@ -949,7 +949,7 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
           'AI file sorter for Mac and Windows. Zush reads file content, follows Auto grouping or your own plain-language folder rules, renames each file, and moves it into the right folder after review. Works with cloud AI, your own API key, or local AI.',
         featureList: [
           'Sort files into folders by content on Mac and Windows',
-          'Plain-language Folder rules up to 2,000 characters, or Auto grouping',
+          'Plain-language Folder rules up to 5,000 characters, or Auto grouping',
           'Rename and sort files in one reviewed batch',
           'Choose a destination folder, reuse folders you already have, or sort only into existing folders',
           'Sort PDFs, scans, photos, screenshots, documents, videos, and audio',
