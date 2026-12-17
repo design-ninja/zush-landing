@@ -8,6 +8,7 @@ const versus = (icon) => ({ motif: 'versus', icon });
 
 export const COVERS = {
   // Comparisons and alternatives
+  'a-better-finder-rename-alternatives': compare('Camera'),
   'advanced-renamer-alternatives': compare('Layers'),
   'ai-file-renaming-cost': compare('Coins'),
   'best-ai-file-organizers-mac': compare('apple'),
@@ -21,10 +22,13 @@ export const COVERS = {
   'best-file-renamer-windows-11': compare('windows'),
   'best-photo-organizer-windows-11': compare('windows'),
   'best-photo-organizing-software-mac': compare('apple'),
+  'best-screenshot-organizer-apps-mac': compare('Monitor'),
   'bulk-rename-utility-alternatives': compare('Layers'),
   'hazel-for-windows-alternatives': compare('windows'),
   'file-juggler-alternatives': compare('Workflow'),
+  'name-mangler-alternatives': compare('TextCursorInput'),
   'namethispic-alternatives': compare('Image'),
+  'paperless-ngx-alternatives': compare('FileText'),
   'renameclick-alternatives': compare('Layers'),
   'renamer-ai-alternatives': compare('Layers'),
   'sparkle-alternatives': compare('apple'),
@@ -33,6 +37,7 @@ export const COVERS = {
   'renamer-ai-vs-namequick': compare('Scale'),
 
   // Zush versus another app
+  'zush-vs-ai-file-sorter': versus('FolderTree'),
   'zush-vs-airenamer': versus('Terminal'),
   'zush-vs-files-magic-ai': versus('FolderTree'),
   'zush-vs-filesdesk': versus('Coins'),

@@ -23,7 +23,7 @@ const jsonLd = {
         'Public methodology for AI file renaming on Mac and Windows: scoring rubric, benchmark protocol, decision policy, and published pilot evidence.',
       inLanguage: 'en',
       datePublished: toIsoDateTime('2026-01-15'),
-      dateModified: toIsoDateTime('2026-12-01'),
+      dateModified: toIsoDateTime('2026-12-17'),
       isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
       mainEntity: SOFTWARE_REF,
       breadcrumb: {
@@ -35,6 +35,62 @@ const jsonLd = {
       },
       publisher: ORGANIZATION_REF,
       author: { '@id': `${PRIMARY_AUTHOR.url}#person` },
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${SITE_ORIGIN}/benchmarks/pdf-ai-renamers-2026-12-17/#dataset`,
+      name: 'AI PDF renamers: nine tools, one 9-PDF set',
+      description:
+        'Zush, RenameClick, NameQuick, renamer.ai, renamed.to, Files Magic AI, Floxtop, FilesDesk and AI Renamer each got the same 9 PDFs, 4 of them scans without a text layer, on 1 and 17 December 2026. Includes every old and new filename, blind grades with reasons, and what a good name for each document should contain.',
+      url: `${SITE_ORIGIN}/benchmarks/pdf-ai-renamers-2026-12-17/README.md`,
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      isBasedOn: `${pageUrl}#about`,
+      temporalCoverage: '2026-12-01/2026-12-17',
+      datePublished: '2026-12-17',
+      creator: ORGANIZATION_REF,
+      publisher: ORGANIZATION_REF,
+      isAccessibleForFree: true,
+      keywords: ['AI PDF renamer', 'scanned PDF', 'Mac', 'benchmark', 'file renaming'],
+      distribution: [
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'text/csv',
+          contentUrl: `${SITE_ORIGIN}/benchmarks/pdf-ai-renamers-2026-12-17/results.csv`,
+        },
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'application/json',
+          contentUrl: `${SITE_ORIGIN}/benchmarks/pdf-ai-renamers-2026-12-17/manifest.json`,
+        },
+      ],
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${SITE_ORIGIN}/benchmarks/mac-screenshot-organizers-2026-12-17/#dataset`,
+      name: 'Screenshot organizers on Mac: three apps, one 16-screenshot set',
+      description:
+        'Zush, Pizazoo and ShotSnap each organized the same 16 screenshots, including one exact copy, on an Apple Silicon Mac on 17 December 2026. Includes the folder or category and the name or title of every file after the run.',
+      url: `${SITE_ORIGIN}/benchmarks/mac-screenshot-organizers-2026-12-17/README.md`,
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      isBasedOn: `${pageUrl}#about`,
+      temporalCoverage: '2026-12-17',
+      datePublished: '2026-12-17',
+      creator: ORGANIZATION_REF,
+      publisher: ORGANIZATION_REF,
+      isAccessibleForFree: true,
+      keywords: ['screenshot organizer', 'Mac', 'macOS', 'benchmark', 'duplicate files'],
+      distribution: [
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'text/csv',
+          contentUrl: `${SITE_ORIGIN}/benchmarks/mac-screenshot-organizers-2026-12-17/results.csv`,
+        },
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'application/json',
+          contentUrl: `${SITE_ORIGIN}/benchmarks/mac-screenshot-organizers-2026-12-17/manifest.json`,
+        },
+      ],
     },
     {
       '@type': 'Dataset',
