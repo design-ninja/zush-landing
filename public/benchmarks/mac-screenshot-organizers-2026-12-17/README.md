@@ -2,6 +2,8 @@
 
 Run on 17 December 2026 on an Apple M5 Mac with macOS 26.6.2, for the Zush article [Best screenshot organizer apps for Mac](https://zushapp.com/blog/best-screenshot-organizer-apps-mac). Zush ran this test for its own website, so it is not an independent review.
 
+Archived with the input files: Zenodo, DOI [10.5281/zenodo.25316465](https://doi.org/10.5281/zenodo.25316465), and [Hugging Face](https://huggingface.co/datasets/zushapp/mac-screenshot-organizers-test-2026).
+
 ## Results
 
 | App | Screenshots organized | Where they went | File names |

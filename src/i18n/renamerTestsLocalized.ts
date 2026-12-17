@@ -1,4 +1,5 @@
 import { DOCUMENT_RENAMER_RESULTS, PDF_RENAMER_RESULTS, type BenchmarkTable } from '@/data/benchmarkResults';
+import { PDF_TEST_ARCHIVE } from '@/data/datasetArchives';
 import type { Locale } from '@/i18n/config';
 import de from './renamerTests/de.json';
 import fr from './renamerTests/fr.json';
@@ -22,7 +23,7 @@ interface TestCopy {
 }
 
 interface RenamerTestsCopy {
-  pdf: TestCopy & { scan: string; text: string; guide: string; method: string; csv: string };
+  pdf: TestCopy & { scan: string; text: string; guide: string; method: string; csv: string; archive: string };
   /** `types` follows the row order of DOCUMENT_RENAMER_RESULTS. */
   doc: TestCopy & { types: string[]; all: string };
 }
@@ -44,7 +45,7 @@ export function getLocalizedRenamerTest(
   const methodHref = '/benchmarks/pdf-ai-renamers-2026-12-17/README.md';
 
   if (route === '/rename-pdf-with-ai') {
-    const { scan, text, guide, method, csv, ...copy } = pdf;
+    const { scan, text, guide, method, csv, archive, ...copy } = pdf;
     return {
       id: PDF_RENAMER_RESULTS.id,
       ...copy,
@@ -54,6 +55,7 @@ export function getLocalizedRenamerTest(
         { label: guide, href: guideHref },
         { label: method, href: methodHref },
         { label: csv, href: '/benchmarks/pdf-ai-renamers-2026-12-17/results.csv' },
+        { label: archive, href: PDF_TEST_ARCHIVE.doiUrl },
       ],
     };
   }
@@ -68,6 +70,7 @@ export function getLocalizedRenamerTest(
       links: [
         { label: all, href: `/${locale}/rename-pdf-with-ai#${PDF_RENAMER_RESULTS.id}` },
         { label: pdf.method, href: methodHref },
+        { label: pdf.archive, href: PDF_TEST_ARCHIVE.doiUrl },
       ],
     };
   }

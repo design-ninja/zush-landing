@@ -4,6 +4,8 @@ The [Zush PDF page](https://zushapp.com/rename-pdf-with-ai) shows the names from
 
 Names collected on 1 and 17 December 2026 and graded together on 17 December 2026. Zush ran this test for its own website, so it is not an independent review. The 9 PDFs are the PDF part of the [30-file Mac test of 1 December](../mac-ai-renamers-2026-12-01/README.md): 5 with a text layer and 4 scans without one.
 
+Archived with the input files: Zenodo, DOI [10.5281/zenodo.25316463](https://doi.org/10.5281/zenodo.25316463), and [Hugging Face](https://huggingface.co/datasets/zushapp/pdf-ai-renamers-test-2026).
+
 ## Results
 
 Each name was graded 0, 1 or 2, so the maximum is 18.

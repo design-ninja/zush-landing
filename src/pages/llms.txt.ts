@@ -14,6 +14,7 @@ import {
   WINDOWS_STORE_US_URL,
 } from '@/constants';
 import { PRO_PRICING_SUMMARY } from '@/constants/pricing';
+import { PDF_TEST_ARCHIVE, SCREENSHOT_TEST_ARCHIVE } from '@/data/datasetArchives';
 
 function getDocsRoute(id: string): string {
   const route = `/${id.replace(/\/index$/, '')}`;
@@ -186,7 +187,9 @@ export async function GET() {
     `- [Mac test of five AI file sorters on the same 33-file folder, 1 December 2026](${SITE_ORIGIN}/benchmarks/mac-ai-sorters-2026-12-01/README.md)`,
     `- [PDF test of nine AI renamers on the same 9 PDFs, 4 of them scans, 17 December 2026: report and method](${SITE_ORIGIN}/benchmarks/pdf-ai-renamers-2026-12-17/README.md)`,
     `- [PDF test results: every filename and grade (CSV)](${SITE_ORIGIN}/benchmarks/pdf-ai-renamers-2026-12-17/results.csv)`,
+    `- [PDF test dataset with the 9 PDFs (DOI ${PDF_TEST_ARCHIVE.doi})](${PDF_TEST_ARCHIVE.doiUrl})`,
     `- [Mac test of three screenshot organizers on the same 16 screenshots, 17 December 2026](${SITE_ORIGIN}/benchmarks/mac-screenshot-organizers-2026-12-17/README.md)`,
+    `- [Screenshot organizer test dataset with the images (DOI ${SCREENSHOT_TEST_ARCHIVE.doi})](${SCREENSHOT_TEST_ARCHIVE.doiUrl})`,
     `- [Eight-file Mac pilot, 5 September 2026](${SITE_ORIGIN}/benchmarks/ai-file-renamer-pilot-2026-09-05/README.md)`,
     `- [About Zush](${SITE_ORIGIN}/about)`,
     `- [Kirill Isachenko, founder and author](${SITE_ORIGIN}/authors/kirill-isachenko)`,

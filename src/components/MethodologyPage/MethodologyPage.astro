@@ -4,7 +4,12 @@ import Heading from '@/components/Heading';
 import Text from '@/components/Text';
 import PillLink from '@/components/PillLink';
 import { INDEX_PATH } from '@/data/fileRenamingIndex';
-import { MAC_TEST_ARCHIVE, WINDOWS_RENAMERS_ARCHIVE } from '@/data/datasetArchives';
+import {
+  MAC_TEST_ARCHIVE,
+  PDF_TEST_ARCHIVE,
+  SCREENSHOT_TEST_ARCHIVE,
+  WINDOWS_RENAMERS_ARCHIVE,
+} from '@/data/datasetArchives';
 
 export interface MethodologyFaq {
   question: string;
@@ -52,6 +57,8 @@ interface MethodologyCopy {
   evidenceMacSortersLabel?: string;
   evidencePdfsLabel?: string;
   evidenceScreenshotsLabel?: string;
+  evidencePdfsArchiveLabel?: string;
+  evidenceScreenshotsArchiveLabel?: string;
   evidenceStatsLabel?: string;
   policyEyebrow: string;
   decisionPolicyTitle: string;
@@ -162,7 +169,9 @@ const defaultCopy: MethodologyCopy = {
   evidenceMacRenamersLabel: 'Mac run: seven AI renamers, 30 files (1 December 2026)',
   evidenceMacSortersLabel: 'Mac run: five AI file sorters, 33 files (1 December 2026)',
   evidencePdfsLabel: 'PDF run: nine AI renamers, 9 PDFs (17 December 2026)',
+  evidencePdfsArchiveLabel: 'PDF run on Zenodo (DOI 10.5281/zenodo.25316463)',
   evidenceScreenshotsLabel: 'Mac run: three screenshot organizers, 16 screenshots (17 December 2026)',
+  evidenceScreenshotsArchiveLabel: 'Screenshot run on Zenodo (DOI 10.5281/zenodo.25316465)',
   evidenceMacArchiveLabel: 'Mac runs of 1 December on Zenodo (DOI 10.5281/zenodo.24925548)',
   evidencePilotLabel: 'Eight-file Mac pilot (5 September 2026)',
   evidenceStatsLabel: 'AI file renaming statistics 2026',
@@ -334,8 +343,14 @@ const copy = Astro.props.copy ?? defaultCopy;
               {copy.evidencePdfsLabel && (
                 <PillLink href={PDFS_EVIDENCE_PATH} withArrow size="sm">{copy.evidencePdfsLabel}</PillLink>
               )}
+              {copy.evidencePdfsArchiveLabel && (
+                <PillLink href={PDF_TEST_ARCHIVE.doiUrl} withArrow size="sm">{copy.evidencePdfsArchiveLabel}</PillLink>
+              )}
               {copy.evidenceScreenshotsLabel && (
                 <PillLink href={SCREENSHOTS_EVIDENCE_PATH} withArrow size="sm">{copy.evidenceScreenshotsLabel}</PillLink>
+              )}
+              {copy.evidenceScreenshotsArchiveLabel && (
+                <PillLink href={SCREENSHOT_TEST_ARCHIVE.doiUrl} withArrow size="sm">{copy.evidenceScreenshotsArchiveLabel}</PillLink>
               )}
               {copy.evidenceMacRenamersLabel && (
                 <PillLink href={MAC_RENAMERS_EVIDENCE_PATH} withArrow size="sm">{copy.evidenceMacRenamersLabel}</PillLink>

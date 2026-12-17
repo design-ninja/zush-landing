@@ -1,3 +1,4 @@
+import { PDF_TEST_ARCHIVE } from './datasetArchives';
 import { NEAT_NET_TRICKS_REVIEW } from './neatNetTricksReview';
 
 /**
@@ -125,6 +126,7 @@ export const PDF_RENAMER_RESULTS: BenchmarkTable = {
     { label: 'Read the 30-file Mac test', href: '/blog/best-ai-file-renamer-tools-mac-compared' },
     { label: 'How we tested and the block we used', href: '/benchmarks/pdf-ai-renamers-2026-12-17/README.md' },
     { label: 'Every name (CSV)', href: '/benchmarks/pdf-ai-renamers-2026-12-17/results.csv' },
+    { label: 'Test data and PDFs on Zenodo (DOI)', href: PDF_TEST_ARCHIVE.doiUrl },
   ],
 };
 
@@ -153,6 +155,7 @@ export const SCAN_RENAMER_RESULTS: BenchmarkTable = {
   links: [
     { label: 'See all 9 PDFs', href: '/rename-pdf-with-ai#pdf-renamer-test' },
     { label: 'How we tested and the block we used', href: '/benchmarks/pdf-ai-renamers-2026-12-17/README.md' },
+    { label: 'Test data and PDFs on Zenodo (DOI)', href: PDF_TEST_ARCHIVE.doiUrl },
   ],
 };
 
@@ -175,5 +178,6 @@ export const DOCUMENT_RENAMER_RESULTS: BenchmarkTable = {
   links: [
     { label: 'See all 9 PDFs', href: '/rename-pdf-with-ai#pdf-renamer-test' },
     { label: 'How we tested and the block we used', href: '/benchmarks/pdf-ai-renamers-2026-12-17/README.md' },
+    { label: 'Test data and PDFs on Zenodo (DOI)', href: PDF_TEST_ARCHIVE.doiUrl },
   ],
 };
