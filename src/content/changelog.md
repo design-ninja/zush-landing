@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.32.5] - 2026-12-17
+### Improved
+- The app icon has a refreshed look.
+- Zush now reads text from older PowerPoint (.ppt) presentations directly, so files just downloaded from iCloud get a name too.
+- More emails can be read, including messages whose text is only in a forwarded or attached part.
+### Fixed
+- The Document Date block now takes the date printed in the document instead of the file's creation date. It needs AI analysis for this and stays empty when a document has no date.
+- Emails, text and CSV files saved in older encodings are read correctly instead of as garbled characters.
+- Excel workbooks with empty text cells no longer give AI the wrong cell values.
+- The sound of videos with subtitles is analyzed again.
+- If the connection was down when Zush started, the first files you analyze no longer fail once it is back.
+
 ## [3.32.4] - 2026-12-15
 ### Improved
 - LM Studio and Ollama now get up to 5 minutes per reply, so larger local models no longer time out.
