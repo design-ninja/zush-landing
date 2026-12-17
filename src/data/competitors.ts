@@ -38,7 +38,7 @@ export const ZUSH_RATINGS: CompetitorRating[] = [
   {
     source: 'Microsoft Store (US)',
     value: '5.0/5',
-    count: 8,
+    count: 9,
     url: 'https://apps.microsoft.com/detail/9nd4wvzsdq3x?hl=en-US&gl=US',
   },
   {
@@ -47,7 +47,7 @@ export const ZUSH_RATINGS: CompetitorRating[] = [
     url: 'https://www.softpedia.com/get/Artificial-Intelligence-Generative-AI/Zush.shtml',
   },
 ];
-export const ZUSH_RATINGS_CHECKED = CHECKED;
+export const ZUSH_RATINGS_CHECKED = '2026-12-17';
 
 export const COMPETITORS = {
   renameclick: {
@@ -220,8 +220,10 @@ export const COMPETITORS = {
   'advanced-renamer': {
     name: 'Advanced Renamer',
     site: 'https://www.advancedrenamer.com/',
-    checked: CHECKED,
+    checked: '2026-12-17',
     sources: [
+      { label: 'download', url: 'https://www.advancedrenamer.com/download' },
+      { label: 'license comparison', url: 'https://www.advancedrenamer.com/compare' },
       { label: 'purchase', url: 'https://www.advancedrenamer.com/purchase' },
       { label: 'version log', url: 'https://www.advancedrenamer.com/versionlog' },
     ],
@@ -233,7 +235,7 @@ export const COMPETITORS = {
   'bulk-rename-utility': {
     name: 'Bulk Rename Utility',
     site: 'https://www.bulkrenameutility.co.uk/',
-    checked: CHECKED,
+    checked: '2026-12-17',
     sources: [
       { label: 'licensing', url: 'https://www.bulkrenameutility.co.uk/Buy.php' },
       { label: 'download', url: 'https://www.bulkrenameutility.co.uk/Download.php' },
@@ -245,19 +247,47 @@ export const COMPETITORS = {
   'a-better-finder-rename': {
     name: 'A Better Finder Rename',
     site: 'https://www.publicspace.net/ABetterFinderRename/',
-    checked: CHECKED,
-    sources: [{ label: 'product page', url: 'https://www.publicspace.net/ABetterFinderRename/' }],
+    checked: '2026-12-17',
+    sources: [
+      { label: 'licenses', url: 'https://www.publicspace.net/ABetterFinderRename/order.html' },
+      { label: 'version history', url: 'https://www.publicspace.net/ABetterFinderRename/version.html' },
+      { label: 'developer on undo', url: 'https://www.publicspace.net/blog/best-mac-file-renamer/' },
+    ],
   },
   namechanger: {
     name: 'NameChanger',
     site: 'https://mrrsoftware.com/namechanger/',
-    checked: CHECKED,
+    checked: '2026-12-17',
     sources: [{ label: 'product page', url: 'https://mrrsoftware.com/namechanger/' }],
+  },
+  'name-mangler': {
+    name: 'Name Mangler',
+    site: 'https://manytricks.com/namemangler/',
+    checked: '2026-12-17',
+    sources: [
+      { label: 'release notes', url: 'https://manytricks.com/namemangler/releasenotes/' },
+      { label: 'Mac App Store', url: 'https://apps.apple.com/us/app/name-mangler-3/id603637384' },
+    ],
+  },
+  transnomino: {
+    name: 'Transnomino',
+    site: 'https://www.transnomino.com/',
+    checked: '2026-12-17',
+    sources: [{ label: 'features and download', url: 'https://www.transnomino.com/' }],
+  },
+  'renamer-7': {
+    name: 'Renamer 7',
+    site: 'https://renamer.com/mac',
+    checked: '2026-12-17',
+    sources: [
+      { label: 'features', url: 'https://renamer.com/mac' },
+      { label: 'AI Assist', url: 'https://renamer.com/use-cases/ai-assist' },
+    ],
   },
   powerrename: {
     name: 'PowerRename (PowerToys)',
     site: 'https://learn.microsoft.com/en-us/windows/powertoys/powerrename',
-    checked: CHECKED,
+    checked: '2026-12-17',
     sources: [
       { label: 'documentation', url: 'https://learn.microsoft.com/en-us/windows/powertoys/powerrename' },
       { label: 'releases', url: 'https://github.com/microsoft/PowerToys/releases' },
@@ -266,13 +296,13 @@ export const COMPETITORS = {
   renamer: {
     name: 'ReNamer',
     site: 'https://www.den4b.com/products/renamer',
-    checked: CHECKED,
+    checked: '2026-12-17',
     sources: [{ label: 'editions', url: 'https://www.den4b.com/compare/renamer' }],
   },
   devonthink: {
     name: 'DEVONthink',
     site: 'https://www.devontechnologies.com/apps/devonthink',
-    checked: CHECKED,
+    checked: '2026-12-17',
     sources: [
       { label: 'pricing', url: 'https://www.devontechnologies.com/apps/devonthink/pricing' },
       { label: 'editions', url: 'https://www.devontechnologies.com/apps/devonthink/editions' },
@@ -281,8 +311,62 @@ export const COMPETITORS = {
   'paperless-ngx': {
     name: 'Paperless-ngx',
     site: 'https://docs.paperless-ngx.com/',
-    checked: CHECKED,
-    sources: [{ label: 'releases', url: 'https://github.com/paperless-ngx/paperless-ngx/releases' }],
+    checked: '2026-12-17',
+    sources: [
+      { label: 'releases', url: 'https://github.com/paperless-ngx/paperless-ngx/releases' },
+      { label: 'docs', url: 'https://github.com/paperless-ngx/paperless-ngx/tree/main/docs' },
+    ],
+  },
+  docspell: {
+    name: 'Docspell',
+    site: 'https://docspell.org/',
+    checked: '2026-12-17',
+    sources: [
+      { label: 'GitHub', url: 'https://github.com/eikek/docspell' },
+      { label: 'releases', url: 'https://github.com/eikek/docspell/releases' },
+    ],
+  },
+  teedy: {
+    name: 'Teedy',
+    site: 'https://teedy.io/',
+    checked: '2026-12-17',
+    sources: [
+      { label: 'GitHub', url: 'https://github.com/sismics/docs' },
+      { label: 'releases', url: 'https://github.com/sismics/docs/releases' },
+    ],
+  },
+  'mayan-edms': {
+    name: 'Mayan EDMS',
+    site: 'https://www.mayan-edms.com/',
+    checked: '2026-12-17',
+    sources: [{ label: 'documentation', url: 'https://docs.mayan-edms.com/' }],
+  },
+  papra: {
+    name: 'Papra',
+    site: 'https://papra.app/',
+    checked: '2026-12-17',
+    sources: [
+      { label: 'pricing', url: 'https://papra.app/en/pricing' },
+      { label: 'docs', url: 'https://docs.papra.app/' },
+    ],
+  },
+  ecodms: {
+    name: 'ecoDMS',
+    site: 'https://www.ecodms.de/',
+    checked: '2026-12-09',
+    sources: [{ label: 'pricing', url: 'https://www.ecodms.de/de/lizenzmodelle' }],
+  },
+  docutain: {
+    name: 'Docutain',
+    site: 'https://www.docutain.de/',
+    checked: '2026-12-09',
+    sources: [{ label: 'pricing', url: 'https://www.docutain.de/Preise' }],
+  },
+  fileee: {
+    name: 'fileee',
+    site: 'https://www.fileee.com/',
+    checked: '2026-12-09',
+    sources: [{ label: 'pricing', url: 'https://www.fileee.com/personal-pricing' }],
   },
   lightroom: {
     name: 'Adobe Lightroom',
@@ -360,7 +444,7 @@ export const COMPETITORS = {
   'ai-file-sorter': {
     name: 'AI File Sorter',
     site: 'https://filesorter.app/',
-    checked: CHECKED,
+    checked: '2026-12-17',
     sources: [
       { label: 'GitHub', url: 'https://github.com/hyperfield/ai-file-sorter' },
       { label: 'releases', url: 'https://github.com/hyperfield/ai-file-sorter/releases' },
@@ -431,6 +515,45 @@ export const COMPETITORS = {
     site: 'https://macpaw.com/cleanmymac',
     checked: CHECKED,
     sources: [{ label: 'product page', url: 'https://macpaw.com/cleanmymac' }],
+  },
+  pizazoo: {
+    name: 'Pizazoo',
+    site: 'https://pizazoo.com/',
+    checked: '2026-12-17',
+    sources: [
+      { label: 'product page', url: 'https://pizazoo.com/' },
+      { label: 'pricing', url: 'https://pizazoo.com/pricing' },
+      { label: 'privacy', url: 'https://pizazoo.com/privacy/' },
+      { label: 'FAQ', url: 'https://pizazoo.com/faq/' },
+    ],
+  },
+  shotsnap: {
+    name: 'ShotSnap',
+    site: 'https://www.shotsnap.ai/',
+    checked: '2026-12-17',
+    sources: [
+      { label: 'product page', url: 'https://www.shotsnap.ai/' },
+      { label: 'pricing', url: 'https://www.shotsnap.ai/pricing' },
+      { label: 'privacy policy', url: 'https://www.shotsnap.ai/privacy-policy' },
+    ],
+  },
+  screensorts: {
+    name: 'ScreenSorts',
+    site: 'https://screensorts.app/',
+    checked: '2026-12-17',
+    sources: [{ label: 'features and pricing', url: 'https://screensorts.app/' }],
+  },
+  cleanshot: {
+    name: 'CleanShot X',
+    site: 'https://cleanshot.com/',
+    checked: '2026-12-17',
+    sources: [{ label: 'pricing', url: 'https://cleanshot.com/pricing' }],
+  },
+  shottr: {
+    name: 'Shottr',
+    site: 'https://shottr.cc/',
+    checked: '2026-12-17',
+    sources: [{ label: 'product page', url: 'https://shottr.cc/' }],
   },
 } satisfies Record<string, Competitor>;
 

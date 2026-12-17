@@ -11,7 +11,7 @@ tags:
   - "AI ファイルの名前変更"
   - "ツールの比較"
 tldr: "どちらもMacとWindowsで中身に応じてリネームするアプリで、RenameClickもv4.1.2からMP4、MOV、M4V、3GPの動画に対応しました。MKVと埋め込み字幕、RAWとデザインファイル、再起動後も残るRename Historyと一括の取り消し、最大3台で管理型クラウドAIが使える買い切り$48のライセンスを求めるならZushです。同梱のローカルモデル、AI Searchのワークスペース、AIエージェント向けのMCPサーバーが欲しいならRenameClickです。"
-reviewed: "2026-11-17"
+reviewed: "2026-12-01"
 featuredOrder: 5
 ---
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 結論から言うと、フォルダにRAW写真、デザインファイル、MKV動画、書類が混ざっているなら、あるいはどのバッチも再起動後まで元に戻せるようにしておきたいなら、[Zush](/)を選びましょう。買い切り$48のライセンスに管理型のクラウドAIが含まれているので、モデルをダウンロードしなくても初日から使えます。同梱のローカルモデル、ファイルの中身による検索、AIエージェントにリネームを実行させるMCPサーバーが欲しいなら、RenameClickが向いています。RenameClickも一般的な動画形式に対応したので、動画だけでは決め手になりません。
 
-**確認方法：** 執筆は[Zush](/)の開発元です。競合ツールの価格、機能、評価は2026年11月17日に各社の公式サイトと公式ストアで確認しました（[出典は記事末尾](#sources-and-how-we-checked)）。ここで比べているのは公開されている機能で、実機テストの結果ではありません。
+**確認方法：** 執筆は[Zush](/)の開発元です。2026年11月25日にWindows 11上で、2026年12月1日にMac上で、ZushとRenameClickを同じ30ファイルで動かしました（[結果は下記](#windowsで2つを並べてテスト)）。価格、機能、評価は2026年11月17日に各社の公式サイトと公式ストアで確認しました（[出典は記事末尾](#sources-and-how-we-checked)）。
 
 この2つだけでなく、ほかのツールも見たい場合は[RenameClickの代替](/blog/renameclick-alternatives)をご覧ください。
 
@@ -36,16 +36,16 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | 買い切りライセンスの中身 | <BlogHighlight>管理型のZush Cloud AI、BYOK、Ollama、LM Studio。今後のアップデートすべて。MacとWindowsで3台。14日間の返金保証</BlogHighlight> | 組み込みのローカルモデル、Ollama、LM Studio、または自分のキー（プロバイダーの料金は別）。生涯アップデート。直販版で最大3台（Mac App Store版は別）。返金は法律で義務付けられている場合のみ |
 | 対応環境 | Mac（macOS 15以降、Apple SiliconとIntel）とWindows 10/11 | MacとWindows |
 | 動画 | <BlogHighlight>MP4、MOV、MKV、AVI、WMVなど。フレーム、音声、埋め込み字幕、メタデータから命名</BlogHighlight> | MP4、MOV、M4V、3GP。フレームとローカルの文字起こしから命名（v4.1.2）。MKV、WebM、AVIは非対応 |
-| 音声 | MP3、M4A、WAV、FLAC、OGG、WebM、MPGA | MP3、WAV、FLAC、M4A、AAC。ローカルで文字起こし |
+| 音声 | MP3、M4A、WAV、FLAC、AAC、AIFF、OGG、WebM、MPGA。Windows では WMA、Opus にも対応 | MP3、WAV、FLAC、M4A、AAC。ローカルで文字起こし |
 | 画像とデザイン | 画像41形式＋デザイン4形式。RAW、HEIC、AVIF、Sketch、Figma、AI、PSDを含む | JPEG、PNG、GIF、WebP、AVIF、BMP、SVG、HEIC、HEIF、TIFF。RAWとデザインファイルは非対応 |
-| 書類 | 書類・PDF 40形式。iWorkを含む | PDF、DOC/DOCX、XLSX、PPTX、TXT、MD、CSV、RTF、ODT、JSON、XML、YAML、HTML、ログ、SQL、SRT/VTT、ICS/VCF |
+| 書類 | 書類・PDF 42形式。iWorkとHTMLを含む | PDF、DOC/DOCX、XLSX、PPTX、TXT、MD、CSV、RTF、ODT、JSON、XML、YAML、HTML、ログ、SQL、SRT/VTT、ICS/VCF |
 | 元に戻す | <BlogHighlight>再起動後も残るRename Historyと一括の取り消し。Undo Allは競合を一覧表示</BlogHighlight> | リネーム：メモリ上に10件、再起動で消える。Auto Flow：対象の記録は残る |
 | 重複 | AI Renameの中で検出。重複分はクレジットを消費せず、Undoで復元 | 開発元の記載なし |
 | フォルダ監視 | あり。外付けドライブも対象で、再接続すると再開（Mac） | Auto Flow。アプリの起動中のみ動作 |
 | 中身による検索 | 専用のワークスペースはなし。名前、Finderタグ、Spotlightのメタデータで対応 | 専用のAI Searchワークスペース |
 | AIエージェント | 提供なし | MCPサーバー（v4.0.1） |
 | AIに必要なハードウェア | クラウドモード：RAM最低4 GB、アプリは約200 MB | ローカルモデル：推奨RAM 16 GB |
-| 評価（2026年11月17日時点） | Microsoft Store（米国）で8件の評価で5.0、Softpediaの編集部の評価4.5/5 | Microsoft Store（米国）で6件の評価で3.0、Softpediaの編集部の評価3.5/5 |
+| 評価（2026年12月17日時点） | Microsoft Store（米国）で9件の評価で5.0、Softpediaの編集部の評価4.5/5 | Microsoft Store（米国）で6件の評価で3.0、Softpediaの編集部の評価3.5/5 |
 
 <BlogProductIntro
   title="元に戻せる、使い回せる命名の仕組みが欲しいなら"
@@ -57,6 +57,46 @@ import BlogSources from '@/components/blog/BlogSources.astro';
     { href: '/docs/supported-file-types', label: '対応ファイル形式' },
   ]}
 />
+
+## Windowsで2つを並べてテスト
+
+2026年11月25日、Zush、RenameClick、ほか4つのAIリネームツールに、Windows 11（ARM64、仮想マシン）上で同じ30ファイルを渡しました。日常的な書類20件（うち4件はテキストレイヤーのないスキャン）に、RAW、JPG、HEICの写真を加えたものです。どのアプリも既定の設定で動かし、どのアプリが付けた名前かを知らない別の採点者がファイル名を採点しました。スコアは[公開している評価基準](/methodology)に基づいており、[入力ファイル、すべての名前、スコア](/benchmarks/windows-ai-renamers-2026-11-25/README.md)を公開しています。
+
+| | Zush | RenameClick |
+|---|---|---|
+| リネームできたファイル（30件中） | <BlogHighlight>30</BlogHighlight> | 27。RAWファイル3件はメッセージなしでスキップ |
+| 最初のAIの名前までに必要なもの | 設定は不要 | 自分のAPIキーか4 GBのローカルモデル |
+| 全ファイルの命名にかかった時間 | 約22秒 | 約2分（27ファイル、OpenAIのキーを使用） |
+| バッチの取り消し | <BlogHighlight>Undo Allで30件すべて復元</BlogHighlight> | Undoでバッチ全体を元に戻せた |
+| 重複3件を含む33ファイルのフォルダ仕分け | <BlogHighlight>33件を仕分け、重複3件すべてに印</BlogHighlight> | 21件を仕分け、7件は未仕分け。重複のバッジは元のファイル側 |
+| スコア（100点満点） | <BlogHighlight>94.8</BlogHighlight> | 70.2 |
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/renameclick-sort-preview.webp" alt="RenameClickの仕分けプレビュー。ファイルにDUPLICATEのバッジが付き、一部の書類はまだNeeds your choiceと表示されている。" width="1600" height="756" loading="lazy" decoding="async" />
+  <figcaption>テストでのRenameClick：一部の書類は手作業で振り分けるよう残されました。</figcaption>
+</figure>
+
+### Macでのテスト（2026年12月1日）
+
+同じ30ファイルでのリネームテストと、同じ33ファイルでの仕分けテストを、Mac上のネイティブ環境で英語出力のまま繰り返しました。すべてのファイルの結果は[Macのリネーム結果](/benchmarks/mac-ai-renamers-2026-12-01/README.md)と[Macの仕分け結果](/benchmarks/mac-ai-sorters-2026-12-01/README.md)にあります。
+
+| Mac | Zush 3.28.0 | RenameClick 4.2.4 |
+|---|---|---|
+| リネームできたファイル（30件中） | <BlogHighlight>30</BlogHighlight> | 27。RAWファイル3件はメッセージなしでスキップ |
+| 全ファイルの命名にかかった時間 | <BlogHighlight>5〜7秒</BlogHighlight> | 84秒（先にプレビューを表示） |
+| 正確さ（10点満点） | 8.3 | 8.3 |
+| バッチの取り消し | Undo Allで30件すべて復元 | ツールバーのUndoでバッチ全体を1クリックで復元 |
+| 重複3件を含む33ファイルの仕分け | <BlogHighlight>33件をリネームして5フォルダへ移動、重複3件すべてに印</BlogHighlight> | 26件をリネームして8フォルダへ移動、4件は「Needs your choice」に残り、RAW 3件はスキップ。重複の検出なし |
+| リネームのスコア（100点満点） | <BlogHighlight>94.1</BlogHighlight> | 73.6 |
+
+Macでは、RenameClickの名前の正確さはZushと同じ点数でした。2種類の取り消しは、どちらもフォルダ全体を1クリックで元に戻しました。仕分けでは、コピーのうち2件が、元のファイルの新しい名前に `_1` を付けた名前になりました。
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/renameclick-preview-27.webp" alt="MacでのRenameClickのプレビュー。受け付けた27件すべてに名前が付き、タイマーは1分24秒を表示している。" width="880" height="651" loading="lazy" decoding="async" />
+  <figcaption>MacのRenameClick：27件の命名に1分24秒。RAWファイルは対象外になりました。</figcaption>
+</figure>
+
+テスト用Mac：Apple M5とメモリ16 GBのMacBook、macOS 26.6.2、各アプリはネイティブで動作。ZushはProライセンスで、RenameClickは私たちのOpenAIキーで動かしました。
 
 ## Zush
 
@@ -116,7 +156,7 @@ Zushは11種類のRAW（CR2、CR3、NEF、ARW、DNG、ORF、RAF、RW2、PEF、SR
 
 ## 元に戻す機能と復元
 
-実用上の差がいちばん大きいのはここです。RenameClickの標準のRenameワークスペースは、取り消し履歴をメモリ上に10件まで保持し、アプリを再起動すると消えます。Auto Flowは、対象の記録を再起動後も保持します。
+RenameClickの標準のRenameワークスペースは、取り消し履歴をメモリ上に10件まで保持し、アプリを再起動すると消えます。テストでは、27ファイルのバッチ全体を1回のUndoで元に戻せました。Auto Flowは、対象の記録を再起動後も保持します。
 
 Zushは、すべてのバッチについて再起動後も残る[Rename History](/docs/undo-history)を保持します。Undo Allはバッチを元に戻し、競合（たとえば新しいファイルが古い名前を使っている場合）があれば一覧で示し、別の名前での復元を提案します。AI Renameの途中でZushがゴミ箱に移した重複も、Undoで復元されます。
 

@@ -41,8 +41,10 @@ const ExternalRatings = ({
           aria-label={softpediaReviewAriaLabel}
         >
           {softpediaRatedByLabel && <span className={styles.Rating__Prefix}>{softpediaRatedByLabel}</span>}
-          {/* Wordmark drawn from CSS so the page text stays "Rated by 4.5". */}
-          <span className={styles.Rating__Softpedia} aria-hidden="true" />
+          {/* Real text, so crawlers and AI answers read "Rated by Softpedia 4.5"
+              instead of an unattributed score. Kept out of the sitemap lastmod
+              fingerprint: a vendor name in a badge is not a page change. */}
+          <span aria-hidden="true" translate="no" data-lastmod-ignore="">Softpedia</span>
           <span className={styles.Rating__Star} aria-hidden="true" />
           <span className={styles.Rating__Score}>4.5</span>
         </a>

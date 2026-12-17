@@ -9,7 +9,7 @@ tags:
   - "Automation"
   - "File Organization"
 tldr: "Zush nomeia arquivos variados pelo conteúdo e pode organizá-los em pastas com IA. Visualize um lote manual, salve o destino e as Folder rules em um Template e depois atribua-o ao Monitor para os arquivos novos. As regras de pasta também podem usar data ou tipo de arquivo. Smart Folders oferecem visualizações salvas; Automator serve para uma regra fixa, e Hazel para regras que executam scripts ou arquivam arquivos antigos."
-reviewed: "2026-09-28"
+reviewed: "2026-12-01"
 locale: "pt-br"
 translationOf: "automate-file-organization-macos"
 ---
@@ -113,6 +113,22 @@ Zush é o núcleo recomendado porque a nomenclatura torna cada pesquisa ou regra
 />
 
 <BlogCTA placement='inline' platform='mac' />
+
+## O que nossos testes no Mac mostraram
+
+Em 1º de dezembro de 2026, a equipe do Zush testou renomeadores para Mac com 30 arquivos de teste (20 documentos, 4 deles digitalizações sem camada de texto, e 10 fotos, incluindo RAW e HEIC) e organizadores para Mac com esses mesmos arquivos mais 3 cópias exatas. É um teste nosso, não uma análise independente.
+
+- **Organização:** Zush, Files Magic AI e Floxtop moveram os 33 arquivos para pastas, o Sortio 30 mais as 3 cópias, e o RenameClick 26. O Zush (33 arquivos) e o RenameClick (26) também renomearam na mesma passada.
+- **Renomeação:** o Zush renomeou os 30 arquivos e mostrou cada nome antes de mudar qualquer coisa. O NameQuick teve a maior precisão nos nomes (8,7 de 10, Zush 8,3) e, por padrão, renomeia direto, com a opção "Review first" disponível.
+- **Desfazer:** todos os organizadores restauraram os 33 arquivos em um passo. Zush, NameQuick, RenameClick e Files Magic AI desfazem um lote de renomeação com um clique; FilesDesk e Floxtop revertem um arquivo por vez.
+- **Duplicatas:** o Zush marcou as 3 cópias exatas no nome, e o Sortio moveu as 3 para uma pasta `_Duplicates`.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Prévia de organização do Zush para Mac agrupando 33 arquivos em Financial Documents e outras pastas, com cópias marcadas DUPLICATE e o botão Rename & sort." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>O Zush no nosso teste no Mac: cada novo nome e cada pasta de destino aparecem antes de qualquer arquivo ser movido, com as cópias exatas marcadas DUPLICATE.</figcaption>
+</figure>
+
+Mac de teste: MacBook com Apple M5 e 16 GB de memória, macOS 26.6.2, apps rodando nativamente; o NameQuick rodou num segundo MacBook Pro com Apple M5. O Zush rodou com uma licença Pro, os concorrentes em planos gratuitos ou demos, e o RenameClick com nossa chave da OpenAI. Resultados completos: [renomeadores para Mac](/benchmarks/mac-ai-renamers-2026-12-01/README.md) e [organizadores para Mac](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 
 ## Smart Folders: configuração passo a passo
 

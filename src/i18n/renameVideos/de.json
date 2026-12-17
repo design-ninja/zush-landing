@@ -1,0 +1,40 @@
+{
+  "definitionText": "Zush benennt Bildschirmaufnahmen, Kameraclips und Exporte nach dem, was darin zu sehen und zu hören ist. Du prüfst jeden Namen, bevor sich etwas ändert.",
+  "workflow": {
+    "heading": "Den richtigen Clip finden, ohne jedes Video zu öffnen",
+    "answer": "Kameras und Aufnahmeprogramme zählen nur hoch: IMG_4382, DJI_0042, export_final(2). Zush sieht sich Einzelbilder aus dem Video an, liest vorhandene Untertitel und nutzt einen kurzen Ausschnitt der Sprache. Daraus entsteht ein Name, den du später im Finder oder im Explorer suchen kannst.",
+    "steps": [
+      "Ziehe ein paar typische Videos oder gleich den ganzen Ordner in Zush. Liegen SRT- oder VTT-Dateien daneben, füge sie mit hinzu.",
+      "Wähle eine Vorlage, zum Beispiel Datum plus Thema. Zush schlägt für jeden Clip einen eigenen Namen vor und behält die Dateiendung bei.",
+      "Lies die Liste durch, korrigiere einzelne Namen und wende den Stapel an. Über den Verlauf holst du die alten Namen zurück."
+    ],
+    "setupOptions": [
+      { "title": "Bildschirmaufnahmen", "instructions": "Die sichtbare Oberfläche verrät meist das Thema. Aus „Bildschirmaufnahme 2026-09-01 um 10.32.14.mov“ kann „fehler-im-bezahlvorgang.mov“ werden.", "href": "/rename-screenshots-with-ai", "label": "Screenshots mit KI umbenennen" },
+      { "title": "Handy, Kamera und Drohne", "instructions": "Stelle das Aufnahmedatum vor das Motiv, etwa „2026-08-14_Hochzeit-Einzug.mp4“. So bleiben Urlaube und Drehtage chronologisch sortiert.", "href": "/rename-photos-with-ai", "label": "Fotos mit KI umbenennen" },
+      { "title": "Vorträge und Interviews", "instructions": "Wenn nur jemand spricht, verrät das Bild wenig. Hier helfen Untertitel und Sprache, zum Beispiel für „interview-wohnungsbau-hamburg.mp4“.", "href": "/rename-audio-with-ai", "label": "Audio mit KI umbenennen" }
+    ],
+    "limit": "Zush wertet ausgewählte Einzelbilder aus, deshalb lohnt sich bei langen Aufnahmen ein genauer Blick auf den Vorschlag. Sind Clips in ein Schnittprojekt eingebunden, teste zuerst mit Kopien: Nach dem Umbenennen musst du die Medien dort eventuell neu verknüpfen.",
+    "links": [
+      { "href": "/ai-file-sorter", "label": "Videos zusätzlich in Ordner sortieren" },
+      { "href": "/docs/audio-video", "label": "So analysiert Zush Audio und Video (Englisch)" }
+    ]
+  },
+  "examples": {
+    "eyebrow": "Aus unseren Demo-Aufnahmen",
+    "title": "Sechs Videos, vorher und nachher",
+    "intro": "Diese Namen hat Zush im Demovideo oben auf dieser Seite vergeben, einmal auf dem Mac und einmal unter Windows. Alle sechs Clips liefen in einem Durchgang mit Zush Cloud AI und der Vorlage „Smart“.",
+    "columns": ["Ursprünglicher Name", "Zush auf dem Mac", "Zush unter Windows"],
+    "note": "Die Demo lief auf Englisch; in der Vorlage kannst du Deutsch als Sprache für die Dateinamen einstellen. Derselbe Clip kann bei einem neuen Durchlauf etwas anders heißen, deshalb kommt die Vorschau immer vor dem Umbenennen.",
+    "linkLabel": "Beide Demos in der Dokumentation ansehen (Englisch)"
+  },
+  "faqItems": [
+    { "question": "Welche Videoformate kann Zush umbenennen?", "answer": "MP4, MOV, M4V, MKV, AVI, WMV, MPEG, MPG, 3GP, TS, MTS, M2TS, DV und VOB sowie einige verwandte Formate, auf dem Mac und unter Windows. Ob ein Clip lesbar ist, hängt auch vom Codec ab. Probiere es bei einem Archiv zuerst mit ein paar typischen Dateien." },
+    { "question": "Wie benenne ich viele MP4-Dateien auf einmal um?", "answer": "Ziehe die Dateien oder den ganzen Ordner in Zush, wähle eine Vorlage und lass die Vorschläge erstellen. Pro Durchgang sind bis zu 1.000 Dateien möglich. Du prüfst die Liste und benennst dann alles mit einem Klick um." },
+    { "question": "Woran erkennt Zush, worum es in einem Video geht?", "answer": "An vier Dingen: Einzelbildern aus dem Clip, Untertiteln (auch aus unterstützten Spuren in MKV-Dateien), einem Ausschnitt der Sprache vom Anfang des Videos und den Metadaten. Wie viel davon vorhanden ist, unterscheidet sich von Clip zu Clip." },
+    { "question": "Wird mein ganzes Video hochgeladen?", "answer": "Nein. Bei der Cloud-Analyse sendet Zush nur Einzelbilder, Untertitel, einen kurzen Sprachausschnitt und Dateiangaben. Die Originaldatei bleibt auf deinem Computer." },
+    { "question": "Kann ich Videos offline umbenennen?", "answer": "Ja, mit Ollama oder LM Studio. Dann läuft die Analyse auf deinem Computer, und Zush wechselt nicht von selbst in die Cloud. Das lokale Modell arbeitet mit Einzelbildern, Text und Metadaten." },
+    { "question": "Gibt es das auch für Windows?", "answer": "Ja. Zush läuft unter Windows 10 und 11, kommt aus dem Microsoft Store und bietet dieselben Vorlagen und dieselbe Vorschau wie die Mac-App." },
+    { "question": "Ändert das Umbenennen etwas am Video selbst?", "answer": "Bild, Ton und Qualität bleiben unverändert, nur der Dateiname ist neu. Im Verlauf stellst du den ursprünglichen Namen wieder her." },
+    { "question": "Kann ich das kostenlos testen?", "answer": "Ja. 50 KI-Umbenennungen sind gratis, ohne Konto und ohne Kreditkarte. Das reicht, um einen Ordner mit echten Aufnahmen auszuprobieren." }
+  ]
+}

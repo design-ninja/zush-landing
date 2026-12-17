@@ -11,7 +11,7 @@ tags:
   - "自动化"
   - "文件组织"
 tldr: "Zush 按内容为混杂的文件命名，还能用 AI 把它们分到文件夹里。先手动预览一批文件，再把目标位置和 Folder rules 保存到 Template，然后分配给 Monitor 处理新进来的文件。Folder rules 也可以按日期或文件类型分类。Smart Folders 提供保存的视图；Automator 适合单条固定规则，Hazel 适合需要运行脚本或归档旧文件的规则。"
-reviewed: "2026-11-20"
+reviewed: "2026-12-01"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -112,6 +112,22 @@ ls -1 ~/Downloads | wc -l
 把测试过的目标位置和规则保存到 Template，再把它分配给 **Monitor**，直接进入监控文件夹的新文件就会被重命名并分类。已经处理过的文件不会被追溯重新整理。关闭分类并保留原始目标位置时，文件会留在当前文件夹。
 
 请参阅 [Mac 分类分步指南](/blog/sort-files-into-folders-with-ai-mac)，或查看 [文件夹分类文档](/docs/folder-sorting) 和 [30 个 Folder rules 示例](/blog/ai-folder-sorting-prompts)。
+
+## 我们的 Mac 实测结果
+
+2026 年 12 月 1 日，Zush 团队用 30 个测试文件（20 份文档，其中 4 份是没有文本层的扫描件；10 张照片，含 RAW 和 HEIC）测试了多款 Mac 重命名应用，又在同样的文件里加上 3 个完全相同的副本，测试了多款 Mac 分类应用。这是我们自己做的测试，不是独立评测。
+
+- **分类：** Zush、Files Magic AI 和 Floxtop 把全部 33 个文件移进了文件夹，Sortio 移了 30 个外加 3 个副本，RenameClick 移了 26 个。Zush（33 个文件）和 RenameClick（26 个）还在同一次处理中完成了重命名。
+- **重命名：** Zush 重命名了全部 30 个文件，并在改动任何文件之前展示了每个名称。命名准确度最高的是 NameQuick（满分 10 分得 8.7，Zush 为 8.3），它默认直接重命名，也可以开启“Review first”设置。
+- **撤销：** 每款分类应用都一步还原了全部 33 个文件。Zush、NameQuick、RenameClick 和 Files Magic AI 可以一键撤销整批重命名；FilesDesk 和 Floxtop 需要逐个文件还原。
+- **重复文件：** Zush 在文件名中标出了全部 3 个完全相同的副本，Sortio 则把 3 个副本全部移到 `_Duplicates` 文件夹。
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac 版 Zush 的分类预览，把 33 个文件归到 Financial Documents 等文件夹下，副本标为 DUPLICATE，并显示 Rename & sort 按钮。" width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>我们 Mac 实测中的 Zush：在移动任何文件之前，先展示每个新名称和目标文件夹，完全相同的副本标为 DUPLICATE。</figcaption>
+</figure>
+
+测试 Mac：搭载 Apple M5 芯片、16 GB 内存的 MacBook，macOS 26.6.2，应用原生运行；NameQuick 在第二台 Apple M5 MacBook Pro 上运行。Zush 使用 Pro 授权，竞品使用免费版或 demo，RenameClick 使用我们的 OpenAI 密钥。完整结果：[Mac 重命名应用](/benchmarks/mac-ai-renamers-2026-12-01/README.md)和 [Mac 分类应用](/benchmarks/mac-ai-sorters-2026-12-01/README.md)。
 
 ## Smart Folders：分步设置
 

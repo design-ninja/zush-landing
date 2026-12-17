@@ -68,7 +68,7 @@ export const home = {
     },
     "audioSupport": {
       "title": "音频支持",
-      "description": "使用内嵌元数据、识别、转录和音频字段重命名 MP3、M4A、WAV、FLAC、OGG、WebM 和 MPGA。"
+      "description": "使用内嵌元数据、识别、转录和音频字段重命名 MP3、M4A、WAV、FLAC、AAC、AIFF、OGG、WebM 和 MPGA（Windows 上还支持 WMA 和 Opus）。"
     },
     "customPatterns": {
       "title": "自定义命名模式",
@@ -405,7 +405,7 @@ export const home = {
     },
     {
       "question": "支持音频或视频文件吗？",
-      "answer": "Zush 支持 MP4、MOV、M4V、MPEG、3GP、TS、MTS、M2TS、DV、VOB、MKV、AVI、WMV 视频，以及 MP3、M4A、WAV、FLAC、OGG、WebM、MPGA 音频。音频可使用元数据、识别结果和转录上下文。"
+      "answer": "Zush 支持 MP4、MOV、M4V、MPEG、3GP、TS、MTS、M2TS、DV、VOB、MKV、AVI、WMV 视频，以及 MP3、M4A、WAV、FLAC、AAC、AIFF、OGG、WebM、MPGA 音频（Windows 上还支持 WMA 和 Opus）。音频可使用元数据、识别结果和转录上下文。"
     },
     {
       "question": "如果不适合我，可以退款吗？",
@@ -1372,7 +1372,7 @@ export const professions = {
         },
         {
           "question": "Zush 是否会移动或上传我的照片和视频文件？",
-          "answer": "Zush 会就地重命名文件，并且不会将它们移动到新库中或存储它们。云处理可以发送紧凑的分析负载； BYOK 使用您的提供商帐户；离线人工智能将支持的分析保留在机器上。"
+          "answer": "Zush 会就地重命名文件；开启文件夹整理后，还会把文件分到你描述的文件夹中，两者在应用前都可以预览。Zush 不会把文件导入单独的库，也不会存储文件。云处理可以发送紧凑的分析负载； BYOK 使用您的提供商帐户；离线人工智能将支持的分析保留在机器上。"
         }
       ]
     },

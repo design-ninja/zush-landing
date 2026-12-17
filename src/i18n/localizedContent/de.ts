@@ -68,7 +68,7 @@ export const home: HomeCopy = {
     },
     "audioSupport": {
       "title": "Audio-Unterstützung",
-      "description": "Benenne MP3, M4A, WAV, FLAC, OGG, WebM und MPGA mit eingebetteten Metadaten, Erkennung, Transkripten und Audio-Feldern."
+      "description": "Benenne MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM und MPGA (unter Windows auch WMA und Opus) mit eingebetteten Metadaten, Erkennung, Transkripten und Audio-Feldern."
     },
     "customPatterns": {
       "title": "Eigene Muster",
@@ -409,7 +409,7 @@ export const home: HomeCopy = {
     },
     {
       "question": "Unterstützt ihr Audio- oder Videodateien?",
-      "answer": "Zush unterstützt Videoanalyse für MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI und WMV sowie Audiodateien wie MP3, M4A, WAV, FLAC, OGG, WebM und MPGA. Audio kann Metadaten, Erkennung und Transkriptkontext nutzen."
+      "answer": "Zush unterstützt Videoanalyse für MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI und WMV sowie Audiodateien wie MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM und MPGA, unter Windows auch WMA und Opus. Audio kann Metadaten, Erkennung und Transkriptkontext nutzen."
     },
     {
       "question": "Bekomme ich eine Rückerstattung, wenn es nicht passt?",
@@ -1387,7 +1387,7 @@ export const professions: ProfessionLocaleCopy = {
         },
         {
           "question": "Verschiebt oder lädt Zush meine Foto- und Videodateien hoch?",
-          "answer": "Zush benennt Dateien direkt am Speicherort um, ohne sie in eine neue Bibliothek zu verschieben oder zu speichern. Bei der Cloud-Verarbeitung kann ein kompakter Auszug zur Analyse gesendet werden. BYOK nutzt Ihr Anbieterkonto; mit Offline-KI bleibt die unterstützte Analyse auf dem Gerät."
+          "answer": "Zush benennt Dateien direkt am Speicherort um oder sortiert sie bei aktivierter Ordnersortierung in Ordner, die Sie beschreiben. Beides sehen Sie vor dem Anwenden in der Vorschau. Zush importiert Dateien nie in eine separate Bibliothek und speichert sie nicht. Bei der Cloud-Verarbeitung kann ein kompakter Auszug zur Analyse gesendet werden. BYOK nutzt Ihr Anbieterkonto; mit Offline-KI bleibt die unterstützte Analyse auf dem Gerät."
         }
       ]
     },

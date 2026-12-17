@@ -9,7 +9,7 @@ tags:
   - "Automatización"
   - "Organización de archivos"
 tldr: "Zush pone nombre a archivos variados según su contenido y puede clasificarlos en carpetas con IA. Revisa primero un lote manual, guarda el destino y las Folder rules en un Template y asígnalo a Monitor para los archivos nuevos. Las Folder rules también pueden clasificar por fecha o tipo de archivo. Smart Folders ofrece vistas guardadas; Automator sirve para una regla fija, y Hazel, para reglas que ejecutan scripts o archivan archivos antiguos."
-reviewed: "2026-11-20"
+reviewed: "2026-12-01"
 locale: "es"
 translationOf: "automate-file-organization-macos"
 ---
@@ -112,6 +112,22 @@ El [clasificador de archivos con IA de Zush](/ai-file-sorter) puede dar nombres 
 Guarda el destino y las reglas que hayas probado en el Template. Asígnalo a **Monitor** para renombrar y clasificar los archivos nuevos que lleguen directamente a la carpeta vigilada. No reorganiza los archivos que ya se procesaron. Con la clasificación desactivada y el destino original seleccionado, los archivos se quedan en su carpeta actual.
 
 Sigue la [guía paso a paso para clasificar en Mac](/blog/sort-files-into-folders-with-ai-mac) o consulta la [documentación de clasificación en carpetas](/docs/folder-sorting) y los [30 ejemplos de Folder rules](/blog/ai-folder-sorting-prompts).
+
+## Lo que mostraron nuestras pruebas en Mac
+
+El 1 de diciembre de 2026, el equipo de Zush probó renombradores para Mac con 30 archivos de prueba (20 documentos, 4 de ellos escaneos sin capa de texto, y 10 fotos con RAW y HEIC incluidos) y clasificadores para Mac con esos mismos archivos más 3 copias exactas. Es una prueba nuestra, no una reseña independiente.
+
+- **Clasificación:** Zush, Files Magic AI y Floxtop movieron los 33 archivos a carpetas, Sortio 30 más las 3 copias, y RenameClick 26. Zush (33 archivos) y RenameClick (26) también renombraron en la misma pasada.
+- **Renombrado:** Zush renombró los 30 archivos y mostró cada nombre antes de cambiar nada. NameQuick logró la mayor precisión en los nombres (8,7 de 10, Zush 8,3) y por defecto renombra directamente, con un ajuste «Review first» disponible.
+- **Deshacer:** todos los clasificadores restauraron los 33 archivos en un solo paso. Zush, NameQuick, RenameClick y Files Magic AI deshacen un lote de renombrado con un clic; FilesDesk y Floxtop revierten archivo por archivo.
+- **Duplicados:** Zush marcó las 3 copias exactas en el nombre, y Sortio movió las 3 a una carpeta `_Duplicates`.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Vista previa de clasificación de Zush para Mac que agrupa 33 archivos en Financial Documents y otras carpetas, con las copias marcadas DUPLICATE y el botón Rename & sort." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Zush en nuestra prueba en Mac: cada nombre nuevo y cada carpeta de destino a la vista antes de mover nada, con las copias exactas marcadas DUPLICATE.</figcaption>
+</figure>
+
+Mac de prueba: MacBook con Apple M5 y 16 GB de memoria, macOS 26.6.2, apps ejecutadas de forma nativa; NameQuick se ejecutó en un segundo MacBook Pro con Apple M5. Zush funcionó con una licencia Pro, la competencia con planes gratuitos o versiones demo, y RenameClick con nuestra clave de OpenAI. Resultados completos: [renombradores para Mac](/benchmarks/mac-ai-renamers-2026-12-01/README.md) y [clasificadores para Mac](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 
 ## Smart Folders: configuración paso a paso
 

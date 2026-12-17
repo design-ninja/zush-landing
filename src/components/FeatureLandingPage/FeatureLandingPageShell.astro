@@ -32,7 +32,12 @@ import TaskWorkflow from './TaskWorkflow.astro';
 import LandingWorkflow from './LandingWorkflow.astro';
 import PdfScenarios from './PdfScenarios.astro';
 import DuplicateModes from './DuplicateModes.astro';
+import BenchmarkResults from '@/components/BenchmarkResults/BenchmarkResults.astro';
+import Testimonials from '@/components/Testimonials/Testimonials.astro';
+import { DOCUMENT_RENAMER_RESULTS, MAC_SORTER_RESULTS, PDF_RENAMER_RESULTS, SCAN_RENAMER_RESULTS, WINDOWS_SORTER_RESULTS, type BenchmarkTable } from '@/data/benchmarkResults';
 import { getLandingWorkflow } from '@/data/landingWorkflows';
+import { getLocalizedRenamerTest } from '@/i18n/renamerTestsLocalized';
+import { getVideoDemoResults } from '@/i18n/renameVideosLocalized';
 import {
   DEFAULT_LOCALE,
   getLocalesForRoute,
@@ -59,6 +64,7 @@ interface LocalizedProps {
   localizedCopy?: FeatureCopy;
   localizedBlogPosts?: Array<{ title: string; href: string }>;
   localizedContextualGuideLink?: FeatureLandingPageProps['contextualGuideLink'];
+  renamerTestGuideHref?: string;
 }
 
 const {
@@ -127,6 +133,22 @@ const HERO_DEMO_VIDEOS: Record<string, { mac: DemoVideoAsset; windows?: DemoVide
   },
 };
 const heroDemoVideo = HERO_DEMO_VIDEOS[currentRoute];
+// First-hand tests. Each page leads with a different run; the renamer tests
+// are translated in renamerTestsLocalized.ts, the sorter tests are English only.
+const BENCHMARKS: Record<string, BenchmarkTable> = {
+  '/ai-file-organizer': MAC_SORTER_RESULTS,
+  '/ai-file-sorter': WINDOWS_SORTER_RESULTS,
+  '/rename-pdf-with-ai': PDF_RENAMER_RESULTS,
+  '/rename-scanned-documents': SCAN_RENAMER_RESULTS,
+  '/rename-documents-with-ai': DOCUMENT_RENAMER_RESULTS,
+};
+const benchmark = currentLocale === DEFAULT_LOCALE
+  ? BENCHMARKS[currentRoute]
+  : getLocalizedRenamerTest(currentRoute, currentLocale, localizedProps.renamerTestGuideHref);
+// Names from the demo recordings, for localized pages without the English workflow.
+const videoDemoResults = currentLocale !== DEFAULT_LOCALE && currentRoute === '/rename-videos-with-ai'
+  ? getVideoDemoResults(currentLocale)
+  : undefined;
 const macVersion = parseLatestVersion(macChangelogSource) ?? undefined;
 const windowsVersion = parseLatestVersion(windowsChangelogSource) ?? undefined;
 const relatedPageHref = (href: string) =>
@@ -196,6 +218,8 @@ const relatedPageTitle = (href: string, fallback: string) =>
 
   {taskExample && !(currentLocale === DEFAULT_LOCALE && ['/rename-pdf-with-ai', '/rename-audio-with-ai'].includes(currentRoute)) && <RenameTaskExample example={taskExample} />}
 
+  {videoDemoResults && <BenchmarkResults {...videoDemoResults} />}
+
   {landingWorkflow && !(currentLocale === DEFAULT_LOCALE && currentRoute === '/rename-pdf-with-ai') && <LandingWorkflow workflow={landingWorkflow} />}
 
   {currentLocale === DEFAULT_LOCALE && ['/rename-pdf-with-ai', '/rename-videos-with-ai', '/rename-audio-with-ai'].includes(Astro.url.pathname) && (
@@ -212,6 +236,7 @@ const relatedPageTitle = (href: string, fallback: string) =>
   {currentRoute === '/remove-duplicate-files' && <DuplicateModes />}
 
   <Tour copy={currentCopy.home.showcase} />
+  {benchmark && <BenchmarkResults {...benchmark} />}
   <Features title={currentCopy.home.featuresTitle} description={currentCopy.home.featuresDescription} copy={currentCopy.home.featureCards} locale={currentLocale} sorting={sortingRoute} sorterLink={false} />
   <WaysToRun copy={currentCopy.home.featureCards} />
   <SupportedFormats
@@ -223,6 +248,7 @@ const relatedPageTitle = (href: string, fallback: string) =>
     videosLabel={currentCopy.home.videosLabel}
     audioLabel={currentCopy.home.audioLabel}
   />
+  {benchmark && sortingRoute && <Testimonials topic='sorting' />}
   <DownloadCTA
     forceOS={forceOS}
     title={currentCopy.home.downloadTitle}
@@ -294,7 +320,7 @@ const relatedPageTitle = (href: string, fallback: string) =>
       <FeatureFAQ faqItems={pageCopy?.faqItems ?? faqItems} />
       {currentLocale === DEFAULT_LOCALE && (
         <p class={styles.FactsReviewed}>
-          Product facts checked <time datetime={PRODUCT_FACTS_REVIEWED_AT}>{new Date(`${PRODUCT_FACTS_REVIEWED_AT}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time>.
+          Product facts checked <time data-lastmod-ignore datetime={PRODUCT_FACTS_REVIEWED_AT}>{new Date(`${PRODUCT_FACTS_REVIEWED_AT}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time>.
         </p>
       )}
     </div>

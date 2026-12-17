@@ -68,7 +68,7 @@ export const home = {
     },
     "audioSupport": {
       "title": "Soporte de audio",
-      "description": "Renombra MP3, M4A, WAV, FLAC, OGG, WebM y MPGA con metadatos, reconocimiento, transcripciones y campos de audio."
+      "description": "Renombra MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM y MPGA (y WMA y Opus en Windows) con metadatos, reconocimiento, transcripciones y campos de audio."
     },
     "customPatterns": {
       "title": "Patrones personalizados",
@@ -409,7 +409,7 @@ export const home = {
     },
     {
       "question": "¿Admite audio y vídeo?",
-      "answer": "Zush admite vídeos MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI y WMV, además de audio MP3, M4A, WAV, FLAC, OGG, WebM y MPGA. El audio puede usar metadatos, reconocimiento y contexto de transcripción."
+      "answer": "Zush admite vídeos MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI y WMV, además de audio MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM y MPGA, y WMA y Opus en Windows. El audio puede usar metadatos, reconocimiento y contexto de transcripción."
     },
     {
       "question": "¿Puedo pedir un reembolso si no me sirve?",
@@ -1379,7 +1379,7 @@ export const professions = {
         },
         {
           "question": "¿Zush mueve o carga mis archivos de fotos y vídeos?",
-          "answer": "Zush renombra los archivos en su ubicación original: no los mueve a otra biblioteca ni los almacena. El procesamiento en la nube puede enviar un conjunto compacto de datos para el análisis; BYOK usa su cuenta de proveedor y la IA sin conexión mantiene en el equipo el análisis de los formatos compatibles."
+          "answer": "Zush renombra los archivos en su ubicación original o, si activa la clasificación en carpetas, los ordena en las carpetas que describa. Puede revisar ambas cosas antes de aplicarlas. Nunca los importa a una biblioteca aparte ni los almacena. El procesamiento en la nube puede enviar un conjunto compacto de datos para el análisis; BYOK usa su cuenta de proveedor y la IA sin conexión mantiene en el equipo el análisis de los formatos compatibles."
         }
       ]
     },

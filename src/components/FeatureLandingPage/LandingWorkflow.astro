@@ -17,7 +17,7 @@ const { workflow } = Astro.props;
   )}
   {workflow.image && (
     <figure>
-      <img src={workflow.image.src} alt={workflow.image.alt} width="2560" height="1440" loading="lazy" decoding="async" />
+      <img src={workflow.image.src} alt={workflow.image.alt} width={workflow.image.width ?? 2560} height={workflow.image.height ?? 1440} loading="lazy" decoding="async" />
       <figcaption>{workflow.image.caption}</figcaption>
     </figure>
   )}

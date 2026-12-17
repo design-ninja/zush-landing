@@ -68,7 +68,7 @@ export const home = {
     },
     "audioSupport": {
       "title": "Supporto audio",
-      "description": "Rinomina MP3, M4A, WAV, FLAC, OGG, WebM e MPGA con metadati, riconoscimento, trascrizioni e campi audio."
+      "description": "Rinomina MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM e MPGA (su Windows anche WMA e Opus) con metadati, riconoscimento, trascrizioni e campi audio."
     },
     "customPatterns": {
       "title": "Pattern personalizzati",
@@ -409,7 +409,7 @@ export const home = {
     },
     {
       "question": "Supportate file audio o video?",
-      "answer": "Zush supporta video MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI e WMV, oltre ad audio MP3, M4A, WAV, FLAC, OGG, WebM e MPGA. L’audio può usare metadati, riconoscimento e contesto di trascrizione."
+      "answer": "Zush supporta video MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI e WMV, oltre ad audio MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM e MPGA, e su Windows anche WMA e Opus. L’audio può usare metadati, riconoscimento e contesto di trascrizione."
     },
     {
       "question": "Posso ricevere un rimborso se non fa per me?",
@@ -977,7 +977,7 @@ export const professions = {
         { "question": "Zush sostituisce Lightroom, Capture One o un NLE?", "answer": "No. Zush gestisce il livello dei nomi file attorno al flusso esistente. Rinomina i media nelle normali cartelle prima dell’importazione, durante il passaggio di consegne o in archivio; non sostituisce selezione, colore, montaggio, cataloghi, timeline o DAM." },
         { "question": "Posso mantenere offline lavori privati o non pubblicati?", "answer": "Sì. Offline AI usa modelli Ollama locali per l’analisi supportata su Mac o Windows, quindi il contenuto non viene inviato a Zush né a provider IA di terze parti. Puoi usare anche BYOK se lo studio instrada l’analisi attraverso il proprio account provider." },
         { "question": "Posso annullare la rinomina di un servizio?", "answer": "Sì. Controlla tutti i nomi proposti prima di applicarli e usa la cronologia per ripristinare un batch se la regola necessita di un’altra revisione." },
-        { "question": "Zush sposta o carica i miei file foto e video?", "answer": "Zush rinomina i file sul posto, non li sposta in una nuova libreria e non li archivia. Il cloud può inviare un payload compatto per l’analisi; BYOK usa il tuo account provider; Offline AI mantiene sul computer l’analisi supportata." }
+        { "question": "Zush sposta o carica i miei file foto e video?", "answer": "Zush rinomina i file sul posto oppure, se attivi lo smistamento in cartelle, li sposta nelle cartelle che descrivi. Vedi entrambe le cose in anteprima prima di applicarle. Non importa mai i file in una libreria separata e non li archivia. Il cloud può inviare un payload compatto per l’analisi; BYOK usa il tuo account provider; Offline AI mantiene sul computer l’analisi supportata." }
       ]
     },
     "guides": { "title": "Guide all’organizzazione di foto e video", "description": "Flussi di denominazione e archiviazione per servizi RAW, librerie fotografiche, esportazioni per clienti e clip video.", "slugs": ["how-to-rename-images-with-ai-on-macos", "best-ways-to-organize-photos-on-mac", "rename-video-files-with-ai", "digital-photo-organization-mistakes-to-avoid"] },

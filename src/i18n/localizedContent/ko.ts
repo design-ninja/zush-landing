@@ -68,7 +68,7 @@ export const home = {
     },
     "audioSupport": {
       "title": "오디오 지원",
-      "description": "MP3, M4A, WAV, FLAC, OGG, WebM, MPGA를 메타데이터, 인식, 전사, 오디오 필드로 이름 변경합니다."
+      "description": "MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM, MPGA(Windows에서는 WMA, Opus도 지원)를 메타데이터, 인식, 전사, 오디오 필드로 이름 변경합니다."
     },
     "customPatterns": {
       "title": "사용자 지정 패턴",
@@ -409,7 +409,7 @@ export const home = {
     },
     {
       "question": "오디오나 비디오 파일도 지원하나요?",
-      "answer": "Zush은 MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI, WMV 비디오와 MP3, M4A, WAV, FLAC, OGG, WebM, MPGA 오디오를 지원합니다. 오디오는 메타데이터, 인식, 전사 맥락을 활용할 수 있습니다."
+      "answer": "Zush은 MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI, WMV 비디오와 MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM, MPGA(Windows에서는 WMA, Opus도 지원) 오디오를 지원합니다. 오디오는 메타데이터, 인식, 전사 맥락을 활용할 수 있습니다."
     },
     {
       "question": "필요에 맞지 않으면 환불받을 수 있나요?",
@@ -1381,7 +1381,7 @@ export const professions = {
         },
         {
           "question": "Zush는 내 사진 및 비디오 파일을 이동하거나 업로드합니까?",
-          "answer": "Zush는 파일의 이름을 바꾸고 새 라이브러리로 이동하거나 저장하지 않습니다. 클라우드 처리는 압축 분석 페이로드를 보낼 수 있습니다. BYOK는 귀하의 공급자 계정을 사용합니다. 오프라인 AI는 머신에서 지원되는 분석을 유지합니다."
+          "answer": "Zush는 파일을 원래 위치에서 이름을 바꾸고, 폴더 정렬을 켜면 설명한 폴더로 분류합니다. 두 작업 모두 적용 전에 미리 볼 수 있습니다. 파일을 별도의 라이브러리로 가져오거나 저장하지 않습니다. 클라우드 처리는 압축 분석 페이로드를 보낼 수 있습니다. BYOK는 귀하의 공급자 계정을 사용합니다. 오프라인 AI는 머신에서 지원되는 분석을 유지합니다."
         }
       ]
     },

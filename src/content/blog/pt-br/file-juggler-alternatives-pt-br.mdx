@@ -13,7 +13,7 @@ tags:
   - "Automação"
 tldr: "O File Juggler é um mecanismo de regras para Windows, pago e com manutenção ativa (versão 3.1.9, outubro de 2026): $50 em pagamento único antes dos impostos, com teste completo de 30 dias. Continue com ele se seus arquivos seguem padrões que você consegue descrever. Mude para o Zush quando os arquivos não têm padrão para identificar, como capturas de tela, digitalizações e fotos, porque o Zush lê cada arquivo, dá um nome a ele e pode organizá-lo em pastas. DropIt e PowerShell são as opções gratuitas baseadas em regras, e o Wisfile é gratuito para PDFs e documentos do Word. Uma licença do Zush cobre até 3 dispositivos."
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
@@ -28,7 +28,7 @@ Resposta rápida: se suas regras continuam deixando arquivos de fora porque eles
 
 | Ferramenta | Ideal para | Lê o conteúdo do arquivo | Monitora pastas | Desfazer | Preço |
 |---|---|---|---|---|---|
-| **Zush** | <BlogHighlight>Arquivos sem padrão: nomes com IA e organização em pastas</BlogHighlight> | Sim, com IA: digitalizações, fotos, capturas de tela, Office, PDFs, vídeo, áudio | Sim (Monitor) | Rename History persistente, desfazer em lote | 50 renomeações grátis, sem conta nem cartão; $10/mês ou $48 pagamento único, IA na nuvem incluída |
+| **[Zush](/windows)** | <BlogHighlight>Arquivos sem padrão: nomes com IA e organização em pastas</BlogHighlight> | Sim, com IA: digitalizações, fotos, capturas de tela, Office, PDFs, vídeo, áudio | Sim (Monitor) | Rename History persistente, desfazer em lote | 50 renomeações grátis, sem conta nem cartão; $10/mês ou $48 pagamento único, IA na nuvem incluída |
 | DropIt | Regras gratuitas por nome, tamanho, data | Filtros básicos | Sim, varreduras programadas | Não | Gratuito, código aberto |
 | Sortio | Planos de pastas com IA mais regras clássicas | Sim, com IA | Só no Pro (Smart Folders) | Histórico e desfazer | Plano gratuito; Pro $14.99/mês ou $99/ano |
 | Wisfile | Limpeza única e gratuita de PDFs e arquivos do Word | PDFs e Word, IA local | Não | Não | Gratuito |
@@ -75,7 +75,7 @@ Escolha o Zush quando sua lista de regras não para de crescer e ainda assim dei
 
 <BlogCTA placement='inline' platform='windows' />
 
-Preço: $10/mês ou $48 em pagamento único. Assim como no File Juggler, a licença única inclui todas as atualizações futuras, e ainda traz o Zush Cloud AI gerenciado, além de BYOK, Ollama e LM Studio, renomeações ilimitadas, até 3 dispositivos entre Windows e Mac e reembolso em 14 dias. Na Microsoft Store (EUA), o Zush tem nota 5,0 com 8 avaliações, e os editores do Softpedia dão 4,5/5 (em 17 de novembro de 2026).
+Preço: $10/mês ou $48 em pagamento único. Assim como no File Juggler, a licença única inclui todas as atualizações futuras, e ainda traz o Zush Cloud AI gerenciado, além de BYOK, Ollama e LM Studio, renomeações ilimitadas, até 3 dispositivos entre Windows e Mac e reembolso em 14 dias. Na Microsoft Store (EUA), o Zush tem nota 5,0 com 9 avaliações, e os editores do Softpedia dão 4,5/5 (em 17 de dezembro de 2026).
 
 Ponto fraco em relação ao File Juggler: o Zush não tem ações de "executar um comando", extração de arquivos compactados nem Evernote, então não substitui uma cadeia de regras que dependa delas.
 
@@ -91,7 +91,9 @@ Escolha o DropIt quando você só precisa de "PDFs vão para cá, imagens vão p
 
 O Sortio mistura as duas abordagens. Você pode escrever regras clássicas ou descrever a organização em linguagem natural, revisar um plano e então deixar que ele renomeie, crie pastas e mova os arquivos. As Smart Folders continuam aplicando o plano ao que chega depois. Ele roda no Windows, no macOS e no Linux.
 
-O plano gratuito inclui organização por regras com até cinco regras e três Spaces, prévia, histórico, desfazer e um teste único de IA. Pastas monitoradas e automações exigem o Pro, a $14.99 por mês ou $99 por ano, com uma cota mensal de IA. Com Ollama o processamento fica local, e o login é feito com uma conta de e-mail.
+O plano gratuito inclui organização por regras com até cinco regras e três Spaces, prévia, histórico, desfazer e um teste único de IA. Pastas monitoradas e automações exigem o Pro, a $14.99 por mês ou $99 por ano, com uma cota mensal de IA. Com Ollama o processamento fica local. A primeira organização na configuração funciona sem conta; depois o login é feito com e-mail ou Google.
+
+No nosso [teste prático de organização](/blog/best-ai-file-sorters#hands-on-test-four-sorters-the-same-33-files), o primeiro plano usou só os nomes dos arquivos e abrangeu 17 dos 33 arquivos; com "Analyze file contents" ligado, ele planejou os 33. Renomear é uma chave à parte, desligada por padrão.
 
 Escolha o Sortio se você quer regras no estilo do File Juggler e IA em um só app, ou se precisa de Linux. Ponto fraco: a parte sempre ativa é exclusiva do Pro. Veja a comparação detalhada: [Zush vs Sortio](/blog/zush-vs-sortio).
 

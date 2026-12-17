@@ -68,7 +68,7 @@ export const home: HomeCopy = {
     },
     "audioSupport": {
       "title": "Audio-ondersteuning",
-      "description": "Hernoem MP3, M4A, WAV, FLAC, OGG, WebM en MPGA met metadata, herkenning, transcripties en audio-specifieke velden."
+      "description": "Hernoem MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM en MPGA (op Windows ook WMA en Opus) met metadata, herkenning, transcripties en audio-specifieke velden."
     },
     "customPatterns": {
       "title": "Eigen patronen",
@@ -409,7 +409,7 @@ export const home: HomeCopy = {
     },
     {
       "question": "Ondersteunen jullie audio of video?",
-      "answer": "Zush ondersteunt videoformaten zoals MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI en WMV, plus audio zoals MP3, M4A, WAV, FLAC, OGG, WebM en MPGA. Audio kan metadata, herkenning en transcriptcontext gebruiken."
+      "answer": "Zush ondersteunt videoformaten zoals MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI en WMV, plus audio zoals MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM en MPGA, op Windows ook WMA en Opus. Audio kan metadata, herkenning en transcriptcontext gebruiken."
     },
     {
       "question": "Kan ik geld terugkrijgen als het niet past?",
@@ -1384,7 +1384,7 @@ export const professions: ProfessionLocaleCopy = {
         },
         {
           "question": "Verplaatst of uploadt Zush mijn foto- en videobestanden?",
-          "answer": "Zush hernoemt bestanden op hun plaats en verplaatst ze niet naar een nieuwe bibliotheek en slaat ze niet op. Cloudverwerking kan een compacte analysepayload verzenden; BYOK maakt gebruik van uw provideraccount; Offline AI houdt ondersteunde analyses bij op de machine."
+          "answer": "Zush hernoemt bestanden op hun plaats of sorteert ze in mappen die u beschrijft als u mapsortering inschakelt. U bekijkt beide vooraf voordat u ze toepast. Zush importeert bestanden nooit in een aparte bibliotheek en slaat ze niet op. Cloudverwerking kan een compacte analysepayload verzenden; BYOK maakt gebruik van uw provideraccount; Offline AI houdt ondersteunde analyses bij op de machine."
         }
       ]
     },

@@ -47,7 +47,9 @@ test('download redirects immediately and captures browser context under the exis
   const payloads = [];
   const runtime = {
     exports: {}, testEnv: { PUBLIC_POSTHOG_KEY: 'test-key' },
-    MAC_INSTALLER_URL: 'https://example.test/Zush.dmg', getDownloadRequestContext,
+    MAC_INSTALLER_URL: 'https://example.test/Zush.dmg',
+    resolveReleaseAssetUrl: (file) => file === 'Zush.dmg' ? 'https://github.com/design-ninja/zush-releases/releases/download/v3.29.0/Zush-3.29.0.dmg' : null,
+    getDownloadRequestContext,
     sanitizeAnalyticsPath: value => value ? new URL(value, 'https://zushapp.com').pathname : undefined,
     sanitizeAnalyticsUrl: value => {
       if (!value) return undefined;
@@ -66,7 +68,7 @@ test('download redirects immediately and captures browser context under the exis
   } });
   const response = runtime.exports.GET({ request });
   assert.equal(response.status, 302);
-  assert.equal(response.headers.get('location'), runtime.MAC_INSTALLER_URL);
+  assert.equal(response.headers.get('location'), 'https://github.com/design-ninja/zush-releases/releases/download/v3.29.0/Zush-3.29.0.dmg');
   await Promise.all(pending);
   assert.equal(payloads.length, 1);
   assert.equal(payloads[0].event, 'server_download_click');

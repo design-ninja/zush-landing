@@ -1,0 +1,101 @@
+---
+title: "Mac スクリーンショット保存先の確認・変更方法とAI自動リネーム"
+description: "Macのスクリーンショット保存先（標準はデスクトップ）の確認方法、Shift+Command+5やターミナルでの変更手順、AIでファイル名を自動整理する方法を解説します。"
+date: "2026-12-02"
+slug: "mac-screenshot-folder-ja"
+locale: "ja"
+translationOf: "rename-screenshots-automatically-mac"
+platform: "mac"
+topic: "screenshots"
+tags:
+  - "スクリーンショット"
+  - "Mac"
+  - "自動化"
+  - "ファイル整理"
+tldr: "Macのスクリーンショットの初期保存先はデスクトップです。Shift + Command + 5を押して「オプション」から専用フォルダへ簡単に変更できます。さらにZushのフォルダ監視を設定すれば、「スクリーンショット 2026-...png」を画面内容に沿った検索しやすいファイル名へ自動リネームできます。"
+reviewed: "2026-12-02"
+---
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+**結論:** Macのスクリーンショットの標準保存先は **デスクトップ** です。デスクトップが散らかるのを防ぐには、**`Shift + Command + 5`** を押して **オプション → 保存先** から専用フォルダに変更するのが一番簡単です。
+
+保存先を専用フォルダにまとめたら、[Mac用Zush](/mac)のフォルダ監視をオンにしておくと、毎回自動で付く `スクリーンショット 2026-12-02 14.32.07.png` を画面内容ベースの検索しやすい名前へ数秒で自動リネームできます。
+
+## Macのスクリーンショット保存先を確認・変更する2つの方法
+
+### 方法1：`Shift + Command + 5` から変更する（いちばん簡単）
+
+1. キーボードで **`Shift + Command + 5`** を同時に押します。
+2. 画面下に表示されるツールバーの **オプション** をクリックします。
+3. 「保存先」から **書類**・**クリップボード**・**その他の場所…** を選びます。
+4. 「その他の場所…」で事前に作った `Screenshots` フォルダなどを選択します。
+
+一度変更すると、以降の `Shift + Command + 3`（画面全体）や `Shift + Command + 4`（範囲指定）もすべて新しい保存先に入ります。
+
+### 方法2：ターミナルのコマンドで変更する
+
+ターミナルから直接保存先を指定したい場合は、以下のコマンドを実行します（例：`~/Pictures/Screenshots` に変更する場合）。
+
+```bash
+mkdir -p ~/Pictures/Screenshots
+defaults write com.apple.screencapture location ~/Pictures/Screenshots
+killall SystemUIServer
+```
+
+元に戻したい（デスクトップに戻したい）場合は、`~/Desktop` を指定して同じコマンドを実行します。
+
+## Macのショートカット別・保存動作まとめ
+
+| ショートカット | 動作 | 保存先 |
+|---|---|---|
+| `Shift + Command + 3` | 画面全体を撮影 | 設定した保存先（初期値はデスクトップ） |
+| `Shift + Command + 4` | ドラッグで範囲を指定して撮影 | 設定した保存先（初期値はデスクトップ） |
+| `Shift + Command + 4` → `Space` | 選択したウィンドウのみ撮影 | 設定した保存先（初期値はデスクトップ） |
+| 上記に `Control` を追加 | 画像ファイルを作らずコピー | クリップボードのみ |
+
+<BlogProductIntro
+  title="保存先を変えても「スクリーンショット 2026-...」の山は消えません"
+  description="Mac用Zushなら、スクリーンショットフォルダを監視して画面に写っている内容から自動で命名。Spotlight検索ですぐに見つかります。"
+  links={[
+    { href: '/mac', label: 'Mac用AIファイルリネーマー' },
+    { href: '/rename-screenshots-with-ai', label: 'スクリーンショットのAIリネーム' },
+    { href: '/docs/folder-monitoring', label: 'フォルダ監視ドキュメント' },
+    { href: '/ja/blog/mac-file-batch-rename-guide', label: 'Macファイル名の一括変更ガイド' },
+  ]}
+/>
+
+## 保存先を分けたあとの課題：Spotlightで見つからない
+
+macOSでは `defaults write com.apple.screencapture name "Capture"` のように先頭の文字だけ変えることはできますが、中身までは認識してくれません。結果として `Capture 2026-12-02 14.32.07.png` のようなファイルが数百枚たまり、後から1枚ずつプレビューで探す羽目になります。
+
+ZushのAIリネームを使うと、画像の中身（アプリ画面、グラフ、チャット、請求書など）を読み取って自動でわかりやすい名前に変換します。
+
+- 変更前: `スクリーンショット 2026-12-02 14.32.07.png`
+- 変更後: `slack-project-update-thread.png`
+- 変更前: `スクリーンショット 2026-12-02 16.05.11.png`
+- 変更後: `analytics-monthly-traffic-chart.png`
+
+## ZushでMacのスクリーンショットを自動リネームする手順
+
+1. [Zush for Mac](/mac) をダウンロードして起動します（アカウント登録・クレカ不要で50回まで無料）。
+2. 保存先フォルダ（例：`~/Pictures/Screenshots`）をZushの **Monitor（フォルダ監視）** に追加します。
+3. 必要に応じてテンプレート（`日付 + AIタイトル` など）を選びます。
+4. 新しくスクリーンショットを撮るとバックグラウンドで自動リネームされます。履歴は **Rename History** に残るため、いつでも一括で元に戻せます。
+
+プライバシーを重視したい場合は、**Ollama** や **LM Studio** を使った完全オフラインのローカルAIモードにも対応しています。
+
+<BlogCTA
+  title="Macのスクリーンショット整理をZushで自動化"
+  description="50回まで無料・アカウント登録不要。プレビュー確認、フォルダ監視、一括元に戻す機能に対応しています。"
+  primaryLabel="Mac版Zushを試す"
+  primaryHref="/mac"
+/>
+
+## よくある質問
+
+### Macのスクリーンショットがデスクトップに表示されないときは？
+`Shift + Command + 5` → **オプション** を開き、「保存先」がクリップボードや別フォルダになっていないか確認してください。また、macOSの「スタックを使用」がオンだとデスクトップ上で1か所にまとめられている場合があります。
+
+### 外付けドライブやiCloud Driveのフォルダも監視できますか？
+はい。Zush for Macのフォルダ監視はローカルフォルダだけでなく、外付けドライブや同期フォルダ内のスクリーンショットフォルダにも対応しています。

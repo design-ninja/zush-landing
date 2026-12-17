@@ -1,5 +1,160 @@
 # Changelog
 
+## [3.32.5] - 2026-12-17
+### Improved
+- The app icon has a refreshed look.
+- Zush now reads text from older PowerPoint (.ppt) presentations directly, so files just downloaded from iCloud get a name too.
+- More emails can be read, including messages whose text is only in a forwarded or attached part.
+### Fixed
+- The Document Date block now takes the date printed in the document instead of the file's creation date. It needs AI analysis for this and stays empty when a document has no date.
+- Emails, text and CSV files saved in older encodings are read correctly instead of as garbled characters.
+- Excel workbooks with empty text cells no longer give AI the wrong cell values.
+- The sound of videos with subtitles is analyzed again.
+- If the connection was down when Zush started, the first files you analyze no longer fail once it is back.
+
+## [3.32.4] - 2026-12-15
+### Improved
+- LM Studio and Ollama now get up to 5 minutes per reply, so larger local models no longer time out.
+### Fixed
+- Zush now reads frames from more MKV videos in HEVC (H.265).
+- If Zush can't confirm access for this Mac, the batch stops right away instead of failing file by file, and you can retry the files afterwards.
+
+## [3.32.3] - 2026-12-13
+### Fixed
+- If a file is replaced or edited after Zush analyzed it, including Pages, Numbers and Keynote documents, Zush analyzes it again instead of giving it a name meant for the old content.
+- Tags and comments that arrive while a batch is being renamed are now written to the renamed files.
+- The batch list stays in step when you undo a rename in Activity or remove its record there.
+- Rename credits are set aside from the moment a batch is checked until the rename finishes, so two renames at once can't use the same credits.
+- The AI method you choose stays selected when saving an API key takes a while.
+- An App Store subscription keeps PRO while Apple retries a failed payment.
+- A checkout in the browser that failed and timed out now shows as expired instead of waiting.
+
+## [3.32.2] - 2026-12-10
+### Improved
+- Japanese, Chinese and Korean titles now stay whole in Title Case, and Latin words in them keep their capitals.
+- If you quit Zush while files are being renamed, it now explains the short wait and offers Stop and Quit.
+- When the AI declines part of a folder sorting plan, the rest of the files are still sorted.
+### Fixed
+- Each renamed file is recorded in Activity right after it moves, so quitting in the middle of a batch no longer loses its history.
+- Activity keeps the records of files on a disconnected drive, so you can undo them once the drive is back.
+- A naming pattern with the title followed by the date is no longer reset when Zush starts.
+- A PRO subscription no longer switches to the free plan for a moment while it renews.
+- Files sent for cloud analysis right after Zush starts no longer fail while the license check is still running.
+- If an App Store purchase is already used on the maximum number of Macs, Zush now shows why cloud analysis is limited.
+
+## [3.32.1] - 2026-12-09
+### Improved
+- Speech from audio and video files is uploaded in a smaller format, so cloud analysis is faster on slow connections.
+- Zush now reads web pages, XML and plain text saved with a .doc, .xls or .ppt extension.
+- The link for an earlier purchase is now called "Restore purchase", and the PRO window no longer shows it when it opens at the free credit limit.
+### Fixed
+- If the connection drops during analysis, files that already got results keep them, and the rest show "The network connection was lost" and can be retried.
+- When too many new installations from your network were registered in the last 24 hours, Zush shows one clear message instead of failing every file.
+- Folder sorting with your own Claude API key no longer fails on larger batches.
+
+## [3.32.0] - 2026-12-06
+### Improved
+- Auto folder sorting now splits the largest folder into subfolders, such as by vendor, even when some files went to other folders or a vendor appears only once.
+- Vendor names that differ only in legal form or letter case, such as Ltd and Limited, now go into the same folder.
+### Fixed
+- On the free plan, a file that can't be read no longer uses up a free credit: the next file gets it.
+- An empty CSV or TSV file now shows "No content to analyze" instead of a read error.
+
+## [3.31.0] - 2026-12-04
+### New
+- Zush now reads HTML pages and AAC and AIFF audio files.
+- Auto folder sorting can also split a batch into subfolders by person, project or event.
+- If a PRO purchase in the browser is left unfinished, Zush offers to continue it when you come back.
+### Improved
+- On the free plan, Zush analyzes as many files as your free credits cover without asking first, and the rest wait for PRO.
+- Dropping only archives, such as ZIP files, now explains that the files need to be extracted first.
+- The PRO window notes that VAT may apply depending on your country and that payment is handled securely by Paddle.
+### Fixed
+- Folder sorting shows a clear message instead of a file error when a destination folder is deleted while the plan is being prepared.
+
+## [3.30.0] - 2026-12-03
+### New
+- When Auto folder sorting would put every file into one folder, it now splits them into clearer subfolders, such as by vendor, app, trip, year or month.
+- The PRO window shows how many files in your batch are waiting for PRO, and their analysis resumes automatically after you upgrade.
+### Improved
+- When missing blocks are skipped, a marked copy keeps its original's name, and a copy mark at the start of a pattern gets a separator.
+### Fixed
+- Activity no longer shows rows of the previous filter when a filter fails to load, and keeps your search after you clear the history.
+- Fixed a crash after allowing speech recognition in AI Setup on macOS 15.
+
+## [3.29.0] - 2026-12-01
+### New
+- Templates can write your own text, such as "Unknown", in place of a naming block that has no value.
+- Filter Activity by AI Rename, Monitor, Sort or Duplicates, search it by file name, and scroll through up to 5,000 recent files.
+### Improved
+- Custom AI Block instructions can be up to 1,000 characters, and values listed in an instruction are written exactly as listed.
+- The naming preview shows sample text for every block in the pattern.
+- List thumbnails stay sharp for wide and portrait images.
+- Cloud AI analysis recovers faster after a dropped network connection.
+- Document titles keep full legal company names.
+### Fixed
+- Local Ollama analysis works when the server unloads the model right after loading it.
+
+## [3.28.0] - 2026-11-29
+### New
+- Report an unhelpful or inappropriate AI-generated name directly from the file row menu.
+- See when the AI suggests a file's current name, and retry those files together with one click.
+- Added the latest Gemini, OpenAI, and Claude models for Bring Your Own Key.
+### Improved
+- Cloud AI analysis is faster.
+- File rows now show "Regenerating" while Zush generates a new name for an already named file.
+- Video previews keep the video's aspect ratio for more accurate AI names.
+- Local Ollama models automatically request a larger context window when long rename rules do not fit.
+- Delivery notes and forms more reliably keep the counterparty or employer name in the title.
+- Row menus now show clearer action icons.
+### Fixed
+- Files whose AI reply has no usable title are no longer renamed to "Untitled" in AI Rename or folder monitoring.
+- Folder monitoring now notifies you when files are skipped because the AI could not name them.
+- Older saved OpenAI BYOK models automatically switch to their current replacements instead of falling back to another model.
+
+## [3.27.0] - 2026-11-26
+### New
+- Right-click a folder in Finder and choose Rename with Zush to rename the files inside it. Files in subfolders stay as they are.
+- See and edit each file's Finder tags in the file list before you rename.
+### Improved
+- Cloud AI analysis is faster, and a slow reply switches to a backup service sooner.
+- Large batches of videos use less memory.
+- Rename & sort keeps the list grouped by folder while files are renamed.
+- Activation errors are clearer, and Zush asks you to check your internet connection only when the connection is the problem.
+- More of the app is translated, including privacy prompts, icon tooltips and color names.
+### Fixed
+- Undo All no longer lists files it has already put back.
+- Names with extensions such as .tar.gz keep the full extension when the name is already taken.
+- Tags and descriptions now reach files that were renamed while Zush was still reading them, and tags you edited stay.
+- Folder monitoring tries interrupted sorting again instead of reporting it as failed.
+- Fixed a crash when reading location data from some videos.
+
+## [3.26.0] - 2026-11-24
+### New
+- Zush can add a file's AI description to its Spotlight comment, so Spotlight finds files by what's in them. Turn on Make files searchable in Spotlight. Undo puts back the comment the file had before.
+- In the version downloaded from zushapp.com, the description also shows as the file's comment in Finder's Get Info window once you allow Zush to control Finder.
+- Rename rules and folder rules can now be up to 5,000 characters.
+### Improved
+- AI names keep useful details from the original file name, such as a part, chapter or episode number, a version, a status like final or signed, and the account a file was saved from.
+- If you close the template editor with unsaved changes, Zush asks whether to save them.
+- If a template or the Smart Rename settings can't be saved, Zush says so and keeps your changes.
+- The rename rules field explains that its rules apply to every file the template renames.
+### Fixed
+- Office documents saved in the newer format but named .xls or .ppt are now read correctly.
+- Folder monitoring no longer touches files inside packages such as .xcarchive.
+- When a folder that sorting planned to create already exists, the files wait for a new plan instead of failing.
+
+## [3.25.0] - 2026-11-22
+### New
+- The new Financial Statements template names bank, card, mortgage, loan and investment statements by date, bank, account holder and account number.
+### Improved
+- Sketch files are now named by what their design shows.
+- Movie and TV recognition keeps working when the online catalog is busy.
+- Client Meeting Notes, Store Orders & Shipping and Travel Bookings are no longer added as new templates. If you already have them, they stay.
+### Fixed
+- Zush no longer freezes for a moment while it waits for files that are still downloading from iCloud.
+- Statistics show the right days when your Mac uses a non-Gregorian calendar, such as Buddhist or Japanese.
+
 ## [3.24.0] - 2026-11-19
 ### New
 - Rename files right from Finder: right-click them, choose Rename with Zush, then Smart or one of your templates. Turn it on in Settings under Quick Rename. It replaces the Rename with Zush item in the Services menu.

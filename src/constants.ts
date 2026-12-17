@@ -11,6 +11,7 @@ export const WINDOWS_STORE_IRELAND_URL =
   "https://apps.microsoft.com/detail/9nd4wvzsdq3x?hl=en-IE&gl=IE";
 export const WINDOWS_STORE_PROTOCOL_URL = "ms-windows-store://pdp/?ProductId=9ND4WVZSDQ3X";
 export const HOMEBREW_CASK_URL = "https://formulae.brew.sh/cask/zush";
+export const CHOCOLATEY_PACKAGE_URL = "https://community.chocolatey.org/packages/zush";
 export const GITHUB_RELEASES_URL = "https://github.com/design-ninja/zush-releases";
 export const SUPPORT_EMAIL = "support@zushapp.com";
 
@@ -21,6 +22,7 @@ export const PRODUCT_HUNT_URL = "https://www.producthunt.com/products/zush";
 export const CRUNCHBASE_URL = "https://www.crunchbase.com/organization/zush-4de8";
 export const LINKEDIN_COMPANY_URL = "https://www.linkedin.com/company/zush-ai-file-renamer";
 export const FACEBOOK_PROFILE_URL = "https://www.facebook.com/profile.php?id=61592905765874";
+export const REDDIT_COMMUNITY_URL = "https://www.reddit.com/r/Zush/";
 export const GOOGLE_WORKSPACE_MARKETPLACE_URL =
   "https://workspace.google.com/marketplace/app/zush_ai_renamer/865259549983";
 export const WIKIDATA_URL = "https://www.wikidata.org/wiki/Q141529827";
@@ -30,9 +32,9 @@ export const SAASHUB_URL = "https://www.saashub.com/zush";
 export const MACUPDATE_URL = "https://zush.macupdate.com/";
 export const SOFTPEDIA_REVIEW_URL =
   "https://www.softpedia.com/get/Artificial-Intelligence-Generative-AI/Zush.shtml";
-export const MAC_APP_VERSION = "3.24.0";
-export const WINDOWS_APP_VERSION = "3.19.5.0";
-export const PRODUCT_FACTS_REVIEWED_AT = "2026-11-19";
+export const MAC_APP_VERSION = "3.32.5";
+export const WINDOWS_APP_VERSION = "3.23.7.0";
+export const PRODUCT_FACTS_REVIEWED_AT = "2026-12-17";
 export const AI_MODES_SUMMARY =
   "Zush Cloud AI, BYOK, LM Studio, and Ollama";
 export const LOCAL_AI_MODES_SUMMARY =
@@ -113,6 +115,8 @@ export const APP_CONFIG = {
     "csv",
     "tsv",
     "log",
+    "html",
+    "htm",
     "xml",
     "yaml",
     "yml",
@@ -169,9 +173,14 @@ export const APP_CONFIG = {
     "m4a",
     "wav",
     "flac",
+    "aac",
+    "aiff",
+    "aif",
     "ogg",
     "webm",
     "mpga",
+    "wma",
+    "opus",
   ],
   ai_provider: "Zush Cloud AI",
   refund_period_days: 14,

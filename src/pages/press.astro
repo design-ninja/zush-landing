@@ -4,6 +4,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import AppLink from '@/components/AppLink';
 import Heading from '@/components/Heading';
 import Text from '@/components/Text';
+import { NEAT_NET_TRICKS_REVIEW } from '@/data/neatNetTricksReview';
+import { SOFTPEDIA_REVIEW } from '@/data/accountantsLanding';
 import {
   APP_CONFIG,
   APP_STORE_URL,
@@ -81,6 +83,17 @@ const demoVideos = [
   { name: 'Windows demo', video: WINDOWS_DEMO_VIDEO, meta: '88 s: the same workflow in Zush for Windows. mp4' },
 ];
 
+const coverage = [
+  {
+    label: `${NEAT_NET_TRICKS_REVIEW.publication}: Zush review, verdict “${NEAT_NET_TRICKS_REVIEW.verdict}” (November 2026)`,
+    href: NEAT_NET_TRICKS_REVIEW.href,
+  },
+  {
+    label: `${SOFTPEDIA_REVIEW.publication}: editorial review, rated ${SOFTPEDIA_REVIEW.rating} (August 2026)`,
+    href: SOFTPEDIA_REVIEW.href,
+  },
+];
+
 const productLinks = [
   { label: 'Mac App Store listing', href: APP_STORE_URL },
   { label: 'Microsoft Store listing', href: WINDOWS_STORE_URL },
@@ -156,7 +169,7 @@ const productLinks = [
                   <img
                     class={styles.Press__AssetImg}
                     src={video.posters.light}
-                    alt=''
+                    alt={`${name} video preview`}
                     loading='lazy'
                     width={video.width}
                     height={video.height}
@@ -191,7 +204,7 @@ const productLinks = [
                       <img
                         class={styles.Press__ShotImg}
                         src={atWidth(shot.light, 640)}
-                        alt=''
+                        alt={`Zush ${group.title.replace(' screenshots', '')} — ${shot.name} (light theme)`}
                         loading='lazy'
                         width='640'
                         height='360'
@@ -206,7 +219,7 @@ const productLinks = [
                       <img
                         class={styles.Press__ShotImg}
                         src={atWidth(shot.dark, 640)}
-                        alt=''
+                        alt={`Zush ${group.title.replace(' screenshots', '')} — ${shot.name} (dark theme)`}
                         loading='lazy'
                         width='640'
                         height='360'
@@ -235,6 +248,20 @@ const productLinks = [
                 </li>
               );
             })}
+          </ul>
+        </section>
+
+        <section class={styles.Press__Section}>
+          <Heading as='h2' size='h3' className={styles.Press__SectionTitle}>Coverage</Heading>
+          <ul class={`${styles.Press__Body} ${styles.Press__List}`}>
+            {coverage.map((item) => (
+              <li>
+                <AppLink href={item.href} variant='legal' className={styles.Press__ProductLink}>
+                  {item.label}
+                  <ArrowUpRight aria-hidden='true' size={15} strokeWidth={2} />
+                </AppLink>
+              </li>
+            ))}
           </ul>
         </section>
 

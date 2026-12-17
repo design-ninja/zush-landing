@@ -9,7 +9,7 @@ To provide AI-powered organizing and renaming features, Zush processes the files
 - **Supported documents** such as text files, emails, spreadsheets, presentations, iWork files, and some PDFs may be analyzed using extracted text, a temporary iWork PDF preview, or a compact content summary generated on your device before the request is sent.
 - **Supported audio files** may be analyzed using embedded metadata, recognition context, transcript context, sidecar transcript data, or a bounded audio payload when transcription is required.
 
-Your original full-resolution files do not leave your device as part of normal cloud operation, except where a bounded audio payload is required for transcription or where an iWork file needs temporary conversion/export for analysis. If you enable Offline AI mode, supported file analysis runs through private local models via Ollama instead of Zush cloud or third-party AI providers where supported.
+Your original full-resolution files do not leave your device as part of normal cloud operation, except where a bounded audio payload is required for transcription or where an iWork file needs temporary conversion/export for analysis. If you choose a local AI mode (Ollama or LM Studio), supported file analysis runs through private local models on your device instead of Zush cloud or third-party AI providers.
 
 **1.2 Prompt and Instruction Data**
 If you use the AI prompt editor, reusable templates, Naming Blocks, or other prompt customization features, the custom rename prompt text, custom tagging prompt text, and selected naming structure you enter are sent with the analysis request so the AI provider can follow your instructions.
@@ -34,6 +34,9 @@ Zush is not offered in some countries. To enforce this, Zush backend compares th
 
 Email addresses you enter in website forms, in checkout, or in the app for activation are checked against a list of addresses used in an attempt from an unavailable country, and are added to that list when such an attempt occurs. Records of denied requests contain the operation, time, and country signals, not the email address, and are deleted after 90 days. Addresses on the list are kept to enforce this policy; you can contact us to review or delete them.
 
+**1.7 App Settings and Usage Analytics**
+To diagnose problems and improve features, the apps tell Zush backend which AI mode is enabled (Zush Cloud AI, BYOK, Ollama, or LM Studio). They also send anonymous product analytics events to TelemetryDeck, for example which features are used and whether an analysis, rename, or setup step completed or failed. These records are linked to the anonymous device identifier. They do not include file contents, file names, folder paths, custom prompt text, or the names and tags Zush suggests. In local AI modes, this means we can see that a local mode is in use, but not what you process with it.
+
 ### 2. How We Use Your Information
 
 We use the collected information to:
@@ -48,10 +51,10 @@ We use the collected information to:
 
 Zush sends file analysis payloads to third-party AI services for analysis:
 
-- **Default flow:** File analysis requests may be routed via Zush servers to Groq, Google Gemini, or Alibaba Cloud Model Studio (Qwen), depending on plan, usage, availability, and fallback routing.
+- **Default flow (Zush Cloud AI):** File analysis and folder sorting requests are routed via Zush servers to Google Gemini, OpenRouter, or Alibaba Cloud Model Studio (Qwen), depending on plan, usage, file type, availability, and fallback routing. OpenRouter forwards a request to the upstream provider that serves the selected model, such as DeepSeek models hosted by OpenRouter's inference partners. Audio transcription requests are sent to Groq.
 - **Global Qwen processing:** When Alibaba Cloud Model Studio's Global service deployment scope is used, static request data remains in the selected US (Virginia) region, while encrypted transient inference data may be processed on available nodes in other regions, including within or outside China. Transient inference data is not persisted by the inference node. Users with geographic data-residency requirements should use Offline AI or a BYOK provider arrangement that meets those requirements.
 - **Bring Your Own Key (BYOK):** Users on every plan may configure their own API keys for Google Gemini, OpenRouter, OpenAI, or Anthropic Claude. BYOK keys are stored locally in secure platform storage. In BYOK mode, the key is sent to Zush backend and the selected AI provider only to validate the key and process AI requests. OpenRouter may route a request to the upstream provider serving the selected model. Zush backend does not permanently store BYOK API keys.
-- **Offline AI mode:** Users on every plan may process supported files with private local models via Ollama. In Offline AI mode, file analysis content is processed on the user's device and is not sent to Zush servers or third-party AI providers for analysis. Zush may still contact backend services for licensing, updates, support, or non-content operational checks.
+- **Local AI modes (Ollama and LM Studio):** Users on every plan may process supported files with private local models via Ollama or LM Studio. In these modes, file analysis content is processed on the user's device and is not sent to Zush servers or third-party AI providers for analysis. Zush may still contact backend services for licensing, updates, support, or non-content operational checks.
 
 **What is sent in Cloud and BYOK modes:** Depending on file type, this may include a compressed preview image, design preview, sampled video frames, subtitle context, extracted document text, temporary iWork PDF preview, audio metadata, transcript context, a bounded audio payload when transcription is required, or a compact content summary, along with MIME type, file extension, language preference, regenerate and BYOK settings, an anonymous device identifier, and any custom rename or tagging prompt text you submit. Some requests may also include basic file metadata such as the file name needed to generate better rename suggestions.
 
@@ -63,8 +66,8 @@ Zush sends file analysis payloads to third-party AI services for analysis:
 
 We share data with the following service providers:
 
-- **AI Providers:** Groq, Google Gemini, and [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice). With BYOK: Google Gemini, OpenRouter and its upstream model providers, OpenAI, or Anthropic Claude.
-- **Local AI Runtime:** Ollama, if you install and enable Offline AI mode. Ollama runs on your device and is managed by your local Ollama installation.
+- **AI Providers:** Google Gemini, [OpenRouter](https://openrouter.ai/privacy) and its upstream model providers, [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice), and Groq (audio transcription). With BYOK: Google Gemini, OpenRouter and its upstream model providers, OpenAI, or Anthropic Claude.
+- **Local AI Runtime:** Ollama or LM Studio, if you install one and select it in Zush. Both run on your device and are managed by your local installation.
 - **Cloud Infrastructure:** Supabase (backend database, licensing, and API relay).
 - **Payment Processors:** [Paddle.com](https://www.paddle.com) (direct purchases), [Apple](https://www.apple.com/legal/privacy/) (Mac App Store purchases), [Microsoft](https://privacy.microsoft.com/privacystatement) (Microsoft Store purchases).
 - **Error Tracking:** Sentry (anonymous crash and error reports).
@@ -86,9 +89,11 @@ UET is not loaded outside the United States or when the visitor's country cannot
 
 For Microsoft Ads visits from the US, our servers retain the Microsoft click ID for 90 days and remove expired IDs during daily cleanup. We pass a random attribution code to Microsoft Store; it contains neither the click ID nor your identity. The browser keeps the code in sessionStorage for up to 30 minutes, without adding cookies for this feature. Windows Store builds with diagnostics enabled can send the code with the device ID to associate first launches and confirmed Paddle PRO payments, renewals, and refunds with the advertising source. Website attribution respects GPC and Do Not Track.
 
+If you install Zush from an ad inside Microsoft Store, the Store passes the Microsoft click ID of that ad to the app. With diagnostics enabled, the Windows Store build sends it to our servers with the device ID to associate the first launch and confirmed Paddle PRO payments, renewals, and refunds with the ad. This applies in all countries. We remove the click ID no later than the daily cleanup that follows 90 days after the first launch. If you turn diagnostics off, it is not sent.
+
 ### 5. Data Security
 
-We implement reasonable security measures to protect your information from unauthorized access, disclosure, or destruction. BYOK API keys are stored locally in macOS Keychain and are not permanently stored in the Zush backend. When BYOK is used, the key is transmitted only as needed to validate the key and complete the selected provider request. However, no method of transmission over the Internet or electronic storage is 100% secure.
+We implement reasonable security measures to protect your information from unauthorized access, disclosure, or destruction. BYOK API keys are stored locally in secure platform storage (macOS Keychain on Mac) and are not permanently stored in the Zush backend. When BYOK is used, the key is transmitted only as needed to validate the key and complete the selected provider request. However, no method of transmission over the Internet or electronic storage is 100% secure.
 
 ### 6. Your Rights
 

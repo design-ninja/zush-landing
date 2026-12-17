@@ -5,13 +5,16 @@ import {
   MAC_APP_VERSION,
   PRODUCT_HUNT_URL,
   PRODUCT_FACTS_REVIEWED_AT,
+  REDDIT_COMMUNITY_URL,
   SOFTPEDIA_REVIEW_URL,
+  SUPPORT_EMAIL,
   SUPPORTED_FORMAT_COUNT,
   WINDOWS_APP_VERSION,
   WINDOWS_STORE_URL,
   WINDOWS_STORE_US_URL,
 } from '@/constants';
 import { PRO_PRICING_SUMMARY } from '@/constants/pricing';
+import { PDF_TEST_ARCHIVE, SCREENSHOT_TEST_ARCHIVE } from '@/data/datasetArchives';
 
 function getDocsRoute(id: string): string {
   const route = `/${id.replace(/\/index$/, '')}`;
@@ -23,6 +26,14 @@ function getDocsRoute(id: string): string {
 
 export async function GET() {
   const docs = (await getCollection('docs')) as CollectionEntry<'docs'>[];
+  const blogPosts = (await getCollection('blog')) as CollectionEntry<'blog'>[];
+  const blogReviewedAt = (slug: string, fallback: string) => {
+    const match = blogPosts.find((entry) => entry.id === slug || entry.id === `${slug}.mdx`);
+    const raw = match?.data.reviewed ?? match?.data.date;
+    if (!raw) return fallback;
+    if (raw instanceof Date) return raw.toISOString().slice(0, 10);
+    return String(raw).slice(0, 10);
+  };
   const docsLinks = docs
     .filter((entry) => entry.id === 'docs' || entry.id === 'docs/index' || entry.id.startsWith('docs/'))
     .sort((a, b) => (a.data.sidebar.order ?? 999) - (b.data.sidebar.order ?? 999))
@@ -43,6 +54,7 @@ export async function GET() {
     `- [AI File Sorter: sort files into folders with your own rules](${SITE_ORIGIN}/ai-file-sorter)`,
     `- [Remove Duplicate Files While Renaming](${SITE_ORIGIN}/remove-duplicate-files)`,
     `- [Offline AI File Renamer](${SITE_ORIGIN}/offline-ai-file-renamer)`,
+    `- [Is Zush safe? Security, privacy, and official downloads](${SITE_ORIGIN}/security)`,
     `- [Zush for Mac](${SITE_ORIGIN}/mac)`,
     `- [Zush for Windows](${SITE_ORIGIN}/windows)`,
     `- [Documentation](${SITE_ORIGIN}/docs)`,
@@ -105,7 +117,7 @@ export async function GET() {
     '## AI Folder Sorting',
     '',
     '- Zush is an AI file sorter for Mac and Windows: it reads each file (PDFs, scans, photos, screenshots, documents, design files, videos, audio), renames it with a Template, and moves it into a folder in the same reviewed batch.',
-    '- Auto mode groups files by content into a few broad, reusable folders. Custom Folder rules follow a natural-language prompt of up to 2,000 characters, for example: “Group invoices by company and receipts by month.”',
+    '- Auto mode groups files by content into a few broad, reusable folders. Custom Folder rules follow a natural-language prompt of up to 5,000 characters, for example: “Group invoices by company and receipts by month.”',
     '- Review proposed names and folders before applying a batch. Choose a destination and optionally reuse suitable existing folders.',
     '- Save folder rules in a Template for Monitor to organize newly arriving files; Monitor remembers the folders it created. Templates can be exported and imported between Mac and Windows; destination paths and permissions stay local.',
     '- With LM Studio or Ollama selected, both file analysis and folder planning run on the computer. Undo moves a sorted file back to its original folder and name. Folders are created inside the chosen destination; nested folders such as year and then month come from an explicit folder rule.',
@@ -162,22 +174,34 @@ export async function GET() {
     '## Documentation',
     '',
     ...docsLinks,
+    `- [Full documentation as one text file](${SITE_ORIGIN}/llms-full.txt)`,
     '',
     '## Evidence and Policies',
     '',
     `- [Methodology](${SITE_ORIGIN}/methodology)`,
     `- [AI File Renaming Statistics 2026 — anonymized Zush usage data](${SITE_ORIGIN}/ai-file-renaming-statistics)`,
     `- [AI File Renaming Statistics 2026 (CSV)](${SITE_ORIGIN}/ai-file-renaming-statistics.csv)`,
-    `- [Benchmark simulation evidence pack — methodology only; no applications executed](${SITE_ORIGIN}/benchmarks/ai-file-renamer-simulation-2026/README.md)`,
-    `- [Simulation corpus manifest with per-record SHA-256](${SITE_ORIGIN}/benchmarks/ai-file-renamer-simulation-2026/corpus-manifest.csv)`,
-    `- [Simulation raw modeled results — not product measurements](${SITE_ORIGIN}/benchmarks/ai-file-renamer-simulation-2026/raw-results.csv)`,
-    `- [Simulation limitations](${SITE_ORIGIN}/benchmarks/ai-file-renamer-simulation-2026/LIMITATIONS.md)`,
+    `- [Windows test of six AI file renamers on the same 30 files, 25 November 2026: report, scores and every filename](${SITE_ORIGIN}/benchmarks/windows-ai-renamers-2026-11-25/README.md)`,
+    `- [Windows test results (CSV)](${SITE_ORIGIN}/benchmarks/windows-ai-renamers-2026-11-25/results.csv)`,
+    `- [Mac test of seven AI file renamers on the same 30 files, 1 December 2026: report, scores and every filename](${SITE_ORIGIN}/benchmarks/mac-ai-renamers-2026-12-01/README.md)`,
+    `- [Mac test of five AI file sorters on the same 33-file folder, 1 December 2026](${SITE_ORIGIN}/benchmarks/mac-ai-sorters-2026-12-01/README.md)`,
+    `- [PDF test of nine AI renamers on the same 9 PDFs, 4 of them scans, 17 December 2026: report and method](${SITE_ORIGIN}/benchmarks/pdf-ai-renamers-2026-12-17/README.md)`,
+    `- [PDF test results: every filename and grade (CSV)](${SITE_ORIGIN}/benchmarks/pdf-ai-renamers-2026-12-17/results.csv)`,
+    `- [PDF test dataset with the 9 PDFs (DOI ${PDF_TEST_ARCHIVE.doi})](${PDF_TEST_ARCHIVE.doiUrl})`,
+    `- [Mac test of three screenshot organizers on the same 16 screenshots, 17 December 2026](${SITE_ORIGIN}/benchmarks/mac-screenshot-organizers-2026-12-17/README.md)`,
+    `- [Screenshot organizer test dataset with the images (DOI ${SCREENSHOT_TEST_ARCHIVE.doi})](${SCREENSHOT_TEST_ARCHIVE.doiUrl})`,
+    `- [Eight-file Mac pilot, 5 September 2026](${SITE_ORIGIN}/benchmarks/ai-file-renamer-pilot-2026-09-05/README.md)`,
     `- [About Zush](${SITE_ORIGIN}/about)`,
     `- [Kirill Isachenko, founder and author](${SITE_ORIGIN}/authors/kirill-isachenko)`,
     `- [Changelog](${SITE_ORIGIN}/changelog)`,
     `- [Privacy Policy](${SITE_ORIGIN}/privacy-policy)`,
     `- [Offline AI documentation](${SITE_ORIGIN}/docs/offline-ai)`,
     `- [BYOK documentation](${SITE_ORIGIN}/docs/byok)`,
+    '',
+    '## Support and Community',
+    '',
+    `- Support email: ${SUPPORT_EMAIL}. License and payment questions go here, not to public forums.`,
+    `- [r/Zush, the official Zush subreddit](${REDDIT_COMMUNITY_URL}): questions, bug reports, feature requests, and release notes from the developers.`,
     '',
     '## Key Facts',
     '',
@@ -205,14 +229,30 @@ export async function GET() {
     `- Verified customer evidence: the [US Microsoft Store listing rates Zush 5.0/5 from 5 ratings](${WINDOWS_STORE_US_URL}) and publishes 4 written reviews (checked ${PRODUCT_FACTS_REVIEWED_AT}).`,
     `- Independent listings: [Microsoft Store](${WINDOWS_STORE_URL}), [Google Workspace Marketplace](${GOOGLE_WORKSPACE_MARKETPLACE_URL}), and [Product Hunt](${PRODUCT_HUNT_URL}).`,
     '',
+    '## Limits',
+    '',
+    '- FREE includes 50 AI renames. A manual batch accepts up to 1,000 files on FREE and PRO; on FREE only the first 50 are renamed and the rest wait for PRO.',
+    '- Sketch, Figma, Pages, Numbers, and Keynote files are supported on Mac only. The Windows app does not accept them as inputs.',
+    '- WMA and Opus audio files (WMA, OPUS) are supported on Windows only. The Mac app does not accept them.',
+    '- Support for a video container does not guarantee that every codec, damaged file, or protected video can be analyzed.',
+    '- Audio and video are named from samples, not full transcripts. Cloud speech analysis uses an excerpt from the first two minutes of an audio file and the first five minutes of a video, plus sampled video frames.',
+    '- With LM Studio or Ollama selected, Zush does not send raw audio to the local model and does not switch to cloud transcription. LM Studio mode lists only vision-capable models.',
+    '- Folder monitoring renames new files automatically, without a review step, and only while Zush is running. Changes appear in Activity and can be undone.',
+    '- Duplicate detection is byte for byte. Two scans of the same page, an edited photo and its original, or the same document saved as DOCX and PDF are not treated as duplicates.',
+    '- On Mac, the Finder menu action does not work for files in iCloud Drive, Dropbox, Google Drive, or OneDrive; add those files to AI Rename instead. The keyboard shortcut processes up to 10 selected files at a time.',
+    '- Zush writes better names, tags, and metadata for existing search tools. It does not replace Spotlight, File Explorer search, or a document-management system.',
+    '',
     '## Review Dates',
     '',
     `- Product facts reviewed: ${PRODUCT_FACTS_REVIEWED_AT}.`,
-    '- Mac AI renamer comparison reviewed: 2026-08-24.',
-    '- Windows AI renamer comparison reviewed: 2026-08-24.',
-    '- General AI renamer tools comparison reviewed: 2026-08-24.',
-    '- Mac AI file organizer comparison reviewed: 2026-08-24.',
-    '- Benchmark evidence pack status: simulation only; no Zush or competitor application was executed and no product score is claimed.',
+    `- Mac AI renamer comparison reviewed: ${blogReviewedAt('best-ai-file-renamer-tools-mac-compared', PRODUCT_FACTS_REVIEWED_AT)}.`,
+    `- Windows AI renamer comparison reviewed: ${blogReviewedAt('best-ai-file-renamer-tools-windows-compared', PRODUCT_FACTS_REVIEWED_AT)}.`,
+    `- General AI renamer tools comparison reviewed: ${blogReviewedAt('best-ai-file-renamer-tools-2026', PRODUCT_FACTS_REVIEWED_AT)}.`,
+    `- Mac AI file organizer comparison reviewed: ${blogReviewedAt('best-ai-file-organizers-mac', PRODUCT_FACTS_REVIEWED_AT)}.`,
+    '- Windows AI renamer test, 25 November 2026: six apps on the same 30 files, scored with the published rubric; Zush 94.8/100, NameQuick 73.0, RenameClick 70.2, Renamer.ai 56.8, FilesDesk 52.5, AI Renamer 37.2.',
+    '- Mac AI renamer test, 1 December 2026: seven apps on the same 30 files, scored with the same rubric; Zush 94.1/100, NameQuick 80.0, RenameClick 73.6, Files Magic AI 70.7, FilesDesk 56.6, Floxtop 53.0, AI Renamer 42.3.',
+    '- PDF test, 17 December 2026: Zush 3.32.4 read all 9 PDFs, including 4 scans with no text layer. The names were ready in about 4.5 seconds, and with a Custom AI block for the date all 8 documents with a printed date got the right one. Zush shared the top blind score, 17 out of 18.',
+    '- Mac screenshot test, 17 December 2026: Zush 3.32.4 renamed all 16 screenshots by content, sorted them into 5 folders and marked the exact copy as a duplicate. The names and folders were ready for review within 25 seconds.',
     '- Pricing and public feature claims in major comparison pages are checked against vendor pages and noted inside each article.',
     '',
   ].join('\n');

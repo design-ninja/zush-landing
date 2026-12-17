@@ -1,0 +1,40 @@
+{
+  "definitionText": "Zush; ekran kayıtlarına, kamera çekimlerine ve dışa aktarılan videolara içinde görülen ve duyulanlara göre ad verir. Her adı uygulamadan önce siz kontrol edersiniz.",
+  "workflow": {
+    "heading": "Aradığınız videoyu hepsini tek tek açmadan bulun",
+    "answer": "IMG_4382, DJI_0042 veya export_final(2) gibi adlar videonun içeriğini anlatmaz. Zush videodan alınan karelere bakar, varsa altyazıları okur ve konuşmanın kısa bir bölümünden yararlanır. Ardından Finder’da veya Dosya Gezgini’nde arayabileceğiniz bir ad önerir.",
+    "steps": [
+      "Birkaç örnek videoyu ya da klasörün tamamını Zush’a sürükleyin. SRT veya VTT dosyalarınız varsa onları da ekleyin.",
+      "Bir şablon seçin; örneğin tarih ve konu. Zush her klip için ayrı bir ad önerir ve dosya uzantısını korur.",
+      "Listeyi gözden geçirin, gereken adları düzeltin ve uygulayın. Eski adlara geçmişten dönebilirsiniz."
+    ],
+    "setupOptions": [
+      { "title": "Ekran kayıtları", "instructions": "Ekranda görünen arayüz çoğu zaman konuyu ele verir. “Ekran Kaydı 2026-09-01 10.32.14.mov”, “sepette-odeme-hatasi.mov” olabilir.", "href": "/rename-screenshots-with-ai", "label": "Ekran görüntülerini yapay zekâyla yeniden adlandırın" },
+      { "title": "Telefon, kamera ve drone", "instructions": "Çekim tarihini konunun önüne koyun: “2026-08-14_dugun-gelin-girisi.mp4”. Tatiller ve çekim günleri tarih sırasında kalır.", "href": "/rename-photos-with-ai", "label": "Fotoğrafları yapay zekâyla yeniden adlandırın" },
+      { "title": "Konuşmalar ve röportajlar", "instructions": "Görüntüde yalnızca konuşan biri varsa konuyu altyazılar ve ses belirler: “roportaj-ege-zeytinciligi.mp4”.", "href": "/rename-audio-with-ai", "label": "Ses dosyalarını yapay zekâyla yeniden adlandırın" }
+    ],
+    "limit": "Zush videodan seçilen kareleri inceler; bu yüzden uzun kayıtlarda öneriyi dikkatle okuyun. Klipler bir kurgu projesinde kullanılıyorsa önce kopyalarla deneyin: Kurgu programı, adı değişen dosyaları yeniden bağlamanızı isteyebilir.",
+    "links": [
+      { "href": "/ai-file-sorter", "label": "Videoları klasörlere de ayırın" },
+      { "href": "/docs/audio-video", "label": "Zush ses ve videoyu nasıl analiz eder (İngilizce)" }
+    ]
+  },
+  "examples": {
+    "eyebrow": "Demolarımızdan",
+    "title": "Altı video, öncesi ve sonrası",
+    "intro": "Bunlar, bu sayfanın başındaki demolarda Zush’un verdiği adlar; demolardan biri Mac’te, diğeri Windows’ta kaydedildi. Altı klip, Zush Cloud AI ve “Smart” şablonuyla tek seferde işlendi.",
+    "columns": ["Orijinal ad", "Mac’te Zush", "Windows’ta Zush"],
+    "note": "Demo İngilizce kaydedildi; dosya adları için şablonda Türkçeyi seçebilirsiniz. Aynı klip başka bir analizde biraz farklı bir ad alabilir. Bu nedenle önizleme her zaman değişiklikten önce gelir.",
+    "linkLabel": "İki demoyu da belgelerde izleyin (İngilizce)"
+  },
+  "faqItems": [
+    { "question": "Zush hangi video biçimlerini yeniden adlandırır?", "answer": "Mac’te ve Windows’ta MP4, MOV, M4V, MKV, AVI, WMV, MPEG, MPG, 3GP, TS, MTS, M2TS, DV, VOB ve benzer birkaç biçim desteklenir. Sonuç codec’e de bağlıdır; büyük bir arşivden önce birkaç örnek dosyayla deneyin." },
+    { "question": "Çok sayıda MP4 dosyasını topluca nasıl yeniden adlandırırım?", "answer": "Dosyaları veya klasörü Zush’a sürükleyin, bir şablon seçin ve önerileri oluşturun. Tek seferde en fazla 1.000 dosya ekleyebilirsiniz. Listeyi kontrol edip hepsini tek tıkla yeniden adlandırın." },
+    { "question": "Zush videonun konusunu nasıl anlar?", "answer": "Dört kaynağı birleştirir: klipten alınan kareler, altyazılar (MKV dosyalarındaki desteklenen izler dahil), videonun başından kısa bir konuşma bölümü ve meta veriler. Hangisinin daha çok bilgi verdiği klibe göre değişir." },
+    { "question": "Videonun tamamı yüklenir mi?", "answer": "Hayır. Bulut modunda Zush yalnızca kareleri, altyazıları, kısa bir konuşma bölümünü ve dosya bilgilerini gönderir. Videonun aslı bilgisayarınızda kalır." },
+    { "question": "Videoları çevrimdışı yeniden adlandırabilir miyim?", "answer": "Evet, Ollama veya LM Studio ile. Analiz bilgisayarınızda yapılır ve Zush kendiliğinden buluta geçmez. Yerel model eldeki kareleri, metni ve meta verileri kullanır." },
+    { "question": "Windows’ta da çalışır mı?", "answer": "Evet, Windows 10 ve 11’de çalışır. Microsoft Store’dan kurulur; şablonlar ve önizleme Mac uygulamasındakiyle aynıdır." },
+    { "question": "Videonun kendisi değişir mi?", "answer": "Görüntü, ses ve kalite aynı kalır; yalnızca dosya adı değişir. Orijinal adı geçmişten geri yükleyebilirsiniz." },
+    { "question": "Ücretsiz deneyebilir miyim?", "answer": "Evet. Hesap açmadan ve kart bilgisi vermeden 50 ücretsiz yapay zekâ adlandırması yapabilirsiniz. Gerçek bir video klasörünü denemek için yeterlidir." }
+  ]
+}

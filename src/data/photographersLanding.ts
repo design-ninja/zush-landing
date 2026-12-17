@@ -314,7 +314,7 @@ export const PHOTOGRAPHERS_FAQ = [
   {
     question: 'Does Zush move or upload my photo and video files?',
     answer:
-      'Zush renames files in place and does not move them into a new library or store them. Cloud processing can send a compact analysis payload; BYOK uses your provider account; Local AI keeps supported analysis on the machine.',
+      'Zush renames files where they are, or sorts them into folders you describe if you turn on folder sorting, and you preview both before applying. It never imports files into a separate library or stores them. Cloud processing can send a compact analysis payload; BYOK uses your provider account; Local AI keeps supported analysis on the machine.',
   },
 ];
 

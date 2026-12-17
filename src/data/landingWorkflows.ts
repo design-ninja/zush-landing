@@ -1,5 +1,6 @@
 import { getLocalizedPath, isLocalizedRoute, type Locale } from '@/i18n/config';
 import { AI_FILE_ORGANIZER_LOCALIZED } from '@/i18n/aiFileOrganizerLocalized';
+import { RENAME_VIDEOS_LOCALIZED } from '@/i18n/renameVideosLocalized';
 
 export interface LandingWorkflow {
   heading: string;
@@ -7,7 +8,7 @@ export interface LandingWorkflow {
   steps: string[];
   example?: { before: string; after: string; caption: string };
   setupOptions?: Array<{ title: string; instructions: string; href: string; label: string }>;
-  image?: { src: string; alt: string; caption: string };
+  image?: { src: string; alt: string; caption: string; width?: number; height?: number };
   limit: string;
   links: Array<{ href: string; label: string }>;
 }
@@ -76,14 +77,14 @@ const workflows: Record<string, LandingWorkflow> = {
     answer: 'Zush sorts by what a file contains, not by its extension. Write Folder rules the way you would brief an assistant, or leave them empty for Auto. Rules can create nested folders, such as year and then month. Zush analyzes each file, proposes a filename and a folder, and waits for your review before anything moves.',
     steps: [
       'Open AI Rename, choose a Template for the filenames, and pick a destination with the folder control below the Naming Blocks. Keep the original location if the folders should be created next to the files.',
-      'Turn on Sort. Write a rule such as “Group invoices by company and receipts by month, name month folders YYYY-MM,” or leave Folder rules empty for Auto. Turn on Reuse existing folders to file into folders you already have.',
+      'Turn on Sort. Write a rule such as “Group invoices by company and receipts by month, name month folders YYYY-MM,” or leave Folder rules empty for Auto. Zush files into suitable folders you already have; turn on Existing folders only if it should not create new ones.',
       'Add a small batch, review the proposed names and groups, rename a folder or move a file if needed, then apply. Save the setup in a Template and assign it to Monitor to sort new files automatically.',
     ],
     example: { before: 'Downloads/scan_0042.pdf', after: 'Finance/Acme Supply/2026-06-12 – Invoice 10234.pdf', caption: 'Illustrative result: Finance is the destination, Acme Supply is a company folder from the rule “Group invoices by company,” and the filename comes from the Template.' },
     image: {
       src: '/images/showcase/macos/folder-rules-light.webp',
       alt: 'The Folder rules editor in Zush with plain-language grouping instructions and example prompts.',
-      caption: 'Folder rules accept up to 2,000 characters of plain-language instructions. Leave the field empty to use Auto.',
+      caption: 'Folder rules accept up to 5,000 characters of plain-language instructions. Leave the field empty to use Auto.',
     },
     limit: 'Folder sorting moves files, so test on a copy first and keep it off for folders that other apps reference by path. Rules work best when the answer is visible in the file, such as a company name, date, or subject. Files that fit no folder are renamed without being grouped.',
     links: [{ href: '/ai-file-organizer', label: 'AI file organizer workflow: name, sort, and monitor' }, { href: '/blog/ai-folder-sorting-prompts', label: '30 folder sorting prompts to copy' }, { href: '/docs/folder-sorting', label: 'Folder sorting documentation' }, { href: '/blog/sort-files-into-folders-with-ai-windows', label: 'Step-by-step on Windows' }],
@@ -113,10 +114,19 @@ const workflows: Record<string, LandingWorkflow> = {
     heading: 'Turn scanner output into names you can verify',
     answer: 'Zush uses AI vision to suggest names from image-only scans without requiring a separate OCR pass. Start with the folder where your scanner saves PDFs or images, then choose document type, sender, and document date as naming fields.',
     steps: [
-      'Add a few representative scans, including a clear page, a multi-page document, and a poor-quality sample. Choose an AI mode that supports image analysis.',
-      'Build a Template and compare each proposed field with the scan. Distinguish the document date from the scan date; correct or set aside unreadable identifiers.',
-      'Apply the reviewed names and check rename history. Enable folder monitoring only after testing newly arriving scans and the naming convention.',
+      'Find the folder where your scanner saves files and copy a few scans into a test folder: a clear page, a multi-page document, and a poor-quality sample.',
+      'Add the test scans to Zush and choose an AI mode that supports image analysis. Zush reads each page image, so the PDFs do not need an OCR text layer.',
+      'Build a Template from the fields you search by, such as document date, sender, and document type.',
+      'Compare every proposed name with the scan. Check that the date is the one printed on the document and not the scan date; correct or set aside unreadable identifiers.',
+      'Apply the reviewed names and check rename history. Once the Template holds up on newly arriving scans, assign it to folder monitoring so each new scan is named as it lands.',
     ],
+    image: {
+      src: '/images/landing/scans/zush-windows-scanned-pdf-names.webp',
+      width: 1920,
+      height: 783,
+      alt: 'Zush for Windows listing four scanned PDFs, such as scan0001.pdf and doc04512320261113.pdf, each with a proposed descriptive name like Riverside Energy Co Electricity Statement October 2026.',
+      caption: 'Zush for Windows with four image-only scanned PDFs from our test set and the names it proposed. Nothing is renamed until you apply the batch.',
+    },
     example: { before: 'Scan0001.pdf', after: '2026-09-01_Acme_Statement.pdf', caption: 'Illustrative pattern: verified document date + sender + document type. The scan itself is unchanged.' },
     limit: 'Blurred text, handwriting, and conflicting dates can produce plausible but incorrect suggestions. Renaming a scan does not add a searchable OCR text layer to the PDF.',
     links: [{ href: '/blog/rename-scanned-documents-automatically', label: 'Compare scanner settings, OCR rules, and AI' }, { href: '/docs/folder-monitoring', label: 'Configure the scanner intake folder' }],
@@ -224,8 +234,8 @@ const germanBatch: LandingWorkflow = {
 };
 
 export function getLandingWorkflow(route: string, locale: Locale): LandingWorkflow | undefined {
-  if (route === '/ai-file-organizer' && locale !== 'en') {
-    const workflow = AI_FILE_ORGANIZER_LOCALIZED[locale].workflow;
+  if (locale !== 'en' && (route === '/ai-file-organizer' || route === '/rename-videos-with-ai')) {
+    const { workflow } = (route === '/ai-file-organizer' ? AI_FILE_ORGANIZER_LOCALIZED : RENAME_VIDEOS_LOCALIZED)[locale];
     const localize = (href: string) => isLocalizedRoute(href) ? getLocalizedPath(href, locale) : href;
     return {
       ...workflow,

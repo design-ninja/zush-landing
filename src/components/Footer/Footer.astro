@@ -6,6 +6,7 @@ import {
   GITHUB_RELEASES_URL,
   GOOGLE_WORKSPACE_MARKETPLACE_URL,
   HOMEBREW_CASK_URL,
+  CHOCOLATEY_PACKAGE_URL,
   LINKEDIN_COMPANY_URL,
   SUPPORT_EMAIL,
   WINDOWS_STORE_PROTOCOL_URL,
@@ -15,10 +16,12 @@ import {
   DEFAULT_LOCALE,
   getLocalesForRoute,
   getLocalizedPath,
+  isSeoExcludedLocalizedRoute,
   type Locale,
   type LocalizedRoute,
 } from '@/i18n/config';
 import { getCopy } from '@/i18n/copy';
+import { getBlogIndexPath } from '@/data/blog';
 import { getLocalizedContent } from '@/i18n/localizedContent';
 import { LOCALIZED_PROFESSION_KEYS } from '@/i18n/professions/types';
 import Tooltip from '@/components/Tooltip/Tooltip.astro';
@@ -30,11 +33,11 @@ import styles from './Footer.module.scss';
 interface Props {
   locale?: Locale;
   hidePlatform?: 'mac' | 'windows';
-  showTaaftBadge?: boolean;
 }
 
-const { locale = DEFAULT_LOCALE, hidePlatform, showTaaftBadge = false } = Astro.props as Props;
+const { locale = DEFAULT_LOCALE, hidePlatform } = Astro.props as Props;
 const copy = getCopy(locale).footer;
+const blogHref = await getBlogIndexPath(locale);
 const shouldShowAppStore = hidePlatform !== 'mac';
 const shouldShowMicrosoftStore = hidePlatform !== 'windows';
 
@@ -45,10 +48,16 @@ const linkClass = [appLinkStyles.AppLink, styles.Footer__Link].join(' ');
 const socialLinkClass = [appLinkStyles.AppLink, styles.Footer__SocialLink].join(' ');
 const brandClass = [appLinkStyles.AppLink, styles.Footer__Brand].join(' ');
 const footerHref = (route: LocalizedRoute) =>
-  getLocalizedPath(route, getLocalesForRoute(route).includes(locale) ? locale : DEFAULT_LOCALE);
+  getLocalizedPath(
+    route,
+    !isSeoExcludedLocalizedRoute(route) && getLocalesForRoute(route).includes(locale)
+      ? locale
+      : DEFAULT_LOCALE,
+  );
 const appStoreVisibleLabel = `${copy.appStoreKicker} ${copy.appStoreLabel}`;
 const microsoftStoreVisibleLabel = `${copy.microsoftStoreKicker} ${copy.microsoftStoreLabel}`;
 const homebrewLabel = copy.productLinks.homebrew;
+const chocolateyLabel = copy.productLinks.chocolatey;
 const englishProfessionLinks = [
   { href: '/for-accountants', label: 'Accountants & Bookkeepers' },
   { href: '/for-medical', label: 'Medical Practices' },
@@ -65,7 +74,9 @@ const professionLinks = localizedContent
   ? LOCALIZED_PROFESSION_KEYS.map((key) => {
       const page = localizedContent.professions[key];
       return {
-        href: getLocalizedPath(page.path, locale),
+        href: isSeoExcludedLocalizedRoute(page.path)
+          ? page.path
+          : getLocalizedPath(page.path, locale),
         label: page.pageTitle,
       };
     })
@@ -84,22 +95,6 @@ const professionSectionTitles: Record<Locale, string> = {
   'zh-cn': '专业人士',
 };
 const professionSectionTitle = professionSectionTitles[locale];
-const directoryBadges = [
-  {
-    href: 'https://goodaitools.com/ai/zushapp',
-    src: 'https://goodaitools.com/assets/images/badge.png',
-    width: 207,
-    height: 54,
-    alt: 'Good AI Tools',
-  },
-  {
-    href: 'https://foundrlist.com/product/zush?utm_source=badge&utm_medium=embed',
-    src: 'https://foundrlist.com/api/badge/zush',
-    width: 150,
-    height: 48,
-    alt: 'Featured on FoundrList',
-  },
-] as const;
 ---
 
 <footer class={styles.Footer} data-site-footer>
@@ -277,7 +272,7 @@ const directoryBadges = [
         <h4 class={sectionTitleClass}>{copy.resources}</h4>
         <ul class={styles.Footer__Links}>
           <li><a href='/pricing' class={linkClass}>{copy.pricing}</a></li>
-          <li><a href='/blog' class={linkClass}>{copy.blog}</a></li>
+          <li><a href={blogHref} class={linkClass}>{copy.blog}</a></li>
           <li><a href='/docs' class={linkClass}>{copy.productLinks.docs}</a></li>
           <li><a href='/about' class={linkClass}>{copy.productLinks.about}</a></li>
           <li><a href='/press' class={linkClass}>{copy.productLinks.press}</a></li>
@@ -294,6 +289,7 @@ const directoryBadges = [
           <li><a href='https://zush.canny.io' class={linkClass} target='_blank' rel='noopener noreferrer'>{copy.feedback}</a></li>
           <li><a href={footerHref('/terms-of-service')} class={linkClass}>{copy.terms}</a></li>
           <li><a href={footerHref('/privacy-policy')} class={linkClass}>{copy.privacy}</a></li>
+          <li><a href='/security' class={linkClass}>Security &amp; Privacy</a></li>
           <li><a href={footerHref('/refund-policy')} class={linkClass}>{copy.refund}</a></li>
           <li><a href='https://db-ip.com/' class={linkClass} rel='noopener noreferrer'>IP Geolocation by DB-IP</a></li>
         </ul>
@@ -424,28 +420,20 @@ const directoryBadges = [
           <Tooltip label={homebrewLabel} />
         </a>
 
-        {Astro.url.pathname === '/' && directoryBadges.map(({ href, src, width, height, alt }) => (
-          <a href={href} target='_blank' rel='noopener noreferrer' class={styles.Footer__DirectoryBadge}>
-            <img src={src} width={width} height={height} alt={alt} loading='lazy' decoding='async' />
-          </a>
-        ))}
-
-        {showTaaftBadge && (
-          <a
-            href='https://theresanaiforthat.com/ai/zush-ai-file-renamer-organizer/?ref=featured&v=11558724'
-            target='_blank'
-            rel='nofollow noopener noreferrer'
-            class={styles.Footer__DirectoryBadge}
-          >
-            <img
-              width='300'
-              src='https://media.theresanaiforthat.com/featured-on-taaft.png?width=600'
-              alt="Featured on There's An AI For That"
-              loading='lazy'
-              decoding='async'
-            />
-          </a>
-        )}
+        {/* Windows counterpart of the Homebrew link. Icon from Simple Icons (CC0). */}
+        <a
+          href={CHOCOLATEY_PACKAGE_URL}
+          class={socialLinkClass}
+          target='_blank'
+          rel='noopener noreferrer'
+          aria-label={chocolateyLabel}
+          data-label='Chocolatey'
+        >
+          <svg width='24' height='24' viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'>
+            <path d='M0 1.249l1.439 3.18L0 6.926l1.439 2.5L0 11.923l1.439 2.424L0 16.845l1.439 2.5L0 22.75l2.8-.91c6.3.01 12.696.006 18.096 0l3.104.91-2.044-3.635 1.136-1.892-2.196-2.272-.004-.017V2.005c-6.551-.001-12.243 0-18.091 0zm19.688 1.968v7.03l-.23-.898-1.438-4.39-3.56.605-1.89-2.343zm-11.695.004h4.563L9.539 4.428zm2.86 3.68a3.903 3.903 0 0 1 1.64.254c1.968.757 1.286 2.8.15 4.012-.378.378-1.21.227-.605-.908.228-.454.454-1.363-.227-1.59-1.515-.53-3.255.682-3.634 2.271-.378 1.363.606 2.801 2.347 2.423 1.439-.303 2.802-1.288 3.332-1.742.53-.455.907.38.301 1.288-.68.908-1.74 1.968-2.65 2.574-3.558 2.423-6.662-.758-5.375-4.392.677-1.845 2.454-4.041 4.72-4.19zm6.527 2.031a.66.66 0 0 1 .454.182c.324.326.204.972-.268 1.445-.473.474-1.121.593-1.446.268-.325-.326-.205-.972.267-1.445.292-.292.666-.461.993-.45zm-.42 3.233a.66.66 0 0 1 .454.182c.325.325.206.973-.268 1.446-.473.473-1.12.592-1.445.268-.324-.326-.205-.972.268-1.445.291-.292.664-.462.99-.451Z' />
+          </svg>
+          <Tooltip label={chocolateyLabel} />
+        </a>
       </div>
 
       <div class={styles.Footer__BottomLinks}>

@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "AI File Renaming"
 tldr: "对于规则类任务（添加日期、替换文本、按序编号），免费的 PowerRename 已经够用；Bulk Rename Utility 和 Advanced Renamer 功能更深入。如果每个文件都需要一个不同的、有描述性的名称，比如截图、扫描件和照片，请使用 Zush 这类 AI 重命名工具：50 次免费 AI 重命名，无需账号，之后 $10/月或 $48 一次性买断，最多可用于 3 台设备。"
-reviewed: "2026-11-17"
+reviewed: "2026-12-17"
 locale: "zh-cn"
 translationOf: "best-file-renamer-windows-11"
 ---
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 快速结论：如果每个文件要做的是同一类改动，比如加前缀、加日期或按序编号，就用 **PowerRename**。它是微软出品的免费工具，能处理大多数规则类任务。如果每个文件都需要根据其内容取一个专属名称，就用 [Zush](/windows) 这样的 AI 重命名工具：它会读取每个文件，并提供 50 次免费 AI 重命名，无需账号。
 
-**我们如何核查：** 本文由 [Zush](/) 的开发者撰写。竞品的价格、功能和评分均于 2026 年 11 月 17 日在厂商官网和官方应用商店核查（[来源见下文](#sources-and-how-we-checked)）。本文比较的是有文档记载的功能，并非实验室测试。
+**我们如何核查：** 本文由 [Zush](/) 的开发者撰写。竞品的价格和功能均于 2026 年 12 月 17 日在厂商官网核查（[来源见下文](#sources-and-how-we-checked)）。本文比较的是有文档记载的功能，并非实验室测试。
 
 这个区别决定了其他一切。规则类工具快速而精确，但它们只能改造文件现有的名称。`IMG_4382.jpg` 可以变成 `Vacation_001.jpg`，却永远变不成 `lisbon-tram-at-night.jpg`。
 
@@ -35,9 +35,9 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | Bulk Rename Utility | 繁重的规则任务，10 万个以上文件 | 否（EXIF、ID3 字段） | 生成用于撤销的批处理文件 | 个人使用免费；JavaScript 重命名需付费许可证；商业用途每台电脑 $92.95 |
 | Advanced Renamer | 基于元数据和 GPS 的命名 | 元数据，另可通过脚本提取 PDF/TXT 文本；无 AI 或 OCR | 完整的批量撤销 | 轻度个人使用免费；个人版 $30，商业版 $50 |
 | ReNamer | 规则链、脚本 | 否（元数据标签） | 支持撤销 | Lite 版非商业用途免费；Pro 版付费 |
-| **Zush** | <BlogHighlight>为每个文件取不同的描述性名称；可选 AI 文件夹分类</BlogHighlight> | 是，借助 AI | 持久保存的 Rename History，支持批量撤销 | 50 次免费 AI 重命名，无需账号；$10/月或 $48 一次性买断 |
+| **[Zush](/windows)** | <BlogHighlight>为每个文件取不同的描述性名称；可选 AI 文件夹分类</BlogHighlight> | 是，借助 AI | 持久保存的 Rename History，支持批量撤销 | 50 次免费 AI 重命名，无需账号；$10/月或 $48 一次性买断 |
 
-评分（截至 2026 年 11 月 17 日）：Zush 在美国区 Microsoft Store 获得 5.0 分（8 个评分），Softpedia 编辑评分 4.5/5；Advanced Renamer 在美国区 Microsoft Store 获得 4.2 分（23 个评分），Softpedia 评分 3.5/5；Bulk Rename Utility 的 Softpedia 评分为 4.0/5。
+评分（截至 2026 年 12 月 17 日）：Zush 在美国区 Microsoft Store 获得 5.0 分（9 个评分），Softpedia 编辑评分 4.5/5；Advanced Renamer 在美国区 Microsoft Store 获得 4.2 分（23 个评分），Softpedia 评分 3.5/5；Bulk Rename Utility 的 Softpedia 评分为 4.0/5。
 
 ## 1. File Explorer：五个文件以内够用
 
@@ -66,7 +66,7 @@ Bulk Rename Utility 把所有规则选项都塞进一个密集的窗口：正则
 
 ## 4. Advanced Renamer：最适合照片和音乐元数据
 
-Advanced Renamer 通过叠加多种方法来生成名称：EXIF、ID3、视频属性和 GPS 中的标签（它能把坐标转换成城市名）。它提供实时预览，并能撤销整批操作。它也支持 macOS。当前版本为 4.28，其脚本方法可以从 PDF 和 TXT 文件中提取文本，但没有 AI 或 OCR：扫描的 PDF 和照片仍然无法读取，而且把文本转换成名称的脚本需要你自己写。
+Advanced Renamer 通过叠加多种方法来生成名称：EXIF、ID3、视频属性和 GPS 中的标签（它能把坐标转换成城市名）。它提供实时预览，并能撤销整批操作。它也支持 macOS 和 Linux。其脚本方法可以从 PDF 和 TXT 文件中提取文本，但没有 AI 或 OCR：扫描的 PDF 和照片仍然无法读取，而且把文本转换成名称的脚本需要你自己写。
 
 轻度个人使用免费。经常使用的用户需要购买 $30 的个人许可证，工作用途需要 $50 的商业许可证。两者都是一次性买断。请看我们的 [Advanced Renamer 评测](/blog/advanced-renamer-alternatives)。
 

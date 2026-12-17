@@ -11,7 +11,7 @@ tags:
   - "Automation"
 tldr: "File Juggler is a paid, actively maintained Windows rules engine (version 3.1.9, October 2026): $50 one-time before tax, with a 30-day full trial. Keep it if your files follow patterns you can describe. Switch to Zush when files have no pattern to match, such as screenshots, scans, and photos, because Zush reads each file, names it, and can sort it into folders. DropIt and PowerShell are the free rule-based options, and Wisfile is free for PDFs and Word documents. One Zush license covers up to 3 devices."
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-11-30"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
@@ -26,7 +26,7 @@ Quick answer: if your rules keep missing files because those files have no patte
 
 | Tool | Best for | Reads file content | Watches folders | Undo | Price |
 |---|---|---|---|---|---|
-| **Zush** | <BlogHighlight>Files with no pattern: AI naming plus folder sorting</BlogHighlight> | Yes, with AI: scans, photos, screenshots, Office, PDFs, video, audio | Yes (Monitor) | Persistent Rename History, batch undo | 50 free renames, no account or card; $10/mo or $48 one-time incl. cloud AI |
+| **[Zush](/windows)** | <BlogHighlight>Files with no pattern: AI naming plus folder sorting</BlogHighlight> | Yes, with AI: scans, photos, screenshots, Office, PDFs, video, audio | Yes (Monitor) | Persistent Rename History, batch undo | 50 free renames, no account or card; $10/mo or $48 one-time incl. cloud AI |
 | DropIt | Free rules by name, size, date | Basic filters | Yes, timed scans | No | Free, open source |
 | Sortio | AI folder plans plus classic rules | Yes, with AI | Pro only (Smart Folders) | Sort history and undo | Free tier; Pro $14.99/mo or $99/yr |
 | Wisfile | Free one-off cleanup of PDFs and Word files | PDFs and Word, local AI | No | No | Free |
@@ -73,7 +73,7 @@ Choose Zush when your rule list keeps growing and still misses files. Step-by-st
 
 <BlogCTA placement='inline' platform='windows' />
 
-Price: $10/month or $48 one-time. Like File Juggler, the one-time license includes all future updates, and it adds the managed Zush Cloud AI plus BYOK, Ollama and LM Studio, unlimited renames, up to 3 devices across Windows and Mac, and a 14-day refund. On the Microsoft Store (US) Zush has 5.0 from 8 ratings, and Softpedia's editors give it 4.5/5 (as of November 17, 2026).
+Price: $10/month or $48 one-time. Like File Juggler, the one-time license includes all future updates, and it adds the managed Zush Cloud AI plus BYOK, Ollama and LM Studio, unlimited renames, up to 3 devices across Windows and Mac, and a 14-day refund. On the Microsoft Store (US) Zush has 5.0 from 9 ratings, and Softpedia's editors give it 4.5/5 (as of December 17, 2026).
 
 Weakness compared with File Juggler: Zush has no "run a command", archive extraction or Evernote actions, so it does not replace a rule chain that depends on them.
 
@@ -89,7 +89,9 @@ Choose DropIt when you only need "PDFs go here, images go there" and paying is n
 
 Sortio mixes both approaches. You can write classic rules or describe the organization in plain English, review a plan, then let it rename, create folders, and move files. Smart Folders keep applying the plan to new arrivals. It runs on Windows, macOS, and Linux.
 
-The free plan includes rule-based sorting with up to five rules and three Spaces, preview, sort history, undo, and a one-time AI trial. Watch folders and automations need Pro, at $14.99 per month or $99 per year with a monthly AI allowance. Ollama keeps processing local, and you sign in with an email account.
+The free plan includes rule-based sorting with up to five rules and three Spaces, preview, sort history, undo, and a one-time AI trial. Watch folders and automations need Pro, at $14.99 per month or $99 per year with a monthly AI allowance. Ollama keeps processing local. The first setup sort works without an account; after that you sign in with email or Google.
+
+In our [hands-on sorting test](/blog/best-ai-file-sorters#hands-on-test-four-sorters-the-same-33-files), its first plan used file names only and covered 17 of 33 files; with "Analyze file contents" turned on, it planned all 33. Renaming is a separate switch, off by default.
 
 Choose Sortio if you want File Juggler-style rules and AI in one app, or need Linux. Weakness: the always-on part is Pro-only. Compare it in detail: [Zush vs Sortio](/blog/zush-vs-sortio).
 

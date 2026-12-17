@@ -22,10 +22,24 @@ test('captures checkout lifecycle, discount changes and payment failures', () =>
 });
 
 test('error fields come from top-level Paddle error schema', () => {
-  const { properties } = getCheckoutAnalyticsEvent({ name: 'checkout.error', code: 'validation', type: 'api_error', detail: 'private details' });
+  const { properties } = getCheckoutAnalyticsEvent({ name: 'checkout.error', code: 'validation', type: 'api_error', detail: 'Invalid request.' });
   assert.equal(properties.error_code, 'validation');
   assert.equal(properties.error_type, 'api_error');
+  assert.equal(properties.error_detail, 'Invalid request.');
   assert.equal('detail' in properties, false);
+});
+
+test('error detail is masked and capped before it is forwarded', () => {
+  const detail = (value) => getCheckoutAnalyticsEvent({ name: 'checkout.error', detail: value }).properties.error_detail;
+  assert.equal(detail('Email private@example.com is invalid'), 'Email [email] is invalid');
+  assert.equal(detail('Card 4242 4242 4242 4242 declined, postcode 90210'), 'Card [number] declined, postcode [number]');
+  assert.equal(detail('Request failed with status 400'), 'Request failed with status 400');
+  assert.equal(detail('  line one\n  line two  '), 'line one line two');
+  assert.equal(detail('x'.repeat(500)).length, 160);
+  for (const empty of [undefined, null, '', '   ', 42, { email: 'private@example.com' }]) {
+    assert.equal(detail(empty), undefined);
+  }
+  assert.equal(getCheckoutAnalyticsEvent({ name: 'checkout.loaded' }).properties.error_detail, undefined);
 });
 
 test('keeps correlation fields without copying customer, card or coupon text', () => {

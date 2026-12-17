@@ -5,6 +5,8 @@ import DemoVideo from '@/components/DemoVideo/DemoVideo.astro';
 import { mediaUrl } from '@/utils/mediaUrl';
 import Features from '@/components/Features/Features.astro';
 import WaysToRun from '@/components/Features/WaysToRun.astro';
+import BenchmarkResults from '@/components/BenchmarkResults/BenchmarkResults.astro';
+import { WINDOWS_RENAMER_RESULTS } from '@/data/benchmarkResults';
 import EvidenceSignals from '@/components/EvidenceSignals/EvidenceSignals.astro';
 import Tour from '@/components/Tour';
 import SupportedFormats from '@/components/SupportedFormats';
@@ -54,6 +56,7 @@ import {
   APP_STORE_URL,
   GOOGLE_WORKSPACE_MARKETPLACE_URL,
   HOMEBREW_CASK_URL,
+  CHOCOLATEY_PACKAGE_URL,
   MAC_APP_VERSION,
   WINDOWS_APP_VERSION,
   WINDOWS_STORE_URL,
@@ -198,11 +201,15 @@ const softwareJsonLd = {
   ...(memorySpec ? { memoryRequirements: memorySpec } : {}),
   ...(storageSpec ? { storageRequirements: storageSpec } : {}),
   softwareVersion: platform === 'mac' ? MAC_APP_VERSION : WINDOWS_APP_VERSION,
-  downloadUrl: platform === 'mac' ? [page.downloadUrl, APP_STORE_URL, HOMEBREW_CASK_URL] : page.downloadUrl,
-  installUrl: platform === 'mac' ? [APP_STORE_URL, HOMEBREW_CASK_URL] : page.installUrl,
+  downloadUrl: platform === 'mac'
+    ? [page.downloadUrl, APP_STORE_URL, HOMEBREW_CASK_URL]
+    : [page.downloadUrl, CHOCOLATEY_PACKAGE_URL],
+  installUrl: platform === 'mac'
+    ? [APP_STORE_URL, HOMEBREW_CASK_URL]
+    : [page.installUrl ?? page.downloadUrl, CHOCOLATEY_PACKAGE_URL],
   sameAs: platform === 'mac'
     ? [APP_STORE_URL, HOMEBREW_CASK_URL, GOOGLE_WORKSPACE_MARKETPLACE_URL]
-    : [WINDOWS_STORE_URL, GOOGLE_WORKSPACE_MARKETPLACE_URL],
+    : [WINDOWS_STORE_URL, CHOCOLATEY_PACKAGE_URL, GOOGLE_WORKSPACE_MARKETPLACE_URL],
   screenshot: screenshotJsonLd,
   ...buildAppAggregateRatingJsonLd(),
   ...buildSoftpediaReviewJsonLd(),
@@ -305,6 +312,7 @@ const jsonLdItems = [
   footerHidePlatform={footerHidePlatform}
   chromeBasePath={pagePath}
   disableTopOffset
+  preloadImage={platform === 'windows' ? WINDOWS_DEMO_VIDEO.posters.light : MAC_DEMO_VIDEO.posters.light}
   jsonLd={jsonLdItems}
 >
   <Hero
@@ -362,7 +370,8 @@ const jsonLdItems = [
       </nav>
     </section>
   )}
-  <Testimonials locale={locale} />
+  {platform === 'windows' && locale === DEFAULT_LOCALE && <BenchmarkResults {...WINDOWS_RENAMER_RESULTS} />}
+  <Testimonials locale={locale} platform={platform} />
   {platform === 'mac' && locale === DEFAULT_LOCALE && <MacSeoSection />}
   {platform === 'mac' && locale === DEFAULT_LOCALE && <ComparisonTable {...MAC_COMPARISON} />}
   {platform === 'windows' && locale === DEFAULT_LOCALE && <WindowsSeoSection />}

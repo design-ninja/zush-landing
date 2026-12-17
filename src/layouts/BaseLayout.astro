@@ -12,6 +12,7 @@ import interLatinFontUrl from '@fontsource-variable/inter/files/inter-latin-opsz
 import manropeLatinFontUrl from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import '@/styles/main.scss';
 import Header from '@/components/Header/Header.astro';
+import PromoBar from '@/components/PromoBar/PromoBar.astro';
 import type { HeaderWidth } from '@/components/Header/types';
 import Footer from '@/components/Footer/Footer.astro';
 import ScrollToTopButton from '@/components/ScrollToTopButton/ScrollToTopButton.astro';
@@ -70,6 +71,8 @@ interface Props {
    * left untouched for every other page.
    */
   forcedTheme?: 'dark' | 'light';
+  /** High-priority LCP image to preload in <head> (overrides default homepage poster). */
+  preloadImage?: string;
 }
 
 const {
@@ -86,6 +89,7 @@ const {
   alternates,
   languagePaths,
   forcedTheme,
+  preloadImage,
 } = Astro.props;
 
 const canonicalUrl = getCanonicalUrl(seo.canonicalPath);
@@ -176,6 +180,9 @@ const appRelease = (globalThis as { process?: { env?: Record<string, string | un
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preload" href={interLatinFontUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={manropeLatinFontUrl} as="font" type="font/woff2" crossorigin />
+    {(preloadImage || isHomePage) && (
+      <link rel="preload" as="image" href={preloadImage ?? '/videos/posters/demo-light.webp'} fetchpriority="high" />
+    )}
     <meta name="color-scheme" content={forcedTheme ?? 'light dark'} />
 
     {/* The desktop apps open the browser checkout with their `checkout_session`
@@ -229,6 +236,18 @@ const appRelease = (globalThis as { process?: { env?: Record<string, string | un
       if (/(?:^|;\s*)zush_pricing_hidden=1(?:;|$)/.test(document.cookie)) {
         document.documentElement.setAttribute('data-pricing-hidden', '');
       }
+    </script>
+
+    {/* Reapply the cached landing promo flag (utils/landingPromo) before first
+        paint so the promo strip does not shift the page on navigation. */}
+    <script is:inline>
+      try {
+        const promo = JSON.parse(sessionStorage.getItem('zush_landing_promo') || 'null');
+        const valid = promo?.enabled === false || (promo?.enabled === true && typeof promo.title === 'string');
+        if (valid && Date.now() - promo.at <= 600000) {
+          document.documentElement.dataset.landingPromo = promo.enabled ? 'on' : 'off';
+        }
+      } catch {}
     </script>
 
     <script is:inline>
@@ -410,8 +429,9 @@ const appRelease = (globalThis as { process?: { env?: Record<string, string | un
 
   </head>
   <body data-paddle-retain={isHomePage ? 'true' : undefined}>
-    <div class="site-shell">
+    <div class:list={['site-shell', { 'site-shell_promo': includeChrome }]}>
       <a class="skip-link" href="#main-content">{layoutCopy.header.skipToContent ?? 'Skip to content'}</a>
+      {includeChrome && <PromoBar />}
       {includeChrome && (
         <Header
           forceOS={forceOS}
@@ -589,6 +609,20 @@ const appRelease = (globalThis as { process?: { env?: Record<string, string | un
 
   .site-main_offset {
     padding-top: calc(var(--navbar-height, 4.375rem) + 1.65rem);
+  }
+
+  :global(:root) {
+    --promo-bar-height: 2.25rem;
+  }
+
+  /* --promo-bar-offset is the strip's still-visible height; utils/landingPromo
+     shrinks it on scroll so the floating header slides up to its usual spot. */
+  :global(html[data-landing-promo='on']:not([data-pricing-hidden])) {
+    --promo-bar-offset: var(--promo-bar-height);
+  }
+
+  :global(html[data-landing-promo='on']:not([data-pricing-hidden])) .site-shell_promo {
+    padding-top: var(--promo-bar-height);
   }
 
   @media (max-width: 768px) {

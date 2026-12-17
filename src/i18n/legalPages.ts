@@ -18,7 +18,7 @@ Um KI-gestützte Organisations- und Umbenennungsfunktionen bereitzustellen, vera
 - **Visuelle Dateien** wie Bilder, RAW-Vorschauen, SVGs und einige PDFs können vor der Analyse in ein komprimiertes Vorschaubild umgewandelt werden.
 - **Unterstützte Dokumente** wie Textdateien, E-Mails, Tabellen, Präsentationen und einige PDFs können mit extrahiertem Text oder einer kompakten Inhaltszusammenfassung analysiert werden, die auf deinem Gerät erstellt wird, bevor die Anfrage gesendet wird.
 
-Deine originalen Dateien in voller Auflösung verlassen dein Gerät im normalen Cloud-Betrieb nicht. Wenn du den Offline-KI-Modus aktivierst, läuft die unterstützte Dateianalyse über private lokale Modelle via Ollama statt über Zush Cloud oder Drittanbieter-KI.
+Deine originalen Dateien in voller Auflösung verlassen dein Gerät im normalen Cloud-Betrieb nicht. Wenn du den Offline-KI-Modus aktivierst, läuft die unterstützte Dateianalyse über private lokale Modelle via Ollama oder LM Studio statt über Zush Cloud oder Drittanbieter-KI.
 
 **1.2 Prompt- und Anweisungsdaten**
 Wenn du den KI-Prompt-Editor oder andere Anpassungsfunktionen verwendest, werden der eingegebene benutzerdefinierte Umbenennungs-Prompt und Tagging-Prompt mit der Analyseanfrage gesendet, damit der KI-Anbieter deinen Anweisungen folgen kann.
@@ -52,10 +52,10 @@ Wir verwenden die erfassten Informationen, um:
 
 Zush sendet Datei-Analyse-Payloads zur Analyse an Drittanbieter-KI-Dienste:
 
-- **Standardablauf:** Datei-Analyseanfragen können je nach Plan, Nutzung, Verfügbarkeit und Fallback-Routing über Zush-Server an Groq, Google Gemini oder Alibaba Cloud Model Studio (Qwen) weitergeleitet werden.
+- **Standardablauf (Zush Cloud AI):** Datei-Analyse- und Ordnersortierungsanfragen werden je nach Plan, Nutzung, Dateityp, Verfügbarkeit und Fallback-Routing über Zush-Server an Google Gemini, OpenRouter oder Alibaba Cloud Model Studio (Qwen) weitergeleitet. OpenRouter leitet eine Anfrage an den Anbieter weiter, der das gewählte Modell bereitstellt, etwa DeepSeek-Modelle bei Inferenzpartnern von OpenRouter. Anfragen zur Audio-Transkription gehen an Groq.
 - **Globale Qwen-Verarbeitung:** Wenn der globale Dienstbereitstellungsbereich von Alibaba Cloud Model Studio verwendet wird, bleiben statische Anfragedaten in der ausgewählten US-Region (Virginia), während verschlüsselte transiente Inferenzdaten auf verfügbaren Knoten in anderen Regionen verarbeitet werden können, einschließlich innerhalb oder außerhalb Chinas. Transiente Inferenzdaten werden vom Inferenzknoten nicht dauerhaft gespeichert. Nutzer mit geografischen Anforderungen an die Datenspeicherung sollten Offline-KI oder eine BYOK-Anbietervereinbarung verwenden, die diese Anforderungen erfüllt.
 - **Bring Your Own Key (BYOK):** Nutzer aller Pläne können eigene API-Schlüssel für Google Gemini, OpenRouter, OpenAI oder Anthropic Claude konfigurieren. BYOK-Schlüssel werden lokal im sicheren Systemspeicher abgelegt. Im BYOK-Modus wird der Schlüssel nur zur Validierung und Verarbeitung von KI-Anfragen an das Zush-Backend und den ausgewählten KI-Anbieter gesendet. Bei OpenRouter können sowohl OpenRouter als auch der Anbieter des ausgewählten Modells die Anfrage verarbeiten. Das Zush-Backend speichert BYOK-API-Schlüssel nicht dauerhaft.
-- **Offline-KI-Modus:** Nutzer aller Pläne können unterstützte Dateien mit privaten lokalen Modellen via Ollama verarbeiten. Im Offline-KI-Modus werden Datei-Inhalte auf dem Gerät des Nutzers verarbeitet und nicht zur Analyse an Zush-Server oder Drittanbieter-KI gesendet. Zush kann weiterhin Backend-Dienste für Lizenzierung, Updates, Support oder nicht-inhaltliche Betriebsprüfungen kontaktieren.
+- **Offline-KI-Modus:** Nutzer aller Pläne können unterstützte Dateien mit privaten lokalen Modellen via Ollama oder LM Studio verarbeiten. Im Offline-KI-Modus werden Datei-Inhalte auf dem Gerät des Nutzers verarbeitet und nicht zur Analyse an Zush-Server oder Drittanbieter-KI gesendet. Zush kann weiterhin Backend-Dienste für Lizenzierung, Updates, Support oder nicht-inhaltliche Betriebsprüfungen kontaktieren.
 
 **Was in Cloud- und BYOK-Modi gesendet wird:** Je nach Dateityp kann dies ein komprimiertes Vorschaubild, eine Design-Vorschau, gesampelte Videoframes, Untertitelkontext, extrahierter Dokumenttext, eine temporäre iWork-PDF-Vorschau, Audiometadaten, Transkriptkontext, begrenzte Audiodaten bei erforderlicher Transkription oder eine kompakte Inhaltszusammenfassung sein, zusammen mit MIME-Typ, Dateierweiterung, Spracheinstellung, Regenerate- und BYOK-Einstellungen, einer anonymen Gerätekennung und benutzerdefinierten Umbenennungs- oder Tagging-Prompts, die du übermittelst. Einige Anfragen können auch grundlegende Dateimetadaten wie den Dateinamen enthalten, um bessere Umbenennungsvorschläge zu erzeugen.
 
@@ -67,8 +67,8 @@ Zush sendet Datei-Analyse-Payloads zur Analyse an Drittanbieter-KI-Dienste:
 
 Wir teilen Daten mit folgenden Dienstleistern:
 
-- **KI-Anbieter:** Groq, Google Gemini und [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice). Mit BYOK: Google Gemini, OpenRouter und dessen Modellanbieter, OpenAI oder Anthropic Claude.
-- **Lokale KI-Laufzeit:** Ollama, wenn du den Offline-KI-Modus installierst und aktivierst. Ollama läuft auf deinem Gerät und wird von deiner lokalen Ollama-Installation verwaltet.
+- **KI-Anbieter:** Google Gemini, [OpenRouter](https://openrouter.ai/privacy) und dessen Modellanbieter, [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice) sowie Groq (Audio-Transkription). Mit BYOK: Google Gemini, OpenRouter und dessen Modellanbieter, OpenAI oder Anthropic Claude.
+- **Lokale KI-Laufzeit:** Ollama oder LM Studio, wenn du eines davon installierst und in Zush auswählst. Beide laufen auf deinem Gerät und werden von deiner lokalen Installation verwaltet.
 - **Cloud-Infrastruktur:** Supabase (Backend-Datenbank, Lizenzierung und API-Relay).
 - **Zahlungsdienstleister:** [Paddle.com](https://www.paddle.com) (Direktkäufe), [Apple](https://www.apple.com/legal/privacy/) (Mac-App-Store-Käufe), [Microsoft](https://privacy.microsoft.com/privacystatement) (Microsoft-Store-Käufe).
 - **Fehlertracking:** Sentry (anonyme Absturz- und Fehlerberichte).
@@ -81,6 +81,8 @@ Jeder Drittanbieter verarbeitet Daten gemäß seiner eigenen Datenschutzerkläru
 Für Besucher in den USA verwendet die Website Microsoft Universal Event Tracking (UET), um Besuche und Klicks auf Windows-Download-Schaltflächen Anzeigen zuzuordnen. Microsoft kann dabei IP-Adressen, Browserinformationen, Seiten-URLs sowie Werbeklick- und Cookie-Kennungen erhalten. UET wird außerhalb der USA, bei unbekanntem Land oder aktiviertem Global Privacy Control (GPC) bzw. Do Not Track nicht geladen. Ein Klick bestätigt keinen abgeschlossenen Download oder eine Installation. Es wird kein Einwilligungs-Popup angezeigt. Siehe die [Microsoft-Datenschutzerklärung](https://privacy.microsoft.com/privacystatement).
 
 Für Microsoft-Ads-Besuche aus den USA speichern unsere Server die Microsoft-Klickkennung für 90 Tage und entfernen abgelaufene Kennungen bei der täglichen Bereinigung. Ein zufälliger Zuordnungscode wird an den Microsoft Store übergeben; er enthält weder die Klickkennung noch deine Identität. Der Browser hält den Code bis zu 30 Minuten im sessionStorage, ohne dafür neue Cookies anzulegen. Windows-Store-Versionen können den Code bei aktivierter Diagnose zusammen mit der Gerätekennung übermitteln, um erste Starts und bestätigte PRO-Zahlungen, Verlängerungen und Erstattungen über Paddle der Werbung zuzuordnen. Die Website-Zuordnung respektiert GPC und Do Not Track.
+
+Wenn du Zush über eine Anzeige im Microsoft Store installierst, übergibt der Store der App die Microsoft-Klickkennung dieser Anzeige. Bei aktivierter Diagnose sendet die Windows-Store-Version sie zusammen mit der Gerätekennung an unsere Server, um den ersten Start sowie bestätigte PRO-Zahlungen, Verlängerungen und Erstattungen über Paddle der Anzeige zuzuordnen. Das gilt in allen Ländern. Wir entfernen die Klickkennung spätestens bei der täglichen Bereinigung nach Ablauf von 90 Tagen ab dem ersten Start. Wenn du die Diagnose ausschaltest, wird sie nicht gesendet.
 
 ### 5. Datensicherheit
 
@@ -204,7 +206,7 @@ Pour fournir les fonctions d’organisation et de renommage assistées par IA, Z
 - **Fichiers visuels** comme les images, aperçus RAW, SVG et certains PDF peuvent être convertis en image d’aperçu compressée avant analyse.
 - **Documents pris en charge** comme les fichiers texte, e-mails, feuilles de calcul, présentations et certains PDF peuvent être analysés à partir de texte extrait ou d’un résumé compact généré sur votre appareil avant l’envoi de la requête.
 
-Vos fichiers originaux en pleine résolution ne quittent pas votre appareil dans le fonctionnement cloud normal, sauf lorsqu’une charge audio limitée est nécessaire à la transcription ou lorsqu’un fichier iWork doit être temporairement converti pour l’analyse. Si vous activez le mode IA hors ligne, l’analyse des fichiers pris en charge s’exécute via des modèles locaux privés avec Ollama plutôt que via le cloud Zush ou des fournisseurs IA tiers.
+Vos fichiers originaux en pleine résolution ne quittent pas votre appareil dans le fonctionnement cloud normal, sauf lorsqu’une charge audio limitée est nécessaire à la transcription ou lorsqu’un fichier iWork doit être temporairement converti pour l’analyse. Si vous activez le mode IA hors ligne, l’analyse des fichiers pris en charge s’exécute via des modèles locaux privés avec Ollama ou LM Studio plutôt que via le cloud Zush ou des fournisseurs IA tiers.
 
 **1.2 Données de prompts et d’instructions**
 Si vous utilisez l’éditeur de prompt IA ou d’autres fonctions de personnalisation, le texte de prompt de renommage et de tagging personnalisé que vous saisissez est envoyé avec la requête d’analyse afin que le fournisseur IA puisse suivre vos instructions.
@@ -238,10 +240,10 @@ Nous utilisons les informations collectées pour :
 
 Zush envoie des charges utiles d’analyse de fichiers à des services IA tiers :
 
-- **Flux par défaut :** selon l’offre, l’utilisation, la disponibilité et le routage de secours, les requêtes d’analyse peuvent être acheminées via les serveurs Zush vers Groq, Google Gemini ou Alibaba Cloud Model Studio (Qwen).
+- **Flux par défaut (Zush Cloud AI) :** selon l’offre, l’utilisation, le type de fichier, la disponibilité et le routage de secours, les requêtes d’analyse et de tri de dossiers sont acheminées via les serveurs Zush vers Google Gemini, OpenRouter ou Alibaba Cloud Model Studio (Qwen). OpenRouter transmet la requête au fournisseur qui sert le modèle choisi, par exemple des modèles DeepSeek hébergés par les partenaires d’inférence d’OpenRouter. Les requêtes de transcription audio sont envoyées à Groq.
 - **Traitement Qwen global :** lorsque la portée de déploiement Global d’Alibaba Cloud Model Studio est utilisée, les données statiques de la requête restent dans la région US (Virginie) sélectionnée, tandis que les données transitoires d’inférence chiffrées peuvent être traitées sur des nœuds disponibles dans d’autres régions, y compris en Chine ou hors de Chine. Les données transitoires d’inférence ne sont pas conservées par le nœud d’inférence. Les utilisateurs soumis à des exigences géographiques de résidence des données doivent utiliser l’IA hors ligne ou un fournisseur BYOK répondant à ces exigences.
 - **Bring Your Own Key (BYOK) :** les utilisateurs de toutes les offres peuvent configurer leurs propres clés API pour Google Gemini, OpenRouter, OpenAI ou Anthropic Claude. Les clés BYOK sont stockées localement dans le stockage sécurisé du système. En mode BYOK, la clé est envoyée au backend Zush et au fournisseur IA sélectionné uniquement pour valider la clé et traiter les requêtes IA. Avec OpenRouter, OpenRouter et le fournisseur du modèle sélectionné peuvent traiter la requête. Le backend Zush ne stocke pas durablement les clés API BYOK.
-- **Mode IA hors ligne :** les utilisateurs de toutes les offres peuvent traiter les fichiers pris en charge avec des modèles locaux privés via Ollama. En mode IA hors ligne, le contenu d’analyse est traité sur l’appareil de l’utilisateur et n’est pas envoyé aux serveurs Zush ni aux fournisseurs IA tiers pour analyse. Zush peut encore contacter des services backend pour la licence, les mises à jour, le support ou des contrôles opérationnels ne portant pas sur le contenu.
+- **Mode IA hors ligne :** les utilisateurs de toutes les offres peuvent traiter les fichiers pris en charge avec des modèles locaux privés via Ollama ou LM Studio. En mode IA hors ligne, le contenu d’analyse est traité sur l’appareil de l’utilisateur et n’est pas envoyé aux serveurs Zush ni aux fournisseurs IA tiers pour analyse. Zush peut encore contacter des services backend pour la licence, les mises à jour, le support ou des contrôles opérationnels ne portant pas sur le contenu.
 
 **Ce qui est envoyé en modes Cloud et BYOK :** selon le type de fichier, cela peut inclure une image d’aperçu compressée, un aperçu design, des images vidéo échantillonnées, du contexte de sous-titres, du texte extrait, un aperçu PDF temporaire iWork, des métadonnées audio, du contexte de transcription, une charge audio limitée si la transcription est requise, ou un résumé compact du contenu, avec le type MIME, l’extension, la préférence de langue, les paramètres de régénération et BYOK, un identifiant d’appareil anonyme, et tout prompt personnalisé de renommage ou de tagging soumis. Certaines requêtes peuvent aussi inclure des métadonnées de base comme le nom du fichier afin de générer de meilleures suggestions.
 
@@ -253,8 +255,8 @@ Zush envoie des charges utiles d’analyse de fichiers à des services IA tiers 
 
 Nous partageons des données avec les prestataires suivants :
 
-- **Fournisseurs IA :** Groq, Google Gemini et [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice). Avec BYOK : Google Gemini, OpenRouter et ses fournisseurs de modèles, OpenAI ou Anthropic Claude.
-- **Runtime IA local :** Ollama, si vous installez et activez le mode IA hors ligne. Ollama fonctionne sur votre appareil et est géré par votre installation locale d’Ollama.
+- **Fournisseurs IA :** Google Gemini, [OpenRouter](https://openrouter.ai/privacy) et ses fournisseurs de modèles, [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice) et Groq (transcription audio). Avec BYOK : Google Gemini, OpenRouter et ses fournisseurs de modèles, OpenAI ou Anthropic Claude.
+- **Runtime IA local :** Ollama ou LM Studio, si vous en installez un et le sélectionnez dans Zush. Les deux fonctionnent sur votre appareil et sont gérés par votre installation locale.
 - **Infrastructure cloud :** Supabase (base de données backend, licence et relais API).
 - **Prestataires de paiement :** [Paddle.com](https://www.paddle.com) (achats directs), [Apple](https://www.apple.com/legal/privacy/) (achats Mac App Store), [Microsoft](https://privacy.microsoft.com/privacystatement) (achats Microsoft Store).
 - **Suivi d’erreurs :** Sentry (rapports anonymes de crash et d’erreur).
@@ -267,6 +269,8 @@ Chaque fournisseur tiers traite les données selon sa propre politique de confid
 Pour les visiteurs aux États-Unis, le site utilise Microsoft Universal Event Tracking (UET) pour attribuer les visites et clics sur les boutons de téléchargement Windows aux annonces. Microsoft peut recevoir les adresses IP, informations du navigateur, URL des pages et identifiants de clic publicitaire et de cookies. UET ne se charge pas hors des États-Unis, si le pays est inconnu ou si Global Privacy Control (GPC) ou Do Not Track est activé. Un clic ne confirme pas un téléchargement terminé ni une installation. Aucune fenêtre de consentement ne s’affiche. Voir la [Déclaration de confidentialité Microsoft](https://privacy.microsoft.com/privacystatement).
 
 Pour les visites Microsoft Ads depuis les États-Unis, nos serveurs conservent l’identifiant de clic Microsoft pendant 90 jours, puis suppriment les identifiants expirés lors du nettoyage quotidien. Un code d’attribution aléatoire est transmis au Microsoft Store ; il ne contient ni l’identifiant de clic ni votre identité. Le navigateur conserve ce code jusqu’à 30 minutes dans sessionStorage, sans ajouter de cookies pour cette fonction. Lorsque les diagnostics sont activés, la version Windows du Store peut transmettre le code avec l’identifiant de l’appareil pour attribuer les premiers lancements ainsi que les paiements PRO, renouvellements et remboursements confirmés par Paddle. L’attribution sur le site respecte GPC et Do Not Track.
+
+Si vous installez Zush depuis une publicité dans le Microsoft Store, le Store transmet à l’application l’identifiant de clic Microsoft de cette publicité. Lorsque les diagnostics sont activés, la version Windows du Store l’envoie à nos serveurs avec l’identifiant de l’appareil afin d’attribuer à la publicité le premier lancement ainsi que les paiements PRO, renouvellements et remboursements confirmés par Paddle. Cela s’applique dans tous les pays. Nous supprimons l’identifiant de clic au plus tard lors du nettoyage quotidien qui suit les 90 jours après le premier lancement. Si vous désactivez les diagnostics, il n’est pas envoyé.
 
 ### 5. Sécurité des données
 
@@ -390,7 +394,7 @@ Para oferecer recursos de organização e renomeação com IA, o Zush processa o
 - **Arquivos visuais** como imagens, prévias RAW, SVGs e alguns PDFs podem ser convertidos em uma imagem de prévia compactada antes da análise.
 - **Documentos compatíveis** como arquivos de texto, e-mails, planilhas, apresentações e alguns PDFs podem ser analisados usando texto extraído ou um resumo compacto gerado no seu dispositivo antes do envio da solicitação.
 
-Seus arquivos originais em resolução completa não saem do seu dispositivo durante a operação normal na nuvem. Se você ativar o modo IA offline, a análise de arquivos compatíveis é executada por modelos locais privados via Ollama em vez da nuvem do Zush ou provedores de IA de terceiros.
+Seus arquivos originais em resolução completa não saem do seu dispositivo durante a operação normal na nuvem. Se você ativar o modo IA offline, a análise de arquivos compatíveis é executada por modelos locais privados via Ollama ou LM Studio em vez da nuvem do Zush ou provedores de IA de terceiros.
 
 **1.2 Dados de prompts e instruções**
 Se você usar o editor de prompts de IA ou outros recursos de personalização, o texto do prompt personalizado de renomeação e de tags que você inserir será enviado com a solicitação de análise para que o provedor de IA siga suas instruções.
@@ -424,10 +428,10 @@ Usamos as informações coletadas para:
 
 O Zush envia cargas de análise de arquivos a serviços de IA de terceiros:
 
-- **Fluxo padrão:** dependendo do plano, uso, disponibilidade e roteamento de fallback, as solicitações de análise podem ser encaminhadas pelos servidores do Zush para Groq, Google Gemini ou Alibaba Cloud Model Studio (Qwen).
+- **Fluxo padrão (Zush Cloud AI):** dependendo do plano, uso, tipo de arquivo, disponibilidade e roteamento de fallback, as solicitações de análise e de organização de pastas são encaminhadas pelos servidores do Zush para Google Gemini, OpenRouter ou Alibaba Cloud Model Studio (Qwen). O OpenRouter encaminha a solicitação ao provedor que serve o modelo selecionado, como modelos DeepSeek hospedados por parceiros de inferência do OpenRouter. Solicitações de transcrição de áudio são enviadas ao Groq.
 - **Processamento global do Qwen:** quando o escopo de implantação Global do Alibaba Cloud Model Studio é usado, os dados estáticos da solicitação permanecem na região selecionada dos EUA (Virgínia), enquanto dados transitórios de inferência criptografados podem ser processados em nós disponíveis em outras regiões, inclusive dentro ou fora da China. Os dados transitórios de inferência não são armazenados pelo nó de inferência. Usuários com requisitos geográficos de residência de dados devem usar a IA offline ou uma configuração BYOK que atenda a esses requisitos.
 - **Bring Your Own Key (BYOK):** usuários de todos os planos podem configurar suas próprias chaves de API para Google Gemini, OpenRouter, OpenAI ou Anthropic Claude. As chaves BYOK são armazenadas localmente no armazenamento seguro do sistema. No modo BYOK, a chave é enviada ao backend do Zush e ao provedor selecionado apenas para validar a chave e processar solicitações de IA. Com o OpenRouter, tanto o OpenRouter quanto o provedor do modelo selecionado podem processar a solicitação. O backend do Zush não armazena chaves BYOK permanentemente.
-- **Modo IA offline:** usuários de todos os planos podem processar arquivos compatíveis com modelos locais privados via Ollama. No modo IA offline, o conteúdo de análise é processado no dispositivo do usuário e não é enviado aos servidores do Zush nem a provedores de IA de terceiros para análise. O Zush ainda pode contatar serviços de backend para licenciamento, atualizações, suporte ou verificações operacionais sem conteúdo.
+- **Modo IA offline:** usuários de todos os planos podem processar arquivos compatíveis com modelos locais privados via Ollama ou LM Studio. No modo IA offline, o conteúdo de análise é processado no dispositivo do usuário e não é enviado aos servidores do Zush nem a provedores de IA de terceiros para análise. O Zush ainda pode contatar serviços de backend para licenciamento, atualizações, suporte ou verificações operacionais sem conteúdo.
 
 **O que é enviado nos modos Cloud e BYOK:** dependendo do tipo de arquivo, isso pode incluir uma imagem de prévia compactada, texto extraído do documento ou um resumo compacto do conteúdo, além de tipo MIME, extensão, preferência de idioma, configurações de regeneração e BYOK, identificador anônimo do dispositivo e qualquer prompt personalizado de renomeação ou tags enviado. Algumas solicitações também podem incluir metadados básicos, como o nome do arquivo, para gerar sugestões melhores.
 
@@ -439,8 +443,8 @@ O Zush envia cargas de análise de arquivos a serviços de IA de terceiros:
 
 Compartilhamos dados com os seguintes provedores:
 
-- **Provedores de IA:** Groq, Google Gemini e [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice). Com BYOK: Google Gemini, OpenRouter e seus provedores de modelos, OpenAI ou Anthropic Claude.
-- **Runtime local de IA:** Ollama, se você instalar e ativar o modo IA offline. O Ollama roda no seu dispositivo e é gerenciado pela sua instalação local.
+- **Provedores de IA:** Google Gemini, [OpenRouter](https://openrouter.ai/privacy) e seus provedores de modelos, [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice) e Groq (transcrição de áudio). Com BYOK: Google Gemini, OpenRouter e seus provedores de modelos, OpenAI ou Anthropic Claude.
+- **Runtime local de IA:** Ollama ou LM Studio, se você instalar um deles e selecioná-lo no Zush. Ambos rodam no seu dispositivo e são gerenciados pela sua instalação local.
 - **Infraestrutura em nuvem:** Supabase (banco de dados backend, licenciamento e relay de API).
 - **Processadores de pagamento:** [Paddle.com](https://www.paddle.com) (compras diretas), [Apple](https://www.apple.com/legal/privacy/) (compras na Mac App Store), [Microsoft](https://privacy.microsoft.com/privacystatement) (compras na Microsoft Store).
 - **Rastreamento de erros:** Sentry (relatórios anônimos de falhas e erros).
@@ -453,6 +457,8 @@ Cada provedor terceirizado processa dados de acordo com suas próprias política
 Para visitantes nos Estados Unidos, o site usa Microsoft Universal Event Tracking (UET) para atribuir visitas e cliques nos botões de download do Windows aos anúncios. A Microsoft pode receber endereços IP, informações do navegador, URLs das páginas e identificadores de cliques publicitários e cookies. O UET não é carregado fora dos Estados Unidos, quando o país é desconhecido ou quando Global Privacy Control (GPC) ou Do Not Track está ativado. Um clique não confirma o download concluído nem a instalação. Nenhum popup de consentimento é exibido. Consulte a [Declaração de Privacidade da Microsoft](https://privacy.microsoft.com/privacystatement).
 
 Para visitas do Microsoft Ads provenientes dos EUA, os nossos servidores guardam o identificador de clique da Microsoft durante 90 dias e eliminam os identificadores expirados na limpeza diária. É enviado à Microsoft Store um código de atribuição aleatório, que não contém o identificador de clique nem a sua identidade. O navegador mantém o código até 30 minutos no sessionStorage, sem adicionar cookies para esta função. Com os diagnósticos ativados, a versão Windows da Store pode enviar o código juntamente com o identificador do dispositivo para atribuir primeiros arranques e pagamentos PRO, renovações e reembolsos confirmados pela Paddle. A atribuição no site respeita GPC e Do Not Track.
+
+Se instalar o Zush a partir de um anúncio na Microsoft Store, a Store transmite à aplicação o identificador de clique da Microsoft desse anúncio. Com os diagnósticos ativados, a versão Windows da Store envia-o aos nossos servidores juntamente com o identificador do dispositivo, para atribuir ao anúncio o primeiro arranque e os pagamentos PRO, renovações e reembolsos confirmados pela Paddle. Isto aplica-se em todos os países. Eliminamos o identificador de clique, o mais tardar, na limpeza diária após 90 dias a contar do primeiro arranque. Se desativar os diagnósticos, não é enviado.
 
 ### 5. Segurança dos dados
 
@@ -576,7 +582,7 @@ Para ofrecer funciones de organización y renombrado con IA, Zush procesa los ar
 - **Archivos visuales** como imágenes, vistas previas RAW, SVG y algunos PDF pueden convertirse en una imagen de vista previa comprimida antes del análisis.
 - **Documentos compatibles** como archivos de texto, correos, hojas de cálculo, presentaciones y algunos PDF pueden analizarse usando texto extraído o un resumen compacto generado en tu dispositivo antes de enviar la solicitud.
 
-Tus archivos originales en resolución completa no salen de tu dispositivo durante la operación normal en la nube. Si activas el modo IA offline, el análisis de archivos compatibles se ejecuta con modelos locales privados mediante Ollama en lugar de la nube de Zush o proveedores de IA externos.
+Tus archivos originales en resolución completa no salen de tu dispositivo durante la operación normal en la nube. Si activas el modo IA offline, el análisis de archivos compatibles se ejecuta con modelos locales privados mediante Ollama o LM Studio en lugar de la nube de Zush o proveedores de IA externos.
 
 **1.2 Datos de prompts e instrucciones**
 Si usas el editor de prompts de IA u otras funciones de personalización, el texto de prompt personalizado para renombrado y etiquetado que ingreses se envía con la solicitud de análisis para que el proveedor de IA pueda seguir tus instrucciones.
@@ -610,10 +616,10 @@ Usamos la información recopilada para:
 
 Zush envía payloads de análisis de archivos a servicios de IA de terceros:
 
-- **Flujo predeterminado:** según el plan, el uso, la disponibilidad y el enrutamiento de respaldo, las solicitudes de análisis pueden enviarse mediante servidores de Zush a Groq, Google Gemini o Alibaba Cloud Model Studio (Qwen).
+- **Flujo predeterminado (Zush Cloud AI):** según el plan, el uso, el tipo de archivo, la disponibilidad y el enrutamiento de respaldo, las solicitudes de análisis y de organización de carpetas se envían mediante servidores de Zush a Google Gemini, OpenRouter o Alibaba Cloud Model Studio (Qwen). OpenRouter reenvía la solicitud al proveedor que sirve el modelo seleccionado, como modelos DeepSeek alojados por socios de inferencia de OpenRouter. Las solicitudes de transcripción de audio se envían a Groq.
 - **Procesamiento global de Qwen:** cuando se utiliza el ámbito de despliegue Global de Alibaba Cloud Model Studio, los datos estáticos de la solicitud permanecen en la región seleccionada de EE. UU. (Virginia), mientras que los datos transitorios de inferencia cifrados pueden procesarse en nodos disponibles de otras regiones, incluso dentro o fuera de China. El nodo de inferencia no conserva los datos transitorios. Los usuarios con requisitos geográficos de residencia de datos deben usar IA sin conexión o un proveedor BYOK que cumpla esos requisitos.
 - **Bring Your Own Key (BYOK):** usuarios de todos los planes pueden configurar sus propias claves API para Google Gemini, OpenRouter, OpenAI o Anthropic Claude. Las claves BYOK se almacenan localmente en el almacenamiento seguro del sistema. En modo BYOK, la clave se envía al backend de Zush y al proveedor seleccionado solo para validar la clave y procesar solicitudes de IA. Con OpenRouter, tanto OpenRouter como el proveedor del modelo seleccionado pueden procesar la solicitud. El backend de Zush no almacena permanentemente claves API BYOK.
-- **Modo IA offline:** usuarios de todos los planes pueden procesar archivos compatibles con modelos locales privados mediante Ollama. En modo IA offline, el contenido de análisis se procesa en el dispositivo del usuario y no se envía a servidores de Zush ni a proveedores de IA externos para análisis. Zush puede seguir contactando servicios backend para licencias, actualizaciones, soporte o comprobaciones operativas sin contenido.
+- **Modo IA offline:** usuarios de todos los planes pueden procesar archivos compatibles con modelos locales privados mediante Ollama o LM Studio. En modo IA offline, el contenido de análisis se procesa en el dispositivo del usuario y no se envía a servidores de Zush ni a proveedores de IA externos para análisis. Zush puede seguir contactando servicios backend para licencias, actualizaciones, soporte o comprobaciones operativas sin contenido.
 
 **Qué se envía en modos Cloud y BYOK:** según el tipo de archivo, puede incluir una imagen de vista previa comprimida, texto extraído del documento o un resumen compacto del contenido, junto con tipo MIME, extensión, preferencia de idioma, ajustes de regeneración y BYOK, identificador anónimo del dispositivo y cualquier prompt personalizado de renombrado o etiquetado que envíes. Algunas solicitudes también pueden incluir metadatos básicos como el nombre de archivo para generar mejores sugerencias.
 
@@ -625,8 +631,8 @@ Zush envía payloads de análisis de archivos a servicios de IA de terceros:
 
 Compartimos datos con los siguientes proveedores:
 
-- **Proveedores de IA:** Groq, Google Gemini y [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice). Con BYOK: Google Gemini, OpenRouter y sus proveedores de modelos, OpenAI o Anthropic Claude.
-- **Runtime local de IA:** Ollama, si instalas y activas el modo IA offline. Ollama se ejecuta en tu dispositivo y es gestionado por tu instalación local.
+- **Proveedores de IA:** Google Gemini, [OpenRouter](https://openrouter.ai/privacy) y sus proveedores de modelos, [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice) y Groq (transcripción de audio). Con BYOK: Google Gemini, OpenRouter y sus proveedores de modelos, OpenAI o Anthropic Claude.
+- **Runtime local de IA:** Ollama o LM Studio, si instalas uno de ellos y lo seleccionas en Zush. Ambos se ejecutan en tu dispositivo y los gestiona tu instalación local.
 - **Infraestructura cloud:** Supabase (base de datos backend, licencias y relay API).
 - **Procesadores de pago:** [Paddle.com](https://www.paddle.com) (compras directas), [Apple](https://www.apple.com/legal/privacy/) (compras en Mac App Store), [Microsoft](https://privacy.microsoft.com/privacystatement) (compras en Microsoft Store).
 - **Seguimiento de errores:** Sentry (informes anónimos de fallos y errores).
@@ -639,6 +645,8 @@ Cada proveedor tercero procesa datos según sus propias políticas de privacidad
 Para visitantes en Estados Unidos, el sitio usa Microsoft Universal Event Tracking (UET) para atribuir visitas y clics en los botones de descarga de Windows a los anuncios. Microsoft puede recibir direcciones IP, información del navegador, URL de páginas e identificadores de clics publicitarios y cookies. UET no se carga fuera de Estados Unidos, si el país es desconocido o si Global Privacy Control (GPC) o Do Not Track está activado. Un clic no confirma una descarga completada ni una instalación. No se muestra ningún popup de consentimiento. Consulta la [Declaración de privacidad de Microsoft](https://privacy.microsoft.com/privacystatement).
 
 Para las visitas de Microsoft Ads desde Estados Unidos, nuestros servidores guardan el identificador de clic de Microsoft durante 90 días y eliminan los identificadores caducados en la limpieza diaria. Se envía a Microsoft Store un código de atribución aleatorio que no contiene el identificador de clic ni tu identidad. El navegador conserva el código hasta 30 minutos en sessionStorage, sin añadir cookies para esta función. Con los diagnósticos activados, la versión Windows de Store puede enviar el código junto con el identificador del dispositivo para atribuir primeros inicios y pagos PRO, renovaciones y reembolsos confirmados por Paddle. La atribución en la web respeta GPC y Do Not Track.
+
+Si instalas Zush desde un anuncio en Microsoft Store, la tienda transmite a la aplicación el identificador de clic de Microsoft de ese anuncio. Con los diagnósticos activados, la versión Windows de Store lo envía a nuestros servidores junto con el identificador del dispositivo para atribuir al anuncio el primer inicio y los pagos PRO, renovaciones y reembolsos confirmados por Paddle. Esto se aplica en todos los países. Eliminamos el identificador de clic, como muy tarde, en la limpieza diaria posterior a los 90 días desde el primer inicio. Si desactivas los diagnósticos, no se envía.
 
 ### 5. Seguridad de datos
 
@@ -762,7 +770,7 @@ Om AI-gestuurde organisatie- en hernoemfuncties te bieden, verwerkt Zush de best
 - **Visuele bestanden** zoals afbeeldingen, RAW-previews, SVG's en sommige PDF's kunnen vóór analyse worden omgezet naar een gecomprimeerde preview-afbeelding.
 - **Ondersteunde documenten** zoals tekstbestanden, e-mails, spreadsheets, presentaties en sommige PDF's kunnen worden geanalyseerd met geëxtraheerde tekst of een compacte inhoudssamenvatting die op je apparaat wordt gegenereerd voordat het verzoek wordt verzonden.
 
-Je originele bestanden in volledige resolutie verlaten je apparaat niet bij normale cloudwerking, behalve wanneer een begrensde audiopayload nodig is voor transcriptie of wanneer een iWork-bestand tijdelijk moet worden geconverteerd voor analyse. Als je Offline AI inschakelt, wordt ondersteunde bestandsanalyse uitgevoerd via private lokale modellen met Ollama in plaats van Zush cloud of externe AI-providers.
+Je originele bestanden in volledige resolutie verlaten je apparaat niet bij normale cloudwerking, behalve wanneer een begrensde audiopayload nodig is voor transcriptie of wanneer een iWork-bestand tijdelijk moet worden geconverteerd voor analyse. Als je Offline AI inschakelt, wordt ondersteunde bestandsanalyse uitgevoerd via private lokale modellen met Ollama of LM Studio in plaats van Zush cloud of externe AI-providers.
 
 **1.2 Prompt- en instructiegegevens**
 Als je de AI-prompteditor of andere promptaanpassingen gebruikt, worden de aangepaste hernoem- en taggingprompts die je invoert meegestuurd met het analyseverzoek zodat de AI-provider je instructies kan volgen.
@@ -796,10 +804,10 @@ We gebruiken de verzamelde informatie om:
 
 Zush stuurt bestandsanalyse-payloads naar externe AI-diensten voor analyse:
 
-- **Standaardflow:** afhankelijk van abonnement, gebruik, beschikbaarheid en fallbackroutering kunnen bestandsanalyseverzoeken via Zush-servers worden doorgestuurd naar Groq, Google Gemini of Alibaba Cloud Model Studio (Qwen).
+- **Standaardflow (Zush Cloud AI):** afhankelijk van abonnement, gebruik, bestandstype, beschikbaarheid en fallbackroutering worden verzoeken voor bestandsanalyse en mapsortering via Zush-servers doorgestuurd naar Google Gemini, OpenRouter of Alibaba Cloud Model Studio (Qwen). OpenRouter stuurt een verzoek door naar de provider die het gekozen model aanbiedt, zoals DeepSeek-modellen bij inferentiepartners van OpenRouter. Verzoeken voor audiotranscriptie gaan naar Groq.
 - **Wereldwijde Qwen-verwerking:** wanneer het Global-bereik van Alibaba Cloud Model Studio wordt gebruikt, blijven statische aanvraaggegevens in de geselecteerde Amerikaanse regio (Virginia), terwijl versleutelde tijdelijke inferentiegegevens kunnen worden verwerkt op beschikbare knooppunten in andere regio’s, waaronder binnen of buiten China. Tijdelijke inferentiegegevens worden niet door het inferentieknooppunt bewaard. Gebruikers met geografische vereisten voor gegevensresidentie moeten Offline AI of een BYOK-provider gebruiken die aan die vereisten voldoet.
 - **Bring Your Own Key (BYOK):** Gebruikers van elk abonnement kunnen eigen API-sleutels configureren voor Google Gemini, OpenRouter, OpenAI of Anthropic Claude. BYOK-sleutels worden lokaal opgeslagen in de beveiligde systeemopslag. In BYOK-modus wordt de sleutel alleen naar de Zush-backend en de gekozen AI-provider verzonden om de sleutel te valideren en AI-verzoeken te verwerken. Met OpenRouter kunnen zowel OpenRouter als de provider van het gekozen model het verzoek verwerken. De Zush-backend slaat BYOK API-sleutels niet permanent op.
-- **Offline AI-modus:** Gebruikers van elk abonnement kunnen ondersteunde bestanden verwerken met private lokale modellen via Ollama. In Offline AI wordt bestandsanalyse-inhoud verwerkt op het apparaat van de gebruiker en niet naar Zush-servers of externe AI-providers gestuurd voor analyse. Zush kan nog steeds backenddiensten contacteren voor licenties, updates, support of operationele controles zonder inhoud.
+- **Offline AI-modus:** Gebruikers van elk abonnement kunnen ondersteunde bestanden verwerken met private lokale modellen via Ollama of LM Studio. In Offline AI wordt bestandsanalyse-inhoud verwerkt op het apparaat van de gebruiker en niet naar Zush-servers of externe AI-providers gestuurd voor analyse. Zush kan nog steeds backenddiensten contacteren voor licenties, updates, support of operationele controles zonder inhoud.
 
 **Wat wordt verzonden in Cloud- en BYOK-modi:** afhankelijk van het bestandstype kan dit een gecomprimeerde preview-afbeelding, designpreview, bemonsterde videoframes, ondertitelcontext, geëxtraheerde documenttekst, tijdelijke iWork-PDF-preview, audiometadata, transcriptcontext, een begrensde audiopayload wanneer transcriptie nodig is, of compacte inhoudssamenvatting omvatten, samen met MIME-type, bestandsextensie, taalvoorkeur, regenerate- en BYOK-instellingen, een anonieme apparaat-ID en aangepaste hernoem- of taggingprompts die je indient. Sommige verzoeken kunnen ook basale bestandsmetadata bevatten, zoals de bestandsnaam, om betere suggesties te genereren.
 
@@ -811,8 +819,8 @@ Zush stuurt bestandsanalyse-payloads naar externe AI-diensten voor analyse:
 
 We delen gegevens met de volgende dienstverleners:
 
-- **AI-providers:** Groq, Google Gemini en [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice). Met BYOK: Google Gemini, OpenRouter en zijn modelproviders, OpenAI of Anthropic Claude.
-- **Lokale AI-runtime:** Ollama, als je Offline AI installeert en inschakelt. Ollama draait op je apparaat en wordt beheerd door je lokale Ollama-installatie.
+- **AI-providers:** Google Gemini, [OpenRouter](https://openrouter.ai/privacy) en zijn modelproviders, [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice) en Groq (audiotranscriptie). Met BYOK: Google Gemini, OpenRouter en zijn modelproviders, OpenAI of Anthropic Claude.
+- **Lokale AI-runtime:** Ollama of LM Studio, als je een van beide installeert en in Zush kiest. Beide draaien op je apparaat en worden beheerd door je lokale installatie.
 - **Cloudinfrastructuur:** Supabase (backenddatabase, licenties en API-relay).
 - **Betalingsverwerkers:** [Paddle.com](https://www.paddle.com) (directe aankopen), [Apple](https://www.apple.com/legal/privacy/) (Mac App Store-aankopen), [Microsoft](https://privacy.microsoft.com/privacystatement) (Microsoft Store-aankopen).
 - **Fouttracking:** Sentry (anonieme crash- en foutrapporten).
@@ -825,6 +833,8 @@ Elke derde partij verwerkt gegevens volgens haar eigen privacybeleid. We raden j
 Voor bezoekers in de Verenigde Staten gebruikt de website Microsoft Universal Event Tracking (UET) om bezoeken en klikken op Windows-downloadknoppen aan advertenties toe te schrijven. Microsoft kan IP-adressen, browserinformatie, pagina-URL’s en advertentieklik- en cookie-ID’s ontvangen. UET wordt niet geladen buiten de VS, bij een onbekend land of wanneer Global Privacy Control (GPC) of Do Not Track is ingeschakeld. Een klik bevestigt geen voltooide download of installatie. Er verschijnt geen toestemmingspopup. Zie de [Microsoft-privacyverklaring](https://privacy.microsoft.com/privacystatement).
 
 Voor Microsoft Ads-bezoeken uit de VS bewaren onze servers de Microsoft-klik-ID 90 dagen; verlopen ID’s worden tijdens de dagelijkse opschoning verwijderd. Een willekeurige toewijzingscode gaat naar de Microsoft Store en bevat geen klik-ID of identiteit. De browser bewaart de code maximaal 30 minuten in sessionStorage, zonder hiervoor nieuwe cookies toe te voegen. Als diagnostiek is ingeschakeld, kan de Windows Store-versie de code met de apparaat-ID doorgeven om eerste starts en door Paddle bevestigde PRO-betalingen, verlengingen en terugbetalingen aan advertenties toe te wijzen. Toewijzing op de website respecteert GPC en Do Not Track.
+
+Als je Zush installeert via een advertentie in de Microsoft Store, geeft de Store de Microsoft-klik-ID van die advertentie door aan de app. Als diagnostiek is ingeschakeld, stuurt de Windows Store-versie deze met de apparaat-ID naar onze servers om de eerste start en door Paddle bevestigde PRO-betalingen, verlengingen en terugbetalingen aan de advertentie toe te wijzen. Dit geldt in alle landen. We verwijderen de klik-ID uiterlijk bij de dagelijkse opschoning nadat 90 dagen sinds de eerste start zijn verstreken. Als je diagnostiek uitschakelt, wordt de klik-ID niet verzonden.
 
 ### 5. Gegevensbeveiliging
 
@@ -948,7 +958,7 @@ Per fornire funzioni di organizzazione e rinomina basate su IA, Zush elabora i f
 - **File visivi** come immagini, anteprime RAW, SVG e alcuni PDF possono essere convertiti in un’immagine di anteprima compressa prima dell’analisi.
 - **Documenti supportati** come file di testo, email, fogli di calcolo, presentazioni e alcuni PDF possono essere analizzati usando testo estratto o un riepilogo compatto generato sul tuo dispositivo prima dell’invio della richiesta.
 
-I file originali a piena risoluzione non lasciano il tuo dispositivo durante il normale funzionamento cloud. Se abiliti la modalità IA offline, l’analisi dei file supportati avviene tramite modelli locali privati via Ollama invece che tramite cloud Zush o provider IA di terze parti.
+I file originali a piena risoluzione non lasciano il tuo dispositivo durante il normale funzionamento cloud. Se abiliti la modalità IA offline, l’analisi dei file supportati avviene tramite modelli locali privati via Ollama o LM Studio invece che tramite cloud Zush o provider IA di terze parti.
 
 **1.2 Dati di prompt e istruzioni**
 Se usi l’editor di prompt IA o altre funzioni di personalizzazione, il testo dei prompt personalizzati per rinomina e tagging che inserisci viene inviato con la richiesta di analisi affinché il provider IA possa seguire le tue istruzioni.
@@ -982,10 +992,10 @@ Usiamo le informazioni raccolte per:
 
 Zush invia payload di analisi dei file a servizi IA di terze parti:
 
-- **Flusso predefinito:** in base al piano, all’utilizzo, alla disponibilità e al routing di fallback, le richieste di analisi possono essere inoltrate tramite i server Zush a Groq, Google Gemini o Alibaba Cloud Model Studio (Qwen).
+- **Flusso predefinito (Zush Cloud AI):** in base al piano, all’utilizzo, al tipo di file, alla disponibilità e al routing di fallback, le richieste di analisi e di ordinamento delle cartelle vengono inoltrate tramite i server Zush a Google Gemini, OpenRouter o Alibaba Cloud Model Studio (Qwen). OpenRouter inoltra la richiesta al provider che serve il modello selezionato, ad esempio modelli DeepSeek ospitati dai partner di inferenza di OpenRouter. Le richieste di trascrizione audio vengono inviate a Groq.
 - **Elaborazione globale Qwen:** quando viene utilizzato l’ambito di distribuzione Global di Alibaba Cloud Model Studio, i dati statici della richiesta rimangono nella regione USA (Virginia) selezionata, mentre i dati transitori di inferenza cifrati possono essere elaborati su nodi disponibili in altre regioni, incluse aree dentro o fuori la Cina. I dati transitori di inferenza non vengono conservati dal nodo di inferenza. Gli utenti con requisiti geografici di residenza dei dati devono usare l’IA offline o un provider BYOK conforme a tali requisiti.
 - **Bring Your Own Key (BYOK):** gli utenti di tutti i piani possono configurare le proprie chiavi API per Google Gemini, OpenRouter, OpenAI o Anthropic Claude. Le chiavi BYOK sono archiviate localmente nello spazio sicuro del sistema. In modalità BYOK, la chiave viene inviata al backend Zush e al provider IA selezionato solo per validare la chiave ed elaborare le richieste IA. Con OpenRouter, sia OpenRouter sia il provider del modello selezionato possono elaborare la richiesta. Il backend Zush non memorizza permanentemente le chiavi API BYOK.
-- **Modalità IA offline:** gli utenti di tutti i piani possono elaborare file supportati con modelli locali privati via Ollama. In modalità IA offline, il contenuto di analisi viene elaborato sul dispositivo dell’utente e non viene inviato ai server Zush o a provider IA di terze parti per l’analisi. Zush può comunque contattare servizi backend per licenze, aggiornamenti, supporto o controlli operativi non legati al contenuto.
+- **Modalità IA offline:** gli utenti di tutti i piani possono elaborare file supportati con modelli locali privati via Ollama o LM Studio. In modalità IA offline, il contenuto di analisi viene elaborato sul dispositivo dell’utente e non viene inviato ai server Zush o a provider IA di terze parti per l’analisi. Zush può comunque contattare servizi backend per licenze, aggiornamenti, supporto o controlli operativi non legati al contenuto.
 
 **Cosa viene inviato nelle modalità Cloud e BYOK:** a seconda del tipo di file, può includere un’immagine di anteprima compressa, testo estratto dal documento o un riepilogo compatto del contenuto, insieme a tipo MIME, estensione, preferenza lingua, impostazioni regenerate e BYOK, identificatore anonimo del dispositivo e qualsiasi prompt personalizzato di rinomina o tagging inviato. Alcune richieste possono includere anche metadati di base come il nome del file per generare suggerimenti migliori.
 
@@ -997,8 +1007,8 @@ Zush invia payload di analisi dei file a servizi IA di terze parti:
 
 Condividiamo dati con i seguenti fornitori:
 
-- **Provider IA:** Groq, Google Gemini e [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice). Con BYOK: Google Gemini, OpenRouter e i relativi provider di modelli, OpenAI o Anthropic Claude.
-- **Runtime IA locale:** Ollama, se installi e abiliti la modalità IA offline. Ollama gira sul tuo dispositivo ed è gestito dalla tua installazione locale.
+- **Provider IA:** Google Gemini, [OpenRouter](https://openrouter.ai/privacy) e i relativi provider di modelli, [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice) e Groq (trascrizione audio). Con BYOK: Google Gemini, OpenRouter e i relativi provider di modelli, OpenAI o Anthropic Claude.
+- **Runtime IA locale:** Ollama o LM Studio, se ne installi uno e lo selezioni in Zush. Entrambi girano sul tuo dispositivo e sono gestiti dalla tua installazione locale.
 - **Infrastruttura cloud:** Supabase (database backend, licenze e relay API).
 - **Processori di pagamento:** [Paddle.com](https://www.paddle.com) (acquisti diretti), [Apple](https://www.apple.com/legal/privacy/) (acquisti Mac App Store), [Microsoft](https://privacy.microsoft.com/privacystatement) (acquisti Microsoft Store).
 - **Tracciamento errori:** Sentry (report anonimi di crash ed errori).
@@ -1011,6 +1021,8 @@ Ogni fornitore terzo elabora i dati secondo la propria informativa privacy. Ti i
 Per i visitatori negli Stati Uniti, il sito usa Microsoft Universal Event Tracking (UET) per attribuire visite e clic sui pulsanti di download per Windows agli annunci. Microsoft può ricevere indirizzi IP, informazioni sul browser, URL delle pagine e identificatori di clic pubblicitari e cookie. UET non viene caricato fuori dagli Stati Uniti, se il paese è sconosciuto o se Global Privacy Control (GPC) o Do Not Track è attivo. Un clic non conferma il completamento del download o l’installazione. Non viene mostrato alcun popup di consenso. Consulta l’[Informativa sulla privacy di Microsoft](https://privacy.microsoft.com/privacystatement).
 
 Per le visite Microsoft Ads dagli Stati Uniti, i nostri server conservano l’identificativo del clic Microsoft per 90 giorni ed eliminano quelli scaduti durante la pulizia giornaliera. A Microsoft Store viene passato un codice di attribuzione casuale, che non contiene l’identificativo del clic né la tua identità. Il browser conserva il codice fino a 30 minuti in sessionStorage, senza aggiungere cookie per questa funzione. Con la diagnostica attiva, la versione Windows dello Store può inviare il codice con l’identificativo del dispositivo per attribuire primi avvii e pagamenti PRO, rinnovi e rimborsi confermati da Paddle. L’attribuzione sul sito rispetta GPC e Do Not Track.
+
+Se installi Zush da un annuncio nel Microsoft Store, lo Store trasmette all’app l’identificativo del clic Microsoft di quell’annuncio. Con la diagnostica attiva, la versione Windows dello Store lo invia ai nostri server insieme all’identificativo del dispositivo per attribuire all’annuncio il primo avvio e i pagamenti PRO, rinnovi e rimborsi confermati da Paddle. Questo vale in tutti i Paesi. Eliminiamo l’identificativo del clic al più tardi durante la pulizia giornaliera successiva ai 90 giorni dal primo avvio. Se disattivi la diagnostica, non viene inviato.
 
 ### 5. Sicurezza dei dati
 
@@ -1134,7 +1146,7 @@ AI による整理・リネーム機能を提供するため、Zush はユーザ
 - **画像、RAW プレビュー、SVG、一部の PDF などの視覚ファイル**は、分析前に圧縮されたプレビュー画像へ変換される場合があります。
 - **テキストファイル、メール、スプレッドシート、プレゼンテーション、一部の PDF などの対応ドキュメント**は、リクエスト送信前にデバイス上で生成される抽出テキストまたはコンパクトな内容要約を使って分析される場合があります。
 
-通常のクラウド動作では、文字起こしに必要な限定的な音声ペイロードや iWork ファイルの一時変換が必要な場合を除き、元のフル解像度ファイルがデバイス外へ送信されることはありません。オフライン AI モードを有効にした場合、対応ファイルの分析は Zush クラウドや第三者 AI プロバイダーではなく、Ollama 経由のプライベートなローカルモデルで実行されます。
+通常のクラウド動作では、文字起こしに必要な限定的な音声ペイロードや iWork ファイルの一時変換が必要な場合を除き、元のフル解像度ファイルがデバイス外へ送信されることはありません。オフライン AI モードを有効にした場合、対応ファイルの分析は Zush クラウドや第三者 AI プロバイダーではなく、Ollama または LM Studio 経由のプライベートなローカルモデルで実行されます。
 
 **1.2 プロンプトおよび指示データ**
 AI プロンプトエディタやその他のプロンプトカスタマイズ機能を使用する場合、入力したカスタムリネームプロンプトおよびタグ付けプロンプトは、AI プロバイダーが指示に従えるよう分析リクエストとともに送信されます。
@@ -1168,10 +1180,10 @@ AI プロンプトエディタやその他のプロンプトカスタマイズ�
 
 Zush はファイル分析ペイロードを第三者 AI サービスへ送信します。
 
-- **デフォルトフロー:** ファイル分析リクエストは、プラン、利用状況、可用性、フォールバックルーティングに応じて、Zush サーバー経由で Groq、Google Gemini、または Alibaba Cloud Model Studio（Qwen）へ送信される場合があります。
+- **デフォルトフロー（Zush Cloud AI）:** ファイル分析とフォルダ整理のリクエストは、プラン、利用状況、ファイル形式、可用性、フォールバックルーティングに応じて、Zush サーバー経由で Google Gemini、OpenRouter、または Alibaba Cloud Model Studio（Qwen）へ送信されます。OpenRouter は、選択されたモデルを提供する事業者（OpenRouter の推論パートナーがホストする DeepSeek モデルなど）にリクエストを転送します。音声の文字起こしリクエストは Groq に送信されます。
 - **Qwen のグローバル処理:** Alibaba Cloud Model Studio の Global サービス展開範囲を使用する場合、静的なリクエストデータは選択された米国（バージニア）リージョンに残りますが、暗号化された一時的な推論データは、中国国内または中国国外を含む他のリージョンの利用可能なノードで処理される場合があります。一時的な推論データは推論ノードに永続保存されません。地理的なデータレジデンシー要件があるユーザーは、その要件を満たすオフライン AI または BYOK プロバイダー構成を使用してください。
 - **Bring Your Own Key (BYOK):** すべてのプランのユーザーは Google Gemini、OpenRouter、OpenAI、Anthropic Claude 用の独自 API キーを設定できます。BYOK キーはシステムの安全なストレージにローカル保存されます。BYOK モードでは、キーの検証と AI リクエスト処理に必要な場合にのみ、Zush バックエンドおよび選択された AI プロバイダーへ送信されます。OpenRouter では、OpenRouter と選択したモデルの提供元の両方がリクエストを処理する場合があります。Zush バックエンドは BYOK API キーを永続保存しません。
-- **オフライン AI モード:** すべてのプランのユーザーは Ollama 経由のプライベートなローカルモデルで対応ファイルを処理できます。オフライン AI モードでは、ファイル分析内容はユーザーのデバイス上で処理され、分析のために Zush サーバーや第三者 AI プロバイダーへ送信されません。Zush はライセンス、更新、サポート、内容を伴わない運用確認のためにバックエンドサービスへ接続する場合があります。
+- **オフライン AI モード:** すべてのプランのユーザーは Ollama または LM Studio 経由のプライベートなローカルモデルで対応ファイルを処理できます。オフライン AI モードでは、ファイル分析内容はユーザーのデバイス上で処理され、分析のために Zush サーバーや第三者 AI プロバイダーへ送信されません。Zush はライセンス、更新、サポート、内容を伴わない運用確認のためにバックエンドサービスへ接続する場合があります。
 
 **Cloud および BYOK モードで送信される内容:** ファイル種別に応じて、圧縮プレビュー画像、抽出されたドキュメントテキスト、またはコンパクトな内容要約、MIME タイプ、拡張子、言語設定、再生成および BYOK 設定、匿名デバイス識別子、送信したカスタムリネームまたはタグ付けプロンプトが含まれる場合があります。より良い候補生成のため、ファイル名などの基本メタデータが含まれる場合もあります。
 
@@ -1183,8 +1195,8 @@ Zush はファイル分析ペイロードを第三者 AI サービスへ送信�
 
 当社は以下のサービス提供者とデータを共有します。
 
-- **AI プロバイダー:** Groq、Google Gemini、および [Alibaba Cloud Model Studio（Qwen）](https://www.alibabacloud.com/help/en/model-studio/privacy-notice)。BYOK では Google Gemini、OpenRouter とそのモデル提供元、OpenAI、Anthropic Claude を利用できます。
-- **ローカル AI ランタイム:** オフライン AI モードをインストールして有効にした場合の Ollama。Ollama はユーザーのデバイス上で動作し、ローカルの Ollama インストールにより管理されます。
+- **AI プロバイダー:** Google Gemini、[OpenRouter](https://openrouter.ai/privacy) とそのモデル提供元、[Alibaba Cloud Model Studio（Qwen）](https://www.alibabacloud.com/help/en/model-studio/privacy-notice)、Groq（音声の文字起こし）。BYOK では Google Gemini、OpenRouter とそのモデル提供元、OpenAI、Anthropic Claude を利用できます。
+- **ローカル AI ランタイム:** Ollama または LM Studio をインストールし、Zush で選択した場合のそのランタイム。いずれもユーザーのデバイス上で動作し、ローカルのインストールにより管理されます。
 - **クラウドインフラ:** Supabase（バックエンドデータベース、ライセンス、API リレー）。
 - **決済処理業者:** [Paddle.com](https://www.paddle.com)（直接購入）、[Apple](https://www.apple.com/legal/privacy/)（Mac App Store 購入）、[Microsoft](https://privacy.microsoft.com/privacystatement)（Microsoft Store 購入）。
 - **エラートラッキング:** Sentry（匿名のクラッシュおよびエラーレポート）。
@@ -1197,6 +1209,8 @@ Zush はファイル分析ペイロードを第三者 AI サービスへ送信�
 米国の訪問者に対し、当サイトは Microsoft Universal Event Tracking（UET）を使用して、訪問および Windows ダウンロードボタンのクリックを広告に関連付けます。Microsoft は IP アドレス、ブラウザー情報、ページ URL、広告クリック識別子、Cookie 識別子を受け取る場合があります。米国外、国が不明な場合、または Global Privacy Control（GPC）か Do Not Track が有効な場合、UET は読み込まれません。クリックはダウンロードの完了やインストールを証明しません。同意ポップアップは表示しません。[Microsoft のプライバシーに関する声明](https://privacy.microsoft.com/privacystatement)をご覧ください。
 
 米国からの Microsoft Ads 経由のアクセスでは、当社サーバーが Microsoft のクリック ID を90日間保存し、期限切れの ID を毎日の処理で削除します。Microsoft Store にはランダムな計測コードを渡し、クリック ID や利用者の身元は含めません。ブラウザーはこのコードを sessionStorage に最大30分間保持し、この機能のために新しい Cookie を追加しません。診断が有効な Windows Store 版は、コードとデバイス ID を送信し、初回起動と Paddle で確認された PRO の支払い、更新、返金を広告に関連付けることがあります。Web サイトの広告計測は GPC と Do Not Track を尊重します。
+
+Microsoft Store 内の広告から Zush をインストールした場合、Store はその広告の Microsoft クリック ID をアプリに渡します。診断が有効な Windows Store 版は、この ID をデバイス ID とともに当社サーバーへ送信し、初回起動と Paddle で確認された PRO の支払い、更新、返金をその広告に関連付けます。これはすべての国で適用されます。クリック ID は、遅くとも初回起動から90日が経過した後の毎日の処理で削除します。診断を無効にすると送信されません。
 
 ### 5. データセキュリティ
 
@@ -1320,7 +1334,7 @@ AI 기반 정리 및 이름 변경 기능을 제공하기 위해 Zush는 사용�
 - **이미지, RAW 미리보기, SVG, 일부 PDF 같은 시각 파일**은 분석 전에 압축된 미리보기 이미지로 변환될 수 있습니다.
 - **텍스트 파일, 이메일, 스프레드시트, 프레젠테이션, 일부 PDF 같은 지원 문서**는 요청 전송 전에 기기에서 생성된 추출 텍스트 또는 간결한 콘텐츠 요약을 사용해 분석될 수 있습니다.
 
-일반적인 클라우드 작업에서 원본 전체 해상도 파일은 기기를 떠나지 않습니다. 오프라인 AI 모드를 활성화하면 지원 파일 분석은 Zush 클라우드나 타사 AI 제공자가 아니라 Ollama를 통한 개인 로컬 모델에서 실행됩니다.
+일반적인 클라우드 작업에서 원본 전체 해상도 파일은 기기를 떠나지 않습니다. 오프라인 AI 모드를 활성화하면 지원 파일 분석은 Zush 클라우드나 타사 AI 제공자가 아니라 Ollama 또는 LM Studio를 통한 개인 로컬 모델에서 실행됩니다.
 
 **1.2 프롬프트 및 지시 데이터**
 AI 프롬프트 편집기 또는 기타 프롬프트 사용자 지정 기능을 사용하는 경우, 입력한 사용자 지정 이름 변경 프롬프트와 태그 프롬프트가 분석 요청과 함께 전송되어 AI 제공자가 지시를 따를 수 있습니다.
@@ -1354,10 +1368,10 @@ AI 프롬프트 편집기 또는 기타 프롬프트 사용자 지정 기능을 
 
 Zush는 파일 분석 payload를 타사 AI 서비스로 전송합니다.
 
-- **기본 흐름:** 파일 분석 요청은 플랜, 사용량, 가용성 및 대체 라우팅에 따라 Zush 서버를 통해 Groq, Google Gemini 또는 Alibaba Cloud Model Studio(Qwen)로 전달될 수 있습니다.
+- **기본 흐름(Zush Cloud AI):** 파일 분석 및 폴더 정리 요청은 플랜, 사용량, 파일 유형, 가용성 및 대체 라우팅에 따라 Zush 서버를 통해 Google Gemini, OpenRouter 또는 Alibaba Cloud Model Studio(Qwen)로 전달됩니다. OpenRouter는 선택된 모델을 제공하는 업체(예: OpenRouter 추론 파트너가 호스팅하는 DeepSeek 모델)로 요청을 전달합니다. 오디오 전사 요청은 Groq로 전송됩니다.
 - **Qwen 글로벌 처리:** Alibaba Cloud Model Studio의 Global 서비스 배포 범위를 사용하는 경우 정적 요청 데이터는 선택한 미국(버지니아) 리전에 유지되지만, 암호화된 임시 추론 데이터는 중국 안팎을 포함한 다른 리전의 사용 가능한 노드에서 처리될 수 있습니다. 임시 추론 데이터는 추론 노드에 영구 저장되지 않습니다. 지리적 데이터 레지던시 요구 사항이 있는 사용자는 해당 요구 사항을 충족하는 오프라인 AI 또는 BYOK 제공자 구성을 사용해야 합니다.
 - **Bring Your Own Key (BYOK):** 모든 플랜의 사용자는 Google Gemini, OpenRouter, OpenAI, Anthropic Claude용 자체 API 키를 구성할 수 있습니다. BYOK 키는 시스템의 안전한 저장소에 로컬 저장됩니다. BYOK 모드에서 키는 키 검증 및 AI 요청 처리에 필요한 경우에만 Zush 백엔드와 선택한 AI 제공자에게 전송됩니다. OpenRouter를 사용하면 OpenRouter와 선택한 모델의 제공자가 모두 요청을 처리할 수 있습니다. Zush 백엔드는 BYOK API 키를 영구 저장하지 않습니다.
-- **오프라인 AI 모드:** 모든 플랜의 사용자는 Ollama를 통한 개인 로컬 모델로 지원 파일을 처리할 수 있습니다. 오프라인 AI 모드에서는 파일 분석 콘텐츠가 사용자의 기기에서 처리되며 분석을 위해 Zush 서버나 타사 AI 제공자에게 전송되지 않습니다. Zush는 라이선스, 업데이트, 지원 또는 콘텐츠가 아닌 운영 점검을 위해 백엔드 서비스에 계속 접속할 수 있습니다.
+- **오프라인 AI 모드:** 모든 플랜의 사용자는 Ollama 또는 LM Studio를 통한 개인 로컬 모델로 지원 파일을 처리할 수 있습니다. 오프라인 AI 모드에서는 파일 분석 콘텐츠가 사용자의 기기에서 처리되며 분석을 위해 Zush 서버나 타사 AI 제공자에게 전송되지 않습니다. Zush는 라이선스, 업데이트, 지원 또는 콘텐츠가 아닌 운영 점검을 위해 백엔드 서비스에 계속 접속할 수 있습니다.
 
 **Cloud 및 BYOK 모드에서 전송되는 항목:** 파일 유형에 따라 압축 미리보기 이미지, 추출된 문서 텍스트 또는 간결한 콘텐츠 요약, MIME 타입, 파일 확장자, 언어 설정, 재생성 및 BYOK 설정, 익명 기기 식별자, 제출한 사용자 지정 이름 변경 또는 태그 프롬프트가 포함될 수 있습니다. 더 나은 이름 제안을 생성하기 위해 파일 이름 같은 기본 파일 메타데이터가 포함될 수도 있습니다.
 
@@ -1369,8 +1383,8 @@ Zush는 파일 분석 payload를 타사 AI 서비스로 전송합니다.
 
 당사는 다음 서비스 제공자와 데이터를 공유합니다.
 
-- **AI 제공자:** Groq, Google Gemini 및 [Alibaba Cloud Model Studio(Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice). BYOK 사용 시 Google Gemini, OpenRouter 및 해당 모델 제공자, OpenAI 또는 Anthropic Claude를 사용할 수 있습니다.
-- **로컬 AI 런타임:** 오프라인 AI 모드를 설치하고 활성화한 경우 Ollama. Ollama는 사용자의 기기에서 실행되며 로컬 Ollama 설치에 의해 관리됩니다.
+- **AI 제공자:** Google Gemini, [OpenRouter](https://openrouter.ai/privacy) 및 해당 모델 제공자, [Alibaba Cloud Model Studio(Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice), Groq(오디오 전사). BYOK 사용 시 Google Gemini, OpenRouter 및 해당 모델 제공자, OpenAI 또는 Anthropic Claude를 사용할 수 있습니다.
+- **로컬 AI 런타임:** Ollama 또는 LM Studio를 설치하고 Zush에서 선택한 경우 해당 런타임. 둘 다 사용자의 기기에서 실행되며 로컬 설치에 의해 관리됩니다.
 - **클라우드 인프라:** Supabase(백엔드 데이터베이스, 라이선스, API relay).
 - **결제 처리자:** [Paddle.com](https://www.paddle.com)(직접 구매), [Apple](https://www.apple.com/legal/privacy/)(Mac App Store 구매), [Microsoft](https://privacy.microsoft.com/privacystatement)(Microsoft Store 구매).
 - **오류 추적:** Sentry(익명 크래시 및 오류 보고서).
@@ -1383,6 +1397,8 @@ Zush는 파일 분석 payload를 타사 AI 서비스로 전송합니다.
 미국 방문자에 대해서는 Microsoft Universal Event Tracking(UET)을 사용하여 방문 및 Windows 다운로드 버튼 클릭을 광고와 연결합니다. Microsoft는 IP 주소, 브라우저 정보, 페이지 URL, 광고 클릭 식별자 및 쿠키 식별자를 받을 수 있습니다. 미국 외 지역, 국가를 알 수 없는 경우 또는 Global Privacy Control(GPC)이나 Do Not Track이 활성화된 경우 UET를 로드하지 않습니다. 클릭은 다운로드 완료나 설치를 확인하지 않습니다. 동의 팝업은 표시하지 않습니다. [Microsoft 개인정보처리방침](https://privacy.microsoft.com/privacystatement)을 참조하세요.
 
 미국에서 Microsoft Ads를 통해 방문한 경우 당사 서버는 Microsoft 클릭 ID를 90일 동안 보관하고 만료된 ID를 매일 정리합니다. Microsoft Store에는 클릭 ID나 사용자 신원이 포함되지 않은 무작위 기여도 코드를 전달합니다. 브라우저는 이 코드를 sessionStorage에 최대 30분 동안 보관하며 이 기능을 위해 새 쿠키를 추가하지 않습니다. 진단이 활성화된 Windows Store 버전은 코드와 기기 ID를 전송해 최초 실행 및 Paddle에서 확인된 PRO 결제, 갱신, 환불을 광고와 연결할 수 있습니다. 웹사이트 기여도 측정은 GPC 및 Do Not Track을 준수합니다.
+
+Microsoft Store의 광고를 통해 Zush를 설치한 경우 Store는 해당 광고의 Microsoft 클릭 ID를 앱에 전달합니다. 진단이 활성화된 Windows Store 버전은 이 ID를 기기 ID와 함께 당사 서버로 전송해 최초 실행 및 Paddle에서 확인된 PRO 결제, 갱신, 환불을 해당 광고와 연결합니다. 이는 모든 국가에 적용됩니다. 클릭 ID는 늦어도 최초 실행 후 90일이 지난 뒤의 일일 정리 작업에서 삭제됩니다. 진단을 끄면 전송되지 않습니다.
 
 ### 5. 데이터 보안
 
@@ -1507,7 +1523,7 @@ Zush PRO는 월간 플랜 또는 일회성 구매로 제공됩니다. 구매일�
 - **支持的文档**，例如文本文件、邮件、表格、演示文稿、iWork 文件和部分 PDF，可能会使用提取文本、临时 iWork PDF 预览或在你的设备上生成的紧凑内容摘要进行分析，然后再发送请求。
 - **支持的音频文件** 可能会使用嵌入元数据、识别上下文、转录上下文、sidecar 转录数据，或在需要转录时使用受限音频 payload。
 
-在正常云端操作中，除转录需要的受限音频 payload 或 iWork 分析所需的临时转换外，你的原始全分辨率文件不会离开你的设备。如果你启用离线 AI 模式，支持文件的分析会通过 Ollama 的私有本地模型运行，而不是通过 Zush 云端或第三方 AI 提供商。
+在正常云端操作中，除转录需要的受限音频 payload 或 iWork 分析所需的临时转换外，你的原始全分辨率文件不会离开你的设备。如果你启用离线 AI 模式，支持文件的分析会通过 Ollama 或 LM Studio 的私有本地模型运行，而不是通过 Zush 云端或第三方 AI 提供商。
 
 **1.2 提示词和指令数据**
 如果你使用 AI 提示词编辑器或其他提示词自定义功能，你输入的自定义重命名提示词和自定义标签提示词会随分析请求一起发送，以便 AI 提供商遵循你的指令。
@@ -1541,10 +1557,10 @@ Zush PRO는 월간 플랜 또는 일회성 구매로 제공됩니다. 구매일�
 
 Zush 会将文件分析 payload 发送给第三方 AI 服务进行分析：
 
-- **默认流程：** 根据方案、使用情况、可用性和备用路由，文件分析请求可能会通过 Zush 服务器发送给 Groq、Google Gemini 或 Alibaba Cloud Model Studio（Qwen）。
+- **默认流程（Zush Cloud AI）：** 根据方案、使用情况、文件类型、可用性和备用路由，文件分析和文件夹整理请求会通过 Zush 服务器发送给 Google Gemini、OpenRouter 或 Alibaba Cloud Model Studio（Qwen）。OpenRouter 会把请求转发给提供所选模型的服务商，例如由 OpenRouter 推理合作伙伴托管的 DeepSeek 模型。音频转录请求会发送给 Groq。
 - **Qwen Global 处理：** 使用 Alibaba Cloud Model Studio 的 Global 服务部署范围时，静态请求数据会保留在所选的美国（弗吉尼亚）区域，而加密的临时推理数据可能会在其他区域的可用节点上处理，包括中国境内或境外。推理节点不会持久保留临时推理数据。有地理数据驻留要求的用户应使用离线 AI，或使用符合这些要求的 BYOK 提供商配置。
 - **Bring Your Own Key (BYOK)：** 所有方案的用户都可以为 Google Gemini、OpenRouter、OpenAI 或 Anthropic Claude 配置自己的 API 密钥。BYOK 密钥会存储在系统的安全存储中。BYOK 模式下，密钥只会在验证密钥和处理 AI 请求时发送给 Zush 后端和所选 AI 提供商。使用 OpenRouter 时，OpenRouter 和所选模型的提供商都可能处理请求。Zush 后端不会永久存储 BYOK API 密钥。
-- **离线 AI 模式：** 所有方案的用户都可以通过 Ollama 的私有本地模型处理支持的文件。在离线 AI 模式下，文件分析内容会在用户设备上处理，不会发送给 Zush 服务器或第三方 AI 提供商进行分析。Zush 仍可能为许可证、更新、支持或非内容类运营检查而联系后端服务。
+- **离线 AI 模式：** 所有方案的用户都可以通过 Ollama 或 LM Studio 的私有本地模型处理支持的文件。在离线 AI 模式下，文件分析内容会在用户设备上处理，不会发送给 Zush 服务器或第三方 AI 提供商进行分析。Zush 仍可能为许可证、更新、支持或非内容类运营检查而联系后端服务。
 
 **Cloud 和 BYOK 模式下会发送的内容：** 根据文件类型，这可能包括压缩预览图、设计预览、采样视频帧、字幕上下文、提取的文档文本、临时 iWork PDF 预览、音频元数据、转录上下文、转录所需的受限音频 payload 或紧凑内容摘要，以及 MIME 类型、文件扩展名、语言偏好、重新生成和 BYOK 设置、匿名设备标识符，以及你提交的任何自定义重命名或标签提示词。某些请求还可能包含基本文件元数据，例如用于生成更好重命名建议的文件名。
 
@@ -1556,8 +1572,8 @@ Zush 会将文件分析 payload 发送给第三方 AI 服务进行分析：
 
 我们会与以下服务提供商共享数据：
 
-- **AI 提供商：** Groq、Google Gemini 和 [Alibaba Cloud Model Studio（Qwen）](https://www.alibabacloud.com/help/en/model-studio/privacy-notice)。使用 BYOK 时，可使用 Google Gemini、OpenRouter 及其模型提供商、OpenAI 或 Anthropic Claude。
-- **本地 AI 运行时：** 如果你安装并启用离线 AI 模式，则为 Ollama。Ollama 在你的设备上运行，并由你的本地 Ollama 安装管理。
+- **AI 提供商：** Google Gemini、[OpenRouter](https://openrouter.ai/privacy) 及其模型提供商、[Alibaba Cloud Model Studio（Qwen）](https://www.alibabacloud.com/help/en/model-studio/privacy-notice)，以及 Groq（音频转录）。使用 BYOK 时，可使用 Google Gemini、OpenRouter 及其模型提供商、OpenAI 或 Anthropic Claude。
+- **本地 AI 运行时：** 如果你安装 Ollama 或 LM Studio 并在 Zush 中选择它，则为该运行时。两者都在你的设备上运行，并由你的本地安装管理。
 - **云基础设施：** Supabase（后端数据库、许可证和 API relay）。
 - **支付处理方：** [Paddle.com](https://www.paddle.com)（直接购买）、[Apple](https://www.apple.com/legal/privacy/)（Mac App Store 购买）、[Microsoft](https://privacy.microsoft.com/privacystatement)（Microsoft Store 购买）。
 - **错误跟踪：** Sentry（匿名崩溃和错误报告）。
@@ -1570,6 +1586,8 @@ Zush 会将文件分析 payload 发送给第三方 AI 服务进行分析：
 对于位于美国的访客，网站使用 Microsoft Universal Event Tracking（UET）将访问和 Windows 下载按钮点击归因于广告。Microsoft 可能接收 IP 地址、浏览器信息、页面 URL、广告点击标识符和 Cookie 标识符。在美国以外、无法确定国家/地区或启用 Global Privacy Control（GPC）或 Do Not Track 时，不会加载 UET。点击不代表下载完成或安装成功。网站不显示同意弹窗。请参阅 [Microsoft 隐私声明](https://privacy.microsoft.com/privacystatement)。
 
 对于来自美国的 Microsoft Ads 访问，我们的服务器会保存 Microsoft 点击 ID 90 天，并在每日清理时删除过期 ID。传递给 Microsoft Store 的是随机归因代码，不包含点击 ID 或您的身份。浏览器会在 sessionStorage 中保存该代码最多 30 分钟，不会为此功能新增 Cookie。启用诊断的 Windows Store 版本可将代码与设备 ID 一起发送，以便将首次启动以及 Paddle 确认的 PRO 付款、续费和退款归因于广告。网站归因遵循 GPC 和 Do Not Track。
+
+如果您通过 Microsoft Store 中的广告安装 Zush，Store 会将该广告的 Microsoft 点击 ID 传递给应用。启用诊断的 Windows Store 版本会将其与设备 ID 一起发送到我们的服务器，以便将首次启动以及 Paddle 确认的 PRO 付款、续费和退款归因于该广告。这适用于所有国家和地区。我们最迟会在首次启动满 90 天后的每日清理中删除点击 ID。如果您关闭诊断，则不会发送该 ID。
 
 ### 5. 数据安全
 

@@ -1,5 +1,5 @@
 ---
-title: "I migliori programmi per ordinare file con IA su Mac e Windows: 7 app nel 2026"
+title: "Migliori programmi IA per ordinare file Mac e Windows (2026)"
 description: "7 programmi che ordinano i file in cartelle in base al contenuto, tra cui Zush, Sortio, RenameClick, Sparkle e Hazel: istruzioni, IA locale e prezzi."
 date: "2026-09-27"
 slug: "best-ai-file-sorters-it"
@@ -11,7 +11,7 @@ tags:
   - "Automation"
 tldr: "Zush è il miglior programma per ordinare file con l'IA per la maggior parte delle persone su Mac e Windows: descrivi le cartelle in linguaggio naturale o usa Auto, e Zush legge ogni file, lo rinomina e lo sposta nella cartella giusta dopo la tua revisione. Gestisce i video tramite parlato e sottotitoli, funziona anche con IA locale, e i $48 una tantum includono l'IA cloud gestita. Sortio è l'alternativa più vicina se ti serve Linux. Una licenza Zush copre fino a 3 dispositivi."
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-12-01"
 locale: "it"
 translationOf: "best-ai-file-sorters"
 ---
@@ -22,19 +22,84 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Risposta rapida: per ordinare i file in cartelle in base a ciò che contengono, scegli l'[ordinatore di file con IA di Zush](/ai-file-sorter). Scrivi la logica delle cartelle in linguaggio naturale, ad esempio "Raggruppa le fatture per azienda e le ricevute per mese", oppure lasci la modalità Auto, e Zush rinomina e archivia ogni documento, foto, video o file audio dopo che hai controllato il lotto. Zush sa ordinare anche per data o tipo di file. Scegli Sortio se ti serve Linux, RenameClick se le tue categorie sono fissate in anticipo, e Hazel o File Juggler se le tue regole devono eseguire script o comandi.
 
-**Come abbiamo verificato:** articolo scritto dal produttore di [Zush](/). Prezzi, funzioni e valutazioni dei concorrenti sono stati controllati sui siti dei produttori e sugli store ufficiali il 17 novembre 2026 ([fonti in fondo](#sources-and-how-we-checked)). È un confronto tra funzioni documentate, non un test di laboratorio.
+**Come abbiamo verificato:** articolo scritto dal produttore di [Zush](/). Prezzi, funzioni e valutazioni dei concorrenti sono stati controllati sui siti dei produttori e sugli store ufficiali il 17 novembre 2026 ([fonti in fondo](#sources-and-how-we-checked)). A novembre 2026 abbiamo anche dato a quattro di questi programmi la stessa cartella disordinata di 33 file su Windows ([risultati del test](#hands-on-test-four-sorters-the-same-33-files)), e il 1° dicembre 2026 cinque programmi hanno ricevuto la stessa cartella su un Mac ([risultati su Mac](#the-same-folder-on-a-mac)).
 
 ## Confronto rapido
 
 | App | Come ordina | Rinomina anche | Piattaforme | IA locale | Prezzo |
 |---|---|---|---|---|---|
-| **Zush** | <BlogHighlight>Folder rules in linguaggio naturale o Auto</BlogHighlight> | <BlogHighlight>Sì, Templates e oltre 145 Naming Blocks</BlogHighlight> | Mac, Windows | Ollama, LM Studio | 50 rinomine gratuite, senza account né carta; $10/mese o $48 una tantum con IA cloud inclusa |
+| **[Zush](/)** | <BlogHighlight>Folder rules in linguaggio naturale o Auto</BlogHighlight> | <BlogHighlight>Sì, Templates e oltre 145 Naming Blocks</BlogHighlight> | Mac, Windows | Ollama, LM Studio | 50 rinomine gratuite, senza account né carta; $10/mese o $48 una tantum con IA cloud inclusa |
 | Sortio | Istruzione in linguaggio naturale o regole | Sì (illimitato su Pro) | Mac, Windows, Linux | Ollama o LM Studio, BYOK, su ogni piano, Free compreso | Prova IA una tantum; $14,99/mese o $99/anno con quota IA |
 | RenameClick | Set di cartelle, cartelle da metadati o sottocartelle esistenti | Sì | Mac, Windows | Modello incluso da ~4 GB | 100 rinomine o spostamenti gratuiti al mese; $36 + IVA a vita |
 | Sparkle | Libreria costruita dall'IA | No | Mac | Non indicato dal produttore | Nessun piano gratuito; $119/anno o $179 a vita |
 | NameQuick | Rules condizionali dopo la rinomina | Sì | Mac, Windows | Piano Self-Managed | 30 rinomine gratuite; da $12/mese a consumo o $69 Self-Managed |
 | AI File Sorter | Categorie suggerite e whitelist | Suggerimenti | Windows, Mac, Linux | Sì | Gratuito, open source |
 | Hazel | Condizioni scritte da te | Rinomina a schema | Mac | Niente IA | $42 |
+
+<span id="hands-on-test-four-sorters-the-same-33-files"></span>
+
+## Test pratico: quattro programmi, gli stessi 33 file
+
+Abbiamo dato a Zush, RenameClick, AI File Sorter e Sortio la stessa cartella disordinata: 20 documenti di tutti i giorni (fatture, un contratto d'affitto, una busta paga, un biglietto del treno, ricevute, 4 scansioni senza livello di testo), 10 foto tra cui RAW e HEIC, e 3 copie esatte. Ogni app ha ricevuto una copia nuova della cartella e ha usato le impostazioni predefinite. Abbiamo annotato dove è finito ogni file e confrontato i checksum SHA-256 prima dell'ordinamento, subito dopo e dopo l'annullamento.
+
+| Prova | Registrazione prima del primo ordinamento | File spostati | Cartelle | Rinominati nello stesso passaggio | Copie segnalate (su 3) | Annullamento dell'intero ordinamento |
+|---|---|---|---|---|---|---|
+| Zush 3.19.2, Auto | No | 33 su 33 | 7 | 33 | 3 | Tutti i 33 ripristinati |
+| Zush 3.19.2, Folder rules | No | 33 su 33 | 8, con i nomi delle regole | 33 | 3 | Tutti i 33 ripristinati |
+| RenameClick 4.1.4 | Nessun account; l'IA richiede la tua chiave o un modello da 4 GB | 21 su 33 | 7 | 21 | Badge sugli originali | Sì; 3 copie hanno tenuto i nuovi nomi |
+| AI File Sorter 2.0.0 | Nessun account; l'IA richiede la tua chiave o un modello locale | 32 su 33 | 22 | 0 | 0 | Tutti i 33 ripristinati |
+| Sortio 9.1.1, configurazione iniziale | Non per questo ordinamento; accesso subito dopo | 17 su 33 | 4 | 0 | 0 | Tutti i 33 ripristinati |
+| Sortio 9.1.1, analisi del contenuto attiva | Sì | 33 su 33 | 14 | 0 | 0 | Tutti i 33 ripristinati |
+| Sortio 9.1.1, nomi e duplicati attivi | Sì | 30 su 33 | 9 | 4 | 3, spostate in _Duplicates | Tutti i 33 ripristinati |
+
+Cosa è emerso:
+
+- **Zush** ha rinominato ogni file e ha mostrato le cartelle prima di spostare qualsiasi cosa. In modalità Auto ha creato 7 cartelle ampie: Invoices, Receipts, Tickets, Recipes, Spreadsheets, Photos, e Documents per il contratto d'affitto, il CV, la garanzia e altri sei documenti. Una breve Folder rule con otto cartelle per la casa (Bills & Invoices, Work & Pay, Home & Insurance, Travel e altre quattro) ha messo 32 file su 33 dove chiedeva la regola; la nota spese di un viaggio è finita in Work & Pay invece che in Travel. Ha trovato tutte e 3 le copie in base al contenuto e le ha segnate nel nome.
+- **RenameClick** ha ordinato 21 file in 7 cartelle come Contracts & Legal e Travel & Tickets. Ha saltato le foto RAW e ha lasciato 7 documenti dov'erano. La busta paga e una multa per divieto di sosta sono finite in Invoices & Receipts. Il suo badge dei duplicati è comparso sugli originali, e 2 file sono usciti dalla cartella.
+- **AI File Sorter**, nella modalità predefinita "Use existing folder structure", non ha proposto nulla per una cartella senza sottocartelle. Passato a "Create category folders", ha analizzato la cartella in 26 secondi e ha creato 22 cartelle. Fatture, CV e appunti della riunione hanno ricevuto cartelle adatte. Il contratto d'affitto, il biglietto del treno e la busta paga sono finiti in cartelle chiamate "Unrestricted", "Unrestricted Category" e "Unrestricted Documents", e il preventivo di ristrutturazione in "Quotes/Inspirational Quotes". Legge le foto solo con un modello di visione scaricato, quindi i file RAW e HEIC sono finiti in "Uncategorized".
+- **Sortio** ha eseguito il primo ordinamento senza account. Quel piano usava solo i nomi dei file (l'analisi del contenuto è disattivata di default) e copriva 17 file: la configurazione ha saltato 12 file multimediali con "Images and videos are indexed with Pro", e tutte e 5 le scansioni sono finite in una cartella Scans, qualunque cosa contenessero. Dopo l'accesso, con "Analyze file contents" attivo, ha pianificato tutti i 33 file in meno di un minuto e ha usato l'8% della sua prova una tantum. Quasi tutte le cartelle dei documenti avevano il nome di un formato: PDFs, Word, Spreadsheets, Screenshots.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/aifilesorter-review-unrestricted.webp" alt="Finestra di revisione di AI File Sorter che propone le cartelle Unrestricted e Unrestricted Category per un contratto d'affitto, una ricetta e un biglietto del treno, e Uncategorized per foto RAW e HEIC." width="1600" height="965" loading="lazy" decoding="async" />
+  <figcaption>AI File Sorter nel nostro test: un contratto d'affitto e un biglietto del treno diretti a "Unrestricted", le foto RAW e HEIC a "Uncategorized".</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/sortio-content-plan.webp" alt="Piano di Sortio per 33 file con le cartelle Photos e Misc, e gli interruttori Give files clearer names e Set aside duplicate files disattivati." width="1270" height="1029" loading="lazy" decoding="async" />
+  <figcaption>Sortio con l'analisi del contenuto attiva: un piano per tutti i 33 file, con rinomina e gestione dei duplicati disattivate di default.</figcaption>
+</figure>
+
+L'annullamento ha riportato al loro posto tutti i file in Zush, AI File Sorter e Sortio. Con le impostazioni predefinite, solo Zush ha rinominato ogni file e segnato le 3 copie. Con entrambi gli interruttori attivi, Sortio ha trovato tutte e 3 le copie e le ha spostate in una cartella _Duplicates, ma ha rinominato solo 4 file su 33, e un solo nuovo nome descriveva il file (`Camping_Packing_List.txt`).
+
+PC di prova: Windows 11 Pro (ARM64) in una macchina virtuale Parallels su un Mac Apple Silicon, con 6 GB di memoria. Zush gira in modo nativo su ARM; gli altri tre in emulazione x64. RenameClick e AI File Sorter usavano la nostra chiave OpenAI, Sortio la sua prova ospitata gratuita e Zush una licenza Pro (le sue 50 rinomine gratuite bastano per una cartella di 33 file). Ogni file e ogni cartella per app sono nei [risultati pubblicati](/benchmarks/windows-ai-sorters-2026-11-30/README.md). Vedi la nostra [metodologia](/methodology).
+
+<span id="the-same-folder-on-a-mac"></span>
+
+### La stessa cartella su un Mac
+
+Il 1° dicembre 2026 abbiamo dato una copia nuova della stessa cartella di 33 file a cinque programmi su un Mac, ognuno con le impostazioni predefinite e output in inglese.
+
+| Prova | File spostati | Cartelle | Rinominati nello stesso passaggio | Copie segnalate (su 3) | Annullamento dell'intero ordinamento |
+|---|---|---|---|---|---|
+| Zush 3.28.0, Auto | 33 su 33 | 5 | <BlogHighlight>33</BlogHighlight> | 3, segnalate nel nome | Tutti e 33 ripristinati |
+| Files Magic AI 2.1 | 33 su 33 | 11, dentro "Magic Library" | 0 | 0 | Tutti e 33 ripristinati |
+| Floxtop 1.25.0 demo | 33 su 33 | 7 | 0 | 0 | Tutti e 33 ripristinati |
+| Sortio 9.1.1 | 30 su 33, più 3 copie in _Duplicates | 9 | 0 | 3, spostate in _Duplicates | Tutti e 33 ripristinati |
+| RenameClick 4.2.4 | 26 su 33 | 8 | 26 | 0 | Tutti e 33 ripristinati |
+
+- **Zush** ha rinominato tutti i 33 file e ha mostrato il piano delle cartelle, raggruppato per cartella di destinazione, circa 21 secondi dopo il trascinamento. Auto ha creato 5 cartelle: Financial Documents (11), Personal Documents (7), Work Documents (2), Notes and Lists (2) e Photos (11). Ha trovato le 3 copie in base al contenuto e le ha marcate "DUPLICATE" accanto agli originali.
+- **Files Magic AI** ha messo tutti i 33 file in un albero "Magic Library" diviso in Media, Finance, Work, Learning e Archive, e permette di cambiare la destinazione di ogni file prima dello spostamento. Il contratto d'affitto e la nota spese sono finiti in Learning/Notes, la busta paga e la garanzia in Archive/Scans. Dopo la prova ha attivato Auto-organize sulla cartella; l'annullamento con un clic ha ripristinato i file e messo in pausa la funzione.
+- **Floxtop** ordina in 7 workflow già pronti, la cui cartella principale è `~/Documents` per impostazione predefinita. Ha spostato tutti i 33 file senza rinominarli; il contratto d'affitto e la comunicazione dell'assicurazione auto sono finiti in Travel & Vacation, le foto RAW in Technology & Manuals.
+- **Sortio** ha ordinato per formato (Images, PDF, Documents, RAW, Text), con tutti i 9 PDF in un'unica cartella, scansioni comprese. "Set aside duplicate files" era attivo di default in questa build per Mac, e ha individuato tutte e 3 le copie.
+- **RenameClick** ha saltato i 3 file RAW e lasciato 4 file in "Needs your choice". Gli altri 26 sono stati rinominati e spostati in 8 cartelle come Contracts & Legal e Travel & Tickets.
+- **Sparkle** 1.7.2 ha analizzato la cartella ("We found 33 files to organize") e poi ci ha chiesto di scegliere un piano o una prova gratuita prima di mostrare un piano di ordinamento. Non abbiamo avviato la prova.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Anteprima dell'ordinamento in Zush per Mac con un gruppo Financial Documents e copie identiche marcate DUPLICATE accanto agli originali." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Zush su un Mac: l'anteprima raggruppa i file per cartella di destinazione e segnala le copie prima che qualcosa si sposti.</figcaption>
+</figure>
+
+Mac di prova: MacBook con Apple M5 e 16 GB di memoria, macOS 26.6.2, app eseguite in modo nativo. Zush girava con una licenza Pro, Files Magic AI con il piano Free, Floxtop in demo, Sortio con la prova gratuita dell'IA ospitata e RenameClick con la nostra chiave OpenAI. Ogni file e ogni cartella per app sono nei [risultati su Mac](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 
 ## Come un ordinatore con IA decide dove va un file
 
@@ -54,7 +119,7 @@ Criteri della classifica: quanto è flessibile l'app nello scegliere la cartella
 
 ## 1. Zush: il miglior ordinatore di file con IA in assoluto
 
-Zush fa due lavori in un unico lotto controllato: dà a ogni file un nome in base al contenuto e lo ordina in una cartella. Come funzionano le cartelle lo decidi in **Folder rules**, un campo in linguaggio naturale che accetta fino a 2.000 caratteri. Se lo lasci vuoto, Auto raggruppa i file per contenuto in poche cartelle ampie e riutilizzabili.
+Zush fa due lavori in un unico lotto controllato: dà a ogni file un nome in base al contenuto e lo ordina in una cartella. Come funzionano le cartelle lo decidi in **Folder rules**, un campo in linguaggio naturale che accetta fino a 5.000 caratteri. Se lo lasci vuoto, Auto raggruppa i file per contenuto in poche cartelle ampie e riutilizzabili.
 
 ![Finestra Folder rules di Zush con l'istruzione di raggruppare le fatture per azienda e le ricevute per mese, più alcune regole di esempio](/images/showcase/macos/folder-rules-light.webp)
 
@@ -73,13 +138,15 @@ Con LM Studio o Ollama sia l'analisi sia la pianificazione delle cartelle restan
 
 <BlogCTA placement='inline' platform='general' />
 
-Valutazioni al 17 novembre 2026: 5,0 da 8 valutazioni sul Microsoft Store (USA) e 4,5/5 nella recensione della redazione di Softpedia.
+Valutazioni al 17 dicembre 2026: 5,0 da 9 valutazioni sul Microsoft Store (USA) e 4,5/5 nella recensione della redazione di Softpedia.
 
 ## 2. Sortio: l'alternativa più vicina, con Linux
 
 Anche Sortio si basa su istruzioni: descrivi l'organizzazione in linguaggio naturale, controlli il piano e lui rinomina i file, crea le cartelle e li smista. Può limitare l'ordinamento alle cartelle esistenti e mandare i file senza corrispondenza in una cartella di riserva. Funziona su macOS, Windows e Linux, e le versioni recenti leggono i metadati di posizione di foto e video.
 
-Il piano gratuito offre ordinamento a regole illimitato con un massimo di cinque regole e tre Spaces, una prova IA una tantum, anteprima, cronologia e annullamento. Cartelle monitorate e automazioni richiedono Pro: $14,99 al mese o $99 all'anno con una quota mensile di IA (l'App Store indica $19,99/mese). I modelli locali tramite Ollama o LM Studio e il BYOK sono disponibili su ogni piano, Free compreso. L'accesso avviene con un account email.
+Il piano gratuito offre ordinamento a regole illimitato con un massimo di cinque regole e tre Spaces, una prova IA una tantum, anteprima, cronologia e annullamento. Cartelle monitorate e automazioni richiedono Pro: $14,99 al mese o $99 all'anno con una quota mensile di IA (l'App Store indica $19,99/mese). I modelli locali tramite Ollama o LM Studio e il BYOK sono disponibili su ogni piano, Free compreso. Il primo ordinamento della configurazione funziona senza account; dopo si accede con email o Google.
+
+Di default Sortio pianifica a partire dai nomi dei file e dai metadati. Leggere dentro i file è un'impostazione separata, "Analyze file contents", che invia un estratto di circa 4 KB per file e consuma la tua quota di IA. Nel nostro test, attivarla ha portato il piano da 17 file a tutti i 33.
 
 Scegli Sortio se ti servono Linux o postazioni per un team. Punto debole: il piano gratuito non monitora più le cartelle, e l'uso dell'IA ospitata è a consumo a meno che tu non porti una chiave o usi un modello locale. Analisi completa: [Zush vs Sortio](/blog/zush-vs-sortio).
 
@@ -113,9 +180,11 @@ Scegli NameQuick per uno smistamento se/allora dopo la rinomina con l'IA. Punto 
 
 ## 6. AI File Sorter: gratuito e open source
 
-AI File Sorter è un'app desktop gratuita con licenza AGPL-3.0 per Windows, macOS e Linux (versione 1.9.2). Suggerisce categorie e sottocategorie facoltative per ogni file, supporta whitelist di categorie ammesse, legge le immagini con un modello di visione locale, estrae testo dai documenti e può proporre nuovi nomi. Funziona con modelli locali o con un'API remota, e Modifica > Annulla ultima esecuzione inverte l'ultimo lotto.
+AI File Sorter è un'app desktop gratuita con licenza AGPL-3.0 per Windows, macOS e Linux (versione 1.9.2 su GitHub; 2.0.0 nel Microsoft Store). Suggerisce categorie e sottocategorie facoltative per ogni file, supporta whitelist di categorie ammesse, estrae testo dai documenti e può proporre nuovi nomi. Funziona con modelli locali o con la tua chiave API, e la finestra di revisione può annullare l'ultimo ordinamento.
 
-Scegli AI File Sorter per una pulizia gratuita e una tantum se te la cavi a scegliere un modello locale. Punto debole: audio e video ricevono un nome solo dai metadati incorporati, e il progetto non documenta una cartella monitorata.
+La versione 2.0 ordina di default nelle sottocartelle esistenti. Su una cartella senza sottocartelle, passa prima alla modalità "Create category folders". Le foto vengono lette solo con un modello di visione locale scaricato (Qwen3.5 4B di default) o con una connessione API personalizzata che supporti la visione.
+
+Scegli AI File Sorter per una pulizia gratuita e una tantum se te la cavi a scegliere un modello. Punto debole: nel nostro test 7 file su 33 sono finiti in cartelle segnaposto come "Unrestricted", audio e video ricevono un nome solo dai metadati incorporati, e il progetto non documenta una cartella monitorata.
 
 ## 7. Hazel, File Juggler e DropIt: regole senza IA
 

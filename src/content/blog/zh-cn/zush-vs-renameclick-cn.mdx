@@ -11,7 +11,7 @@ tags:
   - "AI文件重命名"
   - "工具比较"
 tldr: "两款应用都能在 Mac 和 Windows 上按内容重命名，RenameClick 自 v4.1.2 起也能处理 MP4、MOV、M4V 和 3GP 视频。如果你需要 MKV 和内嵌字幕、RAW 和设计文件、带批量撤销的持久 Rename History，以及包含托管云端 AI、最多可用于 3 台设备的 $48 一次性许可证，就选 Zush。如果你想要自带的本地模型、AI Search 工作区或供 AI 代理使用的 MCP 服务器，就选 RenameClick。"
-reviewed: "2026-11-17"
+reviewed: "2026-12-01"
 featuredOrder: 5
 ---
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 快速结论：如果你的文件夹里混杂着 RAW 照片、设计文件、MKV 视频和文档，或者你希望每一批操作在重启后仍可撤销，就选 [Zush](/)。它的 $48 一次性许可证包含托管云端 AI，所以第一天就能用，不需要下载模型。如果你想要自带的本地模型、按文件内容搜索，或者一个能让 AI 代理执行重命名的 MCP 服务器，就选 RenameClick。RenameClick 现在也能处理常见的视频格式，所以单凭视频已经不再是决定因素。
 
-**我们如何核查：** 本文由 [Zush](/) 的开发者撰写。竞品的价格、功能和评分均于 2026 年 11 月 17 日在厂商官网和官方应用商店核查（[来源见下文](#sources-and-how-we-checked)）。本文比较的是有文档记载的功能，并非实验室测试。
+**我们如何核查：** 本文由 [Zush](/) 的开发者撰写。2026 年 11 月 25 日，我们在 Windows 11 上用同样的 30 个文件运行了 Zush 和 RenameClick，2026 年 12 月 1 日又在 Mac 上重复了测试（[结果见下文](#在-windows-上并排实测)）。价格、功能和评分均于 2026 年 11 月 17 日在厂商官网和官方应用商店核查（[来源见下文](#sources-and-how-we-checked)）。
 
 想看更多工具，而不只是这两款？请看 [RenameClick 替代品](/blog/renameclick-alternatives)。
 
@@ -36,16 +36,16 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | 一次性许可证包含什么 | <BlogHighlight>托管的 Zush Cloud AI、BYOK、Ollama、LM Studio；今后所有更新；3 台 Mac 和 Windows 设备；14 天退款</BlogHighlight> | 内置本地模型、Ollama、LM Studio 或你自己的密钥（服务商费用另计）；终身更新；直接下载版本最多 3 台设备（Mac App Store 版单独计算）；仅在法律要求时退款 |
 | 平台 | Mac（macOS 15+，Apple Silicon 和 Intel）和 Windows 10/11 | Mac 和 Windows |
 | 视频 | <BlogHighlight>MP4、MOV、MKV、AVI、WMV 等，根据画面、语音、内嵌字幕和元数据命名</BlogHighlight> | MP4、MOV、M4V、3GP，根据画面加本地语音转写（v4.1.2）；不支持 MKV、WebM、AVI |
-| 音频 | MP3、M4A、WAV、FLAC、OGG、WebM、MPGA | MP3、WAV、FLAC、M4A、AAC，使用本地语音转写 |
+| 音频 | MP3、M4A、WAV、FLAC、AAC、AIFF、OGG、WebM、MPGA；Windows 上还支持 WMA 和 Opus | MP3、WAV、FLAC、M4A、AAC，使用本地语音转写 |
 | 图片和设计 | 41 种图片格式 + 4 种设计格式，包括 RAW、HEIC、AVIF、Sketch、Figma、AI、PSD | JPEG、PNG、GIF、WebP、AVIF、BMP、SVG、HEIC、HEIF、TIFF；不支持 RAW 或设计文件 |
-| 文档 | 40 种文档/PDF 格式，包括 iWork | PDF、DOC/DOCX、XLSX、PPTX、TXT、MD、CSV、RTF、ODT、JSON、XML、YAML、HTML、日志、SQL、SRT/VTT、ICS/VCF |
+| 文档 | 42 种文档/PDF 格式，包括 iWork 和 HTML | PDF、DOC/DOCX、XLSX、PPTX、TXT、MD、CSV、RTF、ODT、JSON、XML、YAML、HTML、日志、SQL、SRT/VTT、ICS/VCF |
 | 撤销 | <BlogHighlight>持久保存的 Rename History，支持批量撤销；Undo All 会列出冲突</BlogHighlight> | 重命名：内存中保存 10 条撤销记录，重启后清空；Auto Flow：符合条件的记录会持久保存 |
 | 重复文件 | 在 AI Rename 中检测；副本不消耗额度，Undo 可以恢复 | 厂商未说明 |
 | 文件夹监控 | 是，包括重新连接后自动恢复的外置硬盘（Mac） | Auto Flow，仅在应用打开时运行 |
 | 按内容搜索 | 没有单独的工作区；依靠名称、Finder 标签和 Spotlight 元数据 | 专门的 AI Search 工作区 |
 | AI 代理 | 不提供 | MCP 服务器（v4.0.1） |
 | AI 硬件要求 | 云端模式：至少 4 GB 内存，应用约 200 MB | 本地模型：建议 16 GB 内存 |
-| 评分（截至 2026 年 11 月 17 日） | Microsoft Store（美国区）5.0 分（8 个评分）；Softpedia 编辑 4.5/5 | Microsoft Store（美国区）3.0 分（6 个评分）；Softpedia 编辑 3.5/5 |
+| 评分（截至 2026 年 12 月 17 日） | Microsoft Store（美国区）5.0 分（9 个评分）；Softpedia 编辑 4.5/5 | Microsoft Store（美国区）3.0 分（6 个评分）；Softpedia 编辑 3.5/5 |
 
 <BlogProductIntro
   title="想要一套可复用、可恢复的命名体系？"
@@ -57,6 +57,46 @@ import BlogSources from '@/components/blog/BlogSources.astro';
     { href: '/docs/supported-file-types', label: '支持的文件类型' },
   ]}
 />
+
+## 在 Windows 上并排实测
+
+2026 年 11 月 25 日，我们在 Windows 11（ARM64，虚拟机）上给 Zush、RenameClick 和另外四款 AI 重命名工具同样的 30 个文件：20 份日常文档（其中 4 份是没有文字层的扫描件），以及 RAW、JPG 和 HEIC 照片。每款应用都使用默认设置，另有一位独立评分者在不知道名称出自哪款应用的情况下为文件名打分。评分依据我们[公开的评分标准](/methodology)；[输入文件、所有名称和得分](/benchmarks/windows-ai-renamers-2026-11-25/README.md)均已公开。
+
+| | Zush | RenameClick |
+|---|---|---|
+| 已重命名文件（共 30 个） | <BlogHighlight>30</BlogHighlight> | 27；3 个 RAW 文件被跳过，没有任何提示 |
+| 生成第一个 AI 名称之前 | 无需任何设置 | 你自己的 API 密钥或 4 GB 本地模型 |
+| 为整组文件命名的时间 | 约 22 秒 | 约 2 分钟（27 个文件，使用 OpenAI 密钥） |
+| 撤销整批 | <BlogHighlight>Undo All，30 个全部恢复</BlogHighlight> | 撤销恢复了整批 |
+| 把含 3 个副本的 33 个文件分到文件夹 | <BlogHighlight>33 个已分类，3 个副本全部标出</BlogHighlight> | 21 个已分类，7 个未分类；重复标记打在原文件上 |
+| 得分（满分 100） | <BlogHighlight>94.8</BlogHighlight> | 70.2 |
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/renameclick-sort-preview.webp" alt="RenameClick 分类预览，部分文件带有 DUPLICATE 标记，一些文档仍标着 Needs your choice。" width="1600" height="756" loading="lazy" decoding="async" />
+  <figcaption>我们测试中的 RenameClick：部分文档需要你手动安排位置。</figcaption>
+</figure>
+
+### Mac 实测，2026 年 12 月 1 日
+
+我们在 Mac 上原生运行两款应用，输出英文，用同样的 30 个文件重复了重命名测试，用同样的 33 个文件重复了分类测试。[Mac 重命名测试结果](/benchmarks/mac-ai-renamers-2026-12-01/README.md)和 [Mac 分类测试结果](/benchmarks/mac-ai-sorters-2026-12-01/README.md)列出了每一个文件。
+
+| Mac | Zush 3.28.0 | RenameClick 4.2.4 |
+|---|---|---|
+| 已重命名文件（共 30 个） | <BlogHighlight>30</BlogHighlight> | 27；3 个 RAW 文件被跳过，没有任何提示 |
+| 为整组文件命名的时间 | <BlogHighlight>5 到 7 秒</BlogHighlight> | 84 秒，先显示预览 |
+| 准确度（满分 10） | 8.3 | 8.3 |
+| 撤销整批 | Undo All，30 个全部恢复 | 工具栏的 Undo，一键撤销整批 |
+| 把含 3 个副本的 33 个文件分到文件夹 | <BlogHighlight>33 个重命名并移入 5 个文件夹，3 个副本全部标出</BlogHighlight> | 26 个重命名并移入 8 个文件夹，4 个留在“Needs your choice”中，3 个 RAW 被跳过；没有标出副本 |
+| 重命名得分（满分 100） | <BlogHighlight>94.1</BlogHighlight> | 73.6 |
+
+在 Mac 上，RenameClick 生成的名称准确度与 Zush 相同，它的两种撤销都能一键恢复整个文件夹。分类时，有 2 个副本拿到了原件的新名称，后面加上了 `_1` 后缀。
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/renameclick-preview-27.webp" alt="Mac 上的 RenameClick 预览，27 个已接受的文件全部命名完成，计时器显示 1 分 24 秒。" width="880" height="651" loading="lazy" decoding="async" />
+  <figcaption>Mac 上的 RenameClick：用 1 分 24 秒为 27 个文件命名，RAW 文件未被处理。</figcaption>
+</figure>
+
+测试 Mac：搭载 Apple M5 芯片、16 GB 内存的 MacBook，macOS 26.6.2，应用原生运行。Zush 使用 Pro 授权；RenameClick 使用我们的 OpenAI 密钥。
 
 ## Zush
 
@@ -116,7 +156,7 @@ Zush 列出了 11 种 RAW 变体（CR2、CR3、NEF、ARW、DNG、ORF、RAF、RW2
 
 ## 撤销和恢复
 
-这是实际使用中最大的差距。RenameClick 的标准 Rename 工作区在内存中最多保存 10 条撤销记录，应用重启后就会清空。它的 Auto Flow 会在重启后保留符合条件的记录。
+RenameClick 的标准 Rename 工作区在内存中最多保存 10 条撤销记录，应用重启后就会清空；在我们的测试中，它的撤销一次就恢复了整批 27 个文件。它的 Auto Flow 会在重启后保留符合条件的记录。
 
 Zush 为每一批操作保存持久的 [Rename History](/docs/undo-history)。Undo All 会还原整批操作，列出所有冲突（例如某个新文件现在占用了旧名称），并提供以新名称恢复的选项。Zush 在 AI Rename 过程中移到废纸篓的重复副本，也能通过 Undo 恢复。
 

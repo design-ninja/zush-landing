@@ -68,7 +68,7 @@ export const home = {
     },
     "audioSupport": {
       "title": "Suporte a áudio",
-      "description": "Renomeie MP3, M4A, WAV, FLAC, OGG, WebM e MPGA com metadados, reconhecimento, transcrições e campos de áudio."
+      "description": "Renomeie MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM e MPGA (e WMA e Opus no Windows) com metadados, reconhecimento, transcrições e campos de áudio."
     },
     "customPatterns": {
       "title": "Padrões personalizados",
@@ -409,7 +409,7 @@ export const home = {
     },
     {
       "question": "Vocês suportam áudio ou vídeo?",
-      "answer": "O Zush suporta vídeos MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI e WMV, além de áudio MP3, M4A, WAV, FLAC, OGG, WebM e MPGA. O áudio pode usar metadados, reconhecimento e contexto de transcrição."
+      "answer": "O Zush suporta vídeos MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI e WMV, além de áudio MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM e MPGA, e WMA e Opus no Windows. O áudio pode usar metadados, reconhecimento e contexto de transcrição."
     },
     {
       "question": "Posso pedir reembolso se não servir para mim?",
@@ -868,7 +868,7 @@ export const professions = {
         { question: 'O Zush substitui Lightroom, Capture One ou um NLE?', answer: 'Não. Ele cuida dos nomes ao redor do fluxo: antes de importar, na transferência ou no arquivo. Não substitui seleção, cor, edição, catálogos, timelines ou DAM.' },
         { question: 'Posso manter trabalhos privados offline?', answer: 'Sim. IA offline usa Ollama local em Mac ou Windows, sem enviar conteúdo ao Zush ou terceiros. Também há BYOK pela conta do estúdio.' },
         { question: 'Posso desfazer uma sessão renomeada?', answer: 'Sim. Revise tudo antes e use o histórico para reverter se a regra precisar de um novo ajuste.' },
-        { question: 'O Zush move ou envia minhas fotos e vídeos?', answer: 'O Zush renomeia no local, sem mover os arquivos para outra biblioteca nem armazená-los. O modo na nuvem pode enviar um conjunto compacto de dados; o BYOK usa sua conta; e a IA offline mantém no computador a análise dos formatos compatíveis.' },
+        { question: 'O Zush move ou envia minhas fotos e vídeos?', answer: 'O Zush renomeia os arquivos no local ou, se você ativar a organização em pastas, os coloca nas pastas que você descrever. Você confere as duas coisas antes de aplicar. Ele nunca importa os arquivos para uma biblioteca separada nem os armazena. O modo na nuvem pode enviar um conjunto compacto de dados; o BYOK usa sua conta; e a IA offline mantém no computador a análise dos formatos compatíveis.' },
       ],
     },
     guides: { title: 'Guias de organização de foto e vídeo', description: 'Fluxos de nomes e arquivo para RAW, bibliotecas, entregas e clipes.', slugs: ['how-to-rename-images-with-ai-on-macos', 'best-ways-to-organize-photos-on-mac', 'rename-video-files-with-ai', 'digital-photo-organization-mistakes-to-avoid'] },

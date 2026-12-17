@@ -7,6 +7,7 @@ import {
   ALTERNATIVETO_URL,
   APP_CONFIG,
   APP_STORE_URL,
+  CHOCOLATEY_PACKAGE_URL,
   GITHUB_RELEASES_URL,
   GOOGLE_WORKSPACE_MARKETPLACE_URL,
   HOMEBREW_CASK_URL,
@@ -141,9 +142,9 @@ const ROUTE_META: Record<string, RouteSeoMeta> = {
       'offline AI file renamer, local AI file renamer, private AI file renamer, on-device AI file renamer, rename files offline, offline file renamer for Mac, offline file renamer for Windows, local AI server file renamer, LM Studio file renamer, Ollama file renamer',
   },
   '/ai-file-organizer': {
-    title: 'AI File Organizer for Mac & Windows: Name by Content | Zush',
+    title: 'AI File Organizer for Mac & Windows: Sort Files by Content',
     description:
-      'Zush names each file by its content, files it into folders when you want, and keeps new files in order with Monitor. Mac and Windows, with preview and undo.',
+      'Zush reads each file, sorts it into folders by content or your own rules, and gives it a clear name. Mac and Windows, local AI option, 50 free renames.',
     robots: 'index, follow',
     ogType: 'website',
     keywords:
@@ -152,14 +153,14 @@ const ROUTE_META: Record<string, RouteSeoMeta> = {
   '/ai-file-sorter': {
     title: 'AI File Sorter for Mac & Windows: Sort by Your Rules | Zush',
     description:
-      'Sort files into folders with AI on Mac and Windows. Describe the folders in plain language or use Auto. Zush reads, renames, and files each document, photo, and video.',
+      'Sort files into folders with AI on Mac and Windows. Use Auto or plain-language rules to read, rename, and file documents, photos, and videos.',
     robots: 'index, follow',
     ogType: 'website',
     keywords:
       'ai file sorter, sort files into folders with ai, ai folder organizer, automatically sort files into folders, sort files by content, ai file sorter mac, ai file sorter windows, organize files into folders automatically, file sorter app, auto sort downloads folder',
   },
   '/hazel-alternative': {
-    title: 'Hazel Alternatives for Mac & Windows: Rules vs AI Sorting',
+    title: 'Hazel Alternative for Mac & Windows: AI File Sorting | Zush',
     description:
       'Hazel vs File Juggler, DropIt, Sparkle, and Zush. Zush names and sorts files by date, type, and content on Mac and Windows; keep Hazel for scripts.',
     robots: 'index, follow',
@@ -310,6 +311,15 @@ const ROUTE_META: Record<string, RouteSeoMeta> = {
     robots: 'index, follow',
     ogType: 'website',
   },
+  '/security': {
+    title: 'Is Zush Safe? Security & Privacy of the AI File Renamer',
+    description:
+      'What Zush sends in each AI mode, what it never uploads, how undo protects your files, and where to download Zush safely on Mac and Windows.',
+    robots: 'index, follow',
+    ogType: 'website',
+    keywords:
+      'is Zush safe, Zush security, Zush privacy, is AI file renamer safe, private AI file renamer, does AI file renamer upload files, safe AI file organizer, AI file renamer data privacy, Zush official download',
+  },
   '/methodology': {
     title: 'AI File Renaming Methodology & Benchmarks — Zush',
     description:
@@ -404,7 +414,7 @@ const ROUTE_META: Record<string, RouteSeoMeta> = {
   '/rename-movies-and-tv-shows': {
     title: 'TV Show & Movie Renamer for Mac & Windows | Zush',
     description:
-      'Rename TV episodes and movies on Mac or Windows for Plex, Jellyfin, and Infuse. Check real titles, preview every filename, and optionally sort by show and season.',
+      'Rename TV episodes and movies on Mac or Windows for Plex, Jellyfin, and Infuse. Check real titles, preview names, and sort into season folders.',
     robots: 'index, follow',
     ogType: 'website',
     keywords:
@@ -579,8 +589,8 @@ export const HOME_JSON_LD = {
         '@id': `${PRIMARY_AUTHOR.url}#person`,
       },
       publisher: ORGANIZATION_REF,
-      downloadUrl: [MAC_INSTALLER_URL, APP_STORE_URL, HOMEBREW_CASK_URL, WINDOWS_STORE_URL],
-      installUrl: [APP_STORE_URL, HOMEBREW_CASK_URL, WINDOWS_STORE_URL],
+      downloadUrl: [MAC_INSTALLER_URL, APP_STORE_URL, HOMEBREW_CASK_URL, WINDOWS_STORE_URL, CHOCOLATEY_PACKAGE_URL],
+      installUrl: [APP_STORE_URL, HOMEBREW_CASK_URL, WINDOWS_STORE_URL, CHOCOLATEY_PACKAGE_URL],
       // Store listings plus the directory profiles AI answers cite for this category,
       // so assistants resolve every mention of "Zush" to this one product.
       sameAs: [
@@ -589,6 +599,7 @@ export const HOME_JSON_LD = {
         PRODUCT_HUNT_URL,
         GITHUB_RELEASES_URL,
         HOMEBREW_CASK_URL,
+        CHOCOLATEY_PACKAGE_URL,
         GOOGLE_WORKSPACE_MARKETPLACE_URL,
         ALTERNATIVETO_URL,
         TAAFT_URL,
@@ -662,9 +673,9 @@ export const HOME_VIDEO_JSON_LD = {
   name: 'Zush AI batch file renaming workflow on Mac',
   description:
     'A Zush demo showing mixed files analyzed by AI, reviewed with content-aware filename suggestions, and renamed as a batch on macOS.',
-  thumbnailUrl: `${SITE_ORIGIN}/videos/posters/hero-batch-rename-mac-window-light.webp`,
+  thumbnailUrl: `${SITE_ORIGIN}/videos/posters/demo-light.webp`,
   uploadDate: '2026-06-20T10:17:47+07:00',
-  contentUrl: mediaUrl('/videos/hero/zush-batch-rename-mac-window-light.mp4'),
+  contentUrl: mediaUrl('/videos/demo-light.mp4'),
   embedUrl: `${SITE_ORIGIN}/`,
   publisher: {
     '@id': `${SITE_ORIGIN}/#organization`,

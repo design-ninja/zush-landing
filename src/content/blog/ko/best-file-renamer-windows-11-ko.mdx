@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "AI File Renaming"
 tldr: "패턴 작업(날짜 추가, 텍스트 바꾸기, 순번 매기기)에는 무료인 PowerRename으로 충분하고, Bulk Rename Utility와 Advanced Renamer는 더 깊이 들어갑니다. 스크린샷, 스캔본, 사진처럼 파일마다 서로 다른 설명형 이름이 필요하다면 Zush 같은 AI 이름 변경 도구를 쓰세요. 계정 없이 AI 이름 변경 50회가 무료이고, 이후 월 $10 또는 최대 3대용 1회 $48입니다."
-reviewed: "2026-11-17"
+reviewed: "2026-12-17"
 locale: "ko"
 translationOf: "best-file-renamer-windows-11"
 ---
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 짧은 답: 모든 파일에 접두사, 날짜, 순번처럼 같은 종류의 변경을 적용한다면 **PowerRename**을 쓰세요. Microsoft가 무료로 제공하며 대부분의 패턴 작업을 처리합니다. 파일 안의 내용에 따라 파일마다 고유한 이름이 필요하다면 [Zush](/windows) 같은 AI 이름 변경 도구를 쓰세요. 파일을 하나씩 읽고, 계정 없이 AI 이름 변경 50회를 무료로 제공합니다.
 
-**확인 방법:** 이 글은 [Zush](/) 제작사가 썼습니다. 경쟁 제품의 가격, 기능, 평점은 2026년 11월 17일에 각 제조사 사이트와 공식 스토어에서 확인했습니다([아래 출처](#sources-and-how-we-checked)). 실험실 테스트가 아니라 문서로 확인된 기능을 비교한 글입니다.
+**확인 방법:** 이 글은 [Zush](/) 제작사가 썼습니다. 경쟁 제품의 가격과 기능은 2026년 12월 17일에 각 제조사 사이트에서 확인했습니다([아래 출처](#sources-and-how-we-checked)). 실험실 테스트가 아니라 문서로 확인된 기능을 비교한 글입니다.
 
 이 구분이 나머지를 모두 결정합니다. 패턴 도구는 빠르고 정확하지만 파일이 이미 가진 이름을 변형할 뿐입니다. `IMG_4382.jpg`는 `Vacation_001.jpg`가 될 수는 있어도 `lisbon-tram-at-night.jpg`가 될 수는 없습니다.
 
@@ -35,9 +35,9 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | Bulk Rename Utility | 복잡한 패턴 작업, 10만 개 이상 파일 | 아니요(EXIF, ID3 필드) | 실행 취소용 배치 파일 생성 | 개인 사용 무료, JavaScript 이름 변경은 유료 라이선스 필요, 상업용은 컴퓨터당 $92.95 |
 | Advanced Renamer | 메타데이터와 GPS 기반 이름 | 메타데이터, 스크립트로 PDF/TXT 텍스트, AI나 OCR 없음 | 묶음 전체 실행 취소 | 가벼운 개인 사용 무료, 개인용 $30, 상업용 $50 |
 | ReNamer | 규칙 연결, 스크립트 | 아니요(메타 태그) | 실행 취소 지원 | Lite는 비상업적 사용 무료, 유료 Pro |
-| **Zush** | <BlogHighlight>파일마다 다른 설명형 이름, 선택 사항인 AI 폴더 분류</BlogHighlight> | 예, AI로 읽음 | 영구 Rename History, 묶음 단위 실행 취소 | 계정 없이 AI 이름 변경 50회 무료, 월 $10 또는 1회 $48 |
+| **[Zush](/windows)** | <BlogHighlight>파일마다 다른 설명형 이름, 선택 사항인 AI 폴더 분류</BlogHighlight> | 예, AI로 읽음 | 영구 Rename History, 묶음 단위 실행 취소 | 계정 없이 AI 이름 변경 50회 무료, 월 $10 또는 1회 $48 |
 
-평점(2026년 11월 17일 기준): Zush는 미국 Microsoft Store에서 평가 8개 기준 5.0, Softpedia 편집자 평가 4.5/5입니다. Advanced Renamer는 미국 Microsoft Store에서 평가 23개 기준 4.2, Softpedia 3.5/5입니다. Bulk Rename Utility는 Softpedia 4.0/5입니다.
+평점(2026년 12월 17일 기준): Zush는 미국 Microsoft Store에서 평가 9개 기준 5.0, Softpedia 편집자 평가 4.5/5입니다. Advanced Renamer는 미국 Microsoft Store에서 평가 23개 기준 4.2, Softpedia 3.5/5입니다. Bulk Rename Utility는 Softpedia 4.0/5입니다.
 
 ## 1. File Explorer: 파일 다섯 개 정도라면 충분
 
@@ -66,7 +66,7 @@ Bulk Rename Utility는 정규식, JavaScript, 자동 번호, EXIF 날짜, MP3 �
 
 ## 4. Advanced Renamer: 사진과 음악 메타데이터에 최적
 
-Advanced Renamer는 여러 방법을 쌓아 이름을 만듭니다. EXIF, ID3, 동영상 속성, GPS 태그를 쓰고, 좌표를 도시 이름으로 바꿀 수도 있습니다. 실시간 미리 보기가 있고 묶음 전체를 되돌릴 수 있으며 macOS에서도 동작합니다. 현재 버전은 4.28이고 스크립트 방식으로 PDF와 TXT 파일에서 텍스트를 뽑을 수 있지만, AI나 OCR이 없습니다. 스캔한 PDF와 사진은 읽지 못하고, 텍스트를 이름으로 바꾸는 스크립트는 직접 써야 합니다.
+Advanced Renamer는 여러 방법을 쌓아 이름을 만듭니다. EXIF, ID3, 동영상 속성, GPS 태그를 쓰고, 좌표를 도시 이름으로 바꿀 수도 있습니다. 실시간 미리 보기가 있고 묶음 전체를 되돌릴 수 있으며 macOS와 Linux에서도 동작합니다. 스크립트 방식으로 PDF와 TXT 파일에서 텍스트를 뽑을 수 있지만, AI나 OCR이 없습니다. 스캔한 PDF와 사진은 읽지 못하고, 텍스트를 이름으로 바꾸는 스크립트는 직접 써야 합니다.
 
 가벼운 개인 사용은 무료입니다. 자주 쓰는 사용자에게는 $30 개인용 라이선스 구매를 요청하고, 업무용은 $50 상업용 라이선스가 필요합니다. 둘 다 1회 결제입니다. [Advanced Renamer 리뷰](/blog/advanced-renamer-alternatives)를 참고하세요.
 

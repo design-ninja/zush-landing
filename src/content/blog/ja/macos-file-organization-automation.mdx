@@ -11,7 +11,7 @@ tags:
   - "自動化"
   - "ファイル構成"
 tldr: "Zushは種類の混ざったファイルに中身から名前を付け、AIでフォルダへ仕分けることもできます。まず手動のバッチでプレビューし、保存先とFolder rulesをTemplateに保存してから、Monitorに割り当てて新しく届くファイルに使います。Folder rulesでは日付やファイルの種類で仕分けることもできます。Smart Foldersは保存済みの表示に、Automatorは決まったルール1つに、Hazelはスクリプトを実行するルールや古いファイルのアーカイブに向いています。"
-reviewed: "2026-11-20"
+reviewed: "2026-12-01"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -112,6 +112,22 @@ Zushを中心に据えるのは、名前が整うとその後の検索やルー�
 確認した保存先とルールはTemplateに保存します。そのTemplateを**Monitor**に割り当てると、監視フォルダの直下に新しく届いたファイルがリネームされ、仕分けられます。すでに処理したファイルがさかのぼって整理し直されることはありません。仕分けをオフにして元の保存先を選んでいれば、ファイルは今のフォルダに残ります。
 
 詳しくは[Macでのフォルダ仕分けの手順ガイド](/blog/sort-files-into-folders-with-ai-mac)、[フォルダ仕分けのドキュメント](/docs/folder-sorting)、[Folder rulesの例30選](/blog/ai-folder-sorting-prompts)をご覧ください。
+
+## Macでのテストでわかったこと
+
+2026年12月1日、Zushチームは30件のテストファイル（テキストレイヤーのないスキャン4件を含む書類20件と、RAW と HEIC を含む写真10枚）で Mac のリネームアプリを、同じファイルに完全なコピー3件を加えたもので Mac の振り分けアプリを試しました。私たち自身のテストで、独立したレビューではありません。
+
+- **振り分け：** Zush、Files Magic AI、Floxtop は33件すべてをフォルダへ移し、Sortio は30件とコピー3件、RenameClick は26件でした。Zush（33件）と RenameClick（26件）は同じ処理の中でリネームも行いました。
+- **リネーム：** Zush は30件すべてをリネームし、何かを変える前にすべての名前を表示しました。名前の正確さは NameQuick がいちばん高く（10点中8.7点、Zush は8.3点）、初期設定ではそのままリネームしますが、「Review first」の設定も用意されています。
+- **取り消し：** どの振り分けアプリも33件すべてを1回の操作で戻せました。Zush、NameQuick、RenameClick、Files Magic AI はリネームのバッチをワンクリックで取り消せますが、FilesDesk と Floxtop は1件ずつ戻します。
+- **重複：** Zush は完全なコピー3件すべての名前に印を付け、Sortio は3件すべてを `_Duplicates` フォルダへ移しました。
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac版Zushの振り分けプレビュー。33ファイルを Financial Documents などのフォルダ別に表示し、コピーには DUPLICATE の印、下に Rename & sort ボタン。" width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Mac でのテストの Zush：ファイルが動く前に新しい名前と移動先フォルダをすべて表示し、完全なコピーには DUPLICATE と表示。</figcaption>
+</figure>
+
+テスト環境：Apple M5 と16 GBメモリの MacBook、macOS 26.6.2、各アプリはネイティブで実行。NameQuick は2台目の Apple M5 搭載 MacBook Pro で動かしました。Zush は Pro ライセンス、競合アプリは無料プランかデモ版、RenameClick は私たちの OpenAI キーで動かしました。全結果（英語）：[Macのリネームアプリ](/benchmarks/mac-ai-renamers-2026-12-01/README.md)、[Macの振り分けアプリ](/benchmarks/mac-ai-sorters-2026-12-01/README.md)。
 
 ## Smart Folders：設定手順
 

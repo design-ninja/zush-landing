@@ -1,6 +1,6 @@
 ---
 title: "How to Rename Audio Files Automatically with AI"
-description: "Rename MP3, M4A, WAV, FLAC, and voice recordings with AI. Compare metadata, music recognition, and speech-based naming across cloud, BYOK, and local modes, then use a safe batch workflow."
+description: "Rename MP3, M4A, WAV, FLAC, and voice recordings with AI. Compare metadata, speech, and cloud, BYOK, or local batch workflows."
 date: "2026-05-16"
 slug: "rename-audio-files-with-ai"
 platform: "general"
@@ -122,7 +122,7 @@ For sensitive research, medical, or legal material, keep personally identifying 
 
 ## Format considerations
 
-[Zush](/) currently supports MP3, M4A, WAV, FLAC, OGG, WebM, and MPGA in the audio workflow. The important distinction is not only the extension but the information available inside the file.
+[Zush](/) currently supports MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM, and MPGA in the audio workflow. On Windows it also reads WMA and Opus files. The important distinction is not only the extension but the information available inside the file.
 
 | Format | Common use | Naming consideration |
 |---|---|---|
@@ -130,6 +130,8 @@ For sensitive research, medical, or legal material, keep personally identifying 
 | M4A | Voice Memos, mobile recordings, podcasts | Creation dates may help; spoken context is often more useful than tags |
 | WAV | Recorders, production, uncompressed masters | Large files and sparse tags make project context important |
 | FLAC | Lossless music archives | Metadata can be strong, but preserve catalog conventions |
+| AAC / AIFF | Raw AAC exports, AIFF recordings and masters from Mac audio apps | Check tags before a large batch |
+| WMA / Opus (Windows) | Windows Media Player rips, voice messages and call recordings | Supported on Windows only; check tags before a large batch |
 | OGG / WebM / MPGA | Web exports and application recordings | Test compatibility and available metadata before a large batch |
 
 Renaming does not convert the audio format or repair its tags. If the library depends on a music player, digital audio workstation, or podcast editor, test whether that application tracks files after an external rename.

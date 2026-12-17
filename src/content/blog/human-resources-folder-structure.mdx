@@ -1,0 +1,81 @@
+---
+title: "Human Resources Folder Structure: Template & Naming Rules"
+description: "A clean human resources folder structure template for employee files, recruiting, payroll, and compliance—plus naming rules and private AI file renaming."
+date: "2026-12-02"
+slug: "human-resources-folder-structure"
+platform: "general"
+topic: "organization"
+tags:
+  - "File Organization"
+  - "File Naming"
+  - "PDF Documents"
+  - "Automation"
+tldr: "A scalable human resources folder structure separates top-level HR domains (01_Recruiting, 02_Active_Employees, 03_Payroll_Benefits, 04_Policies_Compliance, 05_Former_Employees) and splits confidential medical or I-9 records from general personnel files. Pair it with YYYY-MM-DD_LastName-FirstName_DocType filenames—or automate renaming incoming HR PDFs locally with Zush and Ollama."
+reviewed: "2026-12-02"
+---
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+Quick answer: an audit-ready **human resources folder structure** separates **general personnel files**, **confidential medical/leave records**, **I-9 / work authorization**, and **recruiting** into clearly permissioned top-level folders, using one consistent filename format (`YYYY-MM-DD_LastName-FirstName_DocType.pdf`) across the entire team.
+
+Most HR shared drives break down during onboarding bursts or audits because resumes, signed offer letters, tax forms, and scanned IDs arrive named `Scan0014.pdf` or `signed_doc (3).pdf`. A clean folder tree plus an [AI file renamer](/) with offline local mode keeps every employee record searchable without leaking confidential files to external clouds.
+
+## Ready-to-use human resources folder structure template
+
+```text
+HR/
+├── 01_Recruiting/
+│   ├── 2026_Senior-Product-Designer/
+│   │   ├── Job_Description/
+│   │   ├── Candidates/
+│   │   └── Interview_Scorecards/
+├── 02_Active_Employees/
+│   ├── Rivera_Elena/
+│   │   ├── 01_Hiring_Onboarding/        # Offer letter, contract, NDA
+│   │   ├── 02_Performance_Reviews/      # Annual reviews, promotions
+│   │   ├── 03_Training_Certifications/
+│   │   └── 04_Payroll_Tax/              # W-4, direct deposit
+├── 03_Restricted_Confidential/          # Separate permissions (HR Admin only)
+│   ├── Medical_FMLA_ADA/
+│   ├── I9_Work_Authorization/
+│   └── Background_Checks/
+├── 04_Policies_Compliance/
+│   ├── Employee_Handbook/
+│   ├── Benefits_Plans/
+│   └── Audit_Logs/
+└── 05_Former_Employees/
+    └── 2026_Departures/                 # Retention schedule & offboarding
+```
+
+## 4 HR file organization rules that prevent audit headaches
+
+1. **Isolate restricted records at the top level:** Keep medical/FMLA documents, I-9 forms, and background checks in `03_Restricted_Confidential` with tighter access permissions rather than mixing them into a manager-accessible personnel folder.
+2. **Standardize employee folder names as `LastName_FirstName`:** Alphabetical sorting stays predictable even as headcount grows from 20 to 500.
+3. **Use one filename convention everywhere:** `YYYY-MM-DD_LastName-FirstName_DocType.pdf` (for example `2026-12-02_Rivera-Elena_Offer-Letter-Signed.pdf`). See our detailed [HR employee file naming convention guide](/blog/hr-employee-file-naming-convention).
+4. **Separate active and former employees:** Moving offboarded folders to `05_Former_Employees/YYYY_Departures/` makes statutory retention and deletion schedules easy to enforce.
+
+<BlogProductIntro
+  title="Rename onboarding packets, resumes, and HR scans privately"
+  description="Zush reads digital PDFs and scanned HR forms with AI—including 100% offline local models via Ollama or LM Studio so sensitive employee data never leaves your device."
+  links={[
+    { href: '/for-hr', label: 'Zush for HR teams' },
+    { href: '/', label: 'AI file renamer' },
+    { href: '/offline-ai-file-renamer', label: 'Offline AI file renamer' },
+    { href: '/blog/organize-employee-onboarding-documents', label: 'Onboarding document workflow' },
+  ]}
+/>
+
+## Automating HR document naming without cloud exposure
+
+During hiring waves, HR teams receive dozens of attachments named `resume.pdf`, `DocuSign_8472.pdf`, or `Scan_009.pdf`. With [Zush for HR](/for-hr):
+
+- Create a reusable **Template** (`[Date]_[Employee Name]_[Document Type]`) using [Naming Blocks](/docs/naming-blocks).
+- Run in **offline local mode (Ollama / LM Studio)** so confidential contracts, tax forms, and IDs stay strictly on your Mac or Windows workstation.
+- Preview every filename before applying, with persistent **Rename History** and one-click batch undo.
+
+<BlogCTA
+  title="Keep HR folders audit-ready on Mac and Windows"
+  description="Start with 50 free AI renames—no account or card required. Supports offline local AI via Ollama and LM Studio."
+  primaryLabel="See Zush for HR"
+  primaryHref="/for-hr"
+/>

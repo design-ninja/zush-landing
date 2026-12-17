@@ -1,0 +1,80 @@
+---
+title: "PowerRename Guide: Batch Rename Files in Windows 11 (+ AI)"
+description: "How to install and use Microsoft PowerToys PowerRename in Windows 11 for bulk find-and-replace and regex renaming—plus when AI renaming works better."
+date: "2026-12-02"
+slug: "powerrename-guide-windows"
+platform: "windows"
+topic: "automation"
+tags:
+  - "File Explorer"
+  - "Automation"
+  - "File Naming"
+  - "AI File Renaming"
+tldr: "PowerRename is a free Microsoft PowerToys utility for Windows 10 and 11 that adds bulk find-and-replace, regular expressions, numbering, and case formatting directly to the File Explorer right-click menu. It is ideal for predictable pattern edits—and when files have random names like IMG_4821.jpg or scan_004.pdf that need content-based names, Zush for Windows fills the gap with AI."
+reviewed: "2026-12-02"
+---
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+Quick answer: **PowerRename** is a free tool inside **Microsoft PowerToys** that lets you bulk rename files directly from the Windows 11 File Explorer context menu using search-and-replace, regular expressions (regex), case conversion, and sequential numbering.
+
+It is the fastest free way to fix consistent filename patterns on Windows. Where PowerRename stops is **understanding what is inside a file**: it cannot look at `IMG_4821.jpg` or `scan_0042.pdf` and know what the photo or invoice shows. For mixed folders of photos, screenshots, and PDFs, [Zush for Windows](/windows) reads each file with AI and proposes descriptive names with full preview and undo.
+
+## How to install and use PowerRename on Windows 11
+
+1. **Install Microsoft PowerToys** from the Microsoft Store or via `winget install Microsoft.PowerToys`.
+2. Open PowerToys and confirm **PowerRename** is toggled **On**.
+3. In File Explorer, select the files you want to rename, right-click, and choose **Rename with PowerRename** (on Windows 11, it appears right in the context menu or under *Show more options*).
+4. Enter the text or regex pattern in **Search for** and the new text in **Replace with**.
+5. Check the live **Renamed** preview column on the right, then click **Apply**.
+
+## Most useful PowerRename patterns
+
+| Goal | Search for | Replace with | Options to enable |
+|---|---|---|---|
+| Replace spaces with hyphens | ` ` (space) | `-` | Default |
+| Remove `Copy of ` prefix | `^Copy of ` | *(leave blank)* | Use regular expressions |
+| Add sequential numbers | `.*` | `project-$001` | Use regular expressions + Enumerate items |
+| Lowercase all filenames | `.*` | `$&` | Formatting: lowercase (`aa`) |
+| Keep file extension untouched | Any pattern | Any replacement | Apply to: **Filename only** |
+
+<BlogProductIntro
+  title="Files named IMG_4821.jpg or scan_004.pdf? PowerRename can't read them."
+  description="Zush for Windows reads photos, screenshots, PDFs, and Office docs with AI, builds clean names from content and dates, and keeps persistent batch undo."
+  links={[
+    { href: '/windows', label: 'Zush for Windows' },
+    { href: '/batch-rename-files', label: 'Batch rename files' },
+    { href: '/blog/batch-rename-files-windows-11', label: '5 ways to batch rename in Windows 11' },
+    { href: '/blog/best-file-renamer-windows-11', label: 'Best Windows 11 file renamers' },
+  ]}
+/>
+
+## PowerRename vs Zush: when to use which
+
+| Task | PowerRename (PowerToys) | Zush for Windows |
+|---|---|---|
+| Bulk find-and-replace / regex on existing names | **Best choice (free)** | Supported via Naming Blocks |
+| Naming `IMG_4821.jpg` by what is in the photo | Not possible | **Reads image content with AI** |
+| Naming `scan_0042.pdf` by vendor, date & invoice # | Not possible | **Reads PDF text & scans with AI** |
+| Auto-renaming new files in Downloads / Screenshots | Manual only | **Folder monitoring (Monitor)** |
+| Undo a batch after closing the app | Only via immediate Ctrl+Z | **Persistent Rename History** |
+
+Use PowerRename whenever the information you need is already in the existing filename. Switch to [Zush for Windows](/windows) when the information is inside the file—50 free AI renames with no account or card required, and a $48 one-time license covering up to 3 Windows and Mac devices.
+
+<BlogCTA
+  title="Go beyond search-and-replace on Windows 11"
+  description="Let Zush read your photos, screenshots, and PDFs and name them automatically—with preview and one-click batch undo."
+  primaryLabel="Try Zush for Windows"
+  primaryHref="/windows"
+/>
+
+## Frequently asked questions
+
+### Is Microsoft PowerRename free and safe?
+Yes. PowerRename is part of Microsoft PowerToys, an official open-source utility suite maintained by Microsoft for Windows 10 and Windows 11.
+
+### Can PowerRename rename files inside subfolders?
+Yes. Select the parent folder, open PowerRename, and enable **Include subfolders** (or deselect **Include folders** if you only want to rename files inside them).
+
+### Can PowerRename read PDF content or photos to name files?
+No. PowerRename only works on existing filename text, regex patterns, and basic file creation dates. To rename files based on what a photo, screenshot, or scanned PDF actually contains, you need an AI file renamer like Zush.

@@ -10,6 +10,8 @@ import {
 import PlatformSeoSection, { type PlatformSeoCard } from '@/components/PlatformSeoSection/PlatformSeoSection.astro';
 import SectionHeader from '@/components/SectionHeader';
 import b from '@/components/Blocks/Blocks.module.scss';
+import { APP_CONFIG } from '@/constants';
+import { PRO_PRICING_SUMMARY } from '@/constants/pricing';
 
 const docsLinks = [
   { href: '/blog/best-file-renamer-windows-11', label: 'PowerRename and other renamers compared' },
@@ -50,9 +52,9 @@ const cards: PlatformSeoCard[] = [
   },
   {
     icon: KeyRound,
-    title: 'BYOK and Local AI',
+    title: 'Can Zush rename files offline?',
     body:
-      'Choose the privacy level for the job: use Zush Cloud, connect your own provider account with BYOK, or keep supported analysis on-device with Local AI.',
+      'Yes. Connect LM Studio or Ollama and supported analysis stays on your PC. You can also use Zush Cloud or connect your own provider account with BYOK.',
   },
   {
     icon: History,
@@ -78,10 +80,10 @@ const powerRenameRows: [string, string, string][] = [
 
 <PlatformSeoSection
   eyebrow="Windows file renaming"
-  title="Batch rename and organize Windows files by content"
-  intro="Zush is a Windows 10 and 11 AI file renamer for messy File Explorer folders. It proposes names first, lets you review every change, and keeps the original names in undo history after you apply a batch. Video support includes MP4, MOV, MKV, AVI, and WMV on both Windows and Mac."
+  title="Can Zush batch rename and organize Windows files by content?"
+  intro={`Yes. Zush is an AI file renamer for Windows 10 and 11, built for messy File Explorer folders. It proposes names first, lets you review every change, and keeps the original names in undo history after you apply a batch. Video support includes MP4, MOV, MKV, AVI, and WMV. Start with ${APP_CONFIG.free_tier_limit} free renames; PRO is ${PRO_PRICING_SUMMARY}.`}
   cards={cards}
-  comparisonTitle="When Zush is a RenameClick alternative for Windows"
+  comparisonTitle="Is Zush a RenameClick alternative for Windows?"
   tableLabel="Windows rename workflow comparison"
   rows={rows}
   docsLabel="Windows file renaming documentation"
@@ -98,7 +100,7 @@ const powerRenameRows: [string, string, string][] = [
   <SectionHeader
     id="powerrename-alternative"
     eyebrow="PowerRename alternative"
-    title="Zush as a PowerRename alternative on Windows"
+    title="Is Zush a PowerRename alternative on Windows?"
     description={[
       'Zush is a PowerRename alternative for files that need names based on what is inside them. PowerRename in Microsoft PowerToys rewrites the existing filename with search-and-replace and regular expressions and never opens the file. Zush reads each document, image, PDF, screenshot, audio, or video file and proposes a descriptive name you review before applying.',
       'Keep PowerRename for uniform mechanical edits such as replacing a word, fixing case, or adding a counter. Use Zush when a folder of IMG_1234.jpg and scan_001.pdf files needs a different, meaningful name for every file.',

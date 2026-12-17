@@ -1,0 +1,82 @@
+---
+title: "PowerRename Anleitung: Mehrere Dateien gleichzeitig umbenennen"
+description: "So nutzen Sie Microsoft PowerToys PowerRename unter Windows 11 zum gleichzeitigen Umbenennen vieler Dateien mit Suchen/Ersetzen & Regex – plus KI-Alternative."
+date: "2026-12-02"
+slug: "powerrename-anleitung-windows"
+locale: "de"
+translationOf: "powerrename-guide-windows"
+platform: "windows"
+topic: "automation"
+tags:
+  - "Windows"
+  - "Automatisierung"
+  - "Dateibenennung"
+  - "KI-Dateiumbenennung"
+tldr: "PowerRename ist ein kostenloses Tool aus den Microsoft PowerToys für Windows 10 und 11, mit dem Sie mehrere Dateien gleichzeitig direkt per Rechtsklick im Explorer umbenennen (Suchen & Ersetzen, Regex, Nummerierung). Wenn Dateien jedoch zufällige Namen wie IMG_4821.jpg oder scan_004.pdf haben, erkennt Zush den Inhalt per KI und benennt alles automatisch."
+reviewed: "2026-12-02"
+---
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+**Kurzantwort:** Mit **PowerRename** (Teil der kostenlosen **Microsoft PowerToys**) können Sie unter Windows 11 **mehrere Dateien gleichzeitig umbenennen** – direkt über das Kontextmenü im Datei-Explorer mit Suchen & Ersetzen, regulären Ausdrücken (Regex), Groß-/Kleinschreibung und Nummerierung.
+
+Für feste Muster ist PowerRename die schnellste kostenlose Lösung unter Windows. Seine Grenze: PowerRename kann **nicht in Dateien hineinschauen**. Bei Fotos wie `IMG_4821.jpg`, Screenshots oder gescannten Rechnungen (`scan_0042.pdf`) hilft kein Suchmuster – hier liest [Zush für Windows](/windows) den Inhalt per KI und vergibt sprechende Dateinamen inklusive Vorschau und Rückgängig-Verlauf.
+
+## PowerRename unter Windows 11 installieren und nutzen
+
+1. Installieren Sie **Microsoft PowerToys** über den Microsoft Store oder im Terminal mit `winget install Microsoft.PowerToys`.
+2. Öffnen Sie PowerToys und prüfen Sie, ob **PowerRename** aktiviert ist.
+3. Markieren Sie im Datei-Explorer alle gewünschten Dateien, klicken Sie rechts und wählen Sie **Mit PowerRename umbenennen** (ggf. unter *Weitere Optionen anzeigen*).
+4. Geben Sie unter **Suchen nach** den Text oder Regex ein und unter **Ersetzen durch** den neuen Namensteil.
+5. Prüfen Sie rechts die Live-Vorschau in der Spalte **Umbenannt** und klicken Sie auf **Anwenden**.
+
+## Die nützlichsten PowerRename-Muster im Alltag
+
+| Ziel | Suchen nach | Ersetzen durch | Wichtige Option |
+|---|---|---|---|
+| Leerzeichen durch Bindestriche ersetzen | ` ` (Leerzeichen) | `-` | Standard |
+| Präfix `Kopie von ` entfernen | `^Kopie von ` | *(leer lassen)* | Reguläre Ausdrücke aktivieren |
+| Fortlaufend nummerieren | `.*` | `projekt-$001` | Reguläre Ausdrücke + Elemente aufzählen |
+| Alles in Kleinbuchstaben umwandeln | `.*` | `$&` | Textformatierung: Kleinbuchstaben (`aa`) |
+| Dateiendung unverändert lassen | Beliebig | Beliebig | Anwenden auf: **Nur Dateiname** |
+
+<BlogProductIntro
+  title="IMG_4821.jpg oder scan_004.pdf? PowerRename kennt den Inhalt nicht."
+  description="Zush für Windows liest Fotos, Screenshots, PDFs und Office-Dokumente per KI, benennt sie nach Inhalt und Datum um und speichert einen dauerhaften Rückgängig-Verlauf."
+  links={[
+    { href: '/windows', label: 'Zush für Windows' },
+    { href: '/batch-rename-files', label: 'Stapelumbenennung mit KI' },
+    { href: '/de/blog/batch-rename-files-windows-11-de', label: 'Dateien unter Windows 11 umbenennen' },
+    { href: '/de/blog/best-file-renamer-windows-11-de', label: 'Beste Windows-11-Umbenenner' },
+  ]}
+/>
+
+## PowerRename vs. Zush: Wann welches Tool passt
+
+| Aufgabe | PowerRename (PowerToys) | Zush für Windows |
+|---|---|---|
+| Suchen & Ersetzen / Regex auf bestehenden Namen | **Ideal (kostenlos)** | Über Naming Blocks möglich |
+| `IMG_4821.jpg` nach Bildmotiv benennen | Nicht möglich | **KI erkennt den Bildinhalt** |
+| `scan_0042.pdf` nach Firma, Datum & Rechnungsnr. | Nicht möglich | **KI liest PDF-Text & Scans** |
+| Neue Dateien in Downloads automatisch umbenennen | Nur manuell | **Ordnerüberwachung (Monitor)** |
+| Stapel nach Neustart rückgängig machen | Nur direkt per Strg+Z | **Dauerhafte Rename History** |
+
+Nutzen Sie PowerRename immer dann, wenn alle Infos bereits im alten Dateinamen stehen. Sobald die Information **im Inhalt** der Datei steckt, spart [Zush für Windows](/windows) Stunden – mit 50 kostenlosen KI-Umbenennungen ohne Konto oder Kreditkarte.
+
+<BlogCTA
+  title="Mehr als Suchen & Ersetzen unter Windows 11"
+  description="Lassen Sie Zush Ihre Fotos, Screenshots und PDFs automatisch nach Inhalt benennen – mit Vorschau und Ein-Klick-Rückgängig."
+  primaryLabel="Zush für Windows testen"
+  primaryHref="/windows"
+/>
+
+## Häufige Fragen zu PowerRename
+
+### Ist Microsoft PowerRename kostenlos und sicher?
+Ja. PowerRename ist offizieller Bestandteil der Open-Source-Sammlung Microsoft PowerToys für Windows 10 und Windows 11.
+
+### Kann PowerRename auch Dateien in Unterordnern umbenennen?
+Ja. Wählen Sie den übergeordneten Ordner aus, öffnen Sie PowerRename und aktivieren Sie die Option **Unterordner einschließen**.
+
+### Kann PowerRename PDF-Inhalte oder Fotos auslesen?
+Nein. PowerRename arbeitet ausschließlich mit dem vorhandenen Dateinamen, regulären Ausdrücken und einfachen Zeitstempeln. Für inhaltsbasierte Dateinamen brauchen Sie ein KI-Tool wie Zush.

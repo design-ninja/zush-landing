@@ -6,48 +6,98 @@ import { DEFAULT_LOCALE, type Locale } from '@/i18n/config';
 import { WINDOWS_STORE_US_URL } from '@/constants';
 import { MICROSOFT_STORE_IRELAND_REVIEW, MICROSOFT_STORE_REVIEWS } from '@/data/microsoftStoreReviews';
 import { SOFTPEDIA_REVIEW } from '@/data/accountantsLanding';
+import { BRETT_TERPSTRA_REVIEW } from '@/data/brettTerpstraReview';
+import { NEAT_NET_TRICKS_REVIEW } from '@/data/neatNetTricksReview';
+import type { DownloadOS } from '@/utils/download';
 import sectionHeaderStyles from '@/components/SectionHeader/SectionHeader.module.scss';
 import styles from './Testimonials.module.scss';
 
 interface Props {
   locale?: Locale;
+  platform?: DownloadOS;
+  /** 'sorting': a short set; Neat Net Tricks is quoted under the test on those pages. */
+  topic?: 'sorting';
 }
 
-const testimonials = [
+interface Testimonial {
+  name: string;
+  title: string;
+  quote: string;
+  rating?: number;
+  publishedAt: string;
+  source: string;
+  sourceLabel: string;
+}
+
+const { locale = DEFAULT_LOCALE, platform, topic } = Astro.props as Props;
+
+const neatNetTricksTestimonial: Testimonial = {
+  name: NEAT_NET_TRICKS_REVIEW.author,
+  title: `Editorial verdict: ${NEAT_NET_TRICKS_REVIEW.verdict}`,
+  quote: NEAT_NET_TRICKS_REVIEW.quote,
+  publishedAt: NEAT_NET_TRICKS_REVIEW.publishedAt,
+  source: NEAT_NET_TRICKS_REVIEW.href,
+  sourceLabel: NEAT_NET_TRICKS_REVIEW.publication,
+};
+
+const brettTerpstraTestimonial: Testimonial = {
+  name: BRETT_TERPSTRA_REVIEW.author,
+  title: 'Featured in Web Excursions',
+  quote: BRETT_TERPSTRA_REVIEW.quote,
+  publishedAt: BRETT_TERPSTRA_REVIEW.publishedAt,
+  source: BRETT_TERPSTRA_REVIEW.href,
+  sourceLabel: BRETT_TERPSTRA_REVIEW.publication,
+};
+
+const microsoftStoreTestimonials: Testimonial[] = [
   MICROSOFT_STORE_IRELAND_REVIEW,
   ...MICROSOFT_STORE_REVIEWS.map((review) => ({
     ...review,
+    // Long reviews stay readable next to one-line ones on the product pages.
+    quote: (topic || platform) && 'excerpt' in review ? review.excerpt : review.quote,
     sourceLabel: 'Microsoft Store (US)',
   })),
-  {
-    name: SOFTPEDIA_REVIEW.author,
-    title: 'Independent editorial review',
-    quote: SOFTPEDIA_REVIEW.quote,
-    rating: 4.5,
-    publishedAt: '2026-08-06',
-    source: SOFTPEDIA_REVIEW.href,
-    sourceLabel: SOFTPEDIA_REVIEW.publication,
-  },
-];
+].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
-const copyByLocale: Partial<Record<Locale, { title: string; description: string; sourcePrefix: string; dateLocale: string; storeLink: string }>> = {
-  en: { title: 'What people say about', description: 'Published reviews from Microsoft Store, plus Softpedia’s independent editorial assessment.', sourcePrefix: 'Read on', dateLocale: 'en-US', storeLink: 'See all reviews on Microsoft Store' },
-  de: { title: 'Was Menschen über', description: 'Veröffentlichte Rezensionen aus dem Microsoft Store sowie die unabhängige Bewertung von Softpedia.', sourcePrefix: 'Lesen auf', dateLocale: 'de-DE', storeLink: 'Alle Rezensionen im Microsoft Store' },
-  fr: { title: 'Ce que les clients disent de', description: 'Avis publiés sur le Microsoft Store, ainsi que l’évaluation éditoriale indépendante de Softpedia.', sourcePrefix: 'Lire sur', dateLocale: 'fr-FR', storeLink: 'Voir tous les avis sur le Microsoft Store' },
-  es: { title: 'Lo que los clientes dicen de', description: 'Reseñas publicadas en Microsoft Store y la evaluación editorial independiente de Softpedia.', sourcePrefix: 'Leer en', dateLocale: 'es-ES', storeLink: 'Ver todas las reseñas en Microsoft Store' },
-  'pt-br': { title: 'O que os clientes dizem sobre', description: 'Avaliações publicadas na Microsoft Store e a análise editorial independente da Softpedia.', sourcePrefix: 'Ler na', dateLocale: 'pt-BR', storeLink: 'Ver todas as avaliações na Microsoft Store' },
-  it: { title: 'Cosa dicono i clienti di', description: 'Recensioni pubblicate nel Microsoft Store e la valutazione editoriale indipendente di Softpedia.', sourcePrefix: 'Leggi su', dateLocale: 'it-IT', storeLink: 'Tutte le recensioni sul Microsoft Store' },
-  nl: { title: 'Wat klanten zeggen over', description: 'Gepubliceerde recensies uit de Microsoft Store, plus Softpedia’s onafhankelijke redactionele beoordeling.', sourcePrefix: 'Lees op', dateLocale: 'nl-NL', storeLink: 'Alle recensies in de Microsoft Store' },
-  ja: { title: 'お客様の声：', description: 'Microsoft Store に掲載されたレビューと、Softpedia による独立した編集評価です。', sourcePrefix: '掲載元', dateLocale: 'ja-JP', storeLink: 'Microsoft Store のレビューをすべて見る' },
-  ko: { title: '고객들이 말하는', description: 'Microsoft Store에 게시된 리뷰와 Softpedia의 독립 편집 평가입니다.', sourcePrefix: '원문 보기', dateLocale: 'ko-KR', storeLink: 'Microsoft Store에서 모든 리뷰 보기' },
-  'zh-cn': { title: '客户如何评价', description: '来自 Microsoft Store 的公开评论，以及 Softpedia 的独立编辑评测。', sourcePrefix: '查看来源', dateLocale: 'zh-CN', storeLink: '在 Microsoft Store 查看全部评论' },
+const softpediaTestimonial: Testimonial = {
+  name: SOFTPEDIA_REVIEW.author,
+  title: 'Independent editorial review',
+  quote: SOFTPEDIA_REVIEW.quote,
+  rating: 4.5,
+  publishedAt: '2026-08-06',
+  source: SOFTPEDIA_REVIEW.href,
+  sourceLabel: SOFTPEDIA_REVIEW.publication,
 };
 
-const { locale = DEFAULT_LOCALE } = Astro.props as Props;
+const testimonials: Testimonial[] = topic === 'sorting'
+  ? [
+      brettTerpstraTestimonial,
+      softpediaTestimonial,
+      ...microsoftStoreTestimonials.filter(({ name }) => ['Deanna', 'Arthur', 'Lennox', 'Lori Jean'].includes(name)),
+    ]
+  : [
+      ...(platform === 'windows' ? [neatNetTricksTestimonial, softpediaTestimonial] : [brettTerpstraTestimonial]),
+      ...microsoftStoreTestimonials,
+      ...(platform === 'windows' ? [] : [softpediaTestimonial]),
+    ];
+
+const copyByLocale: Partial<Record<Locale, { title: string; description: string; sourcePrefix: string; dateLocale: string; storeLink: string }>> = {
+  en: { title: 'What people say about', description: 'Published reviews from Microsoft Store, plus independent editorial reviews.', sourcePrefix: 'Read on', dateLocale: 'en-US', storeLink: 'See all reviews on Microsoft Store' },
+  de: { title: 'Was Menschen über', description: 'Veröffentlichte Rezensionen aus dem Microsoft Store sowie unabhängige redaktionelle Bewertungen.', sourcePrefix: 'Lesen auf', dateLocale: 'de-DE', storeLink: 'Alle Rezensionen im Microsoft Store' },
+  fr: { title: 'Ce que les clients disent de', description: 'Avis publiés sur le Microsoft Store, ainsi que des évaluations éditoriales indépendantes.', sourcePrefix: 'Lire sur', dateLocale: 'fr-FR', storeLink: 'Voir tous les avis sur le Microsoft Store' },
+  es: { title: 'Lo que los clientes dicen de', description: 'Reseñas publicadas en Microsoft Store y evaluaciones editoriales independientes.', sourcePrefix: 'Leer en', dateLocale: 'es-ES', storeLink: 'Ver todas las reseñas en Microsoft Store' },
+  'pt-br': { title: 'O que os clientes dizem sobre', description: 'Avaliações publicadas na Microsoft Store e análises editoriais independentes.', sourcePrefix: 'Ler na', dateLocale: 'pt-BR', storeLink: 'Ver todas as avaliações na Microsoft Store' },
+  it: { title: 'Cosa dicono i clienti di', description: 'Recensioni pubblicate nel Microsoft Store e valutazioni editoriali indipendenti.', sourcePrefix: 'Leggi su', dateLocale: 'it-IT', storeLink: 'Tutte le recensioni sul Microsoft Store' },
+  nl: { title: 'Wat klanten zeggen over', description: 'Gepubliceerde recensies uit de Microsoft Store, plus onafhankelijke redactionele beoordelingen.', sourcePrefix: 'Lees op', dateLocale: 'nl-NL', storeLink: 'Alle recensies in de Microsoft Store' },
+  ja: { title: 'お客様の声：', description: 'Microsoft Store に掲載されたレビューと、独立したメディアによる編集評価です。', sourcePrefix: '掲載元', dateLocale: 'ja-JP', storeLink: 'Microsoft Store のレビューをすべて見る' },
+  ko: { title: '고객들이 말하는', description: 'Microsoft Store에 게시된 리뷰와 독립 매체의 편집 평가입니다.', sourcePrefix: '원문 보기', dateLocale: 'ko-KR', storeLink: 'Microsoft Store에서 모든 리뷰 보기' },
+  'zh-cn': { title: '客户如何评价', description: '来自 Microsoft Store 的公开评论，以及独立媒体的编辑评测。', sourcePrefix: '查看来源', dateLocale: 'zh-CN', storeLink: '在 Microsoft Store 查看全部评论' },
+};
+
 const copy = copyByLocale[locale] ?? copyByLocale.en!;
 ---
 
-<section id='reviews' class={styles.Testimonials} aria-labelledby='testimonials-title'>
+<section id='reviews' class={styles.Testimonials} aria-labelledby='testimonials-title' data-lastmod-ignore>
   <div class={styles.Testimonials__Container}>
     <div class={`${sectionHeaderStyles.SectionHeader}`}>
       <Heading id='testimonials-title' as='h2' className={sectionHeaderStyles.SectionHeader__Title}>
@@ -61,14 +111,16 @@ const copy = copyByLocale[locale] ?? copyByLocale.en!;
     <div class={styles.Testimonials__Grid}>
       {testimonials.map((testimonial) => (
         <article class={styles.TestimonialCard}>
-          <div class={styles.TestimonialCard__Rating}>
-            <StarRating
-              className={styles.TestimonialCard__Stars}
-              value={testimonial.rating}
-              label={`${testimonial.rating} out of 5 stars`}
-            />
-            <span>{testimonial.rating.toFixed(1)}</span>
-          </div>
+          {testimonial.rating !== undefined && (
+            <div class={styles.TestimonialCard__Rating}>
+              <StarRating
+                className={styles.TestimonialCard__Stars}
+                value={testimonial.rating}
+                label={`${testimonial.rating} out of 5 stars`}
+              />
+              <span>{testimonial.rating.toFixed(1)}</span>
+            </div>
+          )}
           <h3 class={styles.TestimonialCard__Title}>{testimonial.title}</h3>
           <blockquote class={styles.TestimonialCard__Quote} lang='en'>
             <Text as='p' size='sm'>{testimonial.quote}</Text>

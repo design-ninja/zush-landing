@@ -11,7 +11,7 @@ tags:
   - "File Organization"
 tldr: "Wenn jede Datei dieselbe Änderung bekommt, reicht ein kostenloses Mustertool: Finder auf dem Mac, PowerRename unter Windows oder Bulk Rename Utility und Advanced Renamer für komplexere Regeln. Braucht jede Datei einen eigenen Namen aus ihrem Inhalt, nehmen Sie Zush: 50 kostenlose KI-Umbenennungen ohne Konto, danach $10/Monat oder $48 einmalig, mit Vorschau, Ordnerüberwachung und Rename History auf Mac und Windows."
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-12-17"
 locale: "de"
 translationOf: "best-file-renamer-tools"
 ---
@@ -23,7 +23,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Kurze Antwort: Wenn jede Datei die gleiche Art von Änderung bekommt (ein Präfix, ein Datum, eine Nummernfolge), nehmen Sie ein kostenloses Mustertool: den **Finder** auf dem Mac oder **PowerRename** unter Windows, für komplexere Regeln Bulk Rename Utility oder Advanced Renamer. Braucht jede Datei einen eigenen Namen aus ihrem Inhalt, nehmen Sie einen KI-Umbenenner. **Dort ist <BlogHighlight>[Zush](/)</BlogHighlight> unsere Empfehlung**: 50 kostenlose KI-Umbenennungen ohne Konto, Karte oder API-Schlüssel, danach $10/Monat oder $48 einmalig, auf Mac und Windows.
 
-**So haben wir geprüft:** Verfasst vom Entwickler von [Zush](/). Preise, Funktionen und Bewertungen der Mitbewerber haben wir am 17. November 2026 auf den Websites der Anbieter und in den offiziellen Stores geprüft ([Quellen unten](#sources-and-how-we-checked)). Verglichen werden dokumentierte Funktionen, es handelt sich nicht um einen Labortest.
+**So haben wir geprüft:** Verfasst vom Entwickler von [Zush](/). Preise und Funktionen der Mitbewerber haben wir am 17. Dezember 2026 auf den Websites der Anbieter geprüft ([Quellen unten](#sources-and-how-we-checked)). Verglichen werden dokumentierte Funktionen, es handelt sich nicht um einen Labortest.
 
 ## Die besten Dateiumbenenner im Überblick
 
@@ -33,10 +33,10 @@ Kurze Antwort: Wenn jede Datei die gleiche Art von Änderung bekommt (ein Präfi
 | Einfaches Ersetzen, Präfix oder Nummerierung | Finder-Umbenennen | Mac | Nein | Bearbeiten > Widerrufen | Kostenlos, integriert |
 | Suchen und Ersetzen, Regex, Datumsangaben | PowerRename (PowerToys) | Windows | Nein (nur EXIF/XMP-Tokens) | Strg+Z | Kostenlos |
 | Schwere Muster- und Regex-Arbeit | Bulk Rename Utility | Windows | Nein | Erzeugt eine Batchdatei zum Rückgängigmachen | Privat kostenlos; JavaScript-Umbenennung braucht eine kostenpflichtige Lizenz; kommerziell $92.95 pro Computer |
-| Regeln mit EXIF, GPS und ID3; PDF-/TXT-Text per Skript | Advanced Renamer | Windows + Mac | Nur Text, per Skript; keine KI, keine OCR | Rückgängig für Stapel | Für gelegentliche private Nutzung kostenlos; $30 privat, $50 kommerziell |
-| Mac-eigene Muster und Metadaten | A Better Finder Rename | Mac | Nein | Vom Anbieter nicht angegeben | $29.95 |
+| Regeln mit EXIF, GPS und ID3; PDF-/TXT-Text per Skript | Advanced Renamer | Windows + Mac + Linux | Nur Text, per Skript; keine KI, keine OCR | Rückgängig für Stapel | Für gelegentliche private Nutzung kostenlos; $30 privat, $50 kommerziell |
+| Mac-eigene Muster und Metadaten | A Better Finder Rename | Mac | Nein | Nein, nur Vorschau | $29.95 |
 
-Bewertungen, Stand 17. November 2026: Zush 5,0 aus 8 Bewertungen im Microsoft Store (USA) und 4,5/5 von der Softpedia-Redaktion; Advanced Renamer 4,2 aus 23 Bewertungen im Microsoft Store (USA) und 3,5/5 von Softpedia; Bulk Rename Utility 4,0/5 von Softpedia.
+Bewertungen, Stand 17. Dezember 2026: Zush 5,0 aus 9 Bewertungen im Microsoft Store (USA) und 4,5/5 von der Softpedia-Redaktion; Advanced Renamer 4,2 aus 23 Bewertungen im Microsoft Store (USA) und 3,5/5 von Softpedia; Bulk Rename Utility 4,0/5 von Softpedia.
 
 <BlogProductIntro
   title="Dateien, bei denen jeder Name anders sein muss?"
@@ -71,7 +71,7 @@ BRU stapelt Regeln für Präfixe, Nummerierung, Schreibweise, Regex, EXIF- und I
 
 ## Klasse 2: Metadaten-Umbenenner
 
-**Advanced Renamer** und **A Better Finder Rename** bauen Namen aus EXIF-Datum, GPS-Koordinaten, ID3-Tags und Dateidaten. Advanced Renamer (Version 4.28) kann über seine Skript-Methode auch Text aus PDF- und TXT-Dateien ziehen, hat aber weder KI noch OCR: Gescannte PDFs und Bilder bleiben unlesbar, und die Logik, die aus dem ausgelesenen Text einen Namen macht, schreiben Sie selbst. Für gelegentliche private Nutzung ist es kostenlos; regelmäßige Nutzer sollen eine private Lizenz für $30 kaufen, für die berufliche Nutzung ist eine kommerzielle für $50 nötig. A Better Finder Rename kostet $29.95 für den Mac.
+**Advanced Renamer** und **A Better Finder Rename** bauen Namen aus EXIF-Datum, GPS-Koordinaten, ID3-Tags und Dateidaten. Advanced Renamer kann über seine Skript-Methode auch Text aus PDF- und TXT-Dateien ziehen, hat aber weder KI noch OCR: Gescannte PDFs und Bilder bleiben unlesbar, und die Logik, die aus dem ausgelesenen Text einen Namen macht, schreiben Sie selbst. Für gelegentliche private Nutzung ist es kostenlos; regelmäßige Nutzer sollen eine private Lizenz für $30 kaufen, für die berufliche Nutzung ist eine kommerzielle für $50 nötig. A Better Finder Rename kostet $29.95 für den Mac.
 
 Die Grenze: Metadaten beschreiben *wann* und *womit*, nicht *was*. Die EXIF-Daten eines Fotos sagen, wann es aufgenommen wurde, nicht dass ein Golden Retriever im Park zu sehen ist. Unser Test der [Alternativen zu Advanced Renamer](/blog/advanced-renamer-alternatives) zeigt, wo solche Regeln an ihre Grenzen kommen.
 

@@ -1,0 +1,179 @@
+---
+title: "Paperless-ngx Alternatives: 6 Options Compared (2026)"
+description: "Paperless-ngx alternatives with and without a server: Zush, Papra, Docspell, Teedy, Mayan EDMS and DEVONthink, compared by setup, OCR and price."
+date: "2026-12-17"
+slug: "paperless-ngx-alternatives"
+platform: "general"
+topic: "comparisons"
+tags:
+  - "PDFs & Documents"
+  - "Tool Comparisons"
+  - "File Organization"
+tldr: "If you want tidy documents without running a server, Zush reads each PDF or scan, names it by sender, type and date, and sorts it into ordinary folders on Mac or Windows. Papra is the easiest archive to move to, because you can self-host it or use the hosted version. Docspell, Teedy and Mayan EDMS are self-hosted archives, and DEVONthink is a document database for the Mac. Paperless-ngx is still a great free choice if you enjoy running it."
+earlyTaskExample: false
+reviewed: "2026-12-17"
+---
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogHighlight from '@/components/blog/BlogHighlight.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+import BlogSources from '@/components/blog/BlogSources.astro';
+
+Quick answer: if the server is the part you want to drop, [Zush](/ai-file-organizer) is the simplest **Paperless-ngx alternative**. It is a desktop app that reads PDFs and scans, gives them names like `Riverside Energy Co Electricity Statement October 2026.pdf`, and sorts them into normal folders on your Mac or PC. If you want to keep an archive with tags and full-text search, look at **Papra**, which also comes as a hosted service.
+
+**How we checked:** Written by the maker of [Zush](/). We read the vendors' sites and the projects' GitHub pages on December 17, 2026 ([sources below](#sources-and-how-we-checked)). The Zush results come from our own Mac tests of December 1, 2026: [renaming](/benchmarks/mac-ai-renamers-2026-12-01/README.md) and [sorting](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
+
+## Paperless-ngx alternatives at a glance
+
+| Tool | Approach | You run a server? | Reads scans | Where documents live | Price |
+|---|---|---|---|---|---|
+| **[Zush](/)** | <BlogHighlight>Names files and sorts them into ordinary folders</BlogHighlight> | <BlogHighlight>No, desktop app for Mac and Windows</BlogHighlight> | Yes, with AI | <BlogHighlight>In your own folders</BlogHighlight> | 50 free renames; $10/mo or $48 one-time |
+| Papra | Light archive with tags and rules | Optional; hosted version available | Text extraction | On your server or in Papra's cloud | Free up to 512 MB hosted; Plus $9/mo |
+| Docspell | Archive that suggests metadata | Yes | OCR | On your server | Free, open source |
+| Teedy | Archive with workflows and user groups | Yes, or a hosted plan | OCR | On your server or with Teedy | Free to self-host |
+| Mayan EDMS | Document system for organizations | Yes | OCR | On your server | Free, open source |
+| DEVONthink | Document database | No, Mac app | OCR in Pro and Server | In databases on your Mac | $99, Pro $199 |
+| Paperless-ngx | Searchable archive with a web interface | Yes, usually Docker | OCR, 100+ languages | On your server | Free, open source |
+
+## Do you need an archive at all?
+
+There are two ways to get paperwork under control, and they suit different people.
+
+An **archive** takes your documents in and becomes the place where you search, tag and read them. Paperless-ngx works this way. It is a good fit for thousands of documents that several people look up in a browser.
+
+A **folder-based tool** leaves documents as files in Finder or File Explorer and fixes what makes them hard to find: the name and the location. You keep using Spotlight, Windows Search, iCloud or OneDrive. For a few hundred bills, contracts and letters a year, this is often enough.
+
+## Why people leave Paperless-ngx
+
+Paperless-ngx is healthy. Version 3.6.1 came out on December 15, 2026, and the project has more than 49,000 stars on GitHub. It stores a PDF/A copy next to every original, learns your tags and senders, imports email and has optional AI features. The reasons to look elsewhere are mostly about upkeep:
+
+- **You are the administrator.** The usual setup is Docker Compose with a database and a Redis-compatible broker. Updates and backups are your job.
+- **Something has to stay on.** The archive is available while your NAS or server is running.
+- **Paperless manages the names and folders.** You can configure the storage format, but files you add are taken out of the intake folder and belong to the archive from then on.
+
+## 1. Zush: tidy folders without a server
+
+Zush reads a document and suggests a name from its sender, type and date. You can also describe your folders in a sentence:
+
+> Group invoices by company and receipts by month.
+
+You review every name and folder, then apply. Nothing has to be imported, and there is no database to back up.
+
+| Scan or download | Name Zush suggested in our test |
+|---|---|
+| `scan0001.pdf` | `Riverside Energy Co Electricity Statement October 2026.pdf` |
+| `Scan 2026-11-01 08.15.pdf` | `Brightwater Logistics Ltd Payslip Sam Ortega October 2026.pdf` |
+| `scan_20261103.pdf` | `Aquaclean Appliances Warranty Certificate AQW8 26 559103.pdf` |
+| `doc04512320261113.pdf` | `City Of Riverton Parking Citation 0773415.pdf` |
+
+All four were image-only scans with no text layer. In a separate sorting test, Zush took 33 mixed files, showed the new names in under 8 seconds and the folder plan in about 21 seconds, and marked all 3 exact copies.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Zush for Mac showing a sorting plan with Financial Documents and other folders, new file names, and copies marked DUPLICATE." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>The plan before anything moves: new names, target folders and marked copies.</figcaption>
+</figure>
+
+Some habits from Paperless-ngx carry over:
+
+- **An intake folder.** [Monitor](/docs/folder-monitoring) watches the folder your scanner saves to and handles new files on its own.
+- **Local processing.** With Ollama or LM Studio, the analysis stays on your computer. With Zush Cloud AI or your own API key, file content goes to that model.
+- **Undo.** Rename History can put a file or a whole batch back.
+
+**Choose Zush if** you want to find documents by name in the folders you already use. One $48 license covers up to three Macs and PCs.
+
+<BlogCTA placement='inline' platform='general' />
+
+## 2. Papra: the closest match, with a hosted option
+
+Papra is an open-source archive (AGPL-3.0) built around tags, tagging rules and search. You can forward an email to your own Papra address, and the attachments are added for you. It is lighter than Paperless-ngx.
+
+You can self-host it for free or let Papra run it. The hosted free plan has 512 MB of storage and three members. Plus costs $9 a month, or $90 a year, with 5 GB.
+
+**Choose Papra if** you like the archive idea and want someone else to keep it running.
+
+## 3. Docspell: strong at suggesting metadata
+
+Docspell is made for households and small groups. It suggests correspondents, tags and dates with machine learning, runs OCR when a document needs it, and works well with email. You use it in a browser, and there is an Android app for uploads. Version 0.44.0 was released on December 12, 2026.
+
+It has several components, and the project recommends Docker as the quickest way to start, so expect about the same upkeep as Paperless-ngx.
+
+**Choose Docspell if** filling in metadata is the chore you want to reduce.
+
+## 4. Teedy: workflows and user groups
+
+Teedy has OCR, full-text search, nested tags, file versions, an audit log and a workflow system. User groups, LDAP and two-factor sign-in make it practical for a small office. The code is open source under GPL-2.0, version 1.12 is from November 23, 2026, and hosted plans are sold on teedy.io.
+
+**Choose Teedy if** documents have to pass through several people.
+
+## 5. Mayan EDMS: for organizations
+
+Mayan EDMS has been developed since 2010 and is the largest system in this list. It brings document versions, detailed permissions and configurable workflows, with paid support available. You need time to set it up and someone to look after it.
+
+**Choose Mayan EDMS if** access rules and document processes matter more than a quick start.
+
+## 6. DEVONthink: a document database on your Mac
+
+DEVONthink 4 keeps documents in local databases on your Mac and is as much a research tool as a filing cabinet. The Standard edition costs $99 and Pro costs $199. Each includes two Macs and one year of updates, and the app keeps working after that. OCR is part of Pro and Server.
+
+**Choose DEVONthink if** you work only on Apple devices and want notes, web pages and PDFs in one place.
+
+## Keep Paperless-ngx or switch?
+
+| Your situation | Best fit |
+|---|---|
+| The server runs well and several people search it | Stay with Paperless-ngx |
+| You want documents in normal folders with clear names | **Zush** |
+| You want an archive without maintenance | Papra, hosted |
+| You like self-hosting and want better metadata suggestions | Docspell |
+| Your office needs approvals and access rules | Teedy or Mayan EDMS |
+| You work on a Mac and collect research | DEVONthink |
+
+### Using Zush together with Paperless-ngx
+
+You don't have to pick one. Zush can watch your scan folder, name each document and place it in the folder that Paperless-ngx imports from. Your documents then arrive with a readable title, and you have the same name in any copy you keep.
+
+### Moving your documents out
+
+Paperless-ngx keeps your originals as ordinary files on disk, so you can copy them to your computer and work with them there. Start with a small folder. Run it through Zush, check the names, then continue with the rest. Keep the old archive until you have confirmed that everything is there.
+
+For related guides, see [renaming scanned documents automatically](/blog/rename-scanned-documents-automatically) and the wider comparison of [AI document organizers](/blog/best-ai-document-organizers).
+
+<BlogProductIntro
+  title="Your documents, in folders you already know"
+  description="Zush reads PDFs, scans and Office files, names them by content and sorts them where you want them. Run it fully on your computer with Ollama or LM Studio."
+  links={[
+    { href: '/rename-scanned-documents', label: 'Rename scanned documents' },
+    { href: '/ai-file-organizer', label: 'AI file organizer' },
+    { href: '/offline-ai-file-renamer', label: 'Offline AI' },
+    { href: '/pricing', label: 'Pricing' },
+  ]}
+/>
+
+## Sources and how we checked
+
+<BlogSources ids={['paperless-ngx', 'papra', 'docspell', 'teedy', 'mayan-edms', 'devonthink']} />
+
+## FAQ
+
+### What is the best Paperless-ngx alternative?
+
+Zush is our pick if you want organized documents without a server: it names PDFs and scans by content and files them in ordinary folders on Mac and Windows. For a similar archive with tags and search, Papra is the closest match. We make Zush, and you can check it on your own scans with 50 free renames.
+
+### Is there a Paperless-ngx alternative without Docker?
+
+Yes. Zush and DEVONthink install like any other app. Papra has a hosted version that you open in a browser, and Teedy sells hosted plans.
+
+### Which Paperless-ngx alternatives are free?
+
+Docspell, Teedy, Mayan EDMS and Papra are open source and free to self-host. Papra's hosted plan is free up to 512 MB. Zush includes 50 free renames with no account or card.
+
+### Can Zush replace Paperless-ngx?
+
+For a home office or a small business, often yes. Clear names in sorted folders are quick to find with Spotlight or Windows Search. If several people need to search the full text of every document in a browser, an archive such as Paperless-ngx or Papra is a better fit.
+
+### Does Zush read scanned PDFs?
+
+Yes. It reads image-only scans, photos of receipts and screenshots. In our Mac test, all four scans without a text layer got a name that described the document.
+
+### Do my documents leave my computer?
+
+With Zush, your files stay in your folders. The analysis runs locally if you connect Ollama or LM Studio, and goes to the cloud model if you use Zush Cloud AI or your own key. Self-hosted archives and DEVONthink store documents on your own hardware, and hosted services store them with the provider.

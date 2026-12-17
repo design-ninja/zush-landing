@@ -68,7 +68,7 @@ export const home: HomeCopy = {
     },
     "audioSupport": {
       "title": "Prise en charge audio",
-      "description": "Renommez MP3, M4A, WAV, FLAC, OGG, WebM et MPGA avec métadonnées intégrées, reconnaissance, transcriptions et champs audio."
+      "description": "Renommez MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM et MPGA (sous Windows, aussi WMA et Opus) avec métadonnées intégrées, reconnaissance, transcriptions et champs audio."
     },
     "customPatterns": {
       "title": "Modèles personnalisés",
@@ -409,7 +409,7 @@ export const home: HomeCopy = {
     },
     {
       "question": "Prenez-vous en charge l’audio ou la vidéo ?",
-      "answer": "Zush prend en charge les vidéos MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI et WMV, ainsi que les fichiers audio MP3, M4A, WAV, FLAC, OGG, WebM et MPGA. L’audio peut utiliser les métadonnées, la reconnaissance et le contexte de transcription."
+      "answer": "Zush prend en charge les vidéos MP4, MOV, M4V, MPEG, 3GP, TS, MTS, M2TS, DV, VOB, MKV, AVI et WMV, ainsi que les fichiers audio MP3, M4A, WAV, FLAC, AAC, AIFF, OGG, WebM et MPGA, et, sous Windows, WMA et Opus. L’audio peut utiliser les métadonnées, la reconnaissance et le contexte de transcription."
     },
     {
       "question": "Puis-je être remboursé si cela ne me convient pas ?",
@@ -1384,7 +1384,7 @@ export const professions: ProfessionLocaleCopy = {
         },
         {
           "question": "Zush déplace-t-il ou télécharge-t-il mes fichiers photo et vidéo ?",
-          "answer": "Zush renomme les fichiers sur place, sans les déplacer vers une nouvelle bibliothèque ni les stocker. Le traitement cloud peut envoyer un extrait compact destiné à l’analyse ; BYOK utilise votre compte fournisseur ; l’IA hors ligne conserve sur l’appareil l’analyse des contenus pris en charge."
+          "answer": "Zush renomme les fichiers sur place ou, si vous activez le tri en dossiers, les range dans les dossiers que vous décrivez. Vous vérifiez les deux avant d’appliquer. Zush n’importe jamais les fichiers dans une bibliothèque séparée et ne les stocke pas. Le traitement cloud peut envoyer un extrait compact destiné à l’analyse ; BYOK utilise votre compte fournisseur ; l’IA hors ligne conserve sur l’appareil l’analyse des contenus pris en charge."
         }
       ]
     },

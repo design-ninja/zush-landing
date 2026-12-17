@@ -1,5 +1,212 @@
 # Changelog
 
+## [3.23.7.0] - 2026-12-18
+
+### Improved
+- The app icon has a refreshed look.
+- Batches with many large PDF files need much less memory.
+
+### Fixed
+- The Document Date block now takes the date printed in the document instead of the file's creation date. It needs AI analysis for this and stays empty when a document has no date.
+- Dates written with dots, such as 04.11.2026, are read day first whatever the region set in Windows.
+- Names of purchase orders now use the supplier instead of the buyer who issued the order.
+- Numbers and codes found deep inside a long PDF are no longer lost before the file is analyzed.
+
+
+## [3.23.6.0] - 2026-12-16
+
+### Fixed
+- A batch no longer gets stuck when Windows stops responding while it reads the sound of a video. That video is analyzed from its frames and name, and the other files continue.
+- Cancel now works right away even when Windows does not finish reading a file.
+- Undo now also removes an empty folder that sorting created when the folder is marked read-only.
+
+
+## [3.23.5.0] - 2026-12-14
+
+### Fixed
+- A file that was edited or replaced after its analysis is no longer renamed with a name for its old content. In AI Rename it is marked so you can choose Retry analysis, and in monitored folders it is analyzed again.
+- Writing properties to PNG and PDF files now keeps the other details that apps stored in them, such as author, copyright and rating, and XMP sidecar files made by other apps are no longer removed.
+- If another program saves a file while Zush writes its properties, during a rename or an Undo, Zush keeps that program's version. Undo and Restore with New Name now tell you when they kept such a version instead of restoring the properties.
+- Undo All now restores every step of a file with embedded properties that was renamed several times.
+- When properties cannot be written to a PNG or PDF file, Zush now shows a warning instead of skipping it silently, and properties are now written to files with very long names.
+- Long generated names now leave room for the XMP file that is renamed together with the file.
+- Monitoring no longer skips a new file saved under a name that Zush gave to an earlier file.
+- After a switch to Offline AI or a pause, files that were already prepared are no longer sent to a cloud provider, and the folders for files waiting to be sorted are planned with the AI mode you use now.
+- Resuming monitoring after a provider problem no longer renames files in a folder you removed from monitoring in the meantime.
+- If Ollama cannot be turned on, Zush keeps the AI mode you used before.
+- Zush no longer applies an outdated account state when several account checks finish out of order.
+
+
+## [3.23.4.0] - 2026-12-11
+
+### Improved
+- AI Rename now prepares a batch in list order, so the files at the top of the list get their names first.
+- Batches with scanned PDFs are analyzed much faster, especially on displays scaled above 100%.
+- Large photos without text are prepared for analysis faster.
+
+
+## [3.23.3.0] - 2026-12-11
+
+### Improved
+- Scanned PDFs are read at full resolution, and up to five of their pages are used, so their names are more accurate. Japanese and Chinese text recognized in images no longer gets spaces between characters.
+- Text files, CSV files and music tags saved in older Japanese, Korean and Chinese encodings are now read correctly.
+- In names with Japanese, Korean or Chinese text, Title Case keeps Latin capitals, as in "国内EC市場", and the hyphens in codes such as "AP-500".
+- Quitting Zush while Rename All is running now waits for the files being renamed, so Activity keeps a record of every change. Stop and Quit skips the files that have not started yet.
+
+### Fixed
+- Undo for a file on a disconnected drive or network folder now asks you to reconnect it and keeps its record, instead of saying the file no longer exists. Undo All shows these files as skipped.
+- PRO subscribers no longer lose PRO for a while when their subscription renews.
+
+
+## [3.23.2.0] - 2026-12-10
+
+### Improved
+- The link for buyers in the PRO window and in About is now called "Restore purchase". When the PRO window opens because the free credits ran out, it shows only the plans.
+
+### Fixed
+- When the free credits ran out while renaming from the File Explorer context menu or a monitored folder, the PRO window now opens, and monitoring no longer stops until Zush is restarted.
+- A batch of PDF files no longer gets stuck when Windows does not finish drawing a PDF page. That file is analyzed without its page images.
+- A PDF that Windows cannot draw no longer stops thumbnails from appearing for other files in AI Rename and Activity.
+
+
+## [3.23.1.0] - 2026-12-08
+
+### Improved
+- Speech in audio and video files is uploaded in a much smaller format, so cloud analysis of these files is faster on slow connections.
+- Activity and AI Rename rows grow with the Windows text size setting, and a long file name ends in an ellipsis and shows in full in a tooltip.
+
+### Fixed
+- A batch of videos no longer gets stuck when reading the speech of one video does not finish. That video is analyzed from its frames and name.
+- Undo in Activity now shows a message when it cannot run yet or fails, instead of doing nothing.
+
+
+## [3.23.0.0] - 2026-12-06
+
+### Improved
+- Auto folder sorting now splits the main new folder into subfolders even when a few files go to other folders, keeps one-off vendors in the main folder, and treats names like "Acme" and "Acme Inc." as one vendor.
+
+### Fixed
+- When Undo cannot move a file because another app has it open, Zush now names that app so you can close it and undo again.
+- On the free plan, a file Zush cannot read no longer holds on to a free credit: the credit goes to the next file waiting for PRO.
+- An empty CSV or TSV file no longer uses a free credit.
+- Zush now retries more kinds of brief server errors, such as during a license check, before showing a problem.
+
+
+## [3.22.0.0] - 2026-12-04
+
+### Added
+- Zush now reads HTML pages and AAC, AIFF, WMA and Opus audio files.
+- Auto folder sorting can also split a batch into subfolders by person, project or event.
+- If a PRO purchase in the browser is left unfinished, Zush offers to continue it when you come back.
+
+### Improved
+- On the free plan, Zush analyzes as many files as your free credits cover without asking first, and the rest wait for PRO.
+- Dropping only archives, such as ZIP files, now explains that the files need to be extracted first.
+- The PRO window notes that VAT may apply depending on your country and that payment is handled securely by Paddle.
+
+
+## [3.21.0.0] - 2026-12-03
+
+### Added
+- When Auto folder sorting would put every file into one new folder, it now splits them into clearer subfolders, such as by vendor, app, trip, year or month.
+
+### Improved
+- Text in images is recognized two images at a time, so batches of images and scanned documents are analyzed faster.
+
+### Fixed
+- The AI Rename drop zone prompt no longer says you can click it to select files. Use the Select files button instead.
+
+
+## [3.20.0.0] - 2026-12-02
+
+### Added
+- Templates can write your own text, such as "Unknown", in place of a naming block that has no value. Choose it under When nothing is found in the template editor.
+- Filter Activity by AI Rename, Monitor, Explorer, Sort or Duplicates, search it by file name, and scroll through up to 5,000 recent files.
+
+### Improved
+- Custom AI Block instructions can be up to 1,000 characters.
+- The naming preview shows sample text for every block in the pattern.
+- Cloud AI analysis retries once when a request fails before it reaches the server.
+- The template editor scrolls at a normal speed with the mouse wheel and touchpad.
+- The subfolder offer's dismiss button now reads Skip subfolders.
+
+### Fixed
+- Cloud AI analysis works behind corporate proxies that require Windows sign-in.
+- Local Ollama analysis fits long text to the model's context when the server unloads the model right after loading it.
+
+
+## [3.19.9.0] - 2026-11-29
+
+### Added
+- Preview and edit the metadata tags AI Rename will write to each file before renaming.
+- AI Rename flags files when the suggested name matches the current one. Use Retry unchanged to request a different name.
+
+### Improved
+- Rename errors explain why access was denied. Long messages appear as a short note with the full text on hover.
+- Video analysis starts sooner and checks the first 90 seconds for speech.
+- List thumbnails stay sharp for tall or wide images, including long screenshots.
+- AI Rename shows when it is regenerating names for files that already have suggestions.
+- The naming block add button and row action buttons take up less space.
+
+### Fixed
+- Batch analysis can continue when Windows stalls while reading a file's media properties.
+- Clicking the background of the AI Rename drop zone no longer opens the file picker.
+- Corrected a spelling error in Portuguese reports.
+
+
+## [3.19.8.0] - 2026-11-26
+
+### Improved
+- Videos and multi-page PDFs are shown to the AI as larger frames laid out in their own shape instead of small squares, so it sees more detail.
+- Adding many videos uses much less memory: Zush decodes at most three videos at a time, and AI tags for a list are prepared one file at a time in the background. Rename then only analyzes the files that are not done yet.
+
+### Fixed
+- Zush could freeze and close after adding videos on some graphics drivers. If the video decoder crashes, Zush now uses the File Explorer thumbnail for videos from then on.
+- A Microsoft Store update closed Zush as not responding and left it closed until the next sign-in. Zush now closes properly for the update and asks Windows to start it again in the tray afterwards.
+- Crash reports from the Microsoft Store version were never sent, even with crash reporting allowed.
+- When Offline AI ran out of time on every file while sorting a folder, the error did not say that the model had timed out.
+
+
+## [3.19.7.0] - 2026-11-26
+
+### Added
+- Rename with Zush in the File Explorer context menu now works on folders. Right-click one or more folders, or folders and files together, and Zush renames the files directly inside them. Files in subfolders stay as they are, and a large folder is renamed up to the batch limit. Available in the Microsoft Store version.
+- A Reanalyze button in AI Rename runs the analysis again for files that failed because of a timeout, a network problem or a server error.
+
+### Improved
+- Text, Markdown, JSON, CSV and Word files now show a preview of their text in AI Rename instead of a placeholder.
+- Undo All removes the empty folders that sorting created for the files it puts back. Folders that were there before, or that still hold files, stay.
+- The Undo All and Clear Activity confirmations show how many entries they will affect, not just the ones loaded on screen.
+- Diagnostic reports no longer include file paths or file names.
+
+### Fixed
+- After monitoring paused because of an AI provider error, saving settings could discard the files that were waiting, and monitoring stayed off after a restart.
+- A brief "too many requests" response could show the upgrade prompt and use up the free renames left.
+- Files added to AI Rename near the end of an analysis could stay waiting.
+- Monitoring and AI Rename could both try to rename the same file.
+- Undo All could list files it had already put back as needing review.
+- With the desktop in focus, the shortcut could rename a file selected in a File Explorer window in the background.
+- Undo could stay unavailable for a file if Zush closed while it was saving the file's title and description.
+- Zush could close when checking a Gemini or Claude API key that contained a line break, when files were dragged in from some apps, or when reading some damaged files.
+- Offline speech recognition could fail on a valid file while antivirus software briefly held a temporary file.
+- Memory use grew each time you went back to AI Rename or AI Modes.
+
+
+## [3.19.6.0] - 2026-11-23
+
+### Added
+- A Financial Statements template for bank, card, mortgage, loan and investment statements. Files are named by statement date, institution, account holder and account number.
+
+### Improved
+- The template editor asks before closing with unsaved changes, so you can save them, discard them or keep editing. This includes changes to rename rules and to a template's name, description, icon and color.
+- The rename rules help text now explains that rules apply to every file in the template and should describe how to name files, not give a name.
+- Folder rules can now be up to 5,000 characters long, up from 2,000.
+- The Smart Metadata section now explains what is saved to renamed files and where it appears in File Explorer.
+
+### Changed
+- Client Meeting Notes, Store Orders & Shipping and Travel Bookings are no longer included in new installs. If you already have them, they stay.
+
+
 ## [3.19.5.0] - 2026-11-19
 
 ### Added

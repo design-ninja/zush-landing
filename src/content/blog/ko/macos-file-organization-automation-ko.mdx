@@ -11,7 +11,7 @@ tags:
   - "자동화"
   - "파일 구성"
 tldr: "Zush는 뒤섞인 파일에 내용에 맞는 이름을 붙이고, AI로 폴더에 나눠 넣을 수도 있습니다. 먼저 수동 묶음으로 미리 보고, 대상 폴더와 Folder rules를 Template에 저장한 뒤 Monitor에 지정하면 새로 들어오는 파일에도 적용됩니다. Folder rules는 날짜나 파일 형식으로도 분류합니다. Smart Folders는 저장된 보기 용도이고, Automator는 고정된 규칙 하나에, Hazel은 스크립트를 실행하거나 오래된 파일을 보관하는 규칙에 맞습니다."
-reviewed: "2026-11-20"
+reviewed: "2026-12-01"
 ---
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -112,6 +112,22 @@ ls -1 ~/Downloads | wc -l
 시험을 마친 대상 폴더와 규칙은 Template에 저장하세요. 그 Template을 **Monitor**에 지정하면 감시 폴더 바로 아래로 새로 들어오는 파일의 이름을 바꾸고 분류합니다. 이미 처리한 파일을 거슬러 올라가 다시 정리하지는 않습니다. 분류를 끄고 원래 대상을 선택해 두면 파일은 지금 있는 폴더에 그대로 남습니다.
 
 자세한 방법은 [Mac 분류 단계별 가이드](/blog/sort-files-into-folders-with-ai-mac)를 따라 하거나 [폴더 분류 문서](/docs/folder-sorting)와 [Folder rules 예시 30개](/blog/ai-folder-sorting-prompts)를 참고하세요.
+
+## Mac 테스트에서 확인한 것
+
+2026년 12월 1일, Zush 팀은 Mac 이름 변경 앱들에 테스트 파일 30개(문서 20개, 그중 4개는 텍스트 레이어가 없는 스캔, RAW와 HEIC를 포함한 사진 10장)를 맡겼고, Mac 분류 앱들에는 같은 파일에 똑같은 사본 3개를 더해 맡겼습니다. 저희가 직접 한 테스트이며 독립적인 리뷰는 아닙니다.
+
+- **분류:** Zush, Files Magic AI, Floxtop은 33개 파일을 모두 폴더로 옮겼고, Sortio는 30개와 사본 3개, RenameClick은 26개를 옮겼습니다. Zush(33개)와 RenameClick(26개)은 같은 과정에서 이름도 바꿨습니다.
+- **이름 변경:** Zush는 파일 30개의 이름을 모두 바꿨고, 무엇이든 바꾸기 전에 모든 이름을 보여 줬습니다. 이름 정확도는 NameQuick이 가장 높았고(10점 만점에 8.7, Zush 8.3), 기본값으로 곧바로 이름을 바꾸며 "Review first" 설정도 있습니다.
+- **실행 취소:** 모든 분류 앱이 한 번에 33개 파일을 모두 복원했습니다. Zush, NameQuick, RenameClick, Files Magic AI는 이름 변경 묶음을 클릭 한 번으로 되돌리고, FilesDesk와 Floxtop은 파일을 하나씩 되돌립니다.
+- **중복:** Zush는 똑같은 사본 3개를 모두 이름에 표시했고, Sortio는 3개를 모두 `_Duplicates` 폴더로 옮겼습니다.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac용 Zush 분류 미리보기. 33개 파일을 Financial Documents 등 폴더별로 묶고 사본에 DUPLICATE 표시, 아래에 Rename & sort 버튼." width="736" height="560" loading="lazy" decoding="async" />
+  <figcaption>Mac 테스트의 Zush: 파일이 옮겨지기 전에 새 이름과 대상 폴더를 모두 보여 주고, 똑같은 사본에는 DUPLICATE를 표시합니다.</figcaption>
+</figure>
+
+테스트 Mac: Apple M5와 16GB 메모리를 갖춘 MacBook, macOS 26.6.2, 앱은 네이티브로 실행했고 NameQuick은 두 번째 Apple M5 MacBook Pro에서 실행했습니다. Zush는 Pro 라이선스로, 경쟁 앱은 무료 요금제나 데모로, RenameClick은 저희 OpenAI 키로 실행했습니다. 전체 결과: [Mac 이름 변경 앱](/benchmarks/mac-ai-renamers-2026-12-01/README.md), [Mac 분류 앱](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 
 ## Smart Folders 단계별 설정
 
