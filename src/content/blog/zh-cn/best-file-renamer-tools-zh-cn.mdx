@@ -11,7 +11,7 @@ tags:
   - "File Organization"
 tldr: "如果每个文件做的是同样的改动，免费的规则工具就够了：Mac 上用 Finder，Windows 上用 PowerRename，规则更复杂时用 Bulk Rename Utility 或 Advanced Renamer。如果每个文件都需要根据内容取专属名称，就用 Zush：50 次免费 AI 重命名，无需账号，之后 $10/月或 $48 一次性买断，在 Mac 和 Windows 上提供预览、文件夹监控和 Rename History。"
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-12-17"
 locale: "zh-cn"
 translationOf: "best-file-renamer-tools"
 ---
@@ -23,7 +23,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 快速结论：如果每个文件要做的是同一类改动（前缀、日期、编号序列），就用免费的规则工具：Mac 上用 **Finder**，Windows 上用 **PowerRename**，规则更复杂时用 Bulk Rename Utility 或 Advanced Renamer。如果每个文件都需要根据内容取专属名称，就用 AI 重命名工具。**这方面我们推荐 <BlogHighlight>[Zush](/)</BlogHighlight>**：50 次免费 AI 重命名，无需账号、银行卡或 API 密钥，之后 $10/月或 $48 一次性买断，支持 Mac 和 Windows。
 
-**我们如何核查：** 本文由 [Zush](/) 的开发者撰写。竞品的价格、功能和评分均于 2026 年 11 月 17 日在厂商官网和官方应用商店核查（[来源见下文](#sources-and-how-we-checked)）。本文比较的是有文档记载的功能，并非实验室测试。
+**我们如何核查：** 本文由 [Zush](/) 的开发者撰写。竞品的价格和功能均于 2026 年 12 月 17 日在厂商官网核查（[来源见下文](#sources-and-how-we-checked)）。本文比较的是有文档记载的功能，并非实验室测试。
 
 ## 最佳文件重命名工具一览
 
@@ -33,10 +33,10 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | 简单替换、加前缀或编号 | Finder 重命名 | Mac | 否 | 编辑 > 撤销 | 免费，系统自带 |
 | 搜索替换、正则表达式、日期 | PowerRename（PowerToys） | Windows | 否（仅 EXIF/XMP 标记） | Ctrl+Z | 免费 |
 | 繁重的规则和正则任务 | Bulk Rename Utility | Windows | 否 | 生成用于撤销的批处理文件 | 个人使用免费；JavaScript 重命名需付费许可证；商业用途每台电脑 $92.95 |
-| EXIF、GPS 和 ID3 规则；通过脚本提取 PDF/TXT 文本 | Advanced Renamer | Windows + Mac | 仅文本，需借助脚本；无 AI 或 OCR | 批量撤销 | 轻度个人使用免费；个人版 $30，商业版 $50 |
-| Mac 原生的规则和元数据 | A Better Finder Rename | Mac | 否 | 厂商未说明 | $29.95 |
+| EXIF、GPS 和 ID3 规则；通过脚本提取 PDF/TXT 文本 | Advanced Renamer | Windows + Mac + Linux | 仅文本，需借助脚本；无 AI 或 OCR | 批量撤销 | 轻度个人使用免费；个人版 $30，商业版 $50 |
+| Mac 原生的规则和元数据 | A Better Finder Rename | Mac | 否 | 无，仅有预览 | $29.95 |
 
-评分（截至 2026 年 11 月 17 日）：Zush 在美国区 Microsoft Store 获得 5.0 分（8 个评分），Softpedia 编辑评分 4.5/5；Advanced Renamer 在美国区 Microsoft Store 获得 4.2 分（23 个评分），Softpedia 评分 3.5/5；Bulk Rename Utility 的 Softpedia 评分为 4.0/5。
+评分（截至 2026 年 12 月 17 日）：Zush 在美国区 Microsoft Store 获得 5.0 分（9 个评分），Softpedia 编辑评分 4.5/5；Advanced Renamer 在美国区 Microsoft Store 获得 4.2 分（23 个评分），Softpedia 评分 3.5/5；Bulk Rename Utility 的 Softpedia 评分为 4.0/5。
 
 <BlogProductIntro
   title="每个文件的名称都必须不一样？"
@@ -71,7 +71,7 @@ BRU 在一个密集的窗口里叠加前缀、编号、大小写、正则表达�
 
 ## 第二类：元数据重命名工具
 
-**Advanced Renamer** 和 **A Better Finder Rename** 根据 EXIF 日期、GPS 坐标、ID3 标签和文件日期生成名称。Advanced Renamer（4.28 版）还能通过脚本方法从 PDF 和 TXT 文件中提取文本，但它没有 AI 或 OCR，所以扫描的 PDF 和图片仍然无法读取，把提取的文本转换成名称的逻辑也要你自己写。它对轻度个人使用免费；经常使用的用户需要购买 $30 的个人许可证，工作用途需要 $50 的商业许可证。A Better Finder Rename 为 Mac 版，售价 $29.95。
+**Advanced Renamer** 和 **A Better Finder Rename** 根据 EXIF 日期、GPS 坐标、ID3 标签和文件日期生成名称。Advanced Renamer 还能通过脚本方法从 PDF 和 TXT 文件中提取文本，但它没有 AI 或 OCR，所以扫描的 PDF 和图片仍然无法读取，把提取的文本转换成名称的逻辑也要你自己写。它对轻度个人使用免费；经常使用的用户需要购买 $30 的个人许可证，工作用途需要 $50 的商业许可证。A Better Finder Rename 为 Mac 版，售价 $29.95。
 
 局限在于，元数据描述的是*何时*和*用什么拍的*，而不是*拍了什么*。照片的 EXIF 只说明拍摄时间，不会告诉你画面里是一只在公园里的金毛寻回犬。我们的 [Advanced Renamer 替代品](/blog/advanced-renamer-alternatives) 评测说明了这些规则在哪里会失效。
 

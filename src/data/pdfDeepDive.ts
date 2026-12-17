@@ -119,6 +119,7 @@ const PDF_DEEP_DIVE_COPY: Partial<Record<Locale, PdfDeepDiveCopy>> = {
     comparisonTitle: 'Wo Zush neben Finder, Vorschau und Adobe Acrobat passt',
     comparisonIntro:
       'Zush ersetzt keine PDF-Reader oder Editoren. Es übernimmt den wiederholbaren Dateinamen-Schritt, nachdem PDFs geladen, gescannt, signiert, exportiert oder per E-Mail empfangen wurden.',
+    comparisonHeaders: { tool: 'Tool', bestFor: 'Am besten für', gap: 'Beim Dateinamen' },
     comparisonRows: [
       {
         tool: 'Finder / Datei-Explorer',
@@ -177,6 +178,7 @@ const PDF_DEEP_DIVE_COPY: Partial<Record<Locale, PdfDeepDiveCopy>> = {
     comparisonTitle: 'Où Zush se place face à Finder, Aperçu et Adobe Acrobat',
     comparisonIntro:
       'Zush ne remplace pas les lecteurs ou éditeurs PDF. Il couvre l’étape répétitive du nommage après téléchargement, scan, signature, export ou réception par email.',
+    comparisonHeaders: { tool: 'Outil', bestFor: 'Idéal pour', gap: 'Pour les noms de fichiers' },
     comparisonRows: [
       {
         tool: 'Finder / Explorateur de fichiers',
@@ -235,6 +237,7 @@ const PDF_DEEP_DIVE_COPY: Partial<Record<Locale, PdfDeepDiveCopy>> = {
     comparisonTitle: 'Onde o Zush entra junto de Finder, Preview e Adobe Acrobat',
     comparisonIntro:
       'O Zush não substitui leitores ou editores de PDF. Ele resolve a etapa repetitiva de nomear arquivos depois que PDFs são baixados, escaneados, assinados, exportados ou recebidos por email.',
+    comparisonHeaders: { tool: 'Ferramenta', bestFor: 'Ideal para', gap: 'Nos nomes de arquivo' },
     comparisonRows: [
       {
         tool: 'Finder / Explorador de Arquivos',
@@ -293,6 +296,7 @@ const PDF_DEEP_DIVE_COPY: Partial<Record<Locale, PdfDeepDiveCopy>> = {
     comparisonTitle: 'Dónde encaja Zush junto a Finder, Vista Previa y Adobe Acrobat',
     comparisonIntro:
       'Zush no sustituye lectores ni editores PDF. Cubre el paso repetitivo de nombrar archivos después de descargar, escanear, firmar, exportar o recibir PDFs por email.',
+    comparisonHeaders: { tool: 'Herramienta', bestFor: 'Ideal para', gap: 'En los nombres de archivo' },
     comparisonRows: [
       {
         tool: 'Finder / Explorador de archivos',
@@ -351,6 +355,7 @@ const PDF_DEEP_DIVE_COPY: Partial<Record<Locale, PdfDeepDiveCopy>> = {
     comparisonTitle: 'Waar Zush past naast Finder, Preview en Adobe Acrobat',
     comparisonIntro:
       'Zush vervangt geen PDF-lezers of editors. Het vult de herhaalde bestandsnaamstap nadat PDFs zijn gedownload, gescand, ondertekend, geëxporteerd of per mail ontvangen.',
+    comparisonHeaders: { tool: 'Tool', bestFor: 'Geschikt voor', gap: 'Bij bestandsnamen' },
     comparisonRows: [
       {
         tool: 'Finder / Verkenner',
@@ -409,6 +414,7 @@ const PDF_DEEP_DIVE_COPY: Partial<Record<Locale, PdfDeepDiveCopy>> = {
     comparisonTitle: 'Dove si inserisce Zush accanto a Finder, Anteprima e Adobe Acrobat',
     comparisonIntro:
       'Zush non sostituisce lettori o editor PDF. Copre il passaggio ripetitivo del nome file dopo download, scansione, firma, esportazione o ricezione via email.',
+    comparisonHeaders: { tool: 'Strumento', bestFor: 'Ideale per', gap: 'Per i nomi dei file' },
     comparisonRows: [
       {
         tool: 'Finder / Esplora file',
@@ -467,6 +473,7 @@ const PDF_DEEP_DIVE_COPY: Partial<Record<Locale, PdfDeepDiveCopy>> = {
     comparisonTitle: 'Finder、プレビュー、Adobe Acrobat と Zush の役割',
     comparisonIntro:
       'Zush は PDF リーダーや編集ツールの代替ではありません。PDF のダウンロード、スキャン、署名、書き出し、受信後に残る反復的なファイル名整理を担当します。',
+    comparisonHeaders: { tool: 'ツール', bestFor: '適した用途', gap: 'ファイル名に関する特徴' },
     comparisonRows: [
       {
         tool: 'Finder / エクスプローラー',
@@ -525,6 +532,7 @@ const PDF_DEEP_DIVE_COPY: Partial<Record<Locale, PdfDeepDiveCopy>> = {
     comparisonTitle: 'Finder, Preview, Adobe Acrobat 옆에서 Zush가 맡는 역할',
     comparisonIntro:
       'Zush는 PDF 리더나 편집기를 대체하지 않습니다. 다운로드, 스캔, 서명, 내보내기, 이메일 수신 후 반복되는 파일명 정리 단계를 맡습니다.',
+    comparisonHeaders: { tool: '도구', bestFor: '적합한 용도', gap: '파일 이름 관련 특징' },
     comparisonRows: [
       {
         tool: 'Finder / 파일 탐색기',
@@ -583,6 +591,7 @@ const PDF_DEEP_DIVE_COPY: Partial<Record<Locale, PdfDeepDiveCopy>> = {
     comparisonTitle: 'Zush 与 Finder、预览和 Adobe Acrobat 的分工',
     comparisonIntro:
       'Zush 不替代 PDF 阅读器或编辑器。它补上 PDF 下载、扫描、签署、导出或邮件接收之后反复整理文件名的步骤。',
+    comparisonHeaders: { tool: '工具', bestFor: '适合', gap: '文件命名方面的特点' },
     comparisonRows: [
       {
         tool: 'Finder / 文件资源管理器',
@@ -603,6 +612,65 @@ const PDF_DEEP_DIVE_COPY: Partial<Record<Locale, PdfDeepDiveCopy>> = {
         tool: 'Zush',
         bestFor: '把弱 PDF 文件名变成可搜索的文档名',
         gap: 'Zush 读取文本层或扫描页面，提取实体和日期，并在应用前预览新名称。',
+      },
+    ],
+  },
+  tr: {
+    workflowsEyebrow: 'PDF adlandırma iş akışları',
+    workflowsTitle: 'Faturalar, sözleşmeler, taramalar ve ekstreler için',
+    workflowsIntro:
+      'PDF’leri düzenlemek, fotoğraf veya ekran görüntüsü adlandırmaktan farklıdır. İşe yarayan ad çoğunlukla belgenin metnindedir: firma adları, taraflar, tarihler, form numaraları, fatura dönemleri ve imzalar.',
+    recipes: [
+      {
+        title: 'Faturalar',
+        before: 'scan_001.pdf',
+        after: 'Amazon Fatura 2026-03.pdf',
+        detail: 'Firma, belge türü, fatura dönemi ve tarih sayesinde muhasebe klasörleri kolayca sıralanır.',
+      },
+      {
+        title: 'Sözleşmeler',
+        before: 'signed-final.pdf',
+        after: 'Acme NDA İmzalı 2026-03-14.pdf',
+        detail: 'Karşı taraf, sözleşme türü, durum ve tarih, hukuki PDF’leri bulmayı kolaylaştırır.',
+      },
+      {
+        title: 'Hesap ekstreleri',
+        before: 'download (7).pdf',
+        after: 'Chase Ekstre Mart 2026.pdf',
+        detail: 'Kurum ve dönem, indirilen dosyanın adından tahmin edilmez, PDF’nin içinden okunur.',
+      },
+      {
+        title: 'Taranmış fişler',
+        before: 'IMG_20260310_scan.pdf',
+        after: 'Home Depot Fiş 10 Mart.pdf',
+        detail: 'Yalnızca görüntüden oluşan taramalarda metin katmanı olmasa da yapay zekâ sayfada görünen içeriği okur.',
+      },
+    ],
+    comparisonEyebrow: 'İş akışı karşılaştırması',
+    comparisonTitle: 'Finder, Önizleme ve Adobe Acrobat’ın yanında Zush’un yeri',
+    comparisonIntro:
+      'Zush, PDF okuyucuların veya düzenleyicilerin yerini almaz. PDF’ler indirildikten, tarandıktan, imzalandıktan, dışa aktarıldıktan ya da e-postayla geldikten sonra tekrarlanan adlandırma işini üstlenir.',
+    comparisonHeaders: { tool: 'Araç', bestFor: 'En uygun kullanım', gap: 'Dosya adları açısından' },
+    comparisonRows: [
+      {
+        tool: 'Finder / Dosya Gezgini',
+        bestFor: 'Tek seferlik elle adlandırma',
+        gap: 'Her PDF’yi açıp okumanız, bir ad belirlemeniz ve bunu her dosya için tekrarlamanız gerekir.',
+      },
+      {
+        tool: 'Önizleme',
+        bestFor: 'Mac’te PDF okuma, işaretleme, dışa aktarma ve imzalama',
+        gap: 'Önizleme; faturalar, sözleşmeler, taramalar ve ekstreler için içeriğe göre toplu ad oluşturmaz.',
+      },
+      {
+        tool: 'Adobe Acrobat',
+        bestFor: 'OCR, düzenleme, formlar, imzalar ve PDF inceleme',
+        gap: 'Acrobat PDF içeriğini yönetmeye yardımcı olur, ancak dosya adlarını düzenlemek çoğunlukla elle yapılan ayrı bir iş olarak kalır.',
+      },
+      {
+        tool: 'Zush',
+        bestFor: 'Belirsiz PDF adlarını aranabilir belge adlarına dönüştürme',
+        gap: 'Zush metin katmanını veya taranmış sayfaları okur, adları ve tarihleri bulur ve uygulamadan önce yeni adları gösterir.',
       },
     ],
   },

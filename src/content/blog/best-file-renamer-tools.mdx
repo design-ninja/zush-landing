@@ -10,7 +10,7 @@ tags:
   - "AI File Renaming"
   - "File Organization"
 tldr: "If every file gets the same change, a free pattern tool is enough: Finder on Mac, PowerRename on Windows, or Bulk Rename Utility and Advanced Renamer for heavier rules. If each file needs its own name based on what is inside it, use Zush: 50 free AI renames with no account, then $10/month or $48 one-time with preview, folder monitoring and Rename History on Mac and Windows."
-reviewed: "2026-11-17"
+reviewed: "2026-12-17"
 ---
 
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
@@ -20,7 +20,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Quick answer: if every file gets the same kind of change (a prefix, a date, a number sequence), use a free pattern tool: **Finder** on Mac or **PowerRename** on Windows, with Bulk Rename Utility or Advanced Renamer for heavier rules. If each file needs its own name based on its content, use an AI renamer. **<BlogHighlight>[Zush](/)</BlogHighlight> is our pick there**: 50 free AI renames with no account, card or API key, then $10/month or $48 one-time, on Mac and Windows.
 
-**How we checked:** Written by the maker of [Zush](/). Competitor prices, features and ratings were checked on vendor sites and official stores on November 17, 2026 ([sources below](#sources-and-how-we-checked)). This compares documented features, not a lab test.
+**How we checked:** Written by the maker of [Zush](/). Competitor prices and features were checked on vendor sites on December 17, 2026 ([sources below](#sources-and-how-we-checked)). This compares documented features, not a lab test.
 
 ## Best file renamers at a glance
 
@@ -30,10 +30,10 @@ Quick answer: if every file gets the same kind of change (a prefix, a date, a nu
 | Simple replace, prefix or sequence | Finder rename | Mac | No | Edit > Undo | Free, built in |
 | Search and replace, regex, dates | PowerRename (PowerToys) | Windows | No (EXIF/XMP tokens only) | Ctrl+Z | Free |
 | Heavy pattern and regex work | Bulk Rename Utility | Windows | No | Generates an undo batch file | Free for personal use; JavaScript renaming needs a paid license; commercial $92.95 per computer |
-| EXIF, GPS and ID3 rules; PDF/TXT text via scripts | Advanced Renamer | Windows + Mac | Text only, via scripts; no AI or OCR | Batch undo | Free for light personal use; $30 personal, $50 commercial |
-| Mac-native patterns and metadata | A Better Finder Rename | Mac | No | Not stated by vendor | $29.95 |
+| EXIF, GPS and ID3 rules; PDF/TXT text via scripts | Advanced Renamer | Windows + Mac + Linux | Text only, via scripts; no AI or OCR | Batch undo | Free for light personal use; $30 personal, $50 commercial |
+| Mac-native patterns and metadata | A Better Finder Rename | Mac | No | None, preview only | $29.95 |
 
-Ratings, as of November 17, 2026: Zush 5.0 from 8 ratings in the US Microsoft Store and 4.5/5 from Softpedia's editors; Advanced Renamer 4.2 from 23 ratings in the US Microsoft Store and 3.5/5 from Softpedia; Bulk Rename Utility 4.0/5 from Softpedia.
+Ratings, as of December 17, 2026: Zush 5.0 from 9 ratings in the US Microsoft Store and 4.5/5 from Softpedia's editors; Advanced Renamer 4.2 from 23 ratings in the US Microsoft Store and 3.5/5 from Softpedia; Bulk Rename Utility 4.0/5 from Softpedia.
 
 <BlogProductIntro
   title="Files where every name has to be different?"
@@ -68,7 +68,7 @@ BRU stacks rules for prefixes, numbering, case, regex, EXIF and ID3 tags in one 
 
 ## Class 2: metadata renamers
 
-**Advanced Renamer** and **A Better Finder Rename** build names from EXIF dates, GPS coordinates, ID3 tags and file dates. Advanced Renamer (version 4.28) can also pull text out of PDF and TXT files through its scripting method, but it has no AI or OCR, so scanned PDFs and images stay unreadable and you write the logic that turns extracted text into a name. It is free for light personal use; regular users are asked to buy a $30 personal license, and work use needs a $50 commercial one. A Better Finder Rename is $29.95 for Mac.
+**Advanced Renamer** and **A Better Finder Rename** build names from EXIF dates, GPS coordinates, ID3 tags and file dates. Advanced Renamer can also pull text out of PDF and TXT files through its scripting method, but it has no AI or OCR, so scanned PDFs and images stay unreadable and you write the logic that turns extracted text into a name. It is free for light personal use; regular users are asked to buy a $30 personal license, and work use needs a $50 commercial one. A Better Finder Rename is $29.95 for Mac.
 
 The limit is that metadata describes *when* and *with what*, not *what*. A photo's EXIF says when it was shot, not that it shows a golden retriever in a park. Our [Advanced Renamer alternatives](/blog/advanced-renamer-alternatives) review maps where those rules run out.
 

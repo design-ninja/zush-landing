@@ -1,0 +1,163 @@
+---
+title: "Zush vs AI File Sorter: Same 33 Files Tested (2026)"
+description: "Zush vs AI File Sorter on the same 33 files: folders, new names, duplicates and undo, plus setup, API keys, local AI, platforms and price."
+date: "2026-12-17"
+slug: "zush-vs-ai-file-sorter"
+platform: "general"
+topic: "comparisons"
+tags:
+  - "Tool Comparisons"
+  - "File Organization"
+  - "AI File Renaming"
+tldr: "In our Windows test, Zush moved all 33 files into 7 folders, gave every file a descriptive name and marked the 3 exact copies, with no account or API key. AI File Sorter moved 32 of the same files into 22 folders and left the names as they were. Choose Zush for names and folders in one pass on Mac or Windows. Choose AI File Sorter for an open-source app, Linux, or a library of nested folders you already maintain."
+earlyTaskExample: false
+reviewed: "2026-12-17"
+---
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogHighlight from '@/components/blog/BlogHighlight.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+import BlogSources from '@/components/blog/BlogSources.astro';
+
+Quick answer: [Zush](/ai-file-sorter) and AI File Sorter both look at your files, suggest folders and let you review the plan before anything moves. Zush also names every file in the same pass and works from the first launch, because <BlogHighlight>its own cloud AI is included and the first 50 renames need no account, card or API key</BlogHighlight>. AI File Sorter is free and open source, and you supply the AI: your own OpenAI or Gemini key, another compatible server, or a model downloaded to your computer.
+
+**How we checked:** Written by the maker of [Zush](/). We ran both apps on the same 33 files on Windows in November 2026 and published [the folder and name of every file](/benchmarks/windows-ai-sorters-2026-11-30/README.md). We checked features, versions and requirements on filesorter.app and GitHub on December 17, 2026 ([sources below](#sources-and-how-we-checked)).
+
+## Zush vs AI File Sorter at a glance
+
+| Feature | Zush | AI File Sorter |
+|---|---|---|
+| AI out of the box | <BlogHighlight>Yes, Zush Cloud AI is included</BlogHighlight> | Your own API key, a compatible server, or a local model |
+| Sorting instruction | <BlogHighlight>Auto, or Folder rules written in plain language</BlogHighlight> | Existing folders by default, or new category folders; whitelists limit the categories |
+| File names | Templates with 145+ Naming Blocks, applied in the same pass | Suggestions of 3 to 6 words for images and documents |
+| Audio and video | <BlogHighlight>Named from speech, subtitles and metadata</BlogHighlight> | Named from embedded metadata |
+| RAW and HEIC photos | Named and sorted by what they show | Sorted by name, extension and folder context |
+| Exact copies | Found during AI Rename, then kept, marked or moved to Trash | Not stated by vendor |
+| New files | Monitor watches folders and applies a Template | You start each run; a File Explorer extension is available on Windows |
+| Review and undo | Preview of names and folders; Rename History with batch undo | Review table, dry run and "Undo last run" |
+| Local AI | LM Studio or Ollama | Built-in models (Qwen3.5 4B by default), custom GGUF files, LM Studio or Ollama |
+| Platforms | Mac (macOS 15+), Windows 10 and 11 | Windows, Mac (macOS 26+), Linux |
+| Price | 50 free renames, then <BlogHighlight>$10/month or $48 one-time with cloud AI included, up to 3 devices</BlogHighlight> | Free, open source; API usage is billed by your provider, and some plugins need a license |
+
+## The test: one messy folder, two apps
+
+The folder held 20 everyday documents (an invoice, a lease, a payslip, a train ticket, receipts and 4 scans with no text layer), 10 photos including RAW and HEIC, and 3 exact copies. Each app got a fresh copy on the same Windows 11 machine.
+
+| Result | Zush 3.19.2, Auto | AI File Sorter 2.0.0 |
+|---|---|---|
+| Account or key before the first sort | <BlogHighlight>None</BlogHighlight> | No account; an API key or a local model |
+| Files moved into folders | <BlogHighlight>33 of 33</BlogHighlight> | 32 of 33 |
+| Folders created | 7 | 13 top-level, 22 in all |
+| Files renamed in the same pass | <BlogHighlight>33</BlogHighlight> | 0 |
+| Exact copies flagged (of 3) | <BlogHighlight>3</BlogHighlight> | 0 |
+| Undo | All 33 restored | All 33 restored |
+
+Zush sorted the folder into Documents, Invoices, Photos, Receipts, Recipes, Spreadsheets and Tickets. In a second run we described eight household folders in a short Folder rule, and 32 of the 33 files landed where the rule asked.
+
+AI File Sorter ran with our OpenAI key (gpt-4o-mini) and finished the analysis in 26 seconds. Its default mode sorts into folders you already have, so it had nothing to propose for a folder without subfolders. We switched it to "Create category folders" for the results above. Rename suggestions were available for each row and were switched off by default.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-sorters-2026-11-30/aifilesorter-review-unrestricted.webp" alt="AI File Sorter review window with category and subcategory columns: a lease and a train ticket under Unrestricted, RAW and HEIC photos under Uncategorized." width="1600" height="965" loading="lazy" decoding="async" />
+  <figcaption>AI File Sorter before the move: each file gets a category, a subcategory and a destination you can edit.</figcaption>
+</figure>
+
+### The same files, side by side
+
+| Original file | What it is | Zush folder and name | AI File Sorter folder |
+|---|---|---|---|
+| `Scan 2026-11-01 08.15.pdf` | Payslip, scanned | Invoices: `Brightwater Logistics Payslip Sam Ortega October 2026.pdf` | Unrestricted Documents/Scan Records |
+| `Document (3).docx` | Residential lease | Documents: `Cedar Grove Properties Residential Lease Agreement.docx` | Unrestricted/Document |
+| `download (1).pdf` | Train ticket | Tickets: `EuroRail Connect Train Ticket Lena Hoffmann 5521-884-0137.pdf` | Unrestricted/PDF Document |
+| `quote.pdf` | Renovation estimate | Invoices: `Summit Home Renovations Estimate E-1182.pdf` | Quotes/Inspirational Quotes |
+| `CV_final_v2.pdf` | Resume | Documents: `Priya Natarajan Resume Final V2.pdf` | Documents/CVs |
+| `notes.docx` | Meeting notes | Documents: `Q1 2027 Newsletter Meeting Notes.docx` | Notes/Meeting Notes |
+| `DSC_8846.NEF` | RAW photo of a garden | Photos: `Garden Bench With Storage Bins And Watering Cans.NEF` | Uncategorized/General |
+
+AI File Sorter did well with the invoice, the resume, the meeting notes and the status report, and its folders are more specific than ours for some of them. Seven files went to folders whose names start with "Unrestricted", and six RAW and HEIC photos went to "Uncategorized/General". Image analysis in AI File Sorter needs a downloaded vision model or a vision-enabled API connection, which we had not added.
+
+<figure class="markdown-figure">
+  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp" alt="Zush on Windows showing new names for scans, RAW and HEIC photos, grouped by folder, with a copy marked DUPLICATE." width="1600" height="756" loading="lazy" decoding="async" />
+  <figcaption>Zush after the run on the same 33 files: old and new names, grouped by folder, with one of two identical scans marked DUPLICATE.</figcaption>
+</figure>
+
+**Test setup:** Windows 11 Pro (ARM64) in a virtual machine with 6 GB of memory. Zush ran natively on a Pro license; the free tier has the same features and 50 renames. AI File Sorter came from the Microsoft Store and ran in x64 emulation. Its current release is 2.1.2, from December 2026. RenameClick and Sortio went through the same folder in our [comparison of AI file sorters](/blog/best-ai-file-sorters).
+
+## Where Zush is stronger
+
+**Names and folders come from one pass.** A file called `download (1).pdf` is still hard to find after it has been moved into a folder. Zush reads the file and proposes both a name and a place for it. You set the pattern with a Template built from 145+ Naming Blocks, so a date, vendor or number appears where you want it.
+
+**There is nothing to set up.** You install Zush, drop in a folder and get suggestions. If you would rather use your own key or a local model, [BYOK](/blog/byok-ai-file-renaming-unlimited), LM Studio and Ollama are all supported.
+
+**You can describe the folders you want.** "Group invoices by company and receipts by month" works as a Folder rule. There are [30 more prompts to copy](/blog/ai-folder-sorting-prompts) if you want a starting point.
+
+**New files are handled too.** Monitor watches a folder such as Downloads and applies your Template to whatever arrives, including the sorting.
+
+**Photos and recordings get readable names.** Zush describes RAW and HEIC photos by what they show, and names audio and video from speech, subtitles and metadata.
+
+<BlogCTA placement='inline' platform='general' />
+
+## Where AI File Sorter is stronger
+
+**It is open source and runs on Linux.** You can read the code on GitHub, build the app yourself and use it on all three desktop systems. Zush is made for Mac and Windows.
+
+**It is built around an existing library.** The default mode compares each file with your current folders, up to eight levels deep, and explains why it picked one. Plugins add support for Johnny.Decimal numbering. If you have spent years on a folder tree, that is a good fit. Zush can reuse existing folders as well, with the "Reuse existing folders" setting.
+
+**Local models are built in.** You can download a model from inside the app and compare several on your own hardware. Zush connects to LM Studio or Ollama for the same job.
+
+**It skips project folders.** Recursive scans leave Git repositories and Unity, Unreal or Blender projects alone, which is useful on a developer's drive.
+
+## What each one costs to run
+
+AI File Sorter has no license fee. With a cloud model, you open an account with a provider and pay it for usage. With a local model, you need the disk space and memory to run it.
+
+Zush costs $48 once or $10 a month after the 50 free renames. The price covers the AI itself: unlimited renames through Zush Cloud AI, up to 3 devices across Mac and Windows, and all future updates. Local models and your own keys are covered by the same license. See [Zush pricing](/pricing).
+
+## Which should you choose?
+
+- You want files named and sorted without setting up a model or an API account: **Zush**.
+- Your folder has scans, RAW photos, video or audio mixed with documents: **Zush**.
+- You want new downloads handled as they arrive: **Zush**.
+- You use Linux, or you need open-source software: **AI File Sorter**.
+- You want to file loose documents into a deep folder tree with a model you manage yourself: **AI File Sorter**.
+
+Try both on a copy of one messy folder. Twenty or thirty files are enough to see which names and folders you would keep.
+
+<BlogProductIntro
+  title="Try it on your own messy folder"
+  description="Zush reads documents, scans, photos, video and audio, then names and sorts them in one reviewed pass. Mac and Windows, 50 renames free."
+  links={[
+    { href: '/ai-file-sorter', label: 'Zush AI file sorter' },
+    { href: '/windows', label: 'Zush for Windows' },
+    { href: '/mac', label: 'Zush for Mac' },
+    { href: '/blog/best-ai-file-sorters', label: 'Best AI file sorters' },
+  ]}
+/>
+
+## Sources and how we checked
+
+<BlogSources ids={['ai-file-sorter']} />
+
+## FAQ
+
+### Is Zush a good AI File Sorter alternative?
+
+Yes, on Mac and Windows. Zush sorts files by content like AI File Sorter does, and also renames them in the same pass. In our 33-file Windows test it moved and renamed every file and marked all 3 exact copies. Its cloud AI is included, so you can start without an account or an API key.
+
+### Is AI File Sorter free?
+
+Yes. The app is free and open source. It needs an AI model to work, so you either download a local one or connect your own OpenAI, Gemini or compatible API, and the provider bills you for that usage. Some optional plugins need a separate license.
+
+### Does AI File Sorter rename files?
+
+It can suggest names of three to six words for images and documents, and names based on embedded tags for audio and video. In our test the suggestions were off by default, so the files kept their original names. Zush proposes a new name for each file as part of the normal run.
+
+### Can both apps sort files offline?
+
+Yes. AI File Sorter runs models you download inside the app. Zush works with LM Studio or Ollama, and both the file analysis and the folder planning then stay on your computer. In cloud mode, each app sends file content to the AI service you selected.
+
+### Does AI File Sorter work on a Mac?
+
+Yes, on macOS 26 or later, and the ready-made download is for Apple Silicon. Zush runs on macOS 15 or later on both Apple Silicon and Intel Macs. Our hands-on results for AI File Sorter are from Windows; the [Mac sorter test](/benchmarks/mac-ai-sorters-2026-12-01/README.md) shows how Zush handled the same 33 files on a Mac.
+
+### Can I undo a sort?
+
+Yes, in both. We compared checksums before and after, and each app put all 33 files back. Zush also keeps a Rename History, so you can undo an older batch, not only the last one.

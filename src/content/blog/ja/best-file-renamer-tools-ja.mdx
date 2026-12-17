@@ -11,7 +11,7 @@ tags:
   - "File Organization"
 tldr: "すべてのファイルに同じ変更を加えるなら、無料のパターン型ツールで十分です。MacならFinder、WindowsならPowerRename、より複雑なルールにはBulk Rename UtilityやAdvanced Renamerが使えます。ファイルごとに中身に応じた名前が必要なら、Zushを使いましょう。アカウントなしで50回まで無料でAIリネームでき、その後は月額$10または買い切り$48。MacとWindowsで、プレビュー、フォルダ監視、Rename Historyが使えます。"
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-12-17"
 locale: "ja"
 translationOf: "best-file-renamer-tools"
 ---
@@ -23,7 +23,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 結論から言うと、接頭辞、日付、連番のように、すべてのファイルに同じ種類の変更を加えるなら無料のパターン型ツールを使いましょう。Macなら**Finder**、Windowsなら**PowerRename**で、より複雑なルールにはBulk Rename UtilityやAdvanced Renamerが向いています。ファイルごとに中身に応じた名前が必要なら、AIリネームツールの出番です。**その場合のおすすめは<BlogHighlight>[Zush](/)</BlogHighlight>です**。アカウント、カード、APIキーなしで50回まで無料でAIリネームでき、その後は月額$10または買い切り$48で、MacとWindowsの両方で使えます。
 
-**確認方法：** 執筆は[Zush](/)の開発元です。競合ツールの価格、機能、評価は2026年11月17日に各社の公式サイトと公式ストアで確認しました（[出典は記事末尾](#sources-and-how-we-checked)）。ここで比べているのは公開されている機能で、実機テストの結果ではありません。
+**確認方法：** 執筆は[Zush](/)の開発元です。競合ツールの価格と機能は2026年12月17日に各社の公式サイトで確認しました（[出典は記事末尾](#sources-and-how-we-checked)）。ここで比べているのは公開されている機能で、実機テストの結果ではありません。
 
 ## おすすめファイル名変更ソフトの早見表
 
@@ -33,10 +33,10 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | 単純な置換、接頭辞、連番 | Finderの名前変更 | Mac | 読まない | 編集 > 取り消す | 無料、標準搭載 |
 | 検索と置換、正規表現、日付 | PowerRename（PowerToys） | Windows | 読まない（EXIF/XMPトークンのみ） | Ctrl+Z | 無料 |
 | 大量のパターン処理や正規表現 | Bulk Rename Utility | Windows | 読まない | 元に戻すためのバッチファイルを生成 | 個人利用は無料、JavaScriptでのリネームには有料ライセンスが必要、商用はPC1台あたり$92.95 |
-| EXIF、GPS、ID3のルール、スクリプト経由でPDF/TXTのテキスト | Advanced Renamer | Windows＋Mac | スクリプト経由でテキストのみ（AIやOCRはなし） | 一括で元に戻す | 軽い個人利用は無料、個人向け$30、商用$50 |
-| Macネイティブのパターンとメタデータ | A Better Finder Rename | Mac | 読まない | 開発元の記載なし | $29.95 |
+| EXIF、GPS、ID3のルール、スクリプト経由でPDF/TXTのテキスト | Advanced Renamer | Windows＋Mac＋Linux | スクリプト経由でテキストのみ（AIやOCRはなし） | 一括で元に戻す | 軽い個人利用は無料、個人向け$30、商用$50 |
+| Macネイティブのパターンとメタデータ | A Better Finder Rename | Mac | 読まない | なし（プレビューのみ） | $29.95 |
 
-評価（2026年11月17日時点）：Zushは米国Microsoft Storeで8件の評価で5.0、Softpediaの編集部の評価は4.5/5。Advanced Renamerは米国Microsoft Storeで23件の評価で4.2、Softpediaの評価は3.5/5。Bulk Rename UtilityはSoftpediaの評価が4.0/5です。
+評価（2026年12月17日時点）：Zushは米国Microsoft Storeで9件の評価で5.0、Softpediaの編集部の評価は4.5/5。Advanced Renamerは米国Microsoft Storeで23件の評価で4.2、Softpediaの評価は3.5/5。Bulk Rename UtilityはSoftpediaの評価が4.0/5です。
 
 <BlogProductIntro
   title="1つ1つ違う名前を付けなければならないファイルがありますか？"
@@ -71,7 +71,7 @@ BRUは、接頭辞、連番、大文字・小文字、正規表現、EXIFやID3�
 
 ## 分類2：メタデータ型リネームツール
 
-**Advanced Renamer**と**A Better Finder Rename**は、EXIFの日付、GPS座標、ID3タグ、ファイルの日付から名前を組み立てます。Advanced Renamer（バージョン4.28）はスクリプトのメソッドでPDFやTXTファイルからテキストを抜き出すこともできますが、AIやOCRはありません。そのため、スキャンしたPDFや画像は読めないままで、抜き出したテキストを名前に変えるロジックも自分で書くことになります。軽い個人利用なら無料で、日常的に使う人には$30の個人向けライセンスの購入が求められ、仕事で使うには$50の商用ライセンスが必要です。A Better Finder RenameはMac向けで$29.95です。
+**Advanced Renamer**と**A Better Finder Rename**は、EXIFの日付、GPS座標、ID3タグ、ファイルの日付から名前を組み立てます。Advanced RenamerはスクリプトのメソッドでPDFやTXTファイルからテキストを抜き出すこともできますが、AIやOCRはありません。そのため、スキャンしたPDFや画像は読めないままで、抜き出したテキストを名前に変えるロジックも自分で書くことになります。軽い個人利用なら無料で、日常的に使う人には$30の個人向けライセンスの購入が求められ、仕事で使うには$50の商用ライセンスが必要です。A Better Finder RenameはMac向けで$29.95です。
 
 限界は、メタデータが表すのは「いつ」「何で」であって、「何が」ではないことです。写真のEXIFからわかるのは撮影日時で、公園にいるゴールデンレトリバーが写っていることまではわかりません。そうしたルールがどこで行き詰まるかは、[Advanced Renamerの代替](/blog/advanced-renamer-alternatives)のレビューで整理しています。
 

@@ -1,3 +1,4 @@
+import { PDF_TEST_ARCHIVE } from './datasetArchives';
 import { NEAT_NET_TRICKS_REVIEW } from './neatNetTricksReview';
 
 /**
@@ -14,6 +15,7 @@ export interface BenchmarkTable {
   /** Rows are files rather than apps: no highlighted first row, long names may wrap. */
   fileRows?: boolean;
   note: string;
+  image?: { src: string; alt: string; caption: string; width: number; height: number };
   links: Array<{ label: string; href: string }>;
   /** Independent editorial quote shown under our own test. */
   quote?: { text: string; author: string; publication: string; verdict: string; href: string };
@@ -97,5 +99,85 @@ export const WINDOWS_RENAMER_RESULTS: BenchmarkTable = {
     { label: 'Read the full comparison', href: '/blog/best-ai-file-renamer-tools-windows-compared' },
     { label: 'How we scored', href: '/benchmarks/windows-ai-renamers-2026-11-25/README.md' },
     { label: 'Every name (CSV)', href: '/benchmarks/windows-ai-renamers-2026-11-25/results.csv' },
+  ],
+};
+
+export const PDF_RENAMER_RESULTS: BenchmarkTable = {
+  id: 'pdf-renamer-test',
+  eyebrow: 'Tested on 9 PDFs, December 2026',
+  title: 'Zush read all 9 PDFs, including 4 scans with no text layer',
+  intro:
+    'We dropped 9 everyday PDFs into Zush in one batch. All the names were ready to review in about 4.5 seconds, and each of the 8 documents with a printed date got the right one in its name.',
+  columns: ['Original file', 'Type', 'Name from Zush'],
+  rows: [
+    ['scan0001.pdf', 'Scan', 'Riverside Energy Co. Electricity Statement October 2026 2026-10.pdf'],
+    ['scan_20261103.pdf', 'Scan', 'Aquaclean Appliances Front-Load Washing Machine AQ-W8 Pro Warranty Certificate 2026-11-02.pdf'],
+    ['Scan 2026-11-01 08.15.pdf', 'Scan', 'Brightwater Logistics Ltd Payslip October 2026 Sam Ortega 2026-10-30.pdf'],
+    ['doc04512320261113.pdf', 'Scan', 'City Of Riverton Parking Citation 0773415 2026-11-13.pdf'],
+    ['invoice.pdf', 'Text PDF', 'Northwind Design Studio Invoice NDS-2026-0418 2026-11-04.pdf'],
+    ['quote.pdf', 'Text PDF', 'Summit Home Renovations Estimate E-1182 Jordan Ellis Kitchen Renovation 2026-11-16.pdf'],
+    ['download (1).pdf', 'Text PDF', 'Eurorail Connect Train Ticket 5521-884-0137 2026-12-17.pdf'],
+    ['statement.pdf', 'Text PDF', 'Keystone Mutual Insurance Policy Renewal Notice KM-AUTO-664120 2027-01-01.pdf'],
+    ['CV_final_v2.pdf', 'Text PDF', 'Priya Natarajan Resume Final V2.pdf'],
+  ],
+  fileRows: true,
+  note: 'Run on a Mac with Zush 3.32.4 on December 17, 2026. The template was AI Title plus one Custom AI block that asks for the date printed in the document. Zush renamed the files after we approved the names, and their contents stayed identical (checked by SHA-256). In our 30-file Mac test of seven AI renamers on December 1, Zush had the highest total score, 94.1 out of 100.',
+  links: [
+    { label: 'Read the 30-file Mac test', href: '/blog/best-ai-file-renamer-tools-mac-compared' },
+    { label: 'How we tested and the block we used', href: '/benchmarks/pdf-ai-renamers-2026-12-17/README.md' },
+    { label: 'Every name (CSV)', href: '/benchmarks/pdf-ai-renamers-2026-12-17/results.csv' },
+    { label: 'Test data and PDFs on Zenodo (DOI)', href: PDF_TEST_ARCHIVE.doiUrl },
+  ],
+};
+
+export const SCAN_RENAMER_RESULTS: BenchmarkTable = {
+  id: 'scan-renamer-test',
+  eyebrow: 'Tested on 4 scans, December 2026',
+  title: 'Zush named all 4 image-only scans correctly',
+  intro:
+    'These PDFs are pictures of a page with no text layer, the kind a scanner or copier saves. Zush read each one and put the date printed on the document in the new name, even when the scanner had already stamped its own date on the file.',
+  columns: ['Scanner file', 'What it is', 'Name from Zush'],
+  rows: [
+    ['scan0001.pdf', 'Electricity statement', 'Riverside Energy Co. Electricity Statement October 2026 2026-10.pdf'],
+    ['scan_20261103.pdf', 'Warranty certificate', 'Aquaclean Appliances Front-Load Washing Machine AQ-W8 Pro Warranty Certificate 2026-11-02.pdf'],
+    ['Scan 2026-11-01 08.15.pdf', 'Payslip', 'Brightwater Logistics Ltd Payslip October 2026 Sam Ortega 2026-10-30.pdf'],
+    ['doc04512320261113.pdf', 'Parking citation', 'City Of Riverton Parking Citation 0773415 2026-11-13.pdf'],
+  ],
+  fileRows: true,
+  note: 'Run on a Mac with Zush 3.32.4 on December 17, 2026, in a batch of 9 PDFs. The template was AI Title plus one Custom AI block that asks for the date printed in the document.',
+  image: {
+    src: '/images/landing/scans/zush-mac-scanned-pdf-names.webp',
+    width: 1384,
+    height: 860,
+    alt: 'Zush on a Mac with the AI Title and Content Date blocks in the template and four scanned PDFs listed with new names, such as City Of Riverton Parking Citation 0773415 2026-11-13.',
+    caption: 'The four scans in Zush for Mac before applying. Content Date is the Custom AI block from the test.',
+  },
+  links: [
+    { label: 'See all 9 PDFs', href: '/rename-pdf-with-ai#pdf-renamer-test' },
+    { label: 'How we tested and the block we used', href: '/benchmarks/pdf-ai-renamers-2026-12-17/README.md' },
+    { label: 'Test data and PDFs on Zenodo (DOI)', href: PDF_TEST_ARCHIVE.doiUrl },
+  ],
+};
+
+export const DOCUMENT_RENAMER_RESULTS: BenchmarkTable = {
+  id: 'document-renamer-test',
+  eyebrow: 'Tested on a mixed batch, December 2026',
+  title: 'One template, five kinds of document',
+  intro:
+    'We gave Zush a mixed batch without sorting it first. The same template picked out the insurer and policy number on a renewal notice, the project on an estimate and the employee on a payslip.',
+  columns: ['Original file', 'Document', 'Name from Zush'],
+  rows: [
+    ['statement.pdf', 'Insurance renewal notice', 'Keystone Mutual Insurance Policy Renewal Notice KM-AUTO-664120 2027-01-01.pdf'],
+    ['quote.pdf', 'Renovation estimate', 'Summit Home Renovations Estimate E-1182 Jordan Ellis Kitchen Renovation 2026-11-16.pdf'],
+    ['Scan 2026-11-01 08.15.pdf', 'Payslip (scan)', 'Brightwater Logistics Ltd Payslip October 2026 Sam Ortega 2026-10-30.pdf'],
+    ['invoice.pdf', 'Invoice', 'Northwind Design Studio Invoice NDS-2026-0418 2026-11-04.pdf'],
+    ['CV_final_v2.pdf', 'Resume', 'Priya Natarajan Resume Final V2.pdf'],
+  ],
+  fileRows: true,
+  note: 'Five of the 9 PDFs we ran on a Mac with Zush 3.32.4 on December 17, 2026. The documents are fictional. The template was AI Title plus one Custom AI block that asks for the date printed in the document; the resume has no date, so its name has none.',
+  links: [
+    { label: 'See all 9 PDFs', href: '/rename-pdf-with-ai#pdf-renamer-test' },
+    { label: 'How we tested and the block we used', href: '/benchmarks/pdf-ai-renamers-2026-12-17/README.md' },
+    { label: 'Test data and PDFs on Zenodo (DOI)', href: PDF_TEST_ARCHIVE.doiUrl },
   ],
 };

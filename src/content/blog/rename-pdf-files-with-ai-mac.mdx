@@ -89,6 +89,22 @@ For a Mac workflow, the real benefit is not one better filename. It is being abl
 
 Use the field you would type into Spotlight first. A filename that mirrors a real search is more useful than a fluent but vague AI-generated sentence.
 
+### Names from our own Mac test
+
+The table above shows patterns to aim for. On December 17, 2026 we also put 9 test PDFs through Zush 3.32.4 on a Mac, using AI Title plus a [Custom AI Block](/docs/custom-ai-blocks) that asks for the date printed in the document. The names were ready to review in about 4.5 seconds. Three of them:
+
+| Original file | Name from Zush |
+|---|---|
+| `invoice.pdf` | `Northwind Design Studio Invoice NDS-2026-0418 2026-11-04.pdf` |
+| `doc04512320261113.pdf` | `City Of Riverton Parking Citation 0773415 2026-11-13.pdf` |
+| `scan_20261103.pdf` | `Aquaclean Appliances Front-Load Washing Machine AQ-W8 Pro Warranty Certificate 2026-11-02.pdf` |
+
+![Zush for Mac listing nine test PDFs with proposed names built from AI Title and a Content Date block](/images/blog/zush-mac-nine-pdfs-ai-names.webp)
+
+The screenshot is a repeat run on the same files. AI wording can shift a little between runs: the estimate came out shorter here than in the first run, with the same number and date.
+
+The last two files in the table are scans with no text layer. `scan_20261103.pdf` carried the scan date in its old name, and Zush used the date on the certificate, November 2. All the results are on the [AI PDF renamer page](/rename-pdf-with-ai#pdf-renamer-test), and the block we used is in the [test notes](/benchmarks/pdf-ai-renamers-2026-12-17/README.md). The results and all 9 PDFs are archived with the DOI [10.5281/zenodo.25316463](https://doi.org/10.5281/zenodo.25316463).
+
 ## A practical workflow on Mac
 
 ### 1. Separate clean PDFs from messy PDFs

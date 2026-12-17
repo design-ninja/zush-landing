@@ -1,6 +1,7 @@
 /**
  * Public archives of Zush datasets (Zenodo DOIs and Hugging Face mirrors).
- * Index and Windows run published 2026-11-27, Mac run 2026-12-07. Zenodo files are frozen; new data means a new version.
+ * Index and Windows run published 2026-11-27, Mac run 2026-12-07,
+ * PDF and screenshot runs 2026-12-17. Zenodo files are frozen; new data means a new version.
  */
 
 export interface DatasetArchive {
@@ -31,4 +32,20 @@ export const MAC_TEST_ARCHIVE: DatasetArchive = {
   doiUrl: 'https://doi.org/10.5281/zenodo.24925548',
   zenodoUrl: 'https://zenodo.org/records/24925548',
   huggingFaceUrl: 'https://huggingface.co/datasets/zushapp/mac-ai-renamers-sorters-test-2026',
+};
+
+/** Nine AI renamers on the same 9 PDFs, 17 December 2026. */
+export const PDF_TEST_ARCHIVE: DatasetArchive = {
+  doi: '10.5281/zenodo.25316463',
+  doiUrl: 'https://doi.org/10.5281/zenodo.25316463',
+  zenodoUrl: 'https://zenodo.org/records/25316463',
+  huggingFaceUrl: 'https://huggingface.co/datasets/zushapp/pdf-ai-renamers-test-2026',
+};
+
+/** Three Mac screenshot organizers on the same 16 screenshots, 17 December 2026. */
+export const SCREENSHOT_TEST_ARCHIVE: DatasetArchive = {
+  doi: '10.5281/zenodo.25316465',
+  doiUrl: 'https://doi.org/10.5281/zenodo.25316465',
+  zenodoUrl: 'https://zenodo.org/records/25316465',
+  huggingFaceUrl: 'https://huggingface.co/datasets/zushapp/mac-screenshot-organizers-test-2026',
 };

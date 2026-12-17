@@ -41,6 +41,7 @@ import { enhanceLocalizedProfessionPage } from '@/i18n/professions/seoAdditions'
 import { AI_FILE_SORTER_LOCALIZED } from '@/i18n/aiFileSorterLocalized';
 import { AI_FILE_ORGANIZER_LOCALIZED } from '@/i18n/aiFileOrganizerLocalized';
 import { RENAME_VIDEOS_GUIDES } from '@/i18n/renameVideosLocalized';
+import { RENAMER_TEST_GUIDE } from '@/i18n/renamerTestsLocalized';
 import { getTranslationsBySlug } from '@/data/blog';
 
 const FEATURE_VIEWS = {
@@ -147,6 +148,9 @@ const videoGuides = route === '/rename-videos-with-ai'
       const translation = (await getTranslationsBySlug(englishSlug))[locale];
       return translation ? [{ title: translation.title, href: `/${locale}/blog/${translation.slug}` }] : [];
     }))).flat()
+  : undefined;
+const renamerTestGuideHref = ['/rename-pdf-with-ai', '/rename-documents-with-ai'].includes(route)
+  ? await localizedBlogHref(RENAMER_TEST_GUIDE)
   : undefined;
 const organizerContextualLink = organizer
   ? { ...organizer.contextualGuideLink, href: await localizedBlogHref('best-ai-file-organizers-mac') }
@@ -490,6 +494,7 @@ const professionHeaderNav = professionPage
         <FeatureLandingPageShell
           {...featurePage}
           localizedBlogPosts={videoGuides}
+          renamerTestGuideHref={renamerTestGuideHref}
           locale={locale}
           localizedCopy={localizedCopy}
         />

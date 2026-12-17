@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.23.7.0] - 2026-12-18
+
+### Improved
+- The app icon has a refreshed look.
+- Batches with many large PDF files need much less memory.
+
+### Fixed
+- The Document Date block now takes the date printed in the document instead of the file's creation date. It needs AI analysis for this and stays empty when a document has no date.
+- Dates written with dots, such as 04.11.2026, are read day first whatever the region set in Windows.
+- Names of purchase orders now use the supplier instead of the buyer who issued the order.
+- Numbers and codes found deep inside a long PDF are no longer lost before the file is analyzed.
+
+
 ## [3.23.6.0] - 2026-12-16
 
 ### Fixed

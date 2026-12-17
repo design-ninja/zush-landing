@@ -10,7 +10,7 @@ tags:
   - "Tool Comparisons"
   - "AI File Renaming"
 tldr: "日付の追加、テキストの置換、連番付けといったパターン処理なら、無料のPowerRenameで十分です。さらに細かく制御したいならBulk Rename UtilityやAdvanced Renamerが向いています。スクリーンショット、スキャン、写真のように、ファイルごとに中身を表す別々の名前が必要なら、ZushのようなAIリネームツールを使いましょう。アカウントなしで50回まで無料でAIリネームでき、その後は月額$10または買い切り$48で最大3台のデバイスに対応します。"
-reviewed: "2026-11-17"
+reviewed: "2026-12-17"
 locale: "ja"
 translationOf: "best-file-renamer-windows-11"
 ---
@@ -22,7 +22,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 結論から言うと、接頭辞、日付、連番のように、すべてのファイルに同じ種類の変更を加えるなら**PowerRename**を使いましょう。Microsoftの無料ツールで、たいていのパターン処理はこなせます。ファイルごとに中身に応じた名前が必要なら、[Zush](/windows)のようなAIリネームツールが向いています。1つ1つのファイルを読み取り、アカウントなしで50回まで無料でAIリネームできます。
 
-**確認方法：** 執筆は[Zush](/)の開発元です。競合ツールの価格、機能、評価は2026年11月17日に各社の公式サイトと公式ストアで確認しました（[出典は記事末尾](#sources-and-how-we-checked)）。ここで比べているのは公開されている機能で、実機テストの結果ではありません。
+**確認方法：** 執筆は[Zush](/)の開発元です。競合ツールの価格と機能は2026年12月17日に各社の公式サイトで確認しました（[出典は記事末尾](#sources-and-how-we-checked)）。ここで比べているのは公開されている機能で、実機テストの結果ではありません。
 
 この違いで、ほかのすべてが決まります。パターン型のツールは速くて正確ですが、ファイルがすでに持っている名前を変形することしかできません。`IMG_4382.jpg`を`Vacation_001.jpg`にはできても、`lisbon-tram-at-night.jpg`にはできないのです。
 
@@ -37,7 +37,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | ReNamer | ルールの連鎖、スクリプト | 読まない（メタタグ） | 元に戻す機能あり | Liteは非商用なら無料、有料のPro |
 | **[Zush](/windows)** | <BlogHighlight>ファイルごとに異なるわかりやすい名前、任意でAIによるフォルダ仕分け</BlogHighlight> | 読む（AI） | 再起動後も残るRename History、一括で元に戻す | 無料で50回（アカウント不要）、月額$10または買い切り$48 |
 
-評価（2026年11月17日時点）：Zushは米国Microsoft Storeで8件の評価で5.0、Softpediaの編集部の評価は4.5/5。Advanced Renamerは米国Microsoft Storeで23件の評価で4.2、Softpediaの評価は3.5/5。Bulk Rename UtilityはSoftpediaの評価が4.0/5です。
+評価（2026年12月17日時点）：Zushは米国Microsoft Storeで9件の評価で5.0、Softpediaの編集部の評価は4.5/5。Advanced Renamerは米国Microsoft Storeで23件の評価で4.2、Softpediaの評価は3.5/5。Bulk Rename UtilityはSoftpediaの評価が4.0/5です。
 
 ## 1. File Explorer：5ファイル程度なら十分
 
@@ -66,7 +66,7 @@ Bulk Rename Utilityは、あらゆるパターン処理の設定を1つの密度
 
 ## 4. Advanced Renamer：写真や音楽のメタデータに最適
 
-Advanced Renamerは、複数のメソッドを積み重ねて名前を組み立てます。EXIF、ID3、動画のプロパティ、GPS（座標を都市名に変換できます）のタグを使えます。ライブプレビューがあり、バッチ全体を元に戻せます。macOSでも動きます。現行バージョンは4.28で、スクリプトのメソッドを使えばPDFやTXTファイルからテキストを抜き出せますが、AIやOCRはありません。スキャンしたPDFや写真は読めないままで、テキストを名前に変えるスクリプトも自分で書く必要があります。
+Advanced Renamerは、複数のメソッドを積み重ねて名前を組み立てます。EXIF、ID3、動画のプロパティ、GPS（座標を都市名に変換できます）のタグを使えます。ライブプレビューがあり、バッチ全体を元に戻せます。macOSとLinuxでも動きます。スクリプトのメソッドを使えばPDFやTXTファイルからテキストを抜き出せますが、AIやOCRはありません。スキャンしたPDFや写真は読めないままで、テキストを名前に変えるスクリプトも自分で書く必要があります。
 
 軽い個人利用なら無料です。日常的に使う人には$30の個人向けライセンスの購入が求められ、仕事で使うには$50の商用ライセンスが必要です。どちらも買い切りです。[Advanced Renamerのレビュー](/blog/advanced-renamer-alternatives)もご覧ください。
 
