@@ -38,7 +38,7 @@ export const ZUSH_RATINGS: CompetitorRating[] = [
   {
     source: 'Microsoft Store (US)',
     value: '5.0/5',
-    count: 8,
+    count: 9,
     url: 'https://apps.microsoft.com/detail/9nd4wvzsdq3x?hl=en-US&gl=US',
   },
   {
@@ -47,7 +47,7 @@ export const ZUSH_RATINGS: CompetitorRating[] = [
     url: 'https://www.softpedia.com/get/Artificial-Intelligence-Generative-AI/Zush.shtml',
   },
 ];
-export const ZUSH_RATINGS_CHECKED = CHECKED;
+export const ZUSH_RATINGS_CHECKED = '2026-12-17';
 
 export const COMPETITORS = {
   renameclick: {
@@ -220,8 +220,10 @@ export const COMPETITORS = {
   'advanced-renamer': {
     name: 'Advanced Renamer',
     site: 'https://www.advancedrenamer.com/',
-    checked: CHECKED,
+    checked: '2026-12-17',
     sources: [
+      { label: 'download', url: 'https://www.advancedrenamer.com/download' },
+      { label: 'license comparison', url: 'https://www.advancedrenamer.com/compare' },
       { label: 'purchase', url: 'https://www.advancedrenamer.com/purchase' },
       { label: 'version log', url: 'https://www.advancedrenamer.com/versionlog' },
     ],
@@ -233,7 +235,7 @@ export const COMPETITORS = {
   'bulk-rename-utility': {
     name: 'Bulk Rename Utility',
     site: 'https://www.bulkrenameutility.co.uk/',
-    checked: CHECKED,
+    checked: '2026-12-17',
     sources: [
       { label: 'licensing', url: 'https://www.bulkrenameutility.co.uk/Buy.php' },
       { label: 'download', url: 'https://www.bulkrenameutility.co.uk/Download.php' },
@@ -285,7 +287,7 @@ export const COMPETITORS = {
   powerrename: {
     name: 'PowerRename (PowerToys)',
     site: 'https://learn.microsoft.com/en-us/windows/powertoys/powerrename',
-    checked: CHECKED,
+    checked: '2026-12-17',
     sources: [
       { label: 'documentation', url: 'https://learn.microsoft.com/en-us/windows/powertoys/powerrename' },
       { label: 'releases', url: 'https://github.com/microsoft/PowerToys/releases' },
@@ -294,7 +296,7 @@ export const COMPETITORS = {
   renamer: {
     name: 'ReNamer',
     site: 'https://www.den4b.com/products/renamer',
-    checked: CHECKED,
+    checked: '2026-12-17',
     sources: [{ label: 'editions', url: 'https://www.den4b.com/compare/renamer' }],
   },
   devonthink: {

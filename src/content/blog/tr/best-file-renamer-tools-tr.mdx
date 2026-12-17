@@ -11,7 +11,7 @@ tags:
   - "File Organization"
 tldr: "Her dosyaya aynı değişiklik uygulanıyorsa ücretsiz bir kalıp aracı yeterlidir: Mac'te Finder, Windows'ta PowerRename, daha ağır kurallar için Bulk Rename Utility ve Advanced Renamer. Her dosyanın içindekine göre kendi adını alması gerekiyorsa Zush kullanın: hesap gerektirmeden 50 ücretsiz yapay zekâ yeniden adlandırması, ardından Mac ve Windows'ta önizleme, klasör izleme ve Rename History ile aylık $10 veya tek seferlik $48."
 earlyTaskExample: false
-reviewed: "2026-11-17"
+reviewed: "2026-12-17"
 locale: "tr"
 translationOf: "best-file-renamer-tools"
 ---
@@ -23,7 +23,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 Kısa cevap: Her dosyaya aynı türden bir değişiklik (önek, tarih, numara dizisi) uygulanıyorsa ücretsiz bir kalıp aracı kullanın: Mac'te **Finder**, Windows'ta **PowerRename**; daha ağır kurallar için Bulk Rename Utility ya da Advanced Renamer. Her dosyanın içeriğine göre kendi adını alması gerekiyorsa bir yapay zekâ yeniden adlandırıcı kullanın. **Bu durumda önerimiz <BlogHighlight>[Zush](/)</BlogHighlight>**: hesap, kart ya da API anahtarı olmadan 50 ücretsiz yapay zekâ yeniden adlandırması, ardından Mac ve Windows'ta aylık $10 veya tek seferlik $48.
 
-**Nasıl kontrol ettik:** Bu yazı [Zush](/) geliştiricisi tarafından yazıldı. Rakiplerin fiyatları, özellikleri ve puanları 17 Kasım 2026'da üretici sitelerinde ve resmî mağazalarda kontrol edildi ([kaynaklar aşağıda](#sources-and-how-we-checked)). Bu yazı belgelenmiş özellikleri karşılaştırır; bir laboratuvar testi değildir.
+**Nasıl kontrol ettik:** Bu yazı [Zush](/) geliştiricisi tarafından yazıldı. Rakiplerin fiyatları ve özellikleri 17 Aralık 2026'da üretici sitelerinde kontrol edildi ([kaynaklar aşağıda](#sources-and-how-we-checked)). Bu yazı belgelenmiş özellikleri karşılaştırır; bir laboratuvar testi değildir.
 
 ## Bir bakışta en iyi dosya yeniden adlandırıcılar
 
@@ -33,10 +33,10 @@ Kısa cevap: Her dosyaya aynı türden bir değişiklik (önek, tarih, numara di
 | Basit değiştirme, önek ya da dizi | Finder ile yeniden adlandırma | Mac | Hayır | Düzen > Geri Al | Ücretsiz, yerleşik |
 | Arama ve değiştirme, regex, tarihler | PowerRename (PowerToys) | Windows | Hayır (yalnızca EXIF/XMP belirteçleri) | Ctrl+Z | Ücretsiz |
 | Yoğun kalıp ve regex işleri | Bulk Rename Utility | Windows | Hayır | Bir geri alma batch dosyası üretir | Kişisel kullanım için ücretsiz; JavaScript ile yeniden adlandırma ücretli lisans ister; ticari kullanım bilgisayar başına $92.95 |
-| EXIF, GPS ve ID3 kuralları; betiklerle PDF/TXT metni | Advanced Renamer | Windows + Mac | Yalnızca metin, betiklerle; yapay zekâ ya da OCR yok | Toplu geri alma | Hafif kişisel kullanım için ücretsiz; kişisel $30, ticari $50 |
-| Mac'e özgü kalıplar ve meta veri | A Better Finder Rename | Mac | Hayır | Üretici belirtmiyor | $29.95 |
+| EXIF, GPS ve ID3 kuralları; betiklerle PDF/TXT metni | Advanced Renamer | Windows + Mac + Linux | Yalnızca metin, betiklerle; yapay zekâ ya da OCR yok | Toplu geri alma | Hafif kişisel kullanım için ücretsiz; kişisel $30, ticari $50 |
+| Mac'e özgü kalıplar ve meta veri | A Better Finder Rename | Mac | Hayır | Yok, yalnızca önizleme | $29.95 |
 
-17 Kasım 2026 itibarıyla puanlar: Zush, ABD Microsoft Store'da 8 değerlendirmeden 5,0 ve Softpedia editörlerinden 4,5/5; Advanced Renamer, ABD Microsoft Store'da 23 değerlendirmeden 4,2 ve Softpedia'dan 3,5/5; Bulk Rename Utility, Softpedia'dan 4,0/5.
+17 Aralık 2026 itibarıyla puanlar: Zush, ABD Microsoft Store'da 9 değerlendirmeden 5,0 ve Softpedia editörlerinden 4,5/5; Advanced Renamer, ABD Microsoft Store'da 23 değerlendirmeden 4,2 ve Softpedia'dan 3,5/5; Bulk Rename Utility, Softpedia'dan 4,0/5.
 
 <BlogProductIntro
   title="Her adın farklı olması gereken dosyalar mı?"
@@ -71,7 +71,7 @@ BRU; önekler, numaralandırma, büyük/küçük harf, regex, EXIF ve ID3 etiket
 
 ## 2. sınıf: meta veri araçları
 
-**Advanced Renamer** ve **A Better Finder Rename** adları EXIF tarihlerinden, GPS koordinatlarından, ID3 etiketlerinden ve dosya tarihlerinden kurar. Advanced Renamer (sürüm 4.28) betik yöntemiyle PDF ve TXT dosyalarından metin de çekebilir, ama yapay zekâsı ya da OCR'ı yoktur; bu yüzden taranmış PDF'ler ve görseller okunamaz kalır, çıkarılan metni ada dönüştüren mantığı da siz yazarsınız. Hafif kişisel kullanım için ücretsizdir; düzenli kullanıcılardan $30'lık kişisel lisans almaları istenir, iş kullanımı ise $50'lık ticari lisans gerektirir. A Better Finder Rename, Mac için $29.95'tir.
+**Advanced Renamer** ve **A Better Finder Rename** adları EXIF tarihlerinden, GPS koordinatlarından, ID3 etiketlerinden ve dosya tarihlerinden kurar. Advanced Renamer betik yöntemiyle PDF ve TXT dosyalarından metin de çekebilir, ama yapay zekâsı ya da OCR'ı yoktur; bu yüzden taranmış PDF'ler ve görseller okunamaz kalır, çıkarılan metni ada dönüştüren mantığı da siz yazarsınız. Hafif kişisel kullanım için ücretsizdir; düzenli kullanıcılardan $30'lık kişisel lisans almaları istenir, iş kullanımı ise $50'lık ticari lisans gerektirir. A Better Finder Rename, Mac için $29.95'tir.
 
 Sınır şu: meta veri *ne zaman* ve *neyle* çekildiğini anlatır, *ne* olduğunu değil. Bir fotoğrafın EXIF bilgisi ne zaman çekildiğini söyler; bir parkta golden retriever gösterdiğini söylemez. [Advanced Renamer alternatifleri](/blog/advanced-renamer-alternatives) incelememiz bu kuralların nerede tükendiğini gösteriyor.
 
