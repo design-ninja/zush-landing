@@ -89,6 +89,8 @@ UET is not loaded outside the United States or when the visitor's country cannot
 
 For Microsoft Ads visits from the US, our servers retain the Microsoft click ID for 90 days and remove expired IDs during daily cleanup. We pass a random attribution code to Microsoft Store; it contains neither the click ID nor your identity. The browser keeps the code in sessionStorage for up to 30 minutes, without adding cookies for this feature. Windows Store builds with diagnostics enabled can send the code with the device ID to associate first launches and confirmed Paddle PRO payments, renewals, and refunds with the advertising source. Website attribution respects GPC and Do Not Track.
 
+If you install Zush from an ad inside Microsoft Store, the Store passes the Microsoft click ID of that ad to the app. With diagnostics enabled, the Windows Store build sends it to our servers with the device ID to associate the first launch and confirmed Paddle PRO payments, renewals, and refunds with the ad. This applies in all countries. We remove the click ID no later than the daily cleanup that follows 90 days after the first launch. If you turn diagnostics off, it is not sent.
+
 ### 5. Data Security
 
 We implement reasonable security measures to protect your information from unauthorized access, disclosure, or destruction. BYOK API keys are stored locally in secure platform storage (macOS Keychain on Mac) and are not permanently stored in the Zush backend. When BYOK is used, the key is transmitted only as needed to validate the key and complete the selected provider request. However, no method of transmission over the Internet or electronic storage is 100% secure.
