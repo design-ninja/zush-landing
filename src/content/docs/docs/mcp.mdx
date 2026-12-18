@@ -1,125 +1,56 @@
 ---
-title: Connect Zush to an AI assistant on Mac
-description: Set up Zush MCP on Mac, test the connection and preview file renaming or folder sorting from your AI assistant. Review and apply changes in chat.
+title: Connect Zush to an AI assistant
+description: Set up Zush MCP on macOS or Windows. Ask your assistant to rename files or sort them into folders, then review the changes in chat.
 lastUpdated: 2026-12-18
 sidebar:
-  label: MCP setup for Mac
+  label: MCP setup
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
-Connect your AI assistant to Zush on your Mac to rename files, sort folders and manage [templates](/docs/templates) from chat. Zush shows you a preview before your assistant applies file changes. Keep Zush open while you work.
+Use Zush MCP to rename files and organize folders from chat. On macOS or Windows, keep Zush and your assistant open on the same computer.
 
 ## Connect your assistant
 
 <Steps>
 
-1. Open your assistant once. In Zush, click **MCP** in the sidebar.
-2. Click **Connect** beside your assistant. Zush turns on MCP and sets up the connection.
-3. If macOS asks for access, confirm the suggested settings folder. For Claude Code CLI, select the file `.claude.json` in your home folder. Click **Grant Access**.
-4. Quit and reopen your assistant, or start a new CLI session. Open a new chat.
+1. Open your assistant, then open Zush and click **MCP** in the sidebar.
+2. Under **AI assistants**, click **Connect** next to your assistant. Zush turns on MCP for you. If asked, allow access to the settings file or folder Zush shows you.
+3. Quit and reopen your assistant, then start a new chat.
 
 </Steps>
 
-<img src="/images/docs/mcp/zush-mcp-mac.webp" alt="Zush on Mac with MCP on and Connect buttons for Claude Desktop, Claude Code CLI, ChatGPT (Codex), Antigravity and Gemini CLI." width="1640" height="1280" decoding="async" />
+<img src="/images/docs/mcp/zush-mcp-mac.webp" alt="The MCP screen in Zush with the switch on and a Connect button next to each available assistant." width="1640" height="1280" decoding="async" />
 
-The green dot next to **MCP** means Zush is ready. **Disconnect** beside an assistant means you already set it up. Each assistant has its own connection.
+## Check the connection
 
-## Check your connection and plan
+See **Waiting for first request…**? Send this message in your assistant’s chat.
 
-Send this message in the new chat. It works even if you have no templates and costs no rename credits.
+> Ask Zush which plan I’m on and how many files I can rename right now.
 
-> Ask Zush what plan I’m on and how many files I can rename right now
+If you get your plan details back, you’re connected. This check uses no rename credits.
 
-Zush reports the plan and usage shown in the app. On **Free**, you’ll see how many rename credits you’ve used and how many are available. Credits in use by another batch are temporarily unavailable. Free credits have no scheduled refill. Switching AI modes or undoing a rename won’t restore them.
+## Try it on two files
 
-On **Pro**, the Free rename allowance doesn’t apply. Both plans have a maximum number of files per batch. AI analyses are counted separately, so the number of analyses can be higher than the number of renames. Your assistant can report the analysis count when available, but it can’t see the exact analysis quota.
+Put copies of two documents in a folder called **Zush Test** in Downloads. Send this message in the same chat.
 
-## Which connection should I use?
+> Use Zush to suggest names for the documents in the Zush Test folder in Downloads. Show me the old and new names side by side and wait for my approval.
 
-**Claude Desktop** covers Chat and [local Cowork sessions](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Cloud sessions cannot reach this local server. **Claude Code CLI** has a separate [user connection](https://code.claude.com/docs/en/mcp#user-scope) across projects. Choose Connect for each one you use. Disconnecting one leaves the other connected.
+Zush may ask for access to the folder. It remembers your choice. If you use [cloud AI](/docs/ai-modes), the provider may receive file contents during the preview.
 
-**ChatGPT (Codex)** and Codex CLI share the [default MCP configuration](https://developers.openai.com/codex/mcp/). Connect once for both.
+Review the names in chat. Your files stay in place until your assistant applies the changes. Zush won’t ask for confirmation again.
 
-[Antigravity](https://antigravity.google/docs/mcp/) uses one global configuration for its app, IDE and CLI. [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/) is a separate command-line client. Its connection does not enable the Gemini desktop app. [Google limits individual access to Gemini CLI](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/).
+- **To rename the files**, send “Apply these changes in Zush.”
+- **To undo**, send “Undo that change in Zush.” You can also use [Activity](/docs/undo-history).
 
-## Create a template in chat
+## More things to try
 
-If your plan includes templates, describe the order of the details you want in each filename.
+- “Use Zush to show me how you’d sort my Downloads into folders without renaming anything.”
+- “Create a Zush template called Finance. Name invoices by date, company and total. Sort them by month.”
+- “Find exact duplicates in Downloads with Zush. Show me which copies you’d keep and wait for my approval.”
 
-> Create a Zush template called Supplier invoices. Put the invoice date first, then the vendor, separated by an underscore.
+## Need help?
 
-You can also specify the date format and the exact text between fields.
-
-> Create a Zush template called lirik for invoices. Use DD.MM.YYYY - AI Title - Total price. Take the date from the invoice. Use it on the files in Invoices on my desktop.
-
-The assistant can use the saved template immediately to preview that folder. Review the proposed names in chat and confirm before applying them. For example, a filename could be `18.12.2026 - Acme Invoice - 125.00.pdf`.
-
-Or give Zush a sample filename to follow.
-
-> Make a Zush photo template like 2026-06-14_Rome_Sunset.jpg
-
-Zush saves the new template in **Templates**. You can also edit it from chat.
-
-> Rename my Zush template lirik to Invoices, give it a green receipt icon and set its description to “Monthly expenses”
-
-Ask to change just one setting or several together. Changes affect future runs in every linked folder. To delete a template, confirm its name in chat. Linked folders return to Smart Rename. Deleting a template leaves files untouched and cannot be undone with Undo in chat.
-
-### Customize names and folders
-
-You can use any field from the Zush naming catalog. Describe the case, spacing, text around each field, list formatting or numbering you want. For a single batch, ask for a preview without saving a template.
-
-> In Zush, create a custom AI block called Project code. Extract the code next to “Project” on the first page. Preview names for the PDFs in Invoices on my desktop using that code, a spaced dash and the title in lowercase.
-
-Custom AI blocks are reusable. Editing one changes future results for every template that uses it. Ask Zush to list your blocks before editing.
-
-> Preview the invoices on my desktop in Zush. Use short titles, add the vendor as a Finder tag and sort by year and month inside the Accounting folder in Documents.
-
-Choose an existing destination folder. To use a folder saved in a template, explicitly ask for the template’s destination. You can also ask for automatic sorting, restrict sorting to existing subfolders or keep the current names. Review the destination and any metadata changes before applying.
-
-## Try a preview
-
-In Zush, use the copy icon beside any message in **Example prompts**, then paste it into your connected assistant’s chat and send it. To see every proposed change, ask your assistant for the full plan by folder, one file per row.
-
-For a quick test, create a folder called `Zush Test` in Downloads and put copies of two documents in it. Try one of these requests.
-
-> Use Zush to preview new names for the files in ~/Downloads/Zush Test. Show me the old and new names.
-
-> Use Zush to sort the files in ~/Downloads/Zush Test into subfolders. Keep their names and show me the plan first.
-
-For renaming, Zush asks the assistant to show the old and new names side by side. For sorting, it provides a summary with a count and an example for each folder. You can ask for the full list before applying.
-
-Zush asks for folder access only when it needs permission. Check the folder before granting access. Zush remembers the permission for future requests. Cancel the prompt to stop that request.
-
-A preview includes [supported files](/docs/supported-file-types) directly inside one folder. It skips hidden files, links and subfolders. The same batch limit and remaining allowance apply as in Zush. If the folder is too large, name the files you want to preview.
-
-## Apply changes from chat
-
-Check the proposed names and destinations. A preview leaves your files in place. If you’re happy with the changes, send this message.
-
-> Apply the changes Zush just showed me
-
-Only the assistant that requested the latest preview can apply it, and only once. Your assistant can issue this command directly, so connect only assistants you trust. To reverse a completed plan, say **“Undo that Zush operation”** in the same chat. Zush restores only unchanged files from that plan. If a file has moved again or the old name is taken, it stays in place. The same connection can undo a plan after Zush restarts. After reconnecting or for older changes, open [Activity](/docs/undo-history) and choose **Undo**.
-
-### Find duplicate files
-
-Try **“Use Zush to find exact copies in Downloads. Show me what you’ll keep and ask before moving copies to Trash.”** Zush compares supported nonempty files directly in that folder on your Mac. Review the table and confirm in chat. Zush checks the contents again and keeps an original. You can ask to undo while the copies are still in the Trash.
-
-Starting a new preview, turning off MCP or quitting Zush clears any unapplied preview. If a file changes or a destination is taken, ask for a fresh preview.
-
-## Privacy and disconnection
-
-While MCP is on, a connected assistant can request previews in folders Zush can access. Previews use your [AI mode](/docs/ai-modes). A cloud provider may receive file content for analysis even if you never apply the changes. Your assistant can read your plan, usage counts and saved template settings, including instructions and output paths. Zush returns template and custom block names, IDs, filenames, proposed tags and destinations to the assistant. Its MCP tools do not return raw file contents.
-
-Zush saves a separate private connection token in each assistant’s local settings. Keep those settings private. You never need to paste a token into a chat.
-
-- **Pause** by turning off Zush MCP. Zush remembers the switch when you reopen the app. Quit Zush to stop it until the next launch.
-- Click **Disconnect** next to an assistant to revoke its access. Other assistants stay connected, and Zush keeps your saved folder permissions. Click **Connect** to pair that assistant again.
-
-## Troubleshooting
-
-- **Setup failed.** Open the assistant once, quit it and try **Connect** again. Confirm the suggested settings folder. If the assistant uses a custom settings location or has a conflicting Zush connection, the automatic setup may be unable to update it.
-- **Missing tools after an update?** Quit the assistant completely, reopen it and start a new chat.
-- **No response from Zush?** Make sure you sent the test message in a new chat and allowed the assistant to use Zush. If you moved Zush or switched editions, disconnect and reconnect the assistant in the copy you use and restart the assistant.
-- **No permission prompt?** If Zush already has access, it can preview files immediately. File changes require a separate apply command from your assistant.
-- **Where is Zush in ChatGPT Desktop?** Click **Connect** next to **ChatGPT (Codex)** in Zush. After restarting ChatGPT, look for `zush` in **Settings → Plugins → MCPs**. If your version shows **MCP servers** directly in Settings, open that instead. The [ChatGPT desktop app and Codex share MCP settings](https://developers.openai.com/codex/mcp/). This [local connection](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) is available on your Mac and does not carry over to web or mobile.
+- **Assistant missing?** Open it once, then return to **MCP** in Zush.
+- **No response?** Check for a green dot next to **MCP**. If your assistant already shows **Disconnect**, restart the assistant and try the question in a new chat.
+- **Want to stop?** Click **Disconnect** next to one assistant or turn off **Zush MCP** to pause them all.
