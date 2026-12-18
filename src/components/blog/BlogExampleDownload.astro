@@ -1,0 +1,68 @@
+---
+import BlogOSIcon from '@/components/blog/BlogOSIcon.astro';
+import { getBlogCtaCopy } from '@/i18n/blogCtaCopy';
+import { getDownloadUrl, getOSLabel, getShortRequirements } from '@/utils/download';
+import styles from '@/views/Blog/BlogPost.module.scss';
+import type { BlogPlatform, BlogLocale } from '@/data/blogSchema';
+import { WINDOWS_STORE_PROTOCOL_URL } from '@/constants';
+import { BLOG_EXAMPLE_COPY } from '@/i18n/blogExamples';
+
+interface Props {
+  platform: BlogPlatform;
+  locale: BlogLocale;
+  placement: 'early' | 'sidebar';
+}
+
+const { platform, locale, placement } = Astro.props;
+const os = platform === 'windows' ? 'windows' : 'mac';
+const localizedCta = getBlogCtaCopy(locale);
+const { downloadLabel, download } = BLOG_EXAMPLE_COPY[locale];
+const hint = (os: 'mac' | 'windows') =>
+  localizedCta?.hint.replace('{requirements}', getShortRequirements(os))
+  ?? `Free · 50 AI renames · ${getShortRequirements(os)} · No signup`;
+---
+<div class={styles.BlogPost__Download} data-blog-cta-platform={platform === 'general' ? 'general' : undefined}>
+  <a
+    class={styles.BlogPost__SidebarCtaButton}
+    href={getDownloadUrl(os)}
+    data-blog-cta-link={platform === 'general' ? '' : undefined}
+    data-href-mac={platform === 'general' ? getDownloadUrl('mac') : undefined}
+    data-href-windows={platform === 'general' ? getDownloadUrl('windows') : undefined}
+    data-store-app-url-windows={platform === 'general' ? WINDOWS_STORE_PROTOCOL_URL : undefined}
+    data-store-os={platform === 'windows' ? 'windows' : undefined}
+    data-store-app-url={platform === 'windows' ? WINDOWS_STORE_PROTOCOL_URL : undefined}
+    data-download-os={os}
+    data-download-source={`blog-cta-${placement}`}
+    data-download-channel={platform === 'windows' ? 'microsoft-store' : 'direct'}
+    data-article-cta
+    aria-label={platform === 'general' ? undefined : download.replace('{os}', getOSLabel(os))}
+    data-article-cta-label={downloadLabel}
+    data-article-cta-placement={`download-${placement}`}
+    rel={platform === 'windows' ? 'noopener noreferrer' : undefined}
+    target={platform === 'windows' ? '_blank' : undefined}
+  >
+    {platform === 'general' ? (
+      <>
+        <span class={styles.BlogPost__SidebarCtaIcon} data-blog-cta-icon='mac'>
+          <BlogOSIcon os='mac' />
+        </span>
+        <span class={styles.BlogPost__SidebarCtaIcon} data-blog-cta-icon='windows' hidden>
+          <BlogOSIcon os='windows' />
+        </span>
+      </>
+    ) : (
+      <span class={styles.BlogPost__SidebarCtaIcon}>
+        <BlogOSIcon os={os} />
+      </span>
+    )}
+    <span data-blog-cta-label>{downloadLabel}</span>
+  </a>
+  <p
+    class={styles.BlogPost__SidebarCtaHint}
+    data-blog-cta-hint={platform === 'general' ? '' : undefined}
+    data-hint-mac={platform === 'general' ? hint('mac') : undefined}
+    data-hint-windows={platform === 'general' ? hint('windows') : undefined}
+  >
+    {placement === 'early' && os === 'windows' && 'Microsoft Store · '}{hint(os)}
+  </p>
+</div>

@@ -13,6 +13,7 @@ tldr: "Zush is our pick if you want photos and documents named by what they show
 earlyTaskExample: false
 reviewed: "2026-12-17"
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -65,10 +66,11 @@ You can have both. A Zush [Template](/blog/naming-blocks-file-naming-guide) can 
 
 Zush reads RAW and HEIC photos, scans, PDFs, Office files, screenshots, audio and video, and suggests a name for each one. You review the whole list, edit any name you don't like, and apply it. Activity keeps the record: undo one file, or use Undo All. In our Mac test it named 30 mixed files in about 5 to 7 seconds and put all 30 original names back on request.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-preview-30-names.webp" alt="Zush on Windows previewing names for 30 files, including a RAW photo renamed Garden Bench With Storage Bins And Watering Cans." width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>The same workflow on Windows: a RAW photo, a scan and a spreadsheet each get their own name.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/batch-rename-light.webp"
+  alt="Zush on Windows suggests names for photos, documents and spreadsheets before you click Rename."
+  evidence={{ href: "/images/benchmarks/windows-ai-renamers-2026-11-25/zush-preview-30-names.webp", label: "View the 30-file test" }}
+/>
 
 Zush costs $48 once or $10 a month after 50 free renames. The price covers the cloud AI, unlimited renames and up to 3 devices, in any mix of Macs and PCs. If you prefer to keep photos off the internet, connect Ollama or LM Studio.
 

@@ -12,6 +12,7 @@ tags:
 tldr: "Add your PDF intake folder to Zush Monitor, limit it to PDF files, and assign a Template you tested in AI Rename. Each new PDF is then renamed from its content with no review step, can be sorted into folders such as Finance/Vendor, and every change can be undone in Activity."
 reviewed: "2026-11-23"
 ---
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 Zush Monitor watches a folder on Mac or Windows and renames each new PDF from what the document says, so `scan_0042.pdf` becomes something like `2026-11-03_acme-supply_invoice_INV-10234.pdf`. Monitor applies the name as soon as the file arrives, without a review step, and lists every change in Activity, where you can undo it.
@@ -71,6 +72,8 @@ Monitor does not show suggestions before it renames, so test first. Copy 10 to 2
 Turn monitoring on for the folder and keep Zush running. From then on, each new PDF directly in that folder is analyzed and renamed. Open **Activity** to see what changed and [undo a rename](/docs/undo-history) if a name is wrong.
 
 ![Zush Monitor on Windows with a watched folder and its Template](/images/showcase/windows/monitor-light.webp)
+
+<BlogExampleBanner task="document" platform="general" />
 
 ## Sort incoming PDFs into folders automatically
 

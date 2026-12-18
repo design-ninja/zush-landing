@@ -14,10 +14,13 @@ tags:
 tldr: "Selecteer bestanden in File Explorer en druk op F2 voor een snelle genummerde reeks. Gebruik PowerRename voor zoeken en vervangen, datums en reguliere expressies met een voorbeeld. Gebruik PowerShell voor alles wat te scripten is. Gebruik een AI-hernoemer zoals Zush wanneer elk bestand een eigen beschrijvende naam nodig heeft op basis van de inhoud."
 reviewed: "2026-09-22"
 ---
+import BlogRenameComparison from '@/components/blog/BlogRenameComparison.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 Kort antwoord: om in Windows 11 meerdere bestanden tegelijk te hernoemen, selecteer je ze in File Explorer, druk je op **F2**, typ je een naam en druk je op **Enter**. Windows geeft ze dan de namen `Name (1)`, `Name (2)`, enzovoort. Voor slimmere acties, zoals tekst vervangen, datums toevoegen of elk bestand een echte naam geven, gebruik je een van de vier methoden hieronder.
+
+<BlogRenameComparison task="batch" />
 
 | Methode | Het beste voor | Voorbeeld | Ongedaan maken |
 |---|---|---|---|
@@ -28,13 +31,6 @@ Kort antwoord: om in Windows 11 meerdere bestanden tegelijk te hernoemen, select
 | Zush (AI) | Een beschrijvende naam voor elk bestand | Ja | Volledige Rename History |
 
 Kopieer vóór elke bulkhernoeming een paar bestanden naar een testmap en probeer de methode daar eerst uit.
-
-<BlogCTA
-  placement="early"
-  platform="windows"
-  title="Een echte naam voor elk bestand, niet Name (1), Name (2)"
-  description="Zush leest pdf's, scans, foto's, screenshots en Office-bestanden en stelt voor elk bestand een beschrijvende naam voor. Controleer de batch vooraf en zet hem terug via Rename History. 50 gratis hernoemingen."
-/>
 
 ## 1. File Explorer: F2 voor een genummerde reeks
 

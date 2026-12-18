@@ -15,6 +15,7 @@ reviewed: "2026-11-25"
 featuredOrder: 1
 ---
 
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -58,10 +59,11 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 - **Renamer.ai** üç RAW fotoğraf yüzünden seçimin tamamını reddetti. Masaüstü uygulaması bizim makinemizde açılmadı, bu yüzden web uygulamasını kullandık.
 - **FilesDesk** ve **AI Renamer** set bitmeden ücretsiz kredilerini tükettiler; AI Renamer'da ise hiç geri alma yok.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp" alt="Windows'ta Zush, Rename and sort öncesinde klasörlere gruplanmış yeniden adlandırılan dosyaları önizliyor; birebir bir kopya, özgününün yanında DUPLICATE olarak işaretli." width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Zush, yeniden adlandırılan dosyaları klasörlere gruplar ve hiçbir şey taşınmadan önce birebir kopyaları işaretler.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/duplicates-mark-light.webp"
+  alt="Zush, birebir aynı olan kopyalar için önerdiği adın sonuna DUPLICATE ekler."
+  evidence={{ href: "/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp", label: "33 dosyayla yapılan testi gör" }}
+/>
 
 Mac mi kullanıyorsunuz? [Mac yapay zekâ yeniden adlandırıcı sıralamasına](/blog/best-ai-file-renamer-tools-mac-compared) bakın. Linux, web ve API araçları için de [10 yapay zekâ yeniden adlandırıcının platformlar arası özetine](/blog/best-ai-file-renamer-tools-2026) bakın.
 
@@ -110,10 +112,11 @@ PowerRename gibi kalıp araçları seçilen her dosyaya tek bir kural uygular. B
 3. Önerilen her adı dosyayla karşılaştırın. Bir adı düzenlemek için çift tıklayın, ardından Rename'e tıklayın.
 4. [Rename History](/docs/undo-history)'yi açın ve kurtarmanın çalıştığını görmek için grubu geri alın. Template uyduğunda klasör izlemeyi açın.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/showcase/windows/batch-rename-light.webp" alt="Windows'ta Zush, Rename 10 öncesinde Smart Title Name şablonunu ve PowerPoint, PDF, Word, elektronik tablo, görsel ve video dosyaları için önerilen adları gösteriyor." width="2560" height="1440" loading="lazy" decoding="async" />
-  <figcaption>Windows'ta Zush: hiçbir şey uygulanmadan önce özgün ad ve önerilen başlık gösterilir.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/batch-rename-light.webp"
+  alt="Windows'ta Zush, Rename öncesinde Smart Title Name şablonunu ve PowerPoint, PDF, Word, elektronik tablo, görsel ve video dosyaları için önerilen adları gösteriyor."
+  caption="Windows'ta Zush: hiçbir şey uygulanmadan önce özgün ad ve önerilen başlık gösterilir."
+/>
 
 ## 1. Zush: Windows için genel olarak en iyi yapay zekâ dosya yeniden adlandırıcı
 
@@ -143,15 +146,19 @@ PowerRename gibi kalıp araçları seçilen her dosyaya tek bir kural uygular. B
 
 Testimizde taramalar ve RAW dahil 30 dosyanın hepsini yeniden adlandırdı ve 100 üzerinden 94,8 puan aldı. Bir Custom AI Block'a ya da klasör kurallarına yazdığınız talimatlar kalıp değil, düz cümlelerdir:
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-custom-ai-block-date.webp" alt="Zush'ta New Custom AI Block penceresi; her dosyada basılı ana tarihi bulup YYYY-MM-DD biçiminde döndürmesini isteyen sade İngilizce bir talimat." width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Zush'ta bir Custom AI Block: tek bir cümle her belge adına basılı tarihi ekler.</figcaption>
-</figure>
+<BlogMarkdownImage src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-custom-ai-block-date.webp"
+  frame="date"
+  width="1600" height="756"
+  alt="Zush'ta New Custom AI Block penceresi; her dosyada basılı ana tarihi bulup YYYY-MM-DD biçiminde döndürmesini isteyen sade İngilizce bir talimat."
+  caption="Zush'ta bir Custom AI Block: tek bir cümle her belge adına basılı tarihi ekler."
+/>
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-folder-rules-prompt.webp" alt="Zush'ta Folder rules penceresi; Bills & Invoices, Work & Pay ve Travel gibi sekiz klasörü ve her birine neyin girdiğini anlatan bir paragraf." width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Zush'ta Folder rules: klasörlerinizi bir paragrafla anlatın; 33 test dosyasının 32'si kuralların gösterdiği yere gitti.</figcaption>
-</figure>
+<BlogMarkdownImage src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-folder-rules-prompt.webp"
+  frame="rules"
+  width="1600" height="756"
+  alt="Zush'ta Folder rules penceresi; Bills & Invoices, Work & Pay ve Travel gibi sekiz klasörü ve her birine neyin girdiğini anlatan bir paragraf."
+  caption="Zush'ta Folder rules: klasörlerinizi bir paragrafla anlatın; 33 test dosyasının 32'si kuralların gösterdiği yere gitti."
+/>
 
 Tek bir lisans Windows ve Mac arasında en fazla 3 cihazı kapsar. [Templates'i dışa aktarıp](/docs/template-import-export) başka bir bilgisayarda içe aktarabilirsiniz. Dosyaları klasörlerde de gruplamak için [Windows'ta dosyaları yapay zekâyla klasörlere ayırma](/blog/sort-files-into-folders-with-ai-windows) yazısına bakın.
 

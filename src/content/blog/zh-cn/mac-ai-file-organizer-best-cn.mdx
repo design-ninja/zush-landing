@@ -14,6 +14,7 @@ tags:
 tldr: "Zush 是 Mac 上综合最佳的 AI 文件整理工具：它按内容重命名文件，并通过 Auto 或你自己写的日常语言规则（例如“发票按公司分组，收据按月份分组”）把文件分类到文件夹。你可以获得 50 次免费 AI 重命名，无需账号、银行卡或 API 密钥，$48 一次性买断就包含托管云端 AI。Hazel 适合需要运行脚本的规则，Sortio 适合 Linux 用户，Floxtop 适合在 Apple Silicon 上完全本地分类。"
 reviewed: "2026-12-01"
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -58,10 +59,11 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 - **RenameClick** 跳过了 3 个 RAW 文件，另有 4 个放进“Needs your choice”，而默认按钮会把它们留在原处。其余 26 个文件被重命名并移进 8 个文件夹。有两个副本得到了原件的新名称并加上 `_1` 后缀。
 - **Sparkle** 1.7.2 扫描文件夹并找到了全部 33 个文件，然后在显示分类方案之前要求我们选择付费方案或免费试用。我们没有开始试用。
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac 版 Zush 的分类预览，把 33 个文件归到 Financial Documents 等文件夹下，副本标为 DUPLICATE，并显示 Rename & sort 按钮。" width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>我们 Mac 实测中的 Zush：在移动任何文件之前，先展示每个新名称和目标文件夹，完全相同的副本标为 DUPLICATE。</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/duplicates-mark-light.webp"
+  alt="Zush 会在内容完全相同的副本的建议文件名末尾加上 DUPLICATE。"
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "查看 33 个文件的测试结果" }}
+/>
 
 <figure class="markdown-figure">
   <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/sortio-plan-by-format.webp" alt="Sortio 为测试文件夹生成的方案，包含 Images、PDF、Documents、RAW 和 Text 文件夹，Set aside 3 duplicate files 开关已打开。" width="840" height="525" loading="lazy" decoding="async" />

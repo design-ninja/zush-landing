@@ -15,6 +15,7 @@ locale: "de"
 translationOf: "best-ai-file-renamer-tools-windows-compared"
 ---
 
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -58,10 +59,11 @@ Was auffiel:
 - **Renamer.ai** lehnte wegen drei RAW-Fotos die gesamte Auswahl ab. Die Desktop-App startete auf unserem Rechner nicht, also haben wir die Web-App genutzt.
 - **FilesDesk** und **AI Renamer** gingen die Gratis-Credits aus, bevor der Testsatz fertig war, und AI Renamer hat überhaupt kein Rückgängig.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp" alt="Zush unter Windows zeigt umbenannte Dateien in Ordnergruppen, eine exakte Kopie ist neben dem Original als DUPLICATE markiert, vor Rename and sort." width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Zush gruppiert umbenannte Dateien in Ordner und markiert exakte Kopien, bevor irgendetwas verschoben wird.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/duplicates-mark-light.webp"
+  alt="Zush ergänzt den vorgeschlagenen Namen jeder exakten Kopie um DUPLICATE."
+  evidence={{ href: "/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp", label: "Test mit 33 Dateien ansehen" }}
+/>
 
 Sie nutzen einen Mac? Siehe die [Rangliste der KI-Umbenenner für Mac](/blog/best-ai-file-renamer-tools-mac-compared). Auch Linux-, Web- und API-Tools behandelt der [plattformübergreifende Überblick über 10 KI-Umbenenner](/blog/best-ai-file-renamer-tools-2026).
 
@@ -110,10 +112,11 @@ Mustertools wie PowerRename wenden eine Regel auf jede ausgewählte Datei an. Ei
 3. Vergleichen Sie jeden vorgeschlagenen Namen mit der Datei. Bearbeiten Sie einen Namen per Doppelklick und klicken Sie dann auf Rename.
 4. Öffnen Sie die [Rename History](/docs/undo-history) und machen Sie den Stapel rückgängig, um die Wiederherstellung zu sehen. Schalten Sie die Ordnerüberwachung ein, sobald das Template passt.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/showcase/windows/batch-rename-light.webp" alt="Zush unter Windows mit dem Template Smart Title Name und vorgeschlagenen Namen für PowerPoint-, PDF-, Word-, Tabellen-, Bild- und Videodateien vor Rename 10." width="2560" height="1440" loading="lazy" decoding="async" />
-  <figcaption>Zush unter Windows: Ursprünglicher Name und vorgeschlagener Titel werden angezeigt, bevor etwas angewendet wird.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/batch-rename-light.webp"
+  alt="Zush unter Windows mit dem Template Smart Title Name und vorgeschlagenen Namen für PowerPoint-, PDF-, Word-, Tabellen-, Bild- und Videodateien vor Rename."
+  caption="Zush unter Windows: Ursprünglicher Name und vorgeschlagener Titel werden angezeigt, bevor etwas angewendet wird."
+/>
 
 ## 1. Zush: der beste KI-Dateiumbenenner für Windows insgesamt
 
@@ -143,15 +146,19 @@ Mustertools wie PowerRename wenden eine Regel auf jede ausgewählte Datei an. Ei
 
 In unserem Test benannte es alle 30 Dateien um, Scans und RAW eingeschlossen, und erreichte 94,8 von 100 Punkten. Was Sie in einen Custom AI Block oder in Ordnerregeln schreiben, sind normale Sätze, keine Muster:
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-custom-ai-block-date.webp" alt="Dialog New Custom AI Block in Zush mit einer Anweisung in einfachem Englisch, das wichtigste aufgedruckte Datum in jeder Datei zu finden und als YYYY-MM-DD zurückzugeben." width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Ein Custom AI Block in Zush: Ein Satz ergänzt jeden Dokumentnamen um das aufgedruckte Datum.</figcaption>
-</figure>
+<BlogMarkdownImage src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-custom-ai-block-date.webp"
+  frame="date"
+  width="1600" height="756"
+  alt="Dialog New Custom AI Block in Zush mit einer Anweisung in einfachem Englisch, das wichtigste aufgedruckte Datum in jeder Datei zu finden und als YYYY-MM-DD zurückzugeben."
+  caption="Ein Custom AI Block in Zush: Ein Satz ergänzt jeden Dokumentnamen um das aufgedruckte Datum."
+/>
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-folder-rules-prompt.webp" alt="Dialog Folder rules in Zush mit einem Absatz, der acht Ordner wie Bills & Invoices, Work & Pay und Travel nennt und beschreibt, was jeweils hineingehört." width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Ordnerregeln in Zush: Beschreiben Sie Ihre Ordner in einem Absatz. 32 von 33 Testdateien landeten dort, wo die Regeln es vorsahen.</figcaption>
-</figure>
+<BlogMarkdownImage src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-folder-rules-prompt.webp"
+  frame="rules"
+  width="1600" height="756"
+  alt="Dialog Folder rules in Zush mit einem Absatz, der acht Ordner wie Bills & Invoices, Work & Pay und Travel nennt und beschreibt, was jeweils hineingehört."
+  caption="Ordnerregeln in Zush: Beschreiben Sie Ihre Ordner in einem Absatz. 32 von 33 Testdateien landeten dort, wo die Regeln es vorsahen."
+/>
 
 Eine Lizenz gilt für bis zu 3 Geräte unter Windows und Mac. Sie können [Templates exportieren](/docs/template-import-export) und auf einem anderen Computer importieren. Wenn Dateien auch in Ordner gruppiert werden sollen, siehe [Dateien unter Windows mit KI in Ordner sortieren](/blog/sort-files-into-folders-with-ai-windows).
 

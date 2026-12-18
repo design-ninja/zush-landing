@@ -34,6 +34,7 @@ itemList:
       description: "Browser upload and ZIP download with non-expiring credits; no Mac app, folder monitoring or documented undo."
 ---
 
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -85,10 +86,11 @@ On December 1, 2026 we gave seven Mac apps the same 30 files: 20 fictional docum
 
 Each criterion is scored from 0 to 10. Accuracy is the average blind grade over all 30 files, so a file an app skipped or did not process counts as 0. The other four criteria are five checks each, worth 2 points apiece.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp" alt="Zush for Mac previewing new names for 30 of 30 test files, including a RAW photo, a lease and a receipt photo, before the Rename button is clicked." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush in our Mac test: names for all 30 files on screen in seconds, nothing renamed until you click Rename.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/batch-rename-light.webp"
+  alt="Zush shows the original and suggested names for each file before you click Rename."
+  evidence={{ href: "/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp", label: "View the 30-file test" }}
+/>
 
 - **Zush** took all 30 files in one drop and showed every name in about 5 to 7 seconds, before anything changed on disk. It named the 4 scanned PDFs and all RAW and HEIC photos. Undo All restored all 30 names in 0.32 seconds. Its default Template (AI Title only) put a month in 6 of the 20 document names and no date in the rest.
 - **NameQuick** had the highest accuracy of the seven, 8.7. By default it renames as soon as names arrive (a "Review first" setting exists). It set both screenshots aside as junk, named the other 28, and wrote dates in four different formats. "Undo last run" restored all 28 names in one click.
@@ -160,7 +162,7 @@ If every file only needs the same prefix or number, Finder's built-in rename is 
 - Zush Cloud AI and BYOK need internet; Ollama and LM Studio run on your Mac
 - Music identification without tags is Windows-only for now
 
-![Zush AI rename results with five files showing before and after names](/images/showcase/macos/batch-rename-light.webp)
+![Zush Activity tab listing each original and new filename with a button to revert the rename](/images/showcase/macos/activity-light.webp)
 
 <BlogCTA placement='inline' platform='mac' />
 

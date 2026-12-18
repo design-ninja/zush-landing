@@ -13,6 +13,7 @@ tldr: "For pattern jobs (add a date, replace text, number a sequence), PowerRena
 reviewed: "2026-12-17"
 ---
 
+import BlogRenameComparison from '@/components/blog/BlogRenameComparison.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -23,6 +24,8 @@ Quick answer: if every file gets the same kind of change, such as a prefix, a da
 **How we checked:** Written by the maker of [Zush](/). Competitor prices and features were checked on vendor sites on December 17, 2026 ([sources below](#sources-and-how-we-checked)). This compares documented features, not a lab test.
 
 That split decides everything else. Pattern tools are fast and precise, but they only transform the name a file already has. `IMG_4382.jpg` can become `Vacation_001.jpg`, never `lisbon-tram-at-night.jpg`.
+
+<BlogRenameComparison task="pattern" />
 
 ## The six options at a glance
 

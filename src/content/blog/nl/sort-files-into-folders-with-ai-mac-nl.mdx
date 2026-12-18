@@ -12,6 +12,8 @@ reviewed: "2026-12-01"
 locale: "nl"
 translationOf: "sort-files-into-folders-with-ai-mac"
 ---
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 
 Zush kan bestanden hernoemen en op basis van hun inhoud in mappen indelen. Schakel de indeling in, kies een bestemming en controleer de groepen voordat je de batch toepast.
@@ -24,6 +26,8 @@ Naamblokken bepalen de bestandsnaam. Mapregels bepalen de groep: bedrijf, maand 
 Vertel Zush hoe je bestanden wilt groeperen. AI leest de inhoud en volgt je instructies, zonder scripts of ingewikkelde filters.
 
 > Groepeer facturen per bedrijf en bonnetjes per maand.
+
+<BlogExampleBanner task="folder" platform="mac" />
 
 ## Een batch indelen
 
@@ -53,10 +57,11 @@ Op 1 december 2026 heeft het Zush-team dezelfde ongesorteerde map ingedeeld met 
 - Undo All zette elk bestand terug onder de oorspronkelijke naam. De 5 nieuwe mappen blijven leeg achter.
 - Van de andere apps vond Sortio ook alle 3 kopieën en verplaatste ze naar `_Duplicates`, en Files Magic AI draaide de hele indeling met één klik terug.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Sorteervoorbeeld in Zush voor Mac: 33 bestanden gegroepeerd onder Financial Documents en andere mappen, kopieën gemarkeerd als DUPLICATE, met de knop Rename & sort." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush in onze Mac-test: elke nieuwe naam en doelmap staat in beeld voordat er iets verhuist, exacte kopieën zijn gemarkeerd als DUPLICATE.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/folder-sorting-light.webp"
+  alt="Zush toont voor elk bestand de nieuwe naam en de doelmap."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "Bekijk de test met 33 bestanden" }}
+/>
 
 Test-Mac: MacBook met Apple M5 en 16 GB geheugen, macOS 26.6.2, apps draaiden native. Zush draaide met een Pro-licentie, de andere apps in hun gratis versie of demo, en RenameClick met onze OpenAI-sleutel. Elk bestand per app staat in de [gepubliceerde resultaten](/benchmarks/mac-ai-sorters-2026-12-01/README.md), en in de [beste AI-bestandsorganizers voor Mac](/nl/blog/beste-ai-bestandsorganizers-mac#hands-on-test-five-mac-apps-sort-the-same-33-files) lees je wat elke app deed.
 

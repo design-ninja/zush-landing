@@ -13,7 +13,8 @@ tags:
 tldr: "Zush dà un nome ai file misti in base al contenuto e può ordinarli in cartelle con l'IA. Controlla l'anteprima di un lotto manuale, salva la destinazione e le Folder rules in un Template, poi assegnalo a Monitor per i nuovi file. Le Folder rules possono basarsi anche sulla data o sul tipo di file. Le Smart Folders offrono viste salvate; Automator va bene per una sola regola fissa, Hazel per regole che eseguono script o archiviano i file vecchi."
 reviewed: "2026-12-01"
 ---
-import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 import BlogSafetyNote from '@/components/blog/BlogSafetyNote.astro';
 
@@ -93,7 +94,7 @@ Consigliamo Zush come base perché i nomi rendono più utili tutte le ricerche e
   ]}
 />
 
-<BlogCTA placement='inline' platform='mac' />
+<BlogExampleBanner task="folder" platform="mac" />
 
 ## Ordinare file misti in cartelle con l'IA
 
@@ -122,10 +123,11 @@ Il 1° dicembre 2026 il team di Zush ha provato i rinominatori per Mac su 30 fil
 - **Annullamento:** ogni ordinatore ha ripristinato tutti e 33 i file in un solo passaggio. Zush, NameQuick, RenameClick e Files Magic AI annullano un lotto di rinomine con un clic; FilesDesk e Floxtop ripristinano un file alla volta.
 - **Duplicati:** Zush ha segnalato nel nome tutte e 3 le copie identiche, e Sortio le ha spostate tutte e 3 in una cartella `_Duplicates`.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Anteprima dell'ordinamento in Zush per Mac: 33 file raggruppati in Financial Documents e altre cartelle, copie marcate DUPLICATE e pulsante Rename & sort." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush nella nostra prova su Mac: ogni nuovo nome e ogni cartella di destinazione sono visibili prima che qualcosa si sposti, le copie identiche sono marcate DUPLICATE.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/duplicates-mark-light.webp"
+  alt="Zush aggiunge DUPLICATE al nome proposto per ogni copia identica."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "Vedi il test con 33 file" }}
+/>
 
 Mac di prova: MacBook con Apple M5 e 16 GB di memoria, macOS 26.6.2, app eseguite in modo nativo; NameQuick girava su un secondo MacBook Pro con Apple M5. Zush girava con una licenza Pro, i concorrenti in versione gratuita o demo, e RenameClick con la nostra chiave OpenAI. Risultati completi: [rinominatori per Mac](/benchmarks/mac-ai-renamers-2026-12-01/README.md) e [ordinatori per Mac](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 

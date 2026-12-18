@@ -15,6 +15,7 @@ reviewed: "2026-12-01"
 featuredOrder: 1
 ---
 
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -68,10 +69,11 @@ Sıralama, [1 Aralık Mac testimizdeki](#hands-on-test-seven-mac-renamers-on-the
 
 Her ölçüt 0 ile 10 arasında puanlanır. İsabet, 30 dosyanın tümü üzerinden alınan ortalama kör puandır; yani bir uygulamanın atladığı ya da işlemediği dosya 0 sayılır. Diğer dört ölçüt, her biri 2 puan değerinde beşer kontrolden oluşur.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp" alt="Mac için Zush, Rename düğmesine tıklanmadan önce bir RAW fotoğraf, bir kira sözleşmesi ve bir fiş fotoğrafı dahil 30 test dosyasının 30'u için yeni adları önizliyor." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Mac testimizde Zush: 30 dosyanın hepsinin adı saniyeler içinde ekranda, siz Rename'e tıklayana kadar hiçbir şey yeniden adlandırılmıyor.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/batch-rename-light.webp"
+  alt="Zush her dosyanın eski adını ve önerilen yeni adını birlikte gösterir."
+  evidence={{ href: "/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp", label: "30 dosyayla yapılan testi gör" }}
+/>
 
 - **Zush** 30 dosyanın hepsini tek sürüklemede aldı ve diskte hiçbir şey değişmeden önce her adı yaklaşık 5 ila 7 saniyede gösterdi. 4 taranmış PDF'i ve tüm RAW ve HEIC fotoğrafları adlandırdı. Undo All 30 adın hepsini 0,32 saniyede geri getirdi. Varsayılan Template'i (yalnızca AI Title) 20 belge adının 6'sına bir ay koydu, kalanlarda tarih yoktu.
 - **NameQuick** yedi uygulama arasında en yüksek isabeti aldı: 8,7. Varsayılan olarak adlar gelir gelmez yeniden adlandırıyor ("Review first" ayarı da var). İki ekran görüntüsünü gereksiz diye kenara ayırdı, diğer 28 dosyayı adlandırdı ve tarihleri dört farklı biçimde yazdı. "Undo last run" 28 adın hepsini tek tıkla geri getirdi.
@@ -143,7 +145,7 @@ Her dosyaya yalnızca aynı önek ya da numara gerekiyorsa Finder'ın yerleşik 
 - Zush Cloud AI ve BYOK internet ister; Ollama ve LM Studio Mac'inizde çalışır
 - Etiketsiz müzik tanıma şimdilik yalnızca Windows'ta
 
-![Beş dosyanın önceki ve sonraki adlarını gösteren Zush yapay zekâ yeniden adlandırma sonuçları](/images/showcase/macos/batch-rename-light.webp)
+![Yeniden adlandırılan her dosya için geri alma düğmeleriyle yeniden adlandırma geçmişini gösteren Zush etkinlik sekmesi](/images/showcase/macos/activity-light.webp)
 
 <BlogCTA placement='inline' platform='mac' />
 

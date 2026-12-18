@@ -15,6 +15,7 @@ locale: "es"
 translationOf: "best-ai-file-renamer-tools-mac-compared"
 ---
 
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -68,10 +69,11 @@ El 1 de diciembre de 2026 dimos a siete apps para Mac los mismos 30 archivos: 20
 
 Cada criterio se puntúa de 0 a 10. La precisión es la nota media a ciegas de los 30 archivos, así que un archivo que una app se saltó o no procesó cuenta como 0. Los otros cuatro criterios son cinco comprobaciones cada uno, de 2 puntos cada una.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp" alt="Zush para Mac con la vista previa de los nombres nuevos de 30 de 30 archivos de prueba, entre ellos una foto RAW, un contrato de alquiler y la foto de un recibo, antes de pulsar el botón Rename." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush en nuestra prueba en Mac: nombres para los 30 archivos en pantalla en segundos, sin renombrar nada hasta que pulsas Rename.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/batch-rename-light.webp"
+  alt="Zush muestra el nombre original y el propuesto para cada archivo."
+  evidence={{ href: "/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp", label: "Ver la prueba con 30 archivos" }}
+/>
 
 - **Zush** recibió los 30 archivos de una sola vez y mostró cada nombre en unos 5 a 7 segundos, antes de cambiar nada en el disco. Nombró los 4 PDF escaneados y todas las fotos RAW y HEIC. Undo All restauró los 30 nombres en 0,32 segundos. Su Template predeterminado (solo AI Title) puso un mes en 6 de los 20 nombres de documentos y ninguna fecha en el resto.
 - **NameQuick** tuvo la mayor precisión de las siete, 8,7. Por defecto renombra en cuanto llegan los nombres (existe un ajuste «Review first»). Apartó las dos capturas de pantalla como basura, nombró las otras 28 y escribió las fechas en cuatro formatos distintos. «Undo last run» restauró los 28 nombres con un clic.
@@ -143,7 +145,7 @@ Si todos los archivos solo necesitan el mismo prefijo o número, basta con el re
 - Zush Cloud AI y BYOK necesitan internet; Ollama y LM Studio funcionan en tu Mac
 - La identificación de música sin etiquetas es, por ahora, solo para Windows
 
-![Resultados de renombrado con IA de Zush con cinco archivos mostrando los nombres antes y después](/images/showcase/macos/batch-rename-light.webp)
+![Pestaña Activity de Zush con cada nombre de archivo original y nuevo y un botón para revertir el renombrado](/images/showcase/macos/activity-light.webp)
 
 <BlogCTA placement='inline' platform='mac' />
 

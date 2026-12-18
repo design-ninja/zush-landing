@@ -15,12 +15,15 @@ locale: "zh-cn"
 translationOf: "rename-photos-by-date-windows"
 ---
 
+import BlogRenameComparison from '@/components/blog/BlogRenameComparison.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 简短回答：免费的方法是使用 Microsoft PowerToys 中的 **PowerRename**。选中照片，打开 PowerRename，将元数据来源切换为 EXIF，然后把 `$DATE_TAKEN_YYYY-$DATE_TAKEN_MM-$DATE_TAKEN_DD` 放在文件名前面。如果你想要日期加上画面内容的描述，请使用 [Zush](/windows)。
 
 无论使用哪种工具，都要按**拍摄日期**重命名，而不是按创建日期。把文件复制到新硬盘时，Windows 会重置“创建日期”，所以它往往是你备份的那一天，而不是你拍照的那一天。拍摄日期存储在照片内部（EXIF），不会改变。
+
+<BlogRenameComparison task="date" />
 
 ## 该使用哪种日期格式
 
@@ -30,13 +33,6 @@ import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 - `30-08-2026_lisbon.jpg` 则不行，因为它会先按日排序。
 
 如果你经常连拍，请加上时间（`2026-08-30_143512`），这样同一天的两张照片就不会重名。
-
-<BlogCTA
-  placement="early"
-  platform="windows"
-  title="拍摄日期，加上照片里的内容"
-  description="Zush 会读取拍摄日期并查看每张图片，于是 IMG_4382.jpg 变成 2026-08-30_lisbon_tram_street.jpg。应用前可检查每个名称，并可通过 Rename History 恢复整批文件。免费重命名 50 次。"
-/>
 
 ## 四种方法
 

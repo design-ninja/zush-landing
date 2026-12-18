@@ -14,6 +14,7 @@ reviewed: "2026-12-01"
 locale: "es"
 translationOf: "best-ai-file-organizers-mac"
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -58,10 +59,11 @@ El 1 de diciembre de 2026, el equipo de Zush dio a Zush, Files Magic AI, Floxtop
 - **RenameClick** se saltó los 3 archivos RAW y dejó otros 4 en «Needs your choice», que el botón predeterminado deja donde están. Renombró y movió los 26 restantes a 8 carpetas. Dos copias recibieron el nombre nuevo del original con el sufijo `_1`.
 - **Sparkle** 1.7.2 analizó la carpeta y encontró los 33 archivos, pero nos pidió elegir un plan de pago o una prueba gratuita antes de mostrar un plan de clasificación. No iniciamos la prueba.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Vista previa de clasificación de Zush para Mac que agrupa 33 archivos en Financial Documents y otras carpetas, con las copias marcadas DUPLICATE y el botón Rename & sort." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush en nuestra prueba en Mac: cada nombre nuevo y cada carpeta de destino a la vista antes de mover nada, con las copias exactas marcadas DUPLICATE.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/duplicates-mark-light.webp"
+  alt="Zush añade DUPLICATE al nombre propuesto para cada copia exacta."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "Ver la prueba con 33 archivos" }}
+/>
 
 <figure class="markdown-figure">
   <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/sortio-plan-by-format.webp" alt="Plan de Sortio para la carpeta de prueba con las carpetas Images, PDF, Documents, RAW y Text y el interruptor Set aside 3 duplicate files activado." width="840" height="525" loading="lazy" decoding="async" />

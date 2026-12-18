@@ -13,7 +13,8 @@ reviewed: "2026-12-01"
 locale: "fr"
 translationOf: "automate-file-organization-macos"
 ---
-import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 import BlogSafetyNote from '@/components/blog/BlogSafetyNote.astro';
 
@@ -93,7 +94,7 @@ Zush est la base recommandée, car de bons noms rendent plus utiles toutes les r
   ]}
 />
 
-<BlogCTA placement='inline' platform='mac' />
+<BlogExampleBanner task="folder" platform="mac" />
 
 ## Ranger des fichiers variés dans des dossiers grâce à l'IA
 
@@ -122,10 +123,11 @@ Le 1er décembre 2026, l'équipe Zush a fait tourner des outils de renommage pou
 - **Annulation :** chaque outil de tri a restauré les 33 fichiers en une seule étape. Zush, NameQuick, RenameClick et Files Magic AI annulent un lot de renommage en un clic ; FilesDesk et Floxtop reviennent en arrière fichier par fichier.
 - **Doublons :** Zush a signalé les 3 copies exactes dans le nom, et Sortio les a déplacées toutes les 3 dans un dossier `_Duplicates`.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Aperçu du tri dans Zush pour Mac : 33 fichiers regroupés sous Financial Documents et d'autres dossiers, copies marquées DUPLICATE, avec le bouton Rename & sort." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush dans notre test sur Mac : chaque nouveau nom et chaque dossier cible s'affichent avant que quoi que ce soit ne bouge, et les copies exactes sont marquées DUPLICATE.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/duplicates-mark-light.webp"
+  alt="Zush ajoute DUPLICATE au nom proposé pour chaque copie exacte."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "Voir le test sur 33 fichiers" }}
+/>
 
 Mac de test : MacBook avec puce Apple M5 et 16 Go de mémoire, macOS 26.6.2, applications exécutées en natif ; NameQuick a tourné sur un second MacBook Pro Apple M5. Zush utilisait une licence Pro, les concurrents leur version gratuite ou de démo, et RenameClick notre clé OpenAI. Résultats complets : [outils de renommage sur Mac](/benchmarks/mac-ai-renamers-2026-12-01/README.md) et [outils de tri sur Mac](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 

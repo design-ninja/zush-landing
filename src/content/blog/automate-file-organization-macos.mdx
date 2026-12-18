@@ -11,7 +11,8 @@ tags:
 tldr: "Zush names mixed files by content and can sort them into folders with AI. Preview a manual batch, save the destination and Folder rules in a Template, then assign it to Monitor for new arrivals. Folder rules can also go by date or file type. Smart Folders provide saved views; Automator fits one fixed rule, and Hazel fits rules that run scripts or archive old files."
 reviewed: "2026-12-01"
 ---
-import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 import BlogSafetyNote from '@/components/blog/BlogSafetyNote.astro';
 
@@ -91,7 +92,7 @@ Zush is the recommended core because naming makes every downstream search or rul
   ]}
 />
 
-<BlogCTA placement='inline' platform='mac' />
+<BlogExampleBanner task="folder" platform="mac" />
 
 ## Sort mixed files into folders with AI
 
@@ -120,10 +121,11 @@ On 1 December 2026 the Zush team ran Mac renamers on 30 test files (20 documents
 - **Undo:** every sorter restored all 33 files in one step. Zush, NameQuick, RenameClick and Files Magic AI undo a rename batch in one click; FilesDesk and Floxtop revert one file at a time.
 - **Duplicates:** Zush marked all 3 exact copies in the name, and Sortio moved all 3 to a `_Duplicates` folder.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Zush for Mac sort preview grouping 33 files under Financial Documents and other folders, with copies marked DUPLICATE and a Rename & sort button." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush in our Mac test: every new name and target folder shown before anything moves, exact copies marked DUPLICATE.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/duplicates-mark-light.webp"
+  alt="Zush adds DUPLICATE to the proposed name of each exact copy."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "View the 33-file test" }}
+/>
 
 Test Mac: MacBook with Apple M5 and 16 GB of memory, macOS 26.6.2, apps run natively; NameQuick ran on a second Apple M5 MacBook Pro. Zush ran on a Pro license, competitors on free tiers or demos, and RenameClick with our OpenAI key. Full results: [Mac renamers](/benchmarks/mac-ai-renamers-2026-12-01/README.md) and [Mac sorters](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 

@@ -12,6 +12,8 @@ reviewed: "2026-12-01"
 locale: "es"
 translationOf: "sort-files-into-folders-with-ai-mac"
 ---
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 
 Zush puede renombrar archivos y clasificarlos en carpetas según su contenido. Activa la clasificación, elige un destino y revisa los grupos antes de aplicar el lote.
@@ -24,6 +26,8 @@ Los bloques de nombres definen el nombre del archivo. Las reglas de carpetas def
 Dile a Zush cómo agrupar los archivos. La IA lee su contenido y sigue tus instrucciones, sin scripts ni filtros complicados.
 
 > Agrupa las facturas por empresa y los recibos por mes.
+
+<BlogExampleBanner task="folder" platform="mac" />
 
 ## Clasificar un lote
 
@@ -53,10 +57,11 @@ El 1 de diciembre de 2026, el equipo de Zush clasificó la misma carpeta desorde
 - Undo All devolvió cada archivo a su nombre original. Las 5 carpetas nuevas se quedan, vacías.
 - Entre las demás apps, Sortio también encontró las 3 copias y las movió a `_Duplicates`, y Files Magic AI deshizo toda su clasificación con un clic.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Vista previa de clasificación de Zush para Mac que agrupa 33 archivos en Financial Documents y otras carpetas, con las copias marcadas DUPLICATE y el botón Rename & sort." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush en nuestra prueba en Mac: cada nombre nuevo y cada carpeta de destino a la vista antes de mover nada, con las copias exactas marcadas DUPLICATE.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/folder-sorting-light.webp"
+  alt="Zush muestra el nombre nuevo y la carpeta de destino de cada archivo."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "Ver la prueba con 33 archivos" }}
+/>
 
 Mac de prueba: MacBook con Apple M5 y 16 GB de memoria, macOS 26.6.2, apps ejecutadas de forma nativa. Zush funcionó con una licencia Pro, las demás apps con planes gratuitos o versiones demo, y RenameClick con nuestra clave de OpenAI. Cada archivo por app está en los [resultados publicados](/benchmarks/mac-ai-sorters-2026-12-01/README.md), y la guía de los [mejores organizadores de archivos con IA para Mac](/es/blog/mejor-organizador-archivos-ia-mac#hands-on-test-five-mac-apps-sort-the-same-33-files) explica qué hizo cada app.
 

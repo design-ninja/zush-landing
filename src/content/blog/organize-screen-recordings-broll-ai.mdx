@@ -12,6 +12,7 @@ tags:
 tldr: "Screen recordings and b-roll clips become searchable when their filenames describe the content, project, and purpose. AI can generate those names from sampled frames and subtitle context, then folder monitoring can keep new files organized."
 reviewed: "2026-09-28"
 ---
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 Quick answer: organize screen recordings and b-roll by naming each clip for what it shows, not when it was created. Use AI to turn files like `Screen Recording 2026-05-08.mov` and `camera_roll_0091.m2ts` into names like `checkout-flow-bug-recording.mov` and `factory-tour-assembly-line.m2ts`, then use folder monitoring so new clips are renamed as they arrive.
@@ -50,6 +51,8 @@ For the feature page, see [Rename Videos with AI](/rename-videos-with-ai). If yo
 Save the tested destination and rules in the Template. Assign it to **Monitor** to rename and sort new files arriving directly inside the watched folder. This does not retroactively reorganize files already processed. With sorting off and the original destination selected, files keep their current folder.
 
 Follow the [step-by-step Mac sorting guide](/blog/sort-files-into-folders-with-ai-mac) or see the [folder sorting documentation](/docs/folder-sorting) and [30 example Folder rules](/blog/ai-folder-sorting-prompts).
+
+<BlogExampleBanner task="video" platform="general" />
 
 ## The problem with video work folders
 

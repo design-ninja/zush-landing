@@ -13,7 +13,8 @@ reviewed: "2026-12-01"
 locale: "de"
 translationOf: "automate-file-organization-macos"
 ---
-import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 import BlogSafetyNote from '@/components/blog/BlogSafetyNote.astro';
 
@@ -93,7 +94,7 @@ Zush ist der empfohlene Kern, weil gute Namen jede spätere Suche und jede Regel
   ]}
 />
 
-<BlogCTA placement='inline' platform='mac' />
+<BlogExampleBanner task="folder" platform="mac" />
 
 ## Gemischte Dateien mit KI in Ordner sortieren
 
@@ -122,10 +123,11 @@ Am 1. Dezember 2026 hat das Zush-Team Mac-Umbenenner mit 30 Testdateien laufen l
 - **Rückgängig:** Jeder Sortierer stellte alle 33 Dateien in einem Schritt wieder her. Zush, NameQuick, RenameClick und Files Magic AI nehmen einen Umbenennungsstapel mit einem Klick zurück; FilesDesk und Floxtop setzen Datei für Datei zurück.
 - **Duplikate:** Zush markierte alle 3 exakten Kopien im Namen, und Sortio verschob alle 3 in einen Ordner `_Duplicates`.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Sortiervorschau von Zush für Mac: 33 Dateien unter Financial Documents und weiteren Ordnern gruppiert, Kopien als DUPLICATE markiert, mit der Schaltfläche Rename & sort." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush in unserem Mac-Test: Jeder neue Name und jeder Zielordner steht fest, bevor sich etwas bewegt, exakte Kopien sind als DUPLICATE markiert.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/duplicates-mark-light.webp"
+  alt="Zush ergänzt den vorgeschlagenen Namen jeder exakten Kopie um DUPLICATE."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "Test mit 33 Dateien ansehen" }}
+/>
 
 Test-Mac: MacBook mit Apple M5 und 16 GB Arbeitsspeicher, macOS 26.6.2, alle Apps nativ; NameQuick lief auf einem zweiten MacBook Pro mit Apple M5. Zush lief mit einer Pro-Lizenz, die Mitbewerber in kostenlosen Versionen oder als Demo, RenameClick mit unserem OpenAI-Schlüssel. Alle Ergebnisse: [Mac-Umbenenner](/benchmarks/mac-ai-renamers-2026-12-01/README.md) und [Mac-Sortierer](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 

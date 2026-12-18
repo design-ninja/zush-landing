@@ -32,6 +32,7 @@ itemList:
     - name: "Files Magic AI"
       description: "Folder organization, Magic Rename and system cleanup in one Mac app; free tier, subscription or $49.99 lifetime."
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -74,10 +75,11 @@ On December 1, 2026 the Zush team gave Zush, Files Magic AI, Floxtop, Sortio and
 - **RenameClick** skipped the 3 RAW files and put 4 more under "Needs your choice", which the default button leaves in place. It renamed and moved the other 26 into 8 folders. Two copies got the original's new name with a `_1` suffix.
 - **Sparkle** 1.7.2 scanned the folder and found all 33 files, then asked us to choose a paid plan or a free trial before it showed a sort plan. We did not start a trial.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Zush for Mac sort preview grouping 33 files under Financial Documents and other folders, with copies marked DUPLICATE and a Rename & sort button." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush in our Mac test: every new name and target folder shown before anything moves, exact copies marked DUPLICATE.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/duplicates-mark-light.webp"
+  alt="Zush adds DUPLICATE to the proposed name of each exact copy."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "View the 33-file test" }}
+/>
 
 <figure class="markdown-figure">
   <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/sortio-plan-by-format.webp" alt="Sortio plan for the test folder with Images, PDF, Documents, RAW and Text folders and the Set aside 3 duplicate files switch on." width="840" height="525" loading="lazy" decoding="async" />

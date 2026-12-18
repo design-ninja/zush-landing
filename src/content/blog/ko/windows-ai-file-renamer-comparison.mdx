@@ -15,6 +15,7 @@ reviewed: "2026-11-25"
 featuredOrder: 1
 ---
 
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -58,10 +59,11 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 - **Renamer.ai**는 RAW 사진 3개 때문에 선택 전체를 거부했습니다. 테스트 PC에서 데스크톱 앱이 실행되지 않아 웹 앱을 썼습니다.
 - **FilesDesk**와 **AI Renamer**는 세트를 끝내기 전에 무료 크레딧이 떨어졌고, AI Renamer에는 실행 취소가 아예 없습니다.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp" alt="Rename and sort를 누르기 전에 이름이 바뀐 파일을 폴더별로 묶고, 원본 옆의 정확한 사본에 DUPLICATE 표시를 한 Windows용 Zush 미리 보기" width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Zush는 파일을 옮기기 전에 이름이 바뀐 파일을 폴더별로 묶고 정확한 사본을 표시합니다.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/duplicates-mark-light.webp"
+  alt="Zush는 내용이 완전히 같은 복사본의 이름 끝에 DUPLICATE를 붙여 제안합니다."
+  evidence={{ href: "/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp", label: "파일 33개 테스트 결과 보기" }}
+/>
 
 Mac을 쓰신다면 [Mac AI 이름 변경 도구 순위](/blog/best-ai-file-renamer-tools-mac-compared)를 보세요. Linux, 웹, API 도구까지 보려면 [AI 이름 변경 도구 10종 크로스플랫폼 개요](/blog/best-ai-file-renamer-tools-2026)를 보세요.
 
@@ -110,10 +112,11 @@ PowerRename 같은 패턴 도구는 선택한 모든 파일에 규칙 하나를 
 3. 제안된 이름을 파일과 하나씩 비교합니다. 이름을 더블클릭해 수정한 뒤 Rename을 누릅니다.
 4. [Rename History](/docs/undo-history)를 열고 묶음을 되돌려 복구가 되는지 확인합니다. Template이 마음에 들면 폴더 감시를 켭니다.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/showcase/windows/batch-rename-light.webp" alt="Rename 10을 누르기 전에 Smart Title Name 템플릿과 PowerPoint, PDF, Word, 스프레드시트, 이미지, 동영상 파일의 제안 이름을 보여 주는 Windows용 Zush" width="2560" height="1440" loading="lazy" decoding="async" />
-  <figcaption>Windows용 Zush: 무엇이든 적용하기 전에 원래 이름과 제안된 제목을 보여 줍니다.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/batch-rename-light.webp"
+  alt="Rename을 누르기 전에 Smart Title Name 템플릿과 PowerPoint, PDF, Word, 스프레드시트, 이미지, 동영상 파일의 제안 이름을 보여 주는 Windows용 Zush"
+  caption="Windows용 Zush: 무엇이든 적용하기 전에 원래 이름과 제안된 제목을 보여 줍니다."
+/>
 
 ## 1. Zush: Windows용 종합 1위 AI 파일 이름 변경 도구
 
@@ -143,15 +146,19 @@ PowerRename 같은 패턴 도구는 선택한 모든 파일에 규칙 하나를 
 
 테스트에서 Zush는 스캔본과 RAW를 포함해 파일 30개의 이름을 모두 바꿨고 100점 만점에 94.8점을 받았습니다. Custom AI Block이나 폴더 규칙에 쓰는 내용은 패턴이 아니라 평범한 문장입니다.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-custom-ai-block-date.webp" alt="각 파일에 인쇄된 주요 날짜를 찾아 YYYY-MM-DD 형식으로 돌려 달라는 평범한 영어 지시가 들어간 Zush New Custom AI Block 대화 상자" width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Zush의 Custom AI Block: 문장 하나로 모든 문서 이름에 인쇄된 날짜를 넣습니다.</figcaption>
-</figure>
+<BlogMarkdownImage src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-custom-ai-block-date.webp"
+  frame="date"
+  width="1600" height="756"
+  alt="각 파일에 인쇄된 주요 날짜를 찾아 YYYY-MM-DD 형식으로 돌려 달라는 평범한 영어 지시가 들어간 Zush New Custom AI Block 대화 상자"
+  caption="Zush의 Custom AI Block: 문장 하나로 모든 문서 이름에 인쇄된 날짜를 넣습니다."
+/>
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-folder-rules-prompt.webp" alt="Bills & Invoices, Work & Pay, Travel 등 폴더 8개와 각 폴더에 들어갈 파일을 한 문단으로 적은 Zush Folder rules 대화 상자" width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Zush의 Folder rules: 폴더를 한 문단으로 설명하면 테스트 파일 33개 중 32개가 규칙대로 들어갔습니다.</figcaption>
-</figure>
+<BlogMarkdownImage src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-folder-rules-prompt.webp"
+  frame="rules"
+  width="1600" height="756"
+  alt="Bills & Invoices, Work & Pay, Travel 등 폴더 8개와 각 폴더에 들어갈 파일을 한 문단으로 적은 Zush Folder rules 대화 상자"
+  caption="Zush의 Folder rules: 폴더를 한 문단으로 설명하면 테스트 파일 33개 중 32개가 규칙대로 들어갔습니다."
+/>
 
 라이선스 하나로 Windows와 Mac을 합쳐 최대 3대에서 쓸 수 있습니다. [Templates를 내보내](/docs/template-import-export) 다른 컴퓨터에서 가져올 수 있습니다. 파일을 폴더로도 묶으려면 [Windows에서 AI로 파일을 폴더에 분류하기](/blog/sort-files-into-folders-with-ai-windows)를 참고하세요.
 

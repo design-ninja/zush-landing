@@ -6,9 +6,10 @@
 // article column.
 .BlogCTA {
   @include cta-panel(3rem 2rem);
+  border: 2px solid var(--primary-button);
   margin-top: 2.5rem;
 
-  &[data-placement='early'] {
+  &:not([data-placement='footer']) {
     margin-bottom: 2.5rem;
   }
 

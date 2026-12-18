@@ -12,7 +12,7 @@ tags:
 tldr: "Rename invoices to date – vendor – number – amount before they reach QuickBooks or Xero: attachments keep their filenames, so a clean name makes every future lookup readable. Zush automates the renaming step between your intake folder and the accounting upload."
 reviewed: "2026-07-31"
 ---
-import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 Quick answer: rename invoices **before** they go into QuickBooks, Xero, or any accounting system — to `YYYY-MM-DD – Vendor – InvoiceNumber – Amount.pdf`. Accounting software attaches the file as-is, so `download (7).pdf` stays `download (7).pdf` forever in the transaction record. [Zush](/) automates the renaming pass: point it at the folder where invoices land, and every file is ledger-ready by the time you upload it.
@@ -31,8 +31,6 @@ This guide covers where renaming fits in a QuickBooks/Xero workflow. Accountants
     { href: '/docs/templates', label: 'Templates' },
   ]}
 />
-
-<BlogCTA placement='inline' platform='general' />
 
 ## Why filenames still matter inside accounting software
 
@@ -55,6 +53,8 @@ Two accounting-specific notes:
 
 - **Match the vendor spelling to your vendor list.** If the ledger says "Acme Supply Co", make the filename say it too — consistency between filename and vendor record removes one mental translation during matching, and a Zush Template can encode the canonical spelling.
 - **Keep the amount.** During bank-feed matching, the amount in the filename lets you match an unlinked transaction to its document without opening either. It is the single highest-value token for reconciliation work.
+
+<BlogExampleBanner task="invoice" platform="general" />
 
 ## The workflow: intake → rename → upload → archive
 

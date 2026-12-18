@@ -12,7 +12,8 @@ tags:
 tldr: "Zush FREE includes 50 renames shared across four modes on Mac and Windows: Zush Cloud AI, BYOK, LM Studio, and Ollama. Start with copied files and review every proposed name."
 reviewed: "2026-09-14"
 ---
-import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 [Zush FREE](/pricing) includes **50 AI file renames on Mac and Windows**. Start with Zush Cloud AI: you do not need a separate AI provider account or a local model. Add a few files, review the suggested names, and apply the changes. Rename History lets you restore the original filenames afterward.
@@ -37,10 +38,11 @@ The 50-renames allowance is shared across Zush Cloud AI, BYOK, LM Studio, and Ol
 4. **Review the suggestions.** Compare each proposed title with the file. Correct invented or missing details, check extensions, and deselect anything you do not want to rename.
 5. **Apply the selected names.** Open a few renamed files to check the result. Use [Rename History](/docs/undo-history) to restore the original names if needed.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/showcase/macos/batch-rename-light.webp" alt="Zush on Mac showing original filenames and AI title suggestions for photos, PDF, Word, spreadsheet, design, and video files before renaming." width="2560" height="1440" loading="lazy" decoding="async" />
-  <figcaption>Mac interface: original names and suggested titles appear together before applying a batch. This existing product screenshot shows a PRO account; FREE shares the review workflow with a 50-renames allowance.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/batch-rename-light.webp"
+  alt="Zush on Mac showing original filenames and AI title suggestions for photos, PDF, Word, spreadsheet, design, and video files before renaming."
+  caption="Mac interface: original names and suggested titles appear together before applying a batch. This existing product screenshot shows a PRO account; FREE shares the review workflow with a 50-renames allowance."
+/>
 
 For example, the screenshot shows `Employee Performance.docx` with the suggested title `Employee Performance Review Form`. Check that the title describes your own document before applying it. A useful name helps you recognize the content; extra words alone do not improve it.
 
@@ -65,7 +67,7 @@ After setup, local models can analyze supported files without a cloud AI provide
 
 An open-source script is a different workflow: you would need to configure file extraction, a model, previews, collision handling, and recovery yourself. This guide uses Zush so the first test includes those desktop review controls.
 
-<BlogCTA placement='inline' platform='general' />
+<BlogExampleBanner task="batch" platform="general" />
 
 ## Make the first 50 renames useful
 

@@ -15,6 +15,7 @@ reviewed: "2026-11-25"
 featuredOrder: 1
 ---
 
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -58,10 +59,11 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 - **Renamer.ai** 因为三张 RAW 照片拒绝了整个选择。它的桌面应用在我们的机器上无法启动，所以我们改用了网页版。
 - **FilesDesk** 和 **AI Renamer** 在测试集完成前就用完了免费额度，而且 AI Renamer 完全没有撤销功能。
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp" alt="Windows 版 Zush 在执行 Rename and sort 之前预览按文件夹分组的重命名文件，并在原文件旁把完全相同的副本标为 DUPLICATE。" width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Zush 会在移动任何文件之前，把重命名后的文件分到文件夹，并标出完全相同的副本。</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/duplicates-mark-light.webp"
+  alt="Zush 会在内容完全相同的副本的建议文件名末尾加上 DUPLICATE。"
+  evidence={{ href: "/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp", label: "查看 33 个文件的测试结果" }}
+/>
 
 在用 Mac？请看 [Mac AI 重命名工具排名](/blog/best-ai-file-renamer-tools-mac-compared)。如果还想了解 Linux、网页和 API 工具，请看 [10 款 AI 重命名工具跨平台概览](/blog/best-ai-file-renamer-tools-2026)。
 
@@ -110,10 +112,11 @@ PowerRename 这类规则工具对每个选中的文件应用同一条规则。AI
 3. 把每个建议的名称和文件对照一下。双击名称可以编辑，然后点击 Rename。
 4. 打开 [Rename History](/docs/undo-history) 并撤销这一批，看看恢复功能如何工作。Template 调整合适后再打开文件夹监控。
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/showcase/windows/batch-rename-light.webp" alt="Windows 版 Zush 显示 Smart Title Name 模板，以及 PowerPoint、PDF、Word、电子表格、图片和视频文件在执行 Rename 10 之前的拟定名称。" width="2560" height="1440" loading="lazy" decoding="async" />
-  <figcaption>Windows 版 Zush：在应用任何改动之前，会显示原名和拟定的标题。</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/batch-rename-light.webp"
+  alt="Windows 版 Zush 显示 Smart Title Name 模板，以及 PowerPoint、PDF、Word、电子表格、图片和视频文件在执行 Rename 之前的拟定名称。"
+  caption="Windows 版 Zush：在应用任何改动之前，会显示原名和拟定的标题。"
+/>
 
 ## 1. Zush：Windows 上综合最佳的 AI 文件重命名工具
 
@@ -143,15 +146,19 @@ PowerRename 这类规则工具对每个选中的文件应用同一条规则。AI
 
 在我们的测试中，它为全部 30 个文件重命名，包括扫描件和 RAW，得分 94.8（满分 100）。你在 Custom AI Block 或文件夹规则中写的是普通句子，而不是匹配模式：
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-custom-ai-block-date.webp" alt="Zush 的 New Custom AI Block 对话框，用普通英文写着指令：找出每个文件中印的主要日期，并以 YYYY-MM-DD 格式返回。" width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Zush 中的 Custom AI Block：一句话就能把文档上印的日期加进每个文档名称。</figcaption>
-</figure>
+<BlogMarkdownImage src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-custom-ai-block-date.webp"
+  frame="date"
+  width="1600" height="756"
+  alt="Zush 的 New Custom AI Block 对话框，用普通英文写着指令：找出每个文件中印的主要日期，并以 YYYY-MM-DD 格式返回。"
+  caption="Zush 中的 Custom AI Block：一句话就能把文档上印的日期加进每个文档名称。"
+/>
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-folder-rules-prompt.webp" alt="Zush 的 Folder rules 对话框，用一段文字列出 Bills & Invoices、Work & Pay、Travel 等八个文件夹以及各自应放的内容。" width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Zush 中的 Folder rules：用一段话描述你的文件夹，33 个测试文件中有 32 个放到了规则指定的位置。</figcaption>
-</figure>
+<BlogMarkdownImage src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-folder-rules-prompt.webp"
+  frame="rules"
+  width="1600" height="756"
+  alt="Zush 的 Folder rules 对话框，用一段文字列出 Bills & Invoices、Work & Pay、Travel 等八个文件夹以及各自应放的内容。"
+  caption="Zush 中的 Folder rules：用一段话描述你的文件夹，33 个测试文件中有 32 个放到了规则指定的位置。"
+/>
 
 一份许可证最多可用于 3 台 Windows 和 Mac 设备。你可以 [导出 Templates](/docs/template-import-export) 并在另一台电脑上导入。如果还想把文件分到文件夹中，请看 [在 Windows 上用 AI 把文件分类到文件夹](/blog/sort-files-into-folders-with-ai-windows)。
 

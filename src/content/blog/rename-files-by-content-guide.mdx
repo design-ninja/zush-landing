@@ -11,6 +11,7 @@ tags:
 tldr: "Rename files by content when the old names do not describe what is inside. Choose the fields you need, let AI suggest names from the available content, and check the results before applying a batch. Use ordinary batch rules when the existing names already contain the information."
 reviewed: "2026-09-05"
 ---
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 Quick answer: to rename files by content, use an AI file renamer that reads the file before suggesting a name. A screenshot can become `stripe-dashboard-revenue-chart.png`, a scanned PDF can become `2026-03-10-aws-invoice.pdf`, and a video can become `settings-sidebar-walkthrough.mov` without you opening every file by hand.
@@ -96,6 +97,8 @@ That file-format breadth is a practical advantage. Many AI renamers focus on PDF
 7. Use Activity history if you need to undo.
 
 For recurring folders, use [folder monitoring](/docs/folder-monitoring) so Downloads, screenshots, scanner output, photo imports, and project staging folders stay clean as new files arrive.
+
+<BlogExampleBanner task="batch" platform="general" />
 
 ## Naming patterns that work well
 

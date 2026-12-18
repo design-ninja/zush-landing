@@ -12,6 +12,8 @@ reviewed: "2026-12-01"
 locale: "zh-cn"
 translationOf: "sort-files-into-folders-with-ai-mac"
 ---
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 
 Zush 可以根据内容重命名文件，并将其分类到文件夹。开启分类、选择目标位置，在应用批量操作前检查分组。
@@ -24,6 +26,8 @@ Zush 可以根据内容重命名文件，并将其分类到文件夹。开启分
 告诉 Zush 你想怎样分组，AI 就会读取文件内容并按指令分类，无需编写脚本或设置复杂筛选条件。
 
 > 按公司归类发票，按月份归类收据。
+
+<BlogExampleBanner task="folder" platform="mac" />
 
 ## 批量分类步骤
 
@@ -53,10 +57,11 @@ Zush 可以根据内容重命名文件，并将其分类到文件夹。开启分
 - Undo All 让每个文件都恢复了原来的名称。新建的 5 个文件夹会留下，里面是空的。
 - 其他应用中，Sortio 同样找出了全部 3 个副本并移到 `_Duplicates`，Files Magic AI 一键就撤销了整次分类。
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac 版 Zush 的分类预览，把 33 个文件归到 Financial Documents 等文件夹下，副本标为 DUPLICATE，并显示 Rename & sort 按钮。" width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>我们 Mac 实测中的 Zush：在移动任何文件之前，先展示每个新名称和目标文件夹，完全相同的副本标为 DUPLICATE。</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/folder-sorting-light.webp"
+  alt="Zush 会预先显示每个文件的新名称和目标文件夹。"
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "查看 33 个文件的测试结果" }}
+/>
 
 测试 Mac：搭载 Apple M5 芯片、16 GB 内存的 MacBook，macOS 26.6.2，所有应用原生运行。Zush 使用 Pro 授权，其他应用使用免费版或 demo，RenameClick 使用我们的 OpenAI 密钥。每款应用处理的每个文件都列在[公开的测试结果](/benchmarks/mac-ai-sorters-2026-12-01/README.md)中，各应用的具体表现见 [Mac 最佳 AI 文件整理工具](/blog/best-ai-file-organizers-mac#hands-on-test-five-mac-apps-sort-the-same-33-files)。
 

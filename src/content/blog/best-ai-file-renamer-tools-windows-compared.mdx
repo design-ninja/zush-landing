@@ -34,6 +34,7 @@ itemList:
       description: "Free and fully custom, but you must build validation, collision handling, credentials, maintenance and rollback yourself."
 ---
 
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -77,10 +78,11 @@ What stood out:
 - **Renamer.ai** rejected the whole selection because of three RAW photos. Its desktop app did not start on our machine, so we used the web app.
 - **FilesDesk** and **AI Renamer** ran out of free credits before the set was done, and AI Renamer has no undo at all.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp" alt="Zush on Windows previewing renamed files grouped into folders, with an exact copy marked DUPLICATE next to the original, before Rename and sort." width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Zush groups renamed files into folders and marks exact copies before anything moves.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/duplicates-mark-light.webp"
+  alt="Zush adds DUPLICATE to the proposed name of each exact copy."
+  evidence={{ href: "/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp", label: "View the 33-file test" }}
+/>
 
 On Mac instead? See the [Mac AI renamer ranking](/blog/best-ai-file-renamer-tools-mac-compared). For Linux, web and API tools too, see the [cross-platform overview of 10 AI renamers](/blog/best-ai-file-renamer-tools-2026).
 
@@ -129,10 +131,11 @@ Pattern tools like PowerRename apply one rule to every selected file. An AI rena
 3. Compare each suggested name with the file. Double-click a name to edit it, then click Rename.
 4. Open [Rename History](/docs/undo-history) and undo the batch to see recovery work. Turn on folder monitoring once the Template fits.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/showcase/windows/batch-rename-light.webp" alt="Zush on Windows displaying the Smart Title Name template and proposed names for PowerPoint, PDF, Word, spreadsheet, image, and video files before Rename 10." width="2560" height="1440" loading="lazy" decoding="async" />
-  <figcaption>Zush on Windows: the original name and proposed title are shown before anything is applied.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/batch-rename-light.webp"
+  alt="Zush on Windows displaying the Smart Title Name template and proposed names for PowerPoint, PDF, Word, spreadsheet, image, and video files before Rename."
+  caption="Zush on Windows: the original name and proposed title are shown before anything is applied."
+/>
 
 ## 1. Zush: best overall AI file renamer for Windows
 
@@ -162,15 +165,19 @@ Pattern tools like PowerRename apply one rule to every selected file. An AI rena
 
 In our test it renamed all 30 files, scans and RAW included, and scored 94.8 out of 100. The names you write into a Custom AI Block or into folder rules are plain sentences, not patterns:
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-custom-ai-block-date.webp" alt="Zush New Custom AI Block dialog with a plain-English instruction to find the main date printed in each file and return it as YYYY-MM-DD." width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>A Custom AI Block in Zush: one sentence adds the printed date to every document name.</figcaption>
-</figure>
+<BlogMarkdownImage src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-custom-ai-block-date.webp"
+  frame="date"
+  width="1600" height="756"
+  alt="Zush New Custom AI Block dialog with a plain-English instruction to find the main date printed in each file and return it as YYYY-MM-DD."
+  caption="A Custom AI Block in Zush: one sentence adds the printed date to every document name."
+/>
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-folder-rules-prompt.webp" alt="Zush Folder rules dialog with a paragraph naming eight folders such as Bills & Invoices, Work & Pay and Travel, and what belongs in each." width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Folder rules in Zush: describe your folders in a paragraph, and 32 of 33 test files landed where the rules said.</figcaption>
-</figure>
+<BlogMarkdownImage src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-folder-rules-prompt.webp"
+  frame="rules"
+  width="1600" height="756"
+  alt="Zush Folder rules dialog with a paragraph naming eight folders such as Bills & Invoices, Work & Pay and Travel, and what belongs in each."
+  caption="Folder rules in Zush: describe your folders in a paragraph, and 32 of 33 test files landed where the rules said."
+/>
 
 One license covers up to 3 devices across Windows and Mac. You can [export Templates](/docs/template-import-export) and import them on another computer. To group files into folders as well, see [sort files into folders with AI on Windows](/blog/sort-files-into-folders-with-ai-windows).
 

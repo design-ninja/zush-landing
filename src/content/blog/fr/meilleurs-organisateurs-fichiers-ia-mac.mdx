@@ -14,6 +14,7 @@ reviewed: "2026-12-01"
 locale: "fr"
 translationOf: "best-ai-file-organizers-mac"
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -58,10 +59,11 @@ Le 1er décembre 2026, l'équipe Zush a confié à Zush, Files Magic AI, Floxtop
 - **RenameClick** a ignoré les 3 fichiers RAW et placé 4 autres dans « Needs your choice », que le bouton par défaut laisse en place. Il a renommé les 26 autres et les a rangés dans 8 dossiers. Deux copies ont reçu le nouveau nom de l'original avec le suffixe `_1`.
 - **Sparkle** 1.7.2 a analysé le dossier et trouvé les 33 fichiers, puis nous a demandé de choisir une offre payante ou un essai gratuit avant d'afficher un plan de tri. Nous n'avons pas lancé d'essai.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Aperçu du tri dans Zush pour Mac : 33 fichiers regroupés sous Financial Documents et d'autres dossiers, copies marquées DUPLICATE, avec le bouton Rename & sort." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush dans notre test sur Mac : chaque nouveau nom et chaque dossier cible s'affichent avant que quoi que ce soit ne bouge, et les copies exactes sont marquées DUPLICATE.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/duplicates-mark-light.webp"
+  alt="Zush ajoute DUPLICATE au nom proposé pour chaque copie exacte."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "Voir le test sur 33 fichiers" }}
+/>
 
 <figure class="markdown-figure">
   <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/sortio-plan-by-format.webp" alt="Plan de Sortio pour le dossier de test avec les dossiers Images, PDF, Documents, RAW et Text, et l'option Set aside 3 duplicate files activée." width="840" height="525" loading="lazy" decoding="async" />

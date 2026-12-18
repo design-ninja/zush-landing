@@ -15,6 +15,7 @@ locale: "nl"
 translationOf: "best-ai-file-renamer-tools-windows-compared"
 ---
 
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -58,10 +59,11 @@ Wat opviel:
 - **Renamer.ai** weigerde de hele selectie vanwege drie RAW-foto's. De desktop-app startte niet op onze machine, dus gebruikten we de web-app.
 - **FilesDesk** en **AI Renamer** hadden hun gratis credits op voordat de set klaar was, en AI Renamer kan helemaal niets ongedaan maken.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp" alt="Zush op Windows toont hernoemde bestanden gegroepeerd in mappen, met een exacte kopie gemarkeerd als DUPLICATE naast het origineel, vóór Rename and sort." width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Zush groepeert hernoemde bestanden in mappen en markeert exacte kopieën voordat er iets wordt verplaatst.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/duplicates-mark-light.webp"
+  alt="Zush voegt DUPLICATE toe aan de voorgestelde naam van elke exacte kopie."
+  evidence={{ href: "/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp", label: "Bekijk de test met 33 bestanden" }}
+/>
 
 Werk je op een Mac? Zie de [ranglijst van AI-hernoemers voor Mac](/blog/best-ai-file-renamer-tools-mac-compared). Voor ook Linux-, web- en API-tools, zie het [overzicht van 10 AI-hernoemers voor alle platforms](/blog/best-ai-file-renamer-tools-2026).
 
@@ -110,10 +112,11 @@ Patroontools zoals PowerRename passen één regel toe op elk geselecteerd bestan
 3. Vergelijk elke voorgestelde naam met het bestand. Dubbelklik op een naam om hem aan te passen en klik dan op Rename.
 4. Open [Rename History](/docs/undo-history) en draai de batch terug om het herstel te zien werken. Zet mapbewaking aan zodra de Template past.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/showcase/windows/batch-rename-light.webp" alt="Zush op Windows met de Template Smart Title Name en voorgestelde namen voor PowerPoint-, pdf-, Word-, spreadsheet-, afbeeldings- en videobestanden vóór Rename 10." width="2560" height="1440" loading="lazy" decoding="async" />
-  <figcaption>Zush op Windows: de oorspronkelijke naam en de voorgestelde titel worden getoond voordat er iets wordt toegepast.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/batch-rename-light.webp"
+  alt="Zush op Windows met de Template Smart Title Name en voorgestelde namen voor PowerPoint-, pdf-, Word-, spreadsheet-, afbeeldings- en videobestanden vóór Rename."
+  caption="Zush op Windows: de oorspronkelijke naam en de voorgestelde titel worden getoond voordat er iets wordt toegepast."
+/>
 
 ## 1. Zush: de beste AI-bestandshernoemer voor Windows overall
 
@@ -143,15 +146,19 @@ Patroontools zoals PowerRename passen één regel toe op elk geselecteerd bestan
 
 In onze test hernoemde het alle 30 bestanden, inclusief scans en RAW, en scoorde het 94,8 van de 100. Wat je in een Custom AI Block of in mapregels schrijft, zijn gewone zinnen, geen patronen:
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-custom-ai-block-date.webp" alt="Het venster New Custom AI Block in Zush met een instructie in gewone taal om de belangrijkste afgedrukte datum in elk bestand te vinden en die als YYYY-MM-DD terug te geven." width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Een Custom AI Block in Zush: één zin zet de afgedrukte datum in de naam van elk document.</figcaption>
-</figure>
+<BlogMarkdownImage src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-custom-ai-block-date.webp"
+  frame="date"
+  width="1600" height="756"
+  alt="Het venster New Custom AI Block in Zush met een instructie in gewone taal om de belangrijkste afgedrukte datum in elk bestand te vinden en die als YYYY-MM-DD terug te geven."
+  caption="Een Custom AI Block in Zush: één zin zet de afgedrukte datum in de naam van elk document."
+/>
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-folder-rules-prompt.webp" alt="Het venster Folder rules in Zush met een alinea die acht mappen noemt, zoals Bills & Invoices, Work & Pay en Travel, en wat er in elke map hoort." width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Folder rules in Zush: beschrijf je mappen in een alinea; 32 van de 33 testbestanden kwamen terecht waar de regels zeiden.</figcaption>
-</figure>
+<BlogMarkdownImage src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-folder-rules-prompt.webp"
+  frame="rules"
+  width="1600" height="756"
+  alt="Het venster Folder rules in Zush met een alinea die acht mappen noemt, zoals Bills & Invoices, Work & Pay en Travel, en wat er in elke map hoort."
+  caption="Folder rules in Zush: beschrijf je mappen in een alinea; 32 van de 33 testbestanden kwamen terecht waar de regels zeiden."
+/>
 
 Eén licentie geldt voor maximaal 3 apparaten verdeeld over Windows en Mac. Je kunt [Templates exporteren](/docs/template-import-export) en op een andere computer importeren. Wil je bestanden ook in mappen groeperen, zie dan [bestanden met AI in mappen sorteren op Windows](/blog/sort-files-into-folders-with-ai-windows).
 

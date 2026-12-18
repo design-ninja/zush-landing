@@ -15,6 +15,7 @@ reviewed: "2026-12-01"
 locale: "zh-cn"
 translationOf: "best-ai-file-sorters"
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -94,10 +95,11 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 - **RenameClick** 跳过了 3 个 RAW 文件，并把 4 个文件留在“Needs your choice”中。其余 26 个文件被重命名，并移进 Contracts & Legal、Travel & Tickets 等 8 个文件夹。
 - **Sparkle** 1.7.2 扫描了文件夹（“We found 33 files to organize”），随后要求我们先选择付费方案或免费试用，才会展示分类方案。我们没有开启试用。
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac 版 Zush 的分类预览，包含 Financial Documents 分组，完全相同的副本在原件旁边标为 DUPLICATE。" width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Mac 上的 Zush：分类预览按目标文件夹分组，并在移动任何文件之前标出副本。</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/folder-sorting-light.webp"
+  alt="Zush 会预先显示每个文件的新名称和目标文件夹。"
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "查看 33 个文件的测试结果" }}
+/>
 
 测试 Mac：搭载 Apple M5 芯片、16 GB 内存的 MacBook，macOS 26.6.2，所有应用原生运行。Zush 使用 Pro 授权，Files Magic AI 使用 Free 方案，Floxtop 使用 demo，Sortio 使用其免费的托管 AI 试用，RenameClick 使用我们的 OpenAI 密钥。每款应用的每个文件和文件夹都列在 [Mac 测试结果](/benchmarks/mac-ai-sorters-2026-12-01/README.md)中。
 

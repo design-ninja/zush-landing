@@ -15,12 +15,15 @@ locale: "tr"
 translationOf: "rename-photos-by-date-windows"
 ---
 
+import BlogRenameComparison from '@/components/blog/BlogRenameComparison.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 Kısa cevap: ücretsiz yol, Microsoft PowerToys içindeki **PowerRename** aracıdır. Fotoğraflarınızı seçin, PowerRename'i açın, meta veri kaynağını EXIF olarak değiştirin ve adın önüne `$DATE_TAKEN_YYYY-$DATE_TAKEN_MM-$DATE_TAKEN_DD` ekleyin. Tarihin yanında fotoğrafta ne olduğunu da istiyorsanız [Zush](/windows) kullanın.
 
 Hangi aracı kullanırsanız kullanın, **oluşturulma tarihine** değil **çekim tarihine** göre yeniden adlandırın. Windows, bir dosyayı yeni bir sürücüye kopyaladığınızda "Oluşturma tarihi" bilgisini sıfırlar; bu yüzden çoğu zaman bu tarih fotoğrafı çektiğiniz gün değil, yedek aldığınız gündür. Çekim tarihi ise fotoğrafın içinde (EXIF) bulunur ve değişmez.
+
+<BlogRenameComparison task="date" />
 
 ## Hangi tarih biçimi kullanılmalı
 
@@ -30,13 +33,6 @@ Tarihi başa koyun ve yıl-ay-gün şeklinde yazın:
 - `30-08-2026_lisbon.jpg` doğru sıralanmaz, çünkü önce güne göre sıralar.
 
 Arka arkaya çekim yapıyorsanız saati de ekleyin (`2026-08-30_143512`); böylece aynı güne ait iki fotoğraf asla aynı adı almaz.
-
-<BlogCTA
-  placement="early"
-  platform="windows"
-  title="Çekim tarihi ve fotoğrafta ne olduğu"
-  description="Zush çekim tarihini okur ve her görüntüye bakar; böylece IMG_4382.jpg, 2026-08-30_lisbon_tram_street.jpg olur. Uygulamadan önce her adı kontrol edin, grubu Rename History üzerinden geri yükleyin. 50 ücretsiz yeniden adlandırma."
-/>
 
 ## Dört yöntem
 

@@ -15,6 +15,7 @@ locale: "pt-br"
 translationOf: "best-ai-file-renamer-tools-windows-compared"
 ---
 
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -58,10 +59,11 @@ O que chamou a atenção:
 - O **Renamer.ai** recusou a seleção inteira por causa de três fotos RAW. O app de desktop não abriu na nossa máquina, então usamos o app web.
 - O **FilesDesk** e o **AI Renamer** ficaram sem créditos grátis antes de terminar o conjunto, e o AI Renamer não tem nenhum desfazer.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp" alt="Zush no Windows mostrando a prévia de arquivos renomeados agrupados em pastas, com uma cópia exata marcada como DUPLICATE ao lado do original, antes de Rename and sort." width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>O Zush agrupa os arquivos renomeados em pastas e marca as cópias exatas antes de mover qualquer coisa.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/duplicates-mark-light.webp"
+  alt="O Zush acrescenta DUPLICATE ao nome sugerido para cada cópia idêntica."
+  evidence={{ href: "/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp", label: "Ver o teste com 33 arquivos" }}
+/>
 
 Está no Mac? Veja o [ranking de renomeadores com IA para Mac](/blog/best-ai-file-renamer-tools-mac-compared). Para ferramentas de Linux, web e API também, veja o [panorama multiplataforma de 10 renomeadores com IA](/blog/best-ai-file-renamer-tools-2026).
 
@@ -110,10 +112,11 @@ Ferramentas de padrão como o PowerRename aplicam uma regra a todos os arquivos 
 3. Compare cada nome sugerido com o arquivo. Clique duas vezes em um nome para editá-lo e depois clique em Rename.
 4. Abra o [Rename History](/docs/undo-history) e desfaça o lote para ver a recuperação funcionando. Ative o monitoramento de pastas quando o Template estiver no ponto.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/showcase/windows/batch-rename-light.webp" alt="Zush no Windows exibindo o template Smart Title Name e os nomes propostos para arquivos de PowerPoint, PDF, Word, planilha, imagem e vídeo antes de Rename 10." width="2560" height="1440" loading="lazy" decoding="async" />
-  <figcaption>Zush no Windows: o nome original e o título proposto aparecem antes de qualquer alteração ser aplicada.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/batch-rename-light.webp"
+  alt="Zush no Windows exibindo o template Smart Title Name e os nomes propostos para arquivos de PowerPoint, PDF, Word, planilha, imagem e vídeo antes de Rename."
+  caption="Zush no Windows: o nome original e o título proposto aparecem antes de qualquer alteração ser aplicada."
+/>
 
 ## 1. Zush: o melhor renomeador de arquivos com IA para Windows no geral
 
@@ -143,15 +146,19 @@ O [Zush para Windows](/windows) nomeia capturas de tela, PDFs, arquivos do Offic
 
 No nosso teste, ele renomeou os 30 arquivos, digitalizações e RAW incluídos, e fez 94,8 de 100. O que você escreve em um Custom AI Block ou nas regras de pastas são frases comuns, não padrões:
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-custom-ai-block-date.webp" alt="Diálogo New Custom AI Block do Zush com uma instrução em inglês simples para encontrar a data principal impressa em cada arquivo e devolvê-la como YYYY-MM-DD." width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Um Custom AI Block no Zush: uma frase acrescenta a data impressa ao nome de cada documento.</figcaption>
-</figure>
+<BlogMarkdownImage src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-custom-ai-block-date.webp"
+  frame="date"
+  width="1600" height="756"
+  alt="Diálogo New Custom AI Block do Zush com uma instrução em inglês simples para encontrar a data principal impressa em cada arquivo e devolvê-la como YYYY-MM-DD."
+  caption="Um Custom AI Block no Zush: uma frase acrescenta a data impressa ao nome de cada documento."
+/>
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-folder-rules-prompt.webp" alt="Diálogo Folder rules do Zush com um parágrafo que nomeia oito pastas, como Bills & Invoices, Work & Pay e Travel, e o que vai em cada uma." width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Regras de pastas no Zush: você descreve as pastas em um parágrafo, e 32 dos 33 arquivos de teste foram parar onde as regras mandavam.</figcaption>
-</figure>
+<BlogMarkdownImage src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-folder-rules-prompt.webp"
+  frame="rules"
+  width="1600" height="756"
+  alt="Diálogo Folder rules do Zush com um parágrafo que nomeia oito pastas, como Bills & Invoices, Work & Pay e Travel, e o que vai em cada uma."
+  caption="Regras de pastas no Zush: você descreve as pastas em um parágrafo, e 32 dos 33 arquivos de teste foram parar onde as regras mandavam."
+/>
 
 Uma licença cobre até 3 dispositivos entre Windows e Mac. Você pode [exportar Templates](/docs/template-import-export) e importá-los em outro computador. Para agrupar os arquivos em pastas também, veja [organize arquivos em pastas com IA no Windows](/blog/sort-files-into-folders-with-ai-windows).
 

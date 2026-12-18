@@ -14,6 +14,7 @@ tags:
 tldr: "Macで総合的に最適なAIファイル整理アプリはZushです。ファイルを中身からリネームし、Autoか「請求書は会社ごと、領収書は月ごとにまとめる」のような普通の言葉のルールでフォルダへ仕分けます。アカウント、カード、APIキーなしで50回まで無料でAIリネームでき、買い切り$48に管理型のクラウドAIが含まれます。スクリプトを実行するルールならHazel、LinuxユーザーならSortio、Apple Siliconで端末内だけで仕分けたいならFloxtopが向いています。"
 reviewed: "2026-12-01"
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -58,10 +59,11 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 - **RenameClick** は RAW ファイル3件を読み飛ばし、さらに4件を「Needs your choice」に回しました。既定のボタンではこれらはその場に残ります。残りの26件はリネームして8つのフォルダに移しました。コピーのうち2件には、元ファイルの新しい名前に `_1` を付けた名前が付きました。
 - **Sparkle** 1.7.2 はフォルダをスキャンして33件すべてを見つけましたが、振り分け計画を見せる前に有料プランか無料トライアルの選択を求めました。トライアルは開始していません。
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac版Zushの振り分けプレビュー。33ファイルを Financial Documents などのフォルダ別に表示し、コピーには DUPLICATE の印、下に Rename & sort ボタン。" width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Mac でのテストの Zush：ファイルが動く前に新しい名前と移動先フォルダをすべて表示し、完全なコピーには DUPLICATE と表示。</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/duplicates-mark-light.webp"
+  alt="Zush は内容が完全に一致するコピーのファイル名候補に DUPLICATE を追加します。"
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "33 ファイルでのテスト結果を見る" }}
+/>
 
 <figure class="markdown-figure">
   <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/sortio-plan-by-format.webp" alt="テスト用フォルダに対する Sortio の計画。Images、PDF、Documents、RAW、Text のフォルダと、オンになった Set aside 3 duplicate files スイッチ。" width="840" height="525" loading="lazy" decoding="async" />

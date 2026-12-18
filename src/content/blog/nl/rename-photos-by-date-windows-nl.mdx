@@ -15,12 +15,15 @@ locale: "nl"
 translationOf: "rename-photos-by-date-windows"
 ---
 
+import BlogRenameComparison from '@/components/blog/BlogRenameComparison.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 Kort antwoord: de gratis manier is **PowerRename** uit Microsoft PowerToys. Selecteer je foto's, open PowerRename, zet de metadatabron op EXIF en plaats `$DATE_TAKEN_YYYY-$DATE_TAKEN_MM-$DATE_TAKEN_DD` voor de naam. Wil je de datum plus wat er op de foto staat, gebruik dan [Zush](/windows).
 
 Welke tool je ook gebruikt, hernoem op **opnamedatum (date taken)**, niet op aanmaakdatum. Windows zet "Date created" opnieuw wanneer je een bestand naar een andere schijf kopieert, dus vaak is dat de dag van je back-up en niet de dag waarop je de foto nam. De opnamedatum zit in de foto zelf (EXIF) en blijft behouden.
+
+<BlogRenameComparison task="date" />
 
 ## Welk datumformaat je moet gebruiken
 
@@ -30,13 +33,6 @@ Zet de datum vooraan en schrijf hem als jaar-maand-dag:
 - `30-08-2026_lisbon.jpg` doet dat niet, omdat er eerst op dag wordt gesorteerd.
 
 Voeg de tijd toe (`2026-08-30_143512`) als je serieopnamen maakt, zodat twee foto's van dezelfde dag nooit dezelfde naam krijgen.
-
-<BlogCTA
-  placement="early"
-  platform="windows"
-  title="Opnamedatum plus wat er op de foto staat"
-  description="Zush leest de opnamedatum en bekijkt elke afbeelding, zodat IMG_4382.jpg verandert in 2026-08-30_lisbon_tram_street.jpg. Controleer elke naam vooraf en zet de batch terug via Rename History. 50 gratis hernoemingen."
-/>
 
 ## De vier methoden
 

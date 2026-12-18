@@ -14,6 +14,7 @@ tldr: "Mac 上综合最佳：Zush。它可免费重命名 50 个文件，无需�
 reviewed: "2026-12-01"
 featuredOrder: 1
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -67,10 +68,11 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 每项标准满分 10 分。准确度是全部 30 个文件盲评分数的平均值，所以应用跳过或没有处理的文件按 0 分计。其余四项标准各由 5 项检查组成，每项 2 分。
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp" alt="Mac 版 Zush 在点击 Rename 按钮之前预览全部 30 个测试文件的新名称，包括一张 RAW 照片、一份租房合同和一张收据照片。" width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>我们 Mac 实测中的 Zush：几秒钟内显示全部 30 个文件的名称，点击 Rename 之前不会重命名任何文件。</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/batch-rename-light.webp"
+  alt="Zush 同时显示每个文件的原名和建议的新名称。"
+  evidence={{ href: "/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp", label: "查看 30 个文件的测试结果" }}
+/>
 
 - **Zush** 一次拖入就接收了全部 30 个文件，约 5 到 7 秒显示出每个名称，磁盘上的文件在此之前没有任何改动。它为 4 份扫描 PDF 以及所有 RAW 和 HEIC 照片都起了名称。Undo All 在 0.32 秒内还原了全部 30 个名称。它的默认 Template（只用 AI Title）在 20 个文档名称中的 6 个里写入了月份，其余没有日期。
 - **NameQuick** 的准确度在 7 款应用中最高，为 8.7。它默认在名称生成后立即重命名（也有“Review first”设置）。它把两张截图当作无用文件放到一边，为其余 28 个文件起了名称，日期用了四种不同格式。“Undo last run”一键还原了全部 28 个名称。
@@ -142,7 +144,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 - Zush Cloud AI 和 BYOK 需要联网；Ollama 和 LM Studio 在你的 Mac 上运行
 - 识别没有标签的音乐目前仅限 Windows
 
-![Zush AI 重命名结果，显示五个文件改名前后的名称](/images/showcase/macos/batch-rename-light.webp)
+![Zush 活动标签页显示重命名历史，每个已重命名文件旁都有撤销按钮](/images/showcase/macos/activity-light.webp)
 
 <BlogCTA placement='inline' platform='mac' />
 

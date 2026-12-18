@@ -15,6 +15,7 @@ locale: "nl"
 translationOf: "best-ai-file-renamer-tools-mac-compared"
 ---
 
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -68,10 +69,11 @@ Op 1 december 2026 gaven we zeven Mac-apps dezelfde 30 bestanden: 20 fictieve do
 
 Elk criterium krijgt een score van 0 tot 10. Nauwkeurigheid is het gemiddelde blinde cijfer over alle 30 bestanden, dus een bestand dat een app oversloeg of niet verwerkte telt als 0. De andere vier criteria bestaan elk uit vijf controles van 2 punten.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp" alt="Zush voor Mac toont nieuwe namen voor 30 van de 30 testbestanden, waaronder een RAW-foto, een huurcontract en een foto van een bon, voordat er op Rename is geklikt." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush in onze Mac-test: binnen enkele seconden namen voor alle 30 bestanden in beeld, en niets hernoemd tot je op Rename klikt.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/batch-rename-light.webp"
+  alt="Zush toont voor elk bestand de oorspronkelijke en de voorgestelde naam."
+  evidence={{ href: "/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp", label: "Bekijk de test met 30 bestanden" }}
+/>
 
 - **Zush** nam alle 30 bestanden in één keer slepen aan en toonde elke naam in ongeveer 5 tot 7 seconden, voordat er iets op de schijf veranderde. Het benoemde de 4 gescande pdf's en alle RAW- en HEIC-foto's. Undo All zette alle 30 namen terug in 0,32 seconden. De standaard-Template (alleen AI Title) zette een maand in 6 van de 20 documentnamen en geen datum in de rest.
 - **NameQuick** had met 8,7 de hoogste nauwkeurigheid van de zeven. Standaard hernoemt het zodra de namen binnenkomen (er is een instelling "Review first"). Het zette beide screenshots apart als rommel, benoemde de andere 28 en schreef datums in vier verschillende formaten. "Undo last run" zette alle 28 namen met één klik terug.
@@ -143,7 +145,7 @@ Heeft elk bestand alleen hetzelfde voorvoegsel of nummer nodig, dan volstaat her
 - Zush Cloud AI en BYOK hebben internet nodig; Ollama en LM Studio draaien op je Mac
 - Muziek herkennen zonder tags kan voorlopig alleen op Windows
 
-![Resultaten van AI Rename in Zush met vijf bestanden en hun namen voor en na](/images/showcase/macos/batch-rename-light.webp)
+![Het tabblad Activity van Zush met elke oorspronkelijke en nieuwe bestandsnaam en een knop om de hernoeming terug te draaien](/images/showcase/macos/activity-light.webp)
 
 <BlogCTA placement='inline' platform='mac' />
 

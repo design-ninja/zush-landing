@@ -12,12 +12,15 @@ tags:
 tldr: "Use the photo's EXIF date taken, not the file's created date, which changes when you copy files. PowerRename can prefix names with $DATE_TAKEN variables for free. ExifTool is the most precise. Zush adds the capture date plus a description of what is in each photo, like 2026-08-30_lisbon_tram_street.jpg."
 reviewed: "2026-09-22"
 ---
+import BlogRenameComparison from '@/components/blog/BlogRenameComparison.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 Quick answer: the free way is **PowerRename** from Microsoft PowerToys. Select your photos, open PowerRename, switch the metadata source to EXIF, and put `$DATE_TAKEN_YYYY-$DATE_TAKEN_MM-$DATE_TAKEN_DD` in front of the name. If you want the date plus what is in the picture, use [Zush](/windows).
 
 Whatever you use, rename by **date taken**, not date created. Windows resets "Date created" when you copy a file to a new drive, so it is often the day you backed up, not the day you took the photo. Date taken lives inside the photo (EXIF) and stays put.
+
+<BlogRenameComparison task="date" />
 
 ## Which date format to use
 
@@ -27,13 +30,6 @@ Put the date first and write it year-month-day:
 - `30-08-2026_lisbon.jpg` does not, because it sorts by day first.
 
 Add the time (`2026-08-30_143512`) if you shoot bursts, so two photos from the same day never get the same name.
-
-<BlogCTA
-  placement='early'
-  platform='windows'
-  title='Date taken plus what is in the photo'
-  description='Zush reads the capture date and looks at each image, so IMG_4382.jpg becomes 2026-08-30_lisbon_tram_street.jpg. Preview every name and restore the batch from Rename History. 50 free renames.'
-/>
 
 ## The four methods
 

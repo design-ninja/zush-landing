@@ -14,10 +14,13 @@ tags:
 tldr: "File Explorer でファイルを選択して F2 キーを押せば、連番の名前をすぐに付けられます。検索と置換、日付、正規表現をプレビュー付きで使いたいときは PowerRename を使います。スクリプトで処理できることなら PowerShell が使えます。ファイルごとに内容に基づいた説明的な名前が必要なときは、Zush のような AI リネームツールを使います。"
 reviewed: "2026-09-22"
 ---
+import BlogRenameComparison from '@/components/blog/BlogRenameComparison.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 結論から言うと、Windows 11 で複数のファイル名を一度に変更するには、File Explorer でファイルを選択して **F2** を押し、名前を入力して **Enter** を押します。Windows は `Name (1)`、`Name (2)` のように名前を付けていきます。テキストの置換、日付の追加、ファイルごとの適切な名前付けなど、もっと高度なことをしたい場合は、以下の4つの方法のいずれかを使ってください。
+
+<BlogRenameComparison task="batch" />
 
 | 方法 | 最適な用途 | プレビュー | 元に戻す |
 |---|---|---|---|
@@ -28,13 +31,6 @@ import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 | Zush (AI) | ファイルごとの説明的な名前 | あり | 完全な Rename History |
 
 一括リネームを行う前に、いくつかのファイルをテスト用フォルダーにコピーして、まずそこで試してください。
-
-<BlogCTA
-  placement="early"
-  platform="windows"
-  title="Name (1)、Name (2) ではなく、ファイルごとに本当の名前を"
-  description="Zush は PDF、スキャン、写真、スクリーンショット、Office ファイルを読み取り、それぞれに内容がわかる名前を提案します。適用前に一括で確認でき、Rename History から元に戻せます。50 回まで無料でリネームできます。"
-/>
 
 ## 1. File Explorer:F2 で連番を付ける
 

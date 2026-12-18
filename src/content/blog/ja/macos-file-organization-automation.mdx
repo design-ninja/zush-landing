@@ -13,7 +13,8 @@ tags:
 tldr: "Zushは種類の混ざったファイルに中身から名前を付け、AIでフォルダへ仕分けることもできます。まず手動のバッチでプレビューし、保存先とFolder rulesをTemplateに保存してから、Monitorに割り当てて新しく届くファイルに使います。Folder rulesでは日付やファイルの種類で仕分けることもできます。Smart Foldersは保存済みの表示に、Automatorは決まったルール1つに、Hazelはスクリプトを実行するルールや古いファイルのアーカイブに向いています。"
 reviewed: "2026-12-01"
 ---
-import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 import BlogSafetyNote from '@/components/blog/BlogSafetyNote.astro';
 
@@ -93,7 +94,7 @@ Zushを中心に据えるのは、名前が整うとその後の検索やルー�
   ]}
 />
 
-<BlogCTA placement='inline' platform='mac' />
+<BlogExampleBanner task="folder" platform="mac" />
 
 ## 種類の混ざったファイルをAIでフォルダに仕分ける
 
@@ -122,10 +123,11 @@ Zushを中心に据えるのは、名前が整うとその後の検索やルー�
 - **取り消し：** どの振り分けアプリも33件すべてを1回の操作で戻せました。Zush、NameQuick、RenameClick、Files Magic AI はリネームのバッチをワンクリックで取り消せますが、FilesDesk と Floxtop は1件ずつ戻します。
 - **重複：** Zush は完全なコピー3件すべての名前に印を付け、Sortio は3件すべてを `_Duplicates` フォルダへ移しました。
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac版Zushの振り分けプレビュー。33ファイルを Financial Documents などのフォルダ別に表示し、コピーには DUPLICATE の印、下に Rename & sort ボタン。" width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Mac でのテストの Zush：ファイルが動く前に新しい名前と移動先フォルダをすべて表示し、完全なコピーには DUPLICATE と表示。</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/duplicates-mark-light.webp"
+  alt="Zush は内容が完全に一致するコピーのファイル名候補に DUPLICATE を追加します。"
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "33 ファイルでのテスト結果を見る" }}
+/>
 
 テスト環境：Apple M5 と16 GBメモリの MacBook、macOS 26.6.2、各アプリはネイティブで実行。NameQuick は2台目の Apple M5 搭載 MacBook Pro で動かしました。Zush は Pro ライセンス、競合アプリは無料プランかデモ版、RenameClick は私たちの OpenAI キーで動かしました。全結果（英語）：[Macのリネームアプリ](/benchmarks/mac-ai-renamers-2026-12-01/README.md)、[Macの振り分けアプリ](/benchmarks/mac-ai-sorters-2026-12-01/README.md)。
 

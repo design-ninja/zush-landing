@@ -11,6 +11,7 @@ tags:
 tldr: "On Windows, install Ollama or LM Studio, choose it under AI Modes in Zush, pick a vision-capable model, and click Test. Analysis then runs on your PC, and Zush does not fall back to the cloud while a local mode is selected. Free includes 50 AI renames; PRO ($10/month or $48 one-time) removes the limit."
 reviewed: "2026-11-23"
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 To rename files with a local AI model on Windows, install Ollama or LM Studio, open **AI Modes** in [Zush for Windows](/windows), select that server and a vision-capable model, then click **Test**. While Ollama or LM Studio is selected, supported file analysis runs on your PC with no silent switch to cloud AI, and the first 50 AI renames are free; PRO costs $10 a month or $48 once and removes the limit.
@@ -61,10 +62,11 @@ You don't need PowerShell for this route.
 
 To use a different model, install it yourself in PowerShell with `ollama pull` followed by the model name, then refresh the model list in Zush. See the [Ollama setup docs](/docs/offline-ai) for alternatives and their commands.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/showcase/windows/offline-ai-light.webp" alt="Zush for Windows AI Modes page with a Start Ollama button under Ollama and LM Studio selected, showing a model picker, the host http://127.0.0.1:1234, and Connection OK after Test." width="2560" height="1440" loading="lazy" decoding="async" />
-  <figcaption>AI Modes on Windows: Ollama waiting to be started, LM Studio connected and tested.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/offline-ai-light.webp"
+  alt="Zush for Windows AI Modes page with a Start Ollama button under Ollama and LM Studio selected, showing a model picker, the host http://127.0.0.1:1234, and Connection OK after Test."
+  caption="AI Modes on Windows: Ollama waiting to be started, LM Studio connected and tested."
+/>
 
 ## Set up LM Studio on Windows
 
@@ -102,17 +104,19 @@ Names like these are a realistic target for a good vision model (examples, not g
 | `scan_014.pdf` | `signed-rental-agreement-april-2026.pdf` |
 | `export-final-v2.xlsx` | `q2-budget-forecast-department-review.xlsx` |
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/showcase/windows/batch-rename-light.webp" alt="Zush on Windows AI Rename list showing original filenames next to proposed titles before Rename is clicked." width="2560" height="1440" loading="lazy" decoding="async" />
-  <figcaption>AI Rename shows each proposed name before anything changes on disk.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/batch-rename-light.webp"
+  alt="Zush on Windows AI Rename list showing original filenames next to proposed titles before Rename is clicked."
+  caption="AI Rename shows each proposed name before anything changes on disk."
+/>
 
 If a name is wrong after renaming, open **Activity**. You can undo one file or use **Undo All**; undo restores the original name and folder as long as the file still exists ([undo history](/docs/undo-history)).
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/showcase/windows/activity-light.webp" alt="Zush for Windows Activity list with original and new filenames and an undo button on each row." width="2560" height="1440" loading="lazy" decoding="async" />
-  <figcaption>Activity keeps the old and new names, with undo per file.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/activity-light.webp"
+  alt="Zush for Windows Activity list with original and new filenames and an undo button on each row."
+  caption="Activity keeps the old and new names, with undo per file."
+/>
 
 ## Using a local model with Monitor and File Explorer
 

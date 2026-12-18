@@ -16,6 +16,7 @@ locale: "ko"
 translationOf: "best-ai-file-sorters"
 ---
 
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -95,10 +96,11 @@ Zush, AI File Sorter, Sortio에서는 실행 취소로 모든 파일이 돌아�
 - **RenameClick**은 RAW 파일 3개를 건너뛰고 4개를 "Needs your choice"에 남겼습니다. 나머지 26개는 이름을 바꿔 Contracts & Legal, Travel & Tickets 같은 폴더 8개로 옮겼습니다.
 - **Sparkle** 1.7.2는 폴더를 스캔한 뒤("We found 33 files to organize") 분류 계획을 보여 주기 전에 요금제나 무료 체험을 고르라고 했습니다. 저희는 체험을 시작하지 않았습니다.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac용 Zush 분류 미리보기. Financial Documents 그룹이 있고, 똑같은 사본은 원본 옆에 DUPLICATE로 표시됨." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Mac의 Zush: 분류 미리보기가 파일을 대상 폴더별로 묶고, 파일이 옮겨지기 전에 사본을 표시합니다.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/folder-sorting-light.webp"
+  alt="Zush에서 각 파일의 새 이름과 대상 폴더를 미리 확인할 수 있습니다."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "파일 33개 테스트 결과 보기" }}
+/>
 
 테스트 Mac: Apple M5와 16GB 메모리를 갖춘 MacBook, macOS 26.6.2, 모든 앱은 네이티브로 실행했습니다. Zush는 Pro 라이선스, Files Magic AI는 Free 요금제, Floxtop은 데모, Sortio는 무료 호스팅 AI 체험, RenameClick은 저희 OpenAI 키로 실행했습니다. 앱별 모든 파일과 폴더는 [Mac 결과](/benchmarks/mac-ai-sorters-2026-12-01/README.md)에 있습니다.
 

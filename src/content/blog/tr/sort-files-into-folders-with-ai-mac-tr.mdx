@@ -12,6 +12,8 @@ reviewed: "2026-12-01"
 locale: "tr"
 translationOf: "sort-files-into-folders-with-ai-mac"
 ---
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 
 Zush, dosyaları içeriklerine göre yeniden adlandırabilir ve klasörlere ayırabilir. Klasöre ayırmayı açın, hedefi seçin ve uygulamadan önce grupları inceleyin.
@@ -24,6 +26,8 @@ Adlandırma blokları dosyanın adını belirler. Klasör kuralları ise şirket
 Zush’a dosyaları nasıl gruplamak istediğinizi söyleyin. AI içeriği okuyup talimatlarınızı uygular; kod veya karmaşık filtreler gerekmez.
 
 > Faturaları şirkete, fişleri aya göre grupla.
+
+<BlogExampleBanner task="folder" platform="mac" />
 
 ## Toplu dosya düzenleme
 
@@ -53,10 +57,11 @@ Zush’a dosyaları nasıl gruplamak istediğinizi söyleyin. AI içeriği okuyu
 - Undo All her dosyayı özgün adıyla geri getirdi. Oluşturulan 5 klasör boş olarak yerinde kalıyor.
 - Diğer uygulamalardan Sortio da 3 kopyayı buldu ve `_Duplicates` klasörüne taşıdı; Files Magic AI ise tüm sıralamayı tek tıkla geri aldı.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac için Zush sıralama önizlemesi: 33 dosya Financial Documents ve diğer klasörler altında gruplanmış, kopyalar DUPLICATE olarak işaretli ve Rename & sort düğmesi görünüyor." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Mac testimizde Zush: hiçbir şey taşınmadan önce her yeni ad ve hedef klasör görünüyor, birebir kopyalar DUPLICATE olarak işaretli.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/folder-sorting-light.webp"
+  alt="Zush her dosyanın yeni adını ve hedef klasörünü önceden gösterir."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "33 dosyayla yapılan testi gör" }}
+/>
 
 Test Mac'i: Apple M5 ve 16 GB belleğe sahip bir MacBook, macOS 26.6.2, uygulamalar yerel olarak çalıştı. Zush bir Pro lisansla, diğer uygulamalar ücretsiz katmanlar veya demolarla, RenameClick ise bizim OpenAI anahtarımızla çalıştı. Her uygulama için her dosya [yayımlanan sonuçlarda](/benchmarks/mac-ai-sorters-2026-12-01/README.md); her uygulamanın ne yaptığını [Mac için en iyi yapay zekâ dosya düzenleyicileri](/tr/blog/mac-icin-en-iyi-yapay-zeka-dosya-duzenleyicileri#hands-on-test-five-mac-apps-sort-the-same-33-files) yazımızda bulabilirsiniz.
 

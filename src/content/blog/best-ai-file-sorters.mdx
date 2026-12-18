@@ -32,6 +32,7 @@ itemList:
     - name: "Hazel, File Juggler, and DropIt"
       description: "Rule engines without AI: Hazel on Mac ($42), File Juggler ($50 plus tax) and DropIt (free) on Windows."
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -107,10 +108,11 @@ On 1 December 2026 we gave a fresh copy of the same 33-file folder to five sorte
 - **RenameClick** skipped the 3 RAW files and left 4 files under "Needs your choice". The other 26 were renamed and moved into 8 folders such as Contracts & Legal and Travel & Tickets.
 - **Sparkle** 1.7.2 scanned the folder ("We found 33 files to organize") and then asked us to choose a plan or a free trial before it showed a sort plan. We did not start a trial.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Zush for Mac sort preview with a Financial Documents group and exact copies marked DUPLICATE next to their originals." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush on a Mac: the sort preview groups files by target folder and marks the copies before anything moves.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/folder-sorting-light.webp"
+  alt="Zush previews the new filename and destination folder for each file."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "View the 33-file test" }}
+/>
 
 Test Mac: MacBook with Apple M5 and 16 GB of memory, macOS 26.6.2, apps run natively. Zush ran on a Pro license, Files Magic AI on its Free plan, Floxtop as its demo, Sortio on its free hosted AI trial, and RenameClick with our OpenAI key. Every file and folder per app is in the [Mac results](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 

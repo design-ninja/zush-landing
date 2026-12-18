@@ -18,7 +18,7 @@ function getShowcaseSrcset(src: string): string | undefined {
     : undefined;
 }
 
-const { src = '', alt = '', priority = false, ...props } = Astro.props;
+const { src = '', alt = '', caption = alt, evidence, frame, priority = false, ...props } = Astro.props;
 const loading = priority ? 'eager' : 'lazy';
 const fetchpriority = priority ? 'high' : undefined;
 
@@ -115,12 +115,21 @@ function getThemedScreenshot(src: string) {
               width='1280'
             />
             <span class='markdown-video-play' aria-hidden='true'>
-              <svg viewBox='0 0 24 24' width='28' height='28'><path d='M8 5.14v13.72a1 1 0 0 0 1.52.85l10.4-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z' fill='currentColor' /></svg>
+              <svg viewBox='0 0 24 24' width='28' height='28'><path d='M7 5.14v13.72a1 1 0 0 0 1.52.85l10.4-6.86a1 1 0 0 0 0-1.7L8.52 4.29A1 1 0 0 0 7 5.14Z' fill='currentColor' /></svg>
             </span>
           </a>
         );
       })}
       {alt && <figcaption>{alt}</figcaption>}
+    </figure>
+  ) : frame ? (
+    <figure class="markdown-figure">
+      <a href={src} class="test-frame">
+        <span class:list={['test-window', frame]}>
+          <img {...props} src={src} alt={alt} loading={loading} decoding="async" />
+        </span>
+      </a>
+      <figcaption>{caption}</figcaption>
     </figure>
   ) : themedScreenshot ? (
     <figure class='markdown-figure'>
@@ -151,7 +160,14 @@ function getThemedScreenshot(src: string) {
         srcset={getShowcaseSrcset(themedScreenshot.darkSrc)}
         width={themedScreenshot.width}
       />
-      {alt && <figcaption>{alt}</figcaption>}
+      {caption && (
+        <figcaption>
+          {caption}
+          {evidence && (
+            <> <a class="test-shot" href={evidence.href}>{evidence.label} <span aria-hidden="true">↗</span></a></>
+          )}
+        </figcaption>
+      )}
     </figure>
   ) : (
     <figure class='markdown-figure'>
@@ -168,6 +184,69 @@ function getThemedScreenshot(src: string) {
     </figure>
   )
 }
+
+<style>
+  .test-shot {
+    color: var(--primary);
+    text-underline-offset: 0.2em;
+    white-space: nowrap;
+  }
+
+  .test-frame {
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    padding: clamp(14px, 4%, 30px);
+    background: linear-gradient(125deg, #b3d1ec, #dae7ff 42%, #9fa8ea);
+    cursor: zoom-in;
+  }
+
+  :global([data-theme='dark']) .test-frame {
+    background: linear-gradient(125deg, #172f58, #434477 45%, #211948);
+  }
+
+  .test-window {
+    position: relative;
+    width: 84%;
+    overflow: hidden;
+    border-radius: 9px;
+    box-shadow: 0 8px 22px #17224530, 0 1px 3px #17224522;
+  }
+
+  .test-window img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Keep the prompt legible in the article and the full 1600 × 756 capture one click away. */
+  .date, .rules {
+    width: min(100%, 440px);
+    aspect-ratio: 594 / 581;
+  }
+
+  .rules {
+    aspect-ratio: 574 / 605;
+  }
+
+  .test-window.date img, .test-window.rules img {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: calc(1600 / 594 * 100%);
+    max-width: none;
+    transform: translate(-50%, calc(-145 / 756 * 100%));
+  }
+
+  .test-window.rules img {
+    width: calc(1600 / 574 * 100%);
+    transform: translate(-50%, calc(-133 / 756 * 100%));
+  }
+
+  @media (max-width: 600px) {
+    .test-window { width: 100%; }
+  }
+</style>
 
 <script>
   // Swap the clicked poster for a real player in place. Both theme links are

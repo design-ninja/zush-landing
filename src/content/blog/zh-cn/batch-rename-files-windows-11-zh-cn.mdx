@@ -14,10 +14,13 @@ tags:
 tldr: "在 File Explorer 中选中文件并按 F2，即可快速生成带编号的序列名称。需要查找替换、添加日期和正则表达式并带预览时，使用 PowerRename。任何可以脚本化的需求，使用 PowerShell。当每个文件都需要根据其内容获得专属的描述性名称时，使用 Zush 这样的 AI 重命名工具。"
 reviewed: "2026-09-22"
 ---
+import BlogRenameComparison from '@/components/blog/BlogRenameComparison.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 快速回答：要在 Windows 11 中一次性重命名多个文件，请在 File Explorer 中选中它们，按 **F2**，输入名称，然后按 **Enter**。Windows 会将它们命名为 `Name (1)`、`Name (2)`，依此类推。如果需要更智能的操作，例如替换文本、添加日期，或者为每个文件起一个真正有意义的名称，请使用下面四种方法之一。
+
+<BlogRenameComparison task="batch" />
 
 | 方法 | 最适合 | 预览 | 撤销 |
 |---|---|---|---|
@@ -28,13 +31,6 @@ import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 | Zush (AI) | 为每个文件生成描述性名称 | 是 | 完整的重命名历史记录 |
 
 在进行任何批量重命名之前，先将几个文件复制到测试文件夹，并在那里先试用该方法。
-
-<BlogCTA
-  placement="early"
-  platform="windows"
-  title="每个文件都该有真正的名字，而不是 Name (1)、Name (2)"
-  description="Zush 会读取 PDF、扫描件、照片、截图和 Office 文件，为每个文件建议描述性名称。应用前可检查整批结果，并可通过 Rename History 恢复。免费重命名 50 次。"
-/>
 
 ## 1. File Explorer：用 F2 生成编号序列
 

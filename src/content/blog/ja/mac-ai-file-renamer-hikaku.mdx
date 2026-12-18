@@ -15,6 +15,7 @@ reviewed: "2026-12-01"
 featuredOrder: 1
 ---
 
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -68,10 +69,11 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 各基準は0〜10点です。正確さは30件すべてのブラインド採点の平均なので、アプリが読み飛ばしたファイルや処理しなかったファイルは0点になります。ほかの4つの基準は、それぞれ2点ずつの確認項目5つで採点しています。
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp" alt="Mac版Zushが、RAW写真、賃貸契約書、レシートの写真を含むテストファイル30件すべての新しい名前を、「名前を変更」ボタンを押す前にプレビューしている画面。" width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Mac でのテストの Zush：30ファイルすべての名前が数秒で表示され、「名前を変更」をクリックするまで何もリネームされない。</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/batch-rename-light.webp"
+  alt="Zush ではファイルごとに元の名前と新しい名前の候補を確認できます。"
+  evidence={{ href: "/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp", label: "30 ファイルでのテスト結果を見る" }}
+/>
 
 - **Zush** は30ファイルすべてを1回のドロップで受け取り、ディスク上で何かが変わる前に約5〜7秒ですべての名前を表示しました。スキャンPDF 4件と RAW、HEIC の写真すべてに名前を付けています。Undo All は0.32秒で30件すべての名前を元に戻しました。初期設定の Template（AI Title のみ）では、書類20件のうち6件の名前に月が入り、残りには日付が入りませんでした。
 - **NameQuick** の正確さは7本の中でいちばん高い8.7点でした。初期設定では名前が届いた時点でそのままリネームします（「Review first」の設定もあります）。スクリーンショット2枚は不要なファイルとして対象から外し、残る28件に名前を付け、日付は4種類の形式で書かれていました。「Undo last run」のワンクリックで28件の名前すべてが戻りました。
@@ -143,7 +145,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 - Zush Cloud AIとBYOKにはインターネットが必要。OllamaとLM StudioはMac上で動く
 - タグのない音楽の特定は、今のところWindows限定
 
-![変更前と変更後の名前が並んだ5つのファイルのZushのAIリネーム結果](/images/showcase/macos/batch-rename-light.webp)
+![ワンクリックで元に戻せる名前変更履歴を示す「Zush」アクティビティ ログ](/images/showcase/macos/activity-light.webp)
 
 <BlogCTA placement='inline' platform='mac' />
 

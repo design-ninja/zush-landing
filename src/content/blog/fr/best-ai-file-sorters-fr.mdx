@@ -15,6 +15,7 @@ reviewed: "2026-12-01"
 locale: "fr"
 translationOf: "best-ai-file-sorters"
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -94,10 +95,11 @@ Le 1er décembre 2026, nous avons donné une copie neuve du même dossier de 33 
 - **RenameClick** a ignoré les 3 fichiers RAW et laissé 4 fichiers sous « Needs your choice ». Les 26 autres ont été renommés et rangés dans 8 dossiers comme Contracts & Legal et Travel & Tickets.
 - **Sparkle** 1.7.2 a analysé le dossier (« We found 33 files to organize »), puis nous a demandé de choisir une offre ou un essai gratuit avant d'afficher un plan de tri. Nous n'avons pas lancé d'essai.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Aperçu du tri dans Zush pour Mac, avec un groupe Financial Documents et des copies exactes marquées DUPLICATE à côté de leurs originaux." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush sur un Mac : l'aperçu regroupe les fichiers par dossier cible et signale les copies avant tout déplacement.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/folder-sorting-light.webp"
+  alt="Zush affiche le nouveau nom et le dossier de destination de chaque fichier."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "Voir le test sur 33 fichiers" }}
+/>
 
 Mac de test : MacBook avec puce Apple M5 et 16 Go de mémoire, macOS 26.6.2, apps exécutées en natif. Zush tournait avec une licence Pro, Files Magic AI avec son offre Free, Floxtop en démo, Sortio avec son essai d'IA hébergée gratuit et RenameClick avec notre clé OpenAI. Chaque fichier et chaque dossier par application figurent dans les [résultats sur Mac](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 

@@ -13,19 +13,12 @@ tldr: "Zush renames files on Windows 10 and 11 from what is inside them. Right-c
 reviewed: "2026-11-23"
 featuredOrder: 2
 ---
-import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 Zush renames files on Windows 10 and 11 by reading what is inside them: the text of a scanned PDF, what a screenshot shows, the rows of a spreadsheet, the frames of a video. Install it from the Microsoft Store, then right-click files in File Explorer and choose **Rename with Zush**, or add a folder to **AI Rename** to review the names first; the first 50 AI renames are free, and PRO costs $10 a month or $48 once.
 
 This guide follows the Windows app screen by screen, starting with the File Explorer right-click menu added in Windows version 3.19.5.0 on November 19, 2026. If you want to compare F2, PowerRename and PowerShell first, read [how to batch rename files in Windows 11](/blog/batch-rename-files-windows-11). For how AI renaming works in general, see the [AI file renaming guide](/blog/rename-files-with-ai-guide).
-
-<BlogCTA
-  placement='early'
-  platform='windows'
-  title='Rename files from the File Explorer menu'
-  description='Zush for Windows reads PDFs, scans, screenshots, spreadsheets and videos and names each file by its content. 50 free AI renames, no account.'
-/>
 
 ## 1. Right-click rename in File Explorer
 
@@ -94,6 +87,8 @@ Turn on **Detect duplicate files** in a Template's **Processing** settings, or u
 Copies are never sent to the AI, so they do not use renames. Only exact copies count: two separate scans of the same page are different files. More in [duplicate detection](/docs/duplicates).
 
 ![Zush AI Rename with Move to Trash selected, showing exact copies marked to go to the Recycle Bin](/images/showcase/windows/duplicates-trash-light.webp)
+
+<BlogExampleBanner task="batch" platform="windows" />
 
 ## 3. Which tool to use when
 

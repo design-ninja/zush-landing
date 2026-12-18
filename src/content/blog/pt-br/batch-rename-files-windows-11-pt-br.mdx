@@ -14,10 +14,13 @@ tags:
 tldr: "Selecione os arquivos no File Explorer e pressione F2 para obter rapidamente uma sequência numerada. Use o PowerRename para localizar e substituir, inserir datas e usar regex com pré-visualização. Use o PowerShell para tudo o que puder ser automatizado por script. Use um renomeador com IA como o Zush quando cada arquivo precisar de um nome descritivo próprio, baseado no conteúdo."
 reviewed: "2026-09-22"
 ---
+import BlogRenameComparison from '@/components/blog/BlogRenameComparison.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 Resposta rápida: para renomear vários arquivos de uma vez no Windows 11, selecione-os no File Explorer, pressione **F2**, digite um nome e pressione **Enter**. O Windows os nomeia como `Name (1)`, `Name (2)` e assim por diante. Para algo mais inteligente, como substituir texto, adicionar datas ou dar um nome de verdade a cada arquivo, use um dos quatro métodos abaixo.
+
+<BlogRenameComparison task="batch" />
 
 | Método | Ideal para | Pré-visualização | Desfazer |
 |---|---|---|---|
@@ -28,13 +31,6 @@ Resposta rápida: para renomear vários arquivos de uma vez no Windows 11, selec
 | Zush (IA) | Um nome descritivo para cada arquivo | Sim | Histórico de renomeação completo |
 
 Antes de qualquer renomeação em lote, copie alguns arquivos para uma pasta de teste e experimente o método ali primeiro.
-
-<BlogCTA
-  placement="early"
-  platform="windows"
-  title="Um nome de verdade para cada arquivo, não Name (1), Name (2)"
-  description="O Zush lê PDFs, digitalizações, fotos, capturas de tela e arquivos do Office e sugere um nome descritivo para cada um. Revise o lote antes de aplicar e restaure pelo Rename History. 50 renomeações grátis."
-/>
 
 ## 1. File Explorer: F2 para uma sequência numerada
 

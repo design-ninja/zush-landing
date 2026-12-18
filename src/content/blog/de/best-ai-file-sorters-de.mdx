@@ -15,6 +15,7 @@ reviewed: "2026-12-01"
 locale: "de"
 translationOf: "best-ai-file-sorters"
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -94,10 +95,11 @@ Am 1. Dezember 2026 haben wir eine frische Kopie desselben Ordners mit 33 Dateie
 - **RenameClick** übersprang die 3 RAW-Dateien und ließ 4 Dateien unter „Needs your choice“ liegen. Die anderen 26 wurden umbenannt und auf 8 Ordner wie Contracts & Legal und Travel & Tickets verteilt.
 - **Sparkle** 1.7.2 durchsuchte den Ordner („We found 33 files to organize“) und verlangte dann die Wahl eines Plans oder einer kostenlosen Testphase, bevor es einen Sortierplan zeigte. Eine Testphase haben wir nicht gestartet.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Sortiervorschau von Zush für Mac mit einer Gruppe Financial Documents und exakten Kopien, die neben ihren Originalen als DUPLICATE markiert sind." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush auf einem Mac: Die Sortiervorschau gruppiert Dateien nach Zielordner und markiert die Kopien, bevor sich etwas bewegt.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/folder-sorting-light.webp"
+  alt="Zush zeigt für jede Datei den neuen Namen und den Zielordner an."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "Test mit 33 Dateien ansehen" }}
+/>
 
 Test-Mac: MacBook mit Apple M5 und 16 GB Arbeitsspeicher, macOS 26.6.2, alle Apps nativ. Zush lief mit einer Pro-Lizenz, Files Magic AI im Free-Plan, Floxtop als Demo, Sortio mit seinem kostenlosen gehosteten KI-Test und RenameClick mit unserem OpenAI-Schlüssel. Jede Datei und jeden Ordner pro App finden Sie in den [Mac-Ergebnissen](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 

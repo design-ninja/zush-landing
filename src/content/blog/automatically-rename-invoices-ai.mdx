@@ -12,7 +12,7 @@ tags:
 tldr: "To automatically rename invoices, use Zush to read each PDF or scan, extract the vendor, date, invoice number, and amount, preview the names, and apply one reversible batch."
 reviewed: "2026-10-08"
 ---
-import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 Quick answer: to automatically rename invoices, use a content-aware AI tool that reads each PDF or scan, extracts the vendor, date, invoice number, and amount, and applies one consistent filename Template. [Zush](/) does this on Mac and Windows with batch preview, reusable Naming Blocks, folder monitoring, and undo.
@@ -33,8 +33,6 @@ This guide is the educational, invoice-specific walkthrough. Accountants and boo
     { href: '/rename-pdf-with-ai', label: 'AI PDF renamer' },
   ]}
 />
-
-<BlogCTA placement='inline' platform='general' />
 
 ## Why invoice filenames become vendor_date_amount chaos
 
@@ -116,6 +114,8 @@ Apply the reviewed names. Zush records the change in rename history, so the batc
 ### 6. Monitor the incoming folder
 
 Once the manual test is reliable, assign the same Template to folder monitoring. Point it at the folder where browser downloads, scanner output, or synced AP documents arrive. Test new arrivals in review mode before treating the workflow as hands-off.
+
+<BlogExampleBanner task="invoice" platform="general" />
 
 ## Invoice naming templates for accounting
 

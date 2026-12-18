@@ -14,6 +14,7 @@ tags:
 tldr: "Zush è il miglior organizzatore di file con IA per Mac in assoluto: rinomina i file in base al contenuto e li ordina in cartelle con Auto o con regole tue in linguaggio naturale, ad esempio «Raggruppa le fatture per azienda e le ricevute per mese». Hai 50 rinomine gratuite con l'IA senza account, carta o chiave API, e i $48 una tantum includono l'IA cloud gestita. Hazel è adatto alle regole che eseguono script, Sortio a chi usa Linux e Floxtop all'ordinamento sul dispositivo con Apple Silicon."
 reviewed: "2026-12-01"
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -58,10 +59,11 @@ Il 1° dicembre 2026 il team di Zush ha dato a Zush, Files Magic AI, Floxtop, So
 - **RenameClick** ha saltato i 3 file RAW e ne ha messi altri 4 in "Needs your choice", che il pulsante predefinito lascia dove sono. Ha rinominato e spostato gli altri 26 in 8 cartelle. Due copie hanno ricevuto il nuovo nome dell'originale con il suffisso `_1`.
 - **Sparkle** 1.7.2 ha analizzato la cartella e trovato tutti e 33 i file, poi ci ha chiesto di scegliere un piano a pagamento o una prova gratuita prima di mostrare un piano di ordinamento. Non abbiamo avviato la prova.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Anteprima dell'ordinamento in Zush per Mac: 33 file raggruppati in Financial Documents e altre cartelle, copie marcate DUPLICATE e pulsante Rename & sort." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush nella nostra prova su Mac: ogni nuovo nome e ogni cartella di destinazione sono visibili prima che qualcosa si sposti, le copie identiche sono marcate DUPLICATE.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/duplicates-mark-light.webp"
+  alt="Zush aggiunge DUPLICATE al nome proposto per ogni copia identica."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "Vedi il test con 33 file" }}
+/>
 
 <figure class="markdown-figure">
   <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/sortio-plan-by-format.webp" alt="Piano di Sortio per la cartella di prova con le cartelle Images, PDF, Documents, RAW e Text e l'interruttore Set aside 3 duplicate files attivo." width="840" height="525" loading="lazy" decoding="async" />

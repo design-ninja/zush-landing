@@ -14,10 +14,13 @@ tags:
 tldr: "Wählen Sie Dateien im File Explorer aus und drücken Sie F2 für eine schnelle nummerierte Folge. Nutzen Sie PowerRename für Suchen und Ersetzen, Datumsangaben und Regex mit Vorschau. Nutzen Sie PowerShell für alles, was sich skripten lässt. Nutzen Sie einen KI-Umbenenner wie Zush, wenn jede Datei anhand ihres Inhalts einen eigenen aussagekräftigen Namen braucht."
 reviewed: "2026-09-22"
 ---
+import BlogRenameComparison from '@/components/blog/BlogRenameComparison.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 Kurze Antwort: Um in Windows 11 mehrere Dateien gleichzeitig umzubenennen, wählen Sie sie im File Explorer aus, drücken **F2**, geben einen Namen ein und drücken **Enter**. Windows benennt sie dann `Name (1)`, `Name (2)` und so weiter. Für alles Anspruchsvollere, etwa Text ersetzen, Datumsangaben hinzufügen oder jeder Datei einen echten Namen geben, nutzen Sie eine der vier folgenden Methoden.
+
+<BlogRenameComparison task="batch" />
 
 | Methode | Am besten für | Vorschau | Rückgängig |
 |---|---|---|---|
@@ -28,13 +31,6 @@ Kurze Antwort: Um in Windows 11 mehrere Dateien gleichzeitig umzubenennen, wähl
 | Zush (KI) | Ein aussagekräftiger Name für jede Datei | Ja | Vollständiger Umbenennungsverlauf |
 
 Kopieren Sie vor jeder Stapelumbenennung ein paar Dateien in einen Testordner und probieren Sie die Methode zuerst dort aus.
-
-<BlogCTA
-  placement="early"
-  platform="windows"
-  title="Echte Namen statt Name (1), Name (2)"
-  description="Zush liest PDFs, Scans, Fotos, Screenshots und Office-Dateien und schlägt für jede Datei einen aussagekräftigen Namen vor. Sie prüfen den Stapel vorab und können ihn über Rename History wiederherstellen. 50 kostenlose Umbenennungen."
-/>
 
 ## 1. File Explorer: F2 für eine nummerierte Folge
 

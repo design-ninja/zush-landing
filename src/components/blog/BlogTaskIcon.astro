@@ -1,0 +1,145 @@
+---
+import type { BlogTask } from '@/data/blogExamples';
+
+interface Props {
+  task: BlogTask;
+  photoFolder?: boolean;
+}
+
+const { task, photoFolder } = Astro.props;
+const folder = photoFolder || task === 'folder';
+const paper = task === 'batch' || task === 'document';
+---
+
+<span class:list={['icon', { folder, photos: task === 'photo' && !folder }]} aria-hidden="true">
+  {task === 'photo' ? (
+    <img src="/images/examples/lifeguard-tower.webp" alt="" width="36" height="24" loading="lazy" />
+  ) : folder ? (
+    <span class="papers"></span>
+  ) : (
+    <svg viewBox="0 0 44 40" width="44" height="40" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      {paper && (
+        <>
+          <rect x="4" y="5" width="26" height="32" rx="4" fill="#5382ef" transform="rotate(-9 17 21)" />
+          <path d="M13 2h14l9 9v23a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4Z" fill="#f1f6ff" stroke="#aec8f8" />
+          <path d="M27 2v6a3 3 0 0 0 3 3h6" fill="#91b7ff" />
+          <path d="M15 11h7" stroke="#407be8" stroke-width="3" />
+          <path d="M15 17h14m-14 5h10m-10 5h6" stroke="#91b1e2" stroke-width="2" />
+        </>
+      )}
+      {task === 'batch' && (
+        <g transform="rotate(38 32 26)">
+          <path d="M27 17h10v16l-5 8-5-8Z" fill="#b87824" />
+          <rect x="27" y="12" width="10" height="8" rx="3" fill="#ff7570" />
+          <path d="M27 18h10v15H27z" fill="#ffb529" />
+          <path d="M28 18h4v15h-4z" fill="#ffe185" />
+          <path d="M27 17h10v3H27z" fill="#939bb4" />
+          <path d="M27 33h10l-5 8Z" fill="#ffdaaf" />
+          <path d="M30 38h4l-2 3Z" fill="#393350" />
+        </g>
+      )}
+      {task === 'document' && (
+        <>
+          <rect x="21" y="20" width="22" height="17" rx="4" fill="#2563d5" />
+          <path d="M26 25h12m-12 4h12m-12 4h7" stroke="white" stroke-width="1.8" />
+        </>
+      )}
+      {task === 'date' && (
+        <>
+          <rect x="4" y="6" width="36" height="32" rx="6" fill="#c3cfeb" />
+          <rect x="4" y="4" width="36" height="32" rx="6" fill="#f4f7ff" stroke="#d7dfef" />
+          <path d="M4 14v-4a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v4Z" fill="#ff575d" />
+          <path d="M13 2v6m18-6v6" stroke="#616784" stroke-width="3.5" />
+          <path d="M12 20h.1M22 20h.1M32 20h.1M12 29h.1M22 29h.1" stroke="#8295b9" stroke-width="4.5" />
+          <circle cx="32" cy="29" r="5.5" fill="#5575ef" />
+          <path d="m29.5 29 1.8 1.8 3.3-3.7" stroke="white" stroke-width="1.6" />
+        </>
+      )}
+      {task === 'invoice' && (
+        <>
+          <path d="M6 2l4 3 4-3 4 3 4-3 4 3 4-3v35l-4-3-4 3-4-3-4 3-4-3-4 3Z" fill="#d7faeb" stroke="#60c9aa" />
+          <path d="M11 11h14m-14 5h8m4 0h2m-14 5h8m-8 6h6" stroke="#218a73" stroke-width="2.4" />
+          <circle cx="32" cy="28" r="10" fill="#ffce4a" stroke="#e99a1d" stroke-width="2" />
+          <path d="M35 24h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-4m3-10v12" stroke="#ae6100" stroke-width="2" />
+        </>
+      )}
+      {task === 'screenshot' && (
+        <>
+          <rect x="2" y="4" width="40" height="32" rx="5" fill="#5665db" />
+          <path d="M2 14V9a5 5 0 0 1 5-5h30a5 5 0 0 1 5 5v5Z" fill="#282c4d" />
+          <circle cx="8" cy="9" r="2" fill="#ff7169" />
+          <circle cx="14" cy="9" r="2" fill="#ffd769" />
+          <circle cx="20" cy="9" r="2" fill="#60deae" />
+          <path d="M13 18H9v4m0 5v4h4m18 0h4v-4m0-5v-4h-4" stroke="white" stroke-width="2" />
+          <rect x="16" y="21" width="12" height="8" rx="2" fill="#abbeff" />
+        </>
+      )}
+      {task === 'video' && (
+        <>
+          <rect x="3" y="10" width="38" height="28" rx="5" fill="#8654ed" />
+          <path d="M3 17h38v9L3 36Z" fill="#a47dff" />
+          <g transform="rotate(-9 3 11)">
+            <rect x="3" y="7" width="38" height="9" rx="2" fill="#383957" />
+            <path d="M7 7h6l-4 9H3Zm12 0h6l-4 9h-6Zm12 0h6l-4 9h-6Z" fill="#edf2ff" />
+          </g>
+          <path d="m19 21 9 5-9 5Z" fill="white" stroke="white" stroke-width="2" />
+        </>
+      )}
+    </svg>
+  )}
+</span>
+
+<style>
+  .icon {
+    position: relative;
+    font-size: 1rem;
+    display: block;
+    width: 2.75em;
+    flex: 0 0 2.75em;
+    height: 2.5em;
+    filter: drop-shadow(0 1px 1px #15122b26);
+  }
+
+  svg { width: 100%; height: 100%; }
+  .folder::before, .folder::after, .photos::before {
+    content: '';
+    position: absolute;
+    inset: 0.375em 0 0;
+    border-radius: 0.3em;
+    background: #e79919;
+    clip-path: polygon(0 0, 35% 0, 45% 14%, 100% 14%, 100% 100%, 0 100%);
+  }
+
+  img, .papers {
+    position: absolute;
+    inset: 0.125em 0.25em auto;
+    width: 2.25em;
+    height: 1.5em;
+    object-fit: cover;
+    border: 2px solid white;
+    border-radius: 0.25em;
+    transform: rotate(7deg);
+    box-shadow: 0 1px 4px #15122b38;
+  }
+
+  .papers {
+    top: 0.5em;
+    background: repeating-linear-gradient(#fff 0 3px, #b1c2e6 3px 5px);
+    box-shadow: 0 -4px #6599ff;
+  }
+
+  .photos::before {
+    inset: 0.375em 0.25em;
+    clip-path: none;
+    transform: rotate(-12deg);
+    background: #639afa;
+  }
+
+  .photos img { top: 0.625em; height: 1.625em; }
+
+  .folder::after {
+    inset: 1.25em 0 0;
+    background: linear-gradient(#ffdf78, #ffb62e);
+    clip-path: polygon(0 16%, 50% 16%, 60% 0, 100% 0, 100% 100%, 0 100%);
+  }
+</style>

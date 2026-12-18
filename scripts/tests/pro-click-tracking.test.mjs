@@ -81,9 +81,12 @@ test('plan selection stays a separate, deduplicated event with plan details', ()
 
 test('photo comparison serves library intent before the optional rename CTA and keeps legacy anchors', () => {
   const article = read('src/content/blog/best-photo-organizing-software-mac.mdx');
-  assert.ok(article.indexOf('## 1. Apple Photos') < article.indexOf('## Zush: content-aware names'));
-  assert.ok(article.indexOf('## Best photo organizing software for Mac: quick comparison') < article.indexOf('<BlogCTA'));
-  assert.ok(article.indexOf('## 6. Photo Mechanic Plus') < article.indexOf('## Zush: content-aware names'));
+  const ranking = [...article.matchAll(/^## (\d+)\. ([^:]+):/gm)].map(([, , app]) => app);
+  assert.equal(ranking[0], 'Apple Photos');
+  assert.equal(ranking.at(-1), 'Zush');
+  assert.ok(ranking.includes('Tonfotos'));
+  assert.match(article, /## [^\n]+comparison table[\s\S]*?<BlogCTA/);
+  assert.match(article, /id="7-photo-mechanic-plus-best-for-high-volume-metadata-catalogs"/);
   assert.doesNotMatch(article, /\| \*\*Zush\*\* \|/);
   assert.match(article, /id="1-zush-best-for-searchable-finder-filenames"/);
   assert.match(article, /title='Try descriptive filenames on a copied photo folder'/);

@@ -15,6 +15,7 @@ reviewed: "2026-11-25"
 featuredOrder: 1
 ---
 
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -58,10 +59,11 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 - **Renamer.ai**は、RAW写真3枚が含まれていたために選択全体を受け付けませんでした。デスクトップアプリがこちらの環境で起動しなかったため、Webアプリを使いました。
 - **FilesDesk**と**AI Renamer**は、全ファイルを処理する前に無料クレジットを使い切りました。AI Renamerには取り消し機能がまったくありません。
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp" alt="Windows版Zushが、Rename and sortの前にリネーム後のファイルをフォルダごとにまとめてプレビューし、完全なコピーに元のファイルの隣でDUPLICATEの印を付けている画面。" width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Zushは、何かを移動する前に、リネームしたファイルをフォルダにまとめ、完全なコピーに印を付けます。</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/duplicates-mark-light.webp"
+  alt="Zush は内容が完全に一致するコピーのファイル名候補に DUPLICATE を追加します。"
+  evidence={{ href: "/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp", label: "33 ファイルでのテスト結果を見る" }}
+/>
 
 Macを使っているなら、[Mac向けAIリネームツールのランキング](/blog/best-ai-file-renamer-tools-mac-compared)をご覧ください。Linux、Web、APIのツールも含めるなら、[10のAIリネームツールのクロスプラットフォーム比較](/blog/best-ai-file-renamer-tools-2026)をどうぞ。
 
@@ -110,10 +112,11 @@ PowerRenameのようなパターン型ツールは、選んだすべてのファ
 3. 提案された名前をファイルと見比べます。名前をダブルクリックして編集してから、「名前を変更」をクリックします。
 4. [Rename History](/docs/undo-history)を開いてバッチを元に戻し、復元が機能することを確かめます。Templateがしっくりきたら、フォルダ監視をオンにします。
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/showcase/windows/batch-rename-light.webp" alt="Windows版ZushがSmart Title Nameテンプレートと、PowerPoint、PDF、Word、表計算、画像、動画ファイルの提案名を、10件をリネームする前に表示している画面。" width="2560" height="1440" loading="lazy" decoding="async" />
-  <figcaption>Windows版Zush：何かを適用する前に、元の名前と提案されたタイトルが表示されます。</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/batch-rename-light.webp"
+  alt="Windows版ZushがSmart Title Nameテンプレートと、PowerPoint、PDF、Word、表計算、画像、動画ファイルの提案名を、10件をリネームする前に表示している画面。"
+  caption="Windows版Zush：何かを適用する前に、元の名前と提案されたタイトルが表示されます。"
+/>
 
 ## 1. Zush：Windowsで総合的に最適なAIファイル名変更ツール
 
@@ -143,15 +146,19 @@ PowerRenameのようなパターン型ツールは、選んだすべてのファ
 
 このテストでは、スキャンやRAWも含めて30ファイルすべてをリネームし、100点中94.8点でした。Custom AI Blockやフォルダのルールに書く指示は、パターンではなく普通の文章です。
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-custom-ai-block-date.webp" alt="ZushのNew Custom AI Blockダイアログ。各ファイルに印字された主な日付を見つけてYYYY-MM-DD形式で返すよう、平易な英語で指示している。" width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>ZushのCustom AI Block：1文で、すべての書類の名前に印字された日付が入ります。</figcaption>
-</figure>
+<BlogMarkdownImage src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-custom-ai-block-date.webp"
+  frame="date"
+  width="1600" height="756"
+  alt="ZushのNew Custom AI Blockダイアログ。各ファイルに印字された主な日付を見つけてYYYY-MM-DD形式で返すよう、平易な英語で指示している。"
+  caption="ZushのCustom AI Block：1文で、すべての書類の名前に印字された日付が入ります。"
+/>
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-folder-rules-prompt.webp" alt="ZushのFolder rulesダイアログ。Bills & Invoices、Work & Pay、Travelなど8つのフォルダと、それぞれに入れるものを1段落で説明している。" width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>ZushのFolder rules：フォルダを1段落で説明するだけで、テスト用の33ファイル中32件がルールどおりの場所に入りました。</figcaption>
-</figure>
+<BlogMarkdownImage src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-folder-rules-prompt.webp"
+  frame="rules"
+  width="1600" height="756"
+  alt="ZushのFolder rulesダイアログ。Bills & Invoices、Work & Pay、Travelなど8つのフォルダと、それぞれに入れるものを1段落で説明している。"
+  caption="ZushのFolder rules：フォルダを1段落で説明するだけで、テスト用の33ファイル中32件がルールどおりの場所に入りました。"
+/>
 
 ライセンス1つで、WindowsとMacあわせて最大3台のデバイスで使えます。[Templatesをエクスポート](/docs/template-import-export)して、別のコンピュータでインポートすることもできます。ファイルをフォルダにまとめたい場合は、[WindowsでAIを使ってファイルをフォルダに仕分ける方法](/blog/sort-files-into-folders-with-ai-windows)をご覧ください。
 

@@ -14,10 +14,13 @@ tags:
 tldr: "File Explorer'da dosyaları seçip hızlı bir numaralı dizi için F2'ye basın. Önizlemeyle bul-ve-değiştir, tarih ve regex işlemleri için PowerRename kullanın. Komut dosyasıyla yapılabilecek her şey için PowerShell kullanın. Her dosyanın içeriğine göre kendi açıklayıcı adına ihtiyacı olduğunda Zush gibi yapay zekâlı bir yeniden adlandırıcı kullanın."
 reviewed: "2026-09-22"
 ---
+import BlogRenameComparison from '@/components/blog/BlogRenameComparison.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 Kısa cevap: Windows 11'de birkaç dosyayı aynı anda yeniden adlandırmak için dosyaları File Explorer'da seçin, **F2**'ye basın, bir ad yazın ve **Enter**'a basın. Windows dosyalara `Name (1)`, `Name (2)` gibi adlar verir. Metin değiştirme, tarih ekleme veya her dosyaya gerçek bir ad verme gibi daha akıllı işlemler için aşağıdaki dört yöntemden birini kullanın.
+
+<BlogRenameComparison task="batch" />
 
 | Yöntem | En uygun olduğu durum | Önizleme | Geri alma |
 |---|---|---|---|
@@ -28,13 +31,6 @@ Kısa cevap: Windows 11'de birkaç dosyayı aynı anda yeniden adlandırmak içi
 | Zush (yapay zekâ) | Her dosya için açıklayıcı bir ad | Evet | Tam Yeniden Adlandırma Geçmişi |
 
 Herhangi bir toplu yeniden adlandırmadan önce birkaç dosyayı bir test klasörüne kopyalayın ve yöntemi önce orada deneyin.
-
-<BlogCTA
-  placement="early"
-  platform="windows"
-  title="Name (1), Name (2) değil, her dosyaya gerçek bir ad"
-  description="Zush PDF, tarama, fotoğraf, ekran görüntüsü ve Office dosyalarını okur, her biri için açıklayıcı bir ad önerir. Grubu uygulamadan önce kontrol edin, Rename History üzerinden geri yükleyin. 50 ücretsiz yeniden adlandırma."
-/>
 
 ## 1. File Explorer: Numaralı dizi için F2
 

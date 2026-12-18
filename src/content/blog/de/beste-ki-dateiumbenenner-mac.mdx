@@ -14,6 +14,7 @@ featuredOrder: 1
 locale: "de"
 translationOf: "best-ai-file-renamer-tools-mac-compared"
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -65,10 +66,11 @@ Am 1. Dezember 2026 haben wir sieben Mac-Apps dieselben 30 Dateien gegeben: 20 f
 
 Jedes Kriterium wird von 0 bis 10 bewertet. Die Genauigkeit ist der Durchschnitt der Blindbewertung über alle 30 Dateien, eine übersprungene oder nicht verarbeitete Datei zählt also als 0. Die anderen vier Kriterien bestehen aus je fünf Prüfungen zu 2 Punkten.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp" alt="Zush für Mac zeigt neue Namen für 30 von 30 Testdateien als Vorschau, darunter ein RAW-Foto, ein Mietvertrag und ein Belegfoto, bevor auf Rename geklickt wird." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush in unserem Mac-Test: Namen für alle 30 Dateien in Sekunden auf dem Bildschirm, umbenannt wird erst nach dem Klick auf Rename.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/batch-rename-light.webp"
+  alt="Zush zeigt den bisherigen und den vorgeschlagenen Dateinamen zusammen an."
+  evidence={{ href: "/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp", label: "Test mit 30 Dateien ansehen" }}
+/>
 
 - **Zush** nahm alle 30 Dateien in einem Zug an und zeigte nach etwa 5 bis 7 Sekunden jeden Namen, bevor sich auf der Festplatte etwas änderte. Es benannte die 4 gescannten PDFs und alle RAW- und HEIC-Fotos. Undo All stellte alle 30 Namen in 0,32 Sekunden wieder her. Sein Standard-Template (nur AI Title) setzte bei 6 der 20 Dokumentnamen einen Monat und bei den übrigen kein Datum.
 - **NameQuick** hatte mit 8,7 die höchste Genauigkeit der sieben. Standardmäßig benennt es um, sobald die Namen da sind (es gibt eine Einstellung „Review first“). Beide Screenshots legte es als Ballast beiseite, benannte die übrigen 28 und schrieb Datumsangaben in vier verschiedenen Formaten. „Undo last run“ stellte alle 28 Namen mit einem Klick wieder her.
@@ -140,7 +142,7 @@ Wenn jede Datei nur dasselbe Präfix oder dieselbe Nummer braucht, reicht das Um
 - Zush Cloud AI und BYOK brauchen Internet; Ollama und LM Studio laufen auf Ihrem Mac
 - Musikerkennung ohne Tags gibt es vorerst nur unter Windows
 
-![KI-Umbenennungsergebnisse in Zush mit fünf Dateien und ihren Vorher-nachher-Namen](/images/showcase/macos/batch-rename-light.webp)
+![Der Activity-Tab von Zush listet jeden ursprünglichen und neuen Dateinamen mit einer Schaltfläche zum Zurücknehmen der Umbenennung](/images/showcase/macos/activity-light.webp)
 
 <BlogCTA placement='inline' platform='mac' />
 

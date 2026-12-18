@@ -15,12 +15,15 @@ locale: "ja"
 translationOf: "rename-photos-by-date-windows"
 ---
 
+import BlogRenameComparison from '@/components/blog/BlogRenameComparison.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 結論から言うと、無料で済ませるなら Microsoft PowerToys の **PowerRename** を使う方法です。写真を選択して PowerRename を開き、メタデータの取得元を EXIF に切り替え、ファイル名の前に `$DATE_TAKEN_YYYY-$DATE_TAKEN_MM-$DATE_TAKEN_DD` を付けます。日付に加えて写真に何が写っているかも名前に入れたい場合は、[Zush](/windows) を使ってください。
 
 どの方法を使う場合でも、リネームの基準は作成日時ではなく**撮影日時**にしてください。Windows はファイルを別のドライブにコピーすると「作成日時」をリセットするため、多くの場合、それは写真を撮った日ではなくバックアップした日になります。撮影日時は写真の内部(EXIF)に保存されているので、コピーしても変わりません。
+
+<BlogRenameComparison task="date" />
 
 ## どの日付形式を使うか
 
@@ -30,13 +33,6 @@ import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 - `30-08-2026_lisbon.jpg` は日が先頭に来るため、正しく並びません。
 
 連写をする場合は、同じ日の2枚が同じ名前にならないよう、時刻(`2026-08-30_143512`)も加えてください。
-
-<BlogCTA
-  placement="early"
-  platform="windows"
-  title="撮影日と写真の内容を名前に"
-  description="Zush は撮影日を読み取り、画像の内容も確認するので、IMG_4382.jpg が 2026-08-30_lisbon_tram_street.jpg になります。適用前にすべての名前を確認でき、Rename History から一括で元に戻せます。50 回まで無料でリネームできます。"
-/>
 
 ## 4つの方法
 

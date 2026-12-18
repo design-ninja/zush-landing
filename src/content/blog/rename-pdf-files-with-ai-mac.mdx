@@ -13,6 +13,8 @@ tags:
 tldr: "For a one-time Mac cleanup, stage the badly named PDFs, test one naming pattern on 10 to 20 files, review every suggestion, and keep rollback available."
 reviewed: "2026-08-10"
 ---
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 Quick answer: rename PDF files with AI on Mac by placing the badly named documents in a staging folder, generating names from their contents, and reviewing the suggestions before applying the batch. A file such as `scan_0042.pdf` can become `2026-03_signed-lease_acme.pdf` without opening and naming every document by hand.
@@ -99,11 +101,18 @@ The table above shows patterns to aim for. On December 17, 2026 we also put 9 te
 | `doc04512320261113.pdf` | `City Of Riverton Parking Citation 0773415 2026-11-13.pdf` |
 | `scan_20261103.pdf` | `Aquaclean Appliances Front-Load Washing Machine AQ-W8 Pro Warranty Certificate 2026-11-02.pdf` |
 
-![Zush for Mac listing nine test PDFs with proposed names built from AI Title and a Content Date block](/images/blog/zush-mac-nine-pdfs-ai-names.webp)
+<BlogMarkdownImage
+  src="/images/blog/zush-mac-nine-pdfs-ai-names.webp"
+  frame="window"
+  width="1840" height="1400"
+  alt="Zush for Mac listing nine test PDFs with proposed names built from AI Title and a Content Date block"
+/>
 
 The screenshot is a repeat run on the same files. AI wording can shift a little between runs: the estimate came out shorter here than in the first run, with the same number and date.
 
 The last two files in the table are scans with no text layer. `scan_20261103.pdf` carried the scan date in its old name, and Zush used the date on the certificate, November 2. All the results are on the [AI PDF renamer page](/rename-pdf-with-ai#pdf-renamer-test), and the block we used is in the [test notes](/benchmarks/pdf-ai-renamers-2026-12-17/README.md). The results and all 9 PDFs are archived with the DOI [10.5281/zenodo.25316463](https://doi.org/10.5281/zenodo.25316463).
+
+<BlogExampleBanner task="document" platform="mac" />
 
 ## A practical workflow on Mac
 

@@ -15,6 +15,7 @@ reviewed: "2026-12-01"
 locale: "pt-br"
 translationOf: "best-ai-file-sorters"
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -94,10 +95,11 @@ Em 1º de dezembro de 2026 demos uma cópia nova da mesma pasta de 33 arquivos a
 - **O RenameClick** pulou os 3 arquivos RAW e deixou 4 arquivos em "Needs your choice". Os outros 26 foram renomeados e movidos para 8 pastas, como Contracts & Legal e Travel & Tickets.
 - **O Sparkle** 1.7.2 analisou a pasta ("We found 33 files to organize") e depois pediu que escolhêssemos um plano ou um teste gratuito antes de mostrar um plano de organização. Não iniciamos o teste.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Prévia de organização do Zush para Mac com um grupo Financial Documents e cópias exatas marcadas DUPLICATE ao lado dos originais." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>O Zush num Mac: a prévia agrupa os arquivos por pasta de destino e marca as cópias antes de mover qualquer coisa.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/folder-sorting-light.webp"
+  alt="O Zush mostra o novo nome e a pasta de destino de cada arquivo."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "Ver o teste com 33 arquivos" }}
+/>
 
 Mac de teste: MacBook com Apple M5 e 16 GB de memória, macOS 26.6.2, apps rodando nativamente. O Zush rodou com uma licença Pro, o Files Magic AI no plano Free, o Floxtop como demo, o Sortio no teste gratuito de IA hospedada e o RenameClick com nossa chave da OpenAI. Cada arquivo e cada pasta por app estão nos [resultados no Mac](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 

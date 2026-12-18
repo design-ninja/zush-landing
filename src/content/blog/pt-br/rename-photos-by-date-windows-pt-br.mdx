@@ -15,12 +15,15 @@ locale: "pt-br"
 translationOf: "rename-photos-by-date-windows"
 ---
 
+import BlogRenameComparison from '@/components/blog/BlogRenameComparison.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 Resposta rápida: a forma gratuita é o **PowerRename**, do Microsoft PowerToys. Selecione suas fotos, abra o PowerRename, mude a fonte de metadados para EXIF e coloque `$DATE_TAKEN_YYYY-$DATE_TAKEN_MM-$DATE_TAKEN_DD` antes do nome. Se você quer a data mais o que aparece na imagem, use o [Zush](/windows).
 
 Qualquer que seja a ferramenta, renomeie pela **data da captura**, não pela data de criação. O Windows redefine a “Data de criação” quando você copia um arquivo para outra unidade, então muitas vezes ela é o dia em que você fez o backup, não o dia em que tirou a foto. A data da captura fica dentro da foto (EXIF) e não muda.
+
+<BlogRenameComparison task="date" />
 
 ## Qual formato de data usar
 
@@ -30,13 +33,6 @@ Coloque a data primeiro e escreva no formato ano-mês-dia:
 - `30-08-2026_lisbon.jpg` não é, porque a ordenação começa pelo dia.
 
 Acrescente a hora (`2026-08-30_143512`) se você tira fotos em rajada, para que duas fotos do mesmo dia nunca fiquem com o mesmo nome.
-
-<BlogCTA
-  placement="early"
-  platform="windows"
-  title="Data da captura mais o que aparece na foto"
-  description="O Zush lê a data da captura e analisa cada imagem, então IMG_4382.jpg vira 2026-08-30_lisbon_tram_street.jpg. Revise cada nome antes de aplicar e restaure o lote pelo Rename History. 50 renomeações grátis."
-/>
 
 ## Os quatro métodos
 

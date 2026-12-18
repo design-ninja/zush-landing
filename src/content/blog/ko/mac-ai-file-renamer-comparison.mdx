@@ -15,6 +15,7 @@ reviewed: "2026-12-01"
 featuredOrder: 1
 ---
 
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -68,10 +69,11 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 
 각 기준은 0~10점입니다. 정확도는 파일 30개 전체에 대한 블라인드 채점 평균이라서, 앱이 건너뛰거나 처리하지 않은 파일은 0점으로 셉니다. 나머지 네 기준은 각각 2점짜리 확인 항목 5개로 이뤄집니다.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp" alt="Rename 버튼을 누르기 전, RAW 사진, 임대차 계약서, 영수증 사진을 포함한 테스트 파일 30개 전부의 새 이름을 미리 보여 주는 Mac용 Zush." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Mac 테스트의 Zush: 몇 초 만에 파일 30개 전부의 이름이 화면에 나오고, Rename을 누르기 전에는 아무것도 바뀌지 않습니다.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/batch-rename-light.webp"
+  alt="Zush에서 각 파일의 원래 이름과 제안된 이름을 함께 확인할 수 있습니다."
+  evidence={{ href: "/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp", label: "파일 30개 테스트 결과 보기" }}
+/>
 
 - **Zush**는 파일 30개를 한 번에 받아 디스크의 어떤 것도 바꾸기 전에 약 5~7초 만에 모든 이름을 보여 줬습니다. 스캔 PDF 4개와 RAW, HEIC 사진 모두에 이름을 붙였습니다. Undo All은 0.32초 만에 이름 30개를 모두 복원했습니다. 기본 Template(AI Title만 사용)은 문서 이름 20개 중 6개에 월을 넣었고 나머지에는 날짜가 없었습니다.
 - **NameQuick**은 7개 앱 중 정확도가 가장 높았습니다(8.7). 기본값으로 이름이 나오는 즉시 바꿉니다("Review first" 설정이 있습니다). 스크린샷 2개는 불필요한 파일로 분류해 남겨 두고 나머지 28개에 이름을 붙였으며, 날짜는 네 가지 다른 형식으로 썼습니다. "Undo last run"이 클릭 한 번으로 이름 28개를 모두 복원했습니다.
@@ -143,7 +145,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 - Zush Cloud AI와 BYOK는 인터넷 필요, Ollama와 LM Studio는 Mac에서 실행
 - 태그 없는 음악 식별은 현재 Windows 전용
 
-![다섯 개 파일의 이전 이름과 새 이름을 보여 주는 Zush AI 이름 변경 결과](/images/showcase/macos/batch-rename-light.webp)
+![원래 파일 이름과 새 파일 이름을 하나씩 나열하고 이름 변경을 되돌리는 버튼이 있는 Zush의 Activity 탭](/images/showcase/macos/activity-light.webp)
 
 <BlogCTA placement='inline' platform='mac' />
 

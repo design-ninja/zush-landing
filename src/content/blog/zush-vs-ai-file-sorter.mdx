@@ -13,6 +13,7 @@ tldr: "In our Windows test, Zush moved all 33 files into 7 folders, gave every f
 earlyTaskExample: false
 reviewed: "2026-12-17"
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -74,10 +75,11 @@ AI File Sorter ran with our OpenAI key (gpt-4o-mini) and finished the analysis i
 
 AI File Sorter did well with the invoice, the resume, the meeting notes and the status report, and its folders are more specific than ours for some of them. Seven files went to folders whose names start with "Unrestricted", and six RAW and HEIC photos went to "Uncategorized/General". Image analysis in AI File Sorter needs a downloaded vision model or a vision-enabled API connection, which we had not added.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp" alt="Zush on Windows showing new names for scans, RAW and HEIC photos, grouped by folder, with a copy marked DUPLICATE." width="1600" height="756" loading="lazy" decoding="async" />
-  <figcaption>Zush after the run on the same 33 files: old and new names, grouped by folder, with one of two identical scans marked DUPLICATE.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/windows/duplicates-mark-light.webp"
+  alt="Zush adds DUPLICATE to the proposed name of each exact copy."
+  evidence={{ href: "/images/benchmarks/windows-ai-renamers-2026-11-25/zush-sort-into-folders-duplicates.webp", label: "View the 33-file test" }}
+/>
 
 **Test setup:** Windows 11 Pro (ARM64) in a virtual machine with 6 GB of memory. Zush ran natively on a Pro license; the free tier has the same features and 50 renames. AI File Sorter came from the Microsoft Store and ran in x64 emulation. Its current release is 2.1.2, from December 2026. RenameClick and Sortio went through the same folder in our [comparison of AI file sorters](/blog/best-ai-file-sorters).
 

@@ -1,0 +1,42 @@
+---
+import { comparisons } from '@/data/blogExamples';
+import { BLOG_EXAMPLE_COPY } from '@/i18n/blogExamples';
+import { stripLocaleFromPath } from '@/i18n/config';
+import BlogExampleBanner from './BlogExampleBanner.astro';
+
+interface Props { task: keyof typeof comparisons }
+
+const { task } = Astro.props;
+const { locale } = stripLocaleFromPath(Astro.url.pathname);
+const copy = BLOG_EXAMPLE_COPY[locale];
+const example = comparisons[task];
+---
+
+<BlogExampleBanner task={task === 'date' ? 'date' : 'batch'} platform="windows" image={example.image}>
+  <dl class="results">
+    <dt>{copy.before}</dt>
+    <dd><code>{example.before}</code></dd>
+    <dt>{example.tool}</dt>
+    <dd><code>{example.result}</code></dd>
+    <dt>Zush AI</dt>
+    <dd><code>{example.after}</code></dd>
+  </dl>
+</BlogExampleBanner>
+
+<style>
+  dl {
+    display: grid;
+    grid-template-columns: fit-content(7rem) minmax(0, 1fr);
+    gap: 0.375rem 0.5rem;
+    margin: 0.375rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+  }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .results dd code { border: none; padding: 0; background: none; font-size: inherit; }
+  dt:last-of-type, dd:last-of-type { color: var(--foreground); font-weight: 600; }
+  @container (max-width: 30rem) {
+    dl { grid-template-columns: 1fr; gap: 0.125rem; }
+    dt:not(:first-child) { margin-top: 0.5rem; }
+  }
+</style>

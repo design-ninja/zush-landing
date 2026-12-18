@@ -15,12 +15,15 @@ locale: "ko"
 translationOf: "rename-photos-by-date-windows"
 ---
 
+import BlogRenameComparison from '@/components/blog/BlogRenameComparison.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 빠른 답: 무료로 하는 방법은 Microsoft PowerToys의 **PowerRename**입니다. 사진을 선택하고 PowerRename을 연 다음, 메타데이터 소스를 EXIF로 바꾸고 이름 앞에 `$DATE_TAKEN_YYYY-$DATE_TAKEN_MM-$DATE_TAKEN_DD`를 넣으세요. 날짜와 함께 사진에 무엇이 담겼는지까지 이름에 넣고 싶다면 [Zush](/windows)를 사용하세요.
 
 어떤 도구를 쓰든 **만든 날짜**가 아니라 **촬영 날짜**를 기준으로 이름을 바꾸세요. Windows는 파일을 새 드라이브로 복사할 때 "Date created"를 다시 설정하므로, 이 값은 사진을 찍은 날이 아니라 백업한 날인 경우가 많습니다. 촬영 날짜는 사진 내부(EXIF)에 저장되어 있어 변하지 않습니다.
+
+<BlogRenameComparison task="date" />
 
 ## 어떤 날짜 형식을 사용할까
 
@@ -30,13 +33,6 @@ import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 - `30-08-2026_lisbon.jpg`는 일을 먼저 기준으로 정렬되므로 올바르게 정렬되지 않습니다.
 
 연사로 촬영한다면 시간(`2026-08-30_143512`)도 추가해서 같은 날 찍은 두 사진의 이름이 겹치지 않게 하세요.
-
-<BlogCTA
-  placement="early"
-  platform="windows"
-  title="촬영 날짜와 사진 내용을 함께"
-  description="Zush는 촬영 날짜를 읽고 이미지 내용도 확인하므로 IMG_4382.jpg가 2026-08-30_lisbon_tram_street.jpg가 됩니다. 적용 전에 모든 이름을 검토하고 Rename History에서 일괄 복원할 수 있습니다. 50회 무료 이름 변경."
-/>
 
 ## 네 가지 방법
 

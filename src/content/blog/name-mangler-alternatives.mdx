@@ -13,6 +13,7 @@ tldr: "Zush is our pick if you want names that say what each file contains: it r
 earlyTaskExample: false
 reviewed: "2026-12-17"
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -59,10 +60,11 @@ Name Mangler asks you to describe a rule. Zush opens the file and suggests a nam
 
 All 30 files in that test got a name in about 5 to 7 seconds, and Undo All restored every original.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp" alt="Zush for Mac previewing new names for 30 mixed files, with the original name above each suggestion." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Every suggested name is on screen before you click Rename.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/batch-rename-light.webp"
+  alt="Zush shows the original and suggested names for each file before you click Rename."
+  evidence={{ href: "/images/benchmarks/mac-ai-renamers-2026-12-01/zush-preview-30-names.webp", label: "View the 30-file test" }}
+/>
 
 If you like the control Name Mangler gives you, look at [Naming Blocks](/blog/naming-blocks-file-naming-guide). They cover dates, counters, separators, case and file metadata, and you can put them around the part the AI writes. A finished pattern is saved as a Template, much like a Preset. **Monitor** then applies it to new files in a folder, which is a step further than dragging files onto a Droplet.
 

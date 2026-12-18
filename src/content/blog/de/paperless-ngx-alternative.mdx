@@ -16,6 +16,7 @@ tldr: "Paperless-ngx ist ein kostenloses Dokumentenarchiv, das Sie selbst mit Do
 earlyTaskExample: false
 reviewed: "2026-12-09"
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -67,10 +68,11 @@ Die Dateien bleiben, wo Sie sie haben wollen: in Dokumente, auf dem NAS, in iClo
 
 In unserem Test vom 1. Dezember 2026 sortierte Zush 3.28.0 auf dem Mac einen Ordner mit 33 Dateien, darunter 4 Scans ohne Textebene, in 5 Ordner, benannte alle 33 im selben Durchgang um und markierte die 3 exakten Kopien. Die Namen standen nach weniger als 8 Sekunden, der Ordnerplan nach etwa 21 Sekunden. Den ganzen Ablauf zeigt der [Vergleich der KI-Dateisortierer](/blog/best-ai-file-sorters#hands-on-test-four-sorters-the-same-33-files).
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Sortiervorschau von Zush für Mac: 33 Dateien unter Financial Documents und weiteren Ordnern gruppiert, Kopien als DUPLICATE markiert." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush im Test: Jeder neue Name und jeder Zielordner steht fest, bevor sich etwas bewegt.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/folder-sorting-light.webp"
+  alt="Zush zeigt für jede Datei den neuen Namen und den Zielordner an."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "Test mit 33 Dateien ansehen" }}
+/>
 
 **Nehmen Sie Zush, wenn** Sie Ihre Dokumente in normalen Ordnern behalten und nur das Benennen und Einsortieren loswerden wollen. Die Einmallizenz für 48 $ gilt für bis zu drei Macs und PCs.
 

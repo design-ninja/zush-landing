@@ -12,10 +12,13 @@ tags:
 tldr: "Select files in File Explorer and press F2 for a quick numbered sequence. Use PowerRename for find-and-replace, dates, and regex with a preview. Use PowerShell for anything scriptable. Use an AI renamer like Zush when each file needs its own descriptive name based on its content."
 reviewed: "2026-12-09"
 ---
+import BlogRenameComparison from '@/components/blog/BlogRenameComparison.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 Quick answer: to rename several files at once in Windows 11, select them in File Explorer, press **F2**, type a name, and press **Enter**. Windows names them `Name (1)`, `Name (2)`, and so on. For anything smarter, such as replacing text, adding dates, or giving each file a real name, use one of the four methods below.
+
+<BlogRenameComparison task="batch" />
 
 | Method | Best for | Preview | Undo |
 |---|---|---|---|
@@ -26,13 +29,6 @@ Quick answer: to rename several files at once in Windows 11, select them in File
 | Zush (AI) | A descriptive name for each file | Yes | Full Rename History |
 
 Before any batch rename, copy a few files into a test folder and try the method there first.
-
-<BlogCTA
-  placement='early'
-  platform='windows'
-  title='Need a real name for each file, not Name (1), Name (2)?'
-  description='Zush reads PDFs, scans, photos, screenshots, and Office files and proposes a descriptive name for each one. Preview the batch and restore it from Rename History. 50 free renames.'
-/>
 
 ## 1. File Explorer: F2 for a numbered sequence
 

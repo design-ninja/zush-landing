@@ -13,6 +13,7 @@ tldr: "If you want tidy documents without running a server, Zush reads each PDF 
 earlyTaskExample: false
 reviewed: "2026-12-17"
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -67,10 +68,11 @@ You review every name and folder, then apply. Nothing has to be imported, and th
 
 All four were image-only scans with no text layer. In a separate sorting test, Zush took 33 mixed files, showed the new names in under 8 seconds and the folder plan in about 21 seconds, and marked all 3 exact copies.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Zush for Mac showing a sorting plan with Financial Documents and other folders, new file names, and copies marked DUPLICATE." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>The plan before anything moves: new names, target folders and marked copies.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/folder-sorting-light.webp"
+  alt="Zush previews the new filename and destination folder for each file."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "View the 33-file test" }}
+/>
 
 Some habits from Paperless-ngx carry over:
 

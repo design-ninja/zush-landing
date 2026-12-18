@@ -1,0 +1,56 @@
+---
+import { Languages } from 'lucide-react';
+import type { TranslationLink } from './BlogPostLayout.astro';
+import { normalizeTagSlug, type BlogPost } from '@/data/blog';
+import { getBlogPublicTagSlug } from '@/data/blogTaxonomy';
+import styles from '@/views/Blog/BlogPost.module.scss';
+
+interface Props {
+  post: BlogPost;
+  translationLink?: TranslationLink;
+}
+
+const { post, translationLink } = Astro.props;
+---
+
+{post.locale === 'en' && post.tags.length > 0 && (
+  <div class={styles.BlogPost__Tags}>
+    {post.tags.map((tag) => (
+      <a
+        class={styles.BlogPost__Tag}
+        href={`/blog/tags/${getBlogPublicTagSlug(tag) ?? normalizeTagSlug(tag)}`}
+      >
+        {tag}
+      </a>
+    ))}
+  </div>
+)}
+
+{translationLink && (
+  <p class='blog-post-translation'>
+    <Languages aria-hidden='true' size={15} strokeWidth={2} />
+    <span>
+      {translationLink.label}:{' '}
+      <a href={translationLink.href} hreflang={translationLink.lang} lang={translationLink.lang}>
+        {translationLink.title}
+      </a>
+    </span>
+  </p>
+)}
+
+<style>
+  .blog-post-translation {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 1.25rem;
+    font-size: 0.875rem;
+    color: var(--text-subtle, #666);
+  }
+
+  .blog-post-translation a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

@@ -13,7 +13,8 @@ reviewed: "2026-12-01"
 locale: "nl"
 translationOf: "automate-file-organization-macos"
 ---
-import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 import BlogSafetyNote from '@/components/blog/BlogSafetyNote.astro';
 
@@ -93,7 +94,7 @@ Zush is de aanbevolen basis, omdat goede namen elke zoekopdracht of regel daarna
   ]}
 />
 
-<BlogCTA placement='inline' platform='mac' />
+<BlogExampleBanner task="folder" platform="mac" />
 
 ## Gemengde bestanden met AI in mappen sorteren
 
@@ -122,10 +123,11 @@ Op 1 december 2026 testte het Zush-team hernoemapps voor Mac op 30 testbestanden
 - **Ongedaan maken:** elke sorteerapp zette alle 33 bestanden in één stap terug. Zush, NameQuick, RenameClick en Files Magic AI draaien een hernoembatch met één klik terug; FilesDesk en Floxtop zetten bestanden één voor één terug.
 - **Duplicaten:** Zush markeerde alle 3 exacte kopieën in de naam, en Sortio verplaatste ze alle 3 naar een map `_Duplicates`.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Sorteervoorbeeld in Zush voor Mac: 33 bestanden gegroepeerd onder Financial Documents en andere mappen, kopieën gemarkeerd als DUPLICATE, met de knop Rename & sort." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush in onze Mac-test: elke nieuwe naam en doelmap staat in beeld voordat er iets verhuist, exacte kopieën zijn gemarkeerd als DUPLICATE.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/duplicates-mark-light.webp"
+  alt="Zush voegt DUPLICATE toe aan de voorgestelde naam van elke exacte kopie."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "Bekijk de test met 33 bestanden" }}
+/>
 
 Test-Mac: MacBook met Apple M5 en 16 GB geheugen, macOS 26.6.2, apps draaiden native; NameQuick draaide op een tweede MacBook Pro met Apple M5. Zush draaide met een Pro-licentie, de concurrenten in hun gratis versie of demo, en RenameClick met onze OpenAI-sleutel. Volledige resultaten: [hernoemapps voor Mac](/benchmarks/mac-ai-renamers-2026-12-01/README.md) en [sorteerapps voor Mac](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 

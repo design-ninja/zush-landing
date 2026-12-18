@@ -16,6 +16,7 @@ locale: "nl"
 translationOf: "best-ai-file-sorters"
 ---
 
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -95,10 +96,11 @@ Op 1 december 2026 gaven we een verse kopie van dezelfde map met 33 bestanden aa
 - **RenameClick** sloeg de 3 RAW-bestanden over en liet 4 bestanden staan onder "Needs your choice". De andere 26 werden hernoemd en over 8 mappen verdeeld, zoals Contracts & Legal en Travel & Tickets.
 - **Sparkle** 1.7.2 scande de map ("We found 33 files to organize") en vroeg ons daarna een abonnement of gratis proefperiode te kiezen voordat het een sorteerplan liet zien. Een proefperiode hebben we niet gestart.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Sorteervoorbeeld in Zush voor Mac met een groep Financial Documents en exacte kopieën die naast hun originelen als DUPLICATE zijn gemarkeerd." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Zush op een Mac: het sorteervoorbeeld groepeert bestanden per doelmap en markeert de kopieën voordat er iets verhuist.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/folder-sorting-light.webp"
+  alt="Zush toont voor elk bestand de nieuwe naam en de doelmap."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "Bekijk de test met 33 bestanden" }}
+/>
 
 Test-Mac: MacBook met Apple M5 en 16 GB geheugen, macOS 26.6.2, apps draaiden native. Zush draaide met een Pro-licentie, Files Magic AI op het Free-abonnement, Floxtop als demo, Sortio met de gratis gehoste AI-proef en RenameClick met onze OpenAI-sleutel. Elk bestand en elke map per app staat in de [Mac-resultaten](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 

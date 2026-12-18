@@ -12,6 +12,8 @@ reviewed: "2026-12-01"
 locale: "ko"
 translationOf: "sort-files-into-folders-with-ai-mac"
 ---
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 
 Zush는 내용에 따라 파일 이름을 변경하고 폴더별로 분류할 수 있습니다. 분류를 켜고 저장 위치를 선택한 뒤 적용 전에 그룹을 검토하세요.
@@ -24,6 +26,8 @@ Zush는 내용에 따라 파일 이름을 변경하고 폴더별로 분류할 �
 파일을 어떻게 묶을지 Zush에 알려주세요. AI가 내용을 읽고 지침에 따라 분류합니다. 스크립트나 복잡한 필터는 필요 없습니다.
 
 > 청구서는 회사별로, 영수증은 월별로 묶어 주세요.
+
+<BlogExampleBanner task="folder" platform="mac" />
 
 ## 여러 파일을 한 번에 분류하기
 
@@ -53,10 +57,11 @@ Zush는 내용에 따라 파일 이름을 변경하고 폴더별로 분류할 �
 - Undo All을 누르자 모든 파일이 원래 이름으로 돌아왔습니다. 새로 만든 폴더 5개는 빈 채로 남습니다.
 - 다른 앱 중에서는 Sortio도 사본 3개를 모두 찾아 `_Duplicates`로 옮겼고, Files Magic AI는 클릭 한 번으로 분류 전체를 되돌렸습니다.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac용 Zush 분류 미리보기. 33개 파일을 Financial Documents 등 폴더별로 묶고 사본에 DUPLICATE 표시, 아래에 Rename & sort 버튼." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Mac 테스트의 Zush: 파일이 옮겨지기 전에 새 이름과 대상 폴더를 모두 보여 주고, 똑같은 사본에는 DUPLICATE를 표시합니다.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/folder-sorting-light.webp"
+  alt="Zush에서 각 파일의 새 이름과 대상 폴더를 미리 확인할 수 있습니다."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "파일 33개 테스트 결과 보기" }}
+/>
 
 테스트 Mac: Apple M5와 16GB 메모리를 갖춘 MacBook, macOS 26.6.2, 모든 앱은 네이티브로 실행했습니다. Zush는 Pro 라이선스로, 다른 앱은 무료 요금제나 데모로, RenameClick은 저희 OpenAI 키로 실행했습니다. 앱별 모든 파일의 결과는 [공개된 결과(영어)](/benchmarks/mac-ai-sorters-2026-12-01/README.md)에, 각 앱이 한 일은 [Mac용 AI 파일 정리 도구 추천](/blog/best-ai-file-organizers-mac#hands-on-test-five-mac-apps-sort-the-same-33-files)에 정리했습니다.
 

@@ -1,13 +1,16 @@
 ---
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
-import { BadgeCheck, Calendar, Glasses, Languages, Star } from 'lucide-react';
+import { BadgeCheck, Calendar, Glasses, Star } from 'lucide-react';
 import BaseLayout, { type AlternateLink } from '@/layouts/BaseLayout.astro';
 import BlogBreadcrumbs from '@/components/blog/BlogBreadcrumbs.astro';
 import RenameTaskExample from '@/components/RenameTaskExample/RenameTaskExample.astro';
 import { RENAME_TASK_EXAMPLES } from '@/data/renameTaskExamples';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
-import BlogOSIcon from '@/components/blog/BlogOSIcon.astro';
+import BlogExampleDownload from '@/components/blog/BlogExampleDownload.astro';
+import BlogTaskIcon from '@/components/blog/BlogTaskIcon.astro';
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import { getBlogExample } from '@/data/blogExamples';
 import BlogMarkdownH2 from '@/components/blog/BlogMarkdownH2.astro';
 import BlogMarkdownH3 from '@/components/blog/BlogMarkdownH3.astro';
 import BlogMarkdownH4 from '@/components/blog/BlogMarkdownH4.astro';
@@ -16,14 +19,11 @@ import BlogMarkdownLink from '@/components/blog/BlogMarkdownLink.astro';
 import BlogMarkdownParagraph from '@/components/blog/BlogMarkdownParagraph.astro';
 import BlogMarkdownTable from '@/components/blog/BlogMarkdownTable.astro';
 import BlogHighlightCard from '@/components/blog/BlogHighlightCard.astro';
-import { formatBlogDate, normalizeTagSlug, type BlogEntry, type BlogPost } from '@/data/blog';
-import { getBlogPublicTagSlug } from '@/data/blogTaxonomy';
+import { formatBlogDate, type BlogEntry, type BlogPost } from '@/data/blog';
+import BlogPostLinks from './BlogPostLinks.astro';
 import { BLOG_PLATFORM_LABELS } from '@/data/blogSchema';
 import { getBlogPostCopy } from '@/i18n/blogPost';
-import { getBlogCtaCopy } from '@/i18n/blogCtaCopy';
-import { getCopy } from '@/i18n/copy';
-import { SOFTPEDIA_REVIEW_URL, WINDOWS_STORE_PROTOCOL_URL, WINDOWS_STORE_US_URL } from '@/constants';
-import { getDownloadUrl, getOSLabel, getShortRequirements } from '@/utils/download';
+import { SOFTPEDIA_REVIEW_URL, WINDOWS_STORE_US_URL } from '@/constants';
 import type { SeoMeta } from '@/seo/config';
 import type { Locale } from '@/i18n/config';
 import headingStyles from '@/components/Heading/Heading.module.scss';
@@ -75,14 +75,8 @@ const {
 } = Astro.props;
 
 const copy = getBlogPostCopy(post.locale);
-const localizedCta = getBlogCtaCopy(post.locale);
-const sidebarDownloadLabel = post.locale === 'en' ? 'Download Zush' : getCopy(post.locale).header.download;
-const sidebarTitle = (osLabel: string) =>
-  localizedCta?.titles.early.replace('{os}', osLabel)
-  ?? `Batch rename files with AI on ${osLabel}`;
-const sidebarHint = (os: 'mac' | 'windows') =>
-  localizedCta?.hint.replace('{requirements}', getShortRequirements(os))
-  ?? `Free · 50 AI renames · ${getShortRequirements(os)} · No signup`;
+const example = getBlogExample(post);
+const hasHeaderBanner = example.header;
 const isDefaultLocale = post.locale === 'en';
 const taskExample = isDefaultLocale ? RENAME_TASK_EXAMPLES[`/blog/${post.slug}`] : undefined;
 const { Content, headings } = await render(entry);
@@ -118,14 +112,12 @@ const breadcrumbItems = [
 >
   <BlogBreadcrumbs items={breadcrumbItems} />
 
-  <article class={styles.BlogPost}>
+  <article class={styles.BlogPost} data-compact-header={hasHeaderBanner || undefined}>
     <div class={styles.BlogPost__Container}>
       <header class={styles.BlogPost__Header}>
-        <span
-          class={styles.BlogPost__Track}
-        >
-          {BLOG_PLATFORM_LABELS[post.platform]}
-        </span>
+        {!hasHeaderBanner && (
+          <span class={styles.BlogPost__Track}>{BLOG_PLATFORM_LABELS[post.platform]}</span>
+        )}
         <h1 class={[headingStyles.Heading, headingStyles.Heading_h1, styles.BlogPost__Title].join(' ')}>
           {post.title}
         </h1>
@@ -142,10 +134,12 @@ const breadcrumbItems = [
           <div>
             <a class={styles.BlogPost__AuthorName} href='/authors/kirill-isachenko'>Kirill Isachenko</a>
             <div class={styles.BlogPost__Meta}>
-              <span class={styles.BlogPost__MetaItem}>
-                <Calendar aria-hidden='true' size={15} strokeWidth={2} />
-                <time datetime={post.date}>{formatBlogDate(post.dateValue, copy.dateLocale)}</time>
-              </span>
+              {(!hasHeaderBanner || post.reviewedAt === post.date) && (
+                <span class={styles.BlogPost__MetaItem}>
+                  <Calendar aria-hidden="true" size={15} strokeWidth={2} />
+                  <time datetime={post.date}>{formatBlogDate(post.dateValue, copy.dateLocale)}</time>
+                </span>
+              )}
               {post.reviewedAt !== post.date && (
                 <span class={styles.BlogPost__MetaItem}>
                   <Calendar aria-hidden='true' size={15} strokeWidth={2} />
@@ -164,38 +158,23 @@ const breadcrumbItems = [
             </div>
           </div>
         </div>
-        {/* Tags are an English-only taxonomy and translated posts do not appear in
-            tag listings, so the chips are rendered on English posts only. */}
-        {isDefaultLocale && post.tags.length > 0 && (
-          <div class={styles.BlogPost__Tags}>
-            {post.tags.map((tag) => (
-              <a
-                class={styles.BlogPost__Tag}
-                href={`/blog/tags/${getBlogPublicTagSlug(tag) ?? normalizeTagSlug(tag)}`}
-              >
-                {tag}
-              </a>
-            ))}
-          </div>
-        )}
       </header>
 
-      {translationLink && (
-        <p class='blog-post-translation'>
-          <Languages aria-hidden='true' size={15} strokeWidth={2} />
-          <span>
-            {translationLink.label}:{' '}
-            <a href={translationLink.href} hreflang={translationLink.lang} lang={translationLink.lang}>
-              {translationLink.title}
-            </a>
-          </span>
-        </p>
-      )}
+      {!hasHeaderBanner && <BlogPostLinks post={post} translationLink={translationLink} />}
 
       {post.tldr && (
         <div class={styles.BlogPost__Tldr}>
-          <strong>{copy.tldrLabel}</strong> {post.tldr}
+          {!hasHeaderBanner && <strong>{copy.tldrLabel} </strong>}{post.tldr}
+          {example.compareLabel && toc[0] && (
+            <Fragment>
+              {' '}<BlogMarkdownLink href={`#${toc[0].slug}`} data-article-toc-link>{example.compareLabel}</BlogMarkdownLink>
+            </Fragment>
+          )}
         </div>
+      )}
+
+      {hasHeaderBanner && (
+        <BlogExampleBanner task={example.task} platform={post.platform} hero />
       )}
 
       {post.topic === 'comparisons' && (
@@ -233,6 +212,17 @@ const breadcrumbItems = [
       <div class={styles.BlogPost__Layout}>
         {showToc && (
           <aside aria-label={copy.onThisPage} class={styles.BlogPost__Toc}>
+            <div class={styles.BlogPost__SidebarCta} data-lastmod-ignore data-blog-sidebar hidden={hasHeaderBanner}>
+              <p class={styles.BlogPost__SidebarCtaTitle}>
+                <BlogTaskIcon task={example.task} photoFolder={hasHeaderBanner && example.task === 'photo'} />
+                {example.sidebar.title}
+              </p>
+              <div class={styles.BlogPost__Sample}>
+                <code>{example.sidebar.before}</code>
+                <code><span aria-hidden="true">↳ </span>{example.sidebar.after}</code>
+              </div>
+              <BlogExampleDownload platform={post.platform} locale={post.locale} placement="sidebar" />
+            </div>
             <div class={styles.BlogPost__TocInner}>
               <p
                 class={[
@@ -259,63 +249,6 @@ const breadcrumbItems = [
                 ))}
               </nav>
             </div>
-            <div
-              class={styles.BlogPost__SidebarCta}
-              data-lastmod-ignore
-              data-blog-cta-os={post.platform === 'windows' ? 'windows' : 'mac'}
-              data-blog-cta-platform={post.platform === 'general' ? 'general' : undefined}
-            >
-              <p
-                class={styles.BlogPost__SidebarCtaTitle}
-                data-blog-cta-title={post.platform === 'general' ? '' : undefined}
-                data-title-mac={post.platform === 'general' ? sidebarTitle('Mac') : undefined}
-                data-title-windows={post.platform === 'general' ? sidebarTitle('Windows') : undefined}
-              >
-                {sidebarTitle(getOSLabel(post.platform === 'windows' ? 'windows' : 'mac'))}
-              </p>
-              <a
-                class={styles.BlogPost__SidebarCtaButton}
-                href={getDownloadUrl(post.platform === 'windows' ? 'windows' : 'mac')}
-                data-blog-cta-link={post.platform === 'general' ? '' : undefined}
-                data-href-mac={post.platform === 'general' ? getDownloadUrl('mac') : undefined}
-                data-href-windows={post.platform === 'general' ? getDownloadUrl('windows') : undefined}
-                data-store-app-url-windows={post.platform === 'general' ? WINDOWS_STORE_PROTOCOL_URL : undefined}
-                data-store-os={post.platform === 'windows' ? 'windows' : undefined}
-                data-store-app-url={post.platform === 'windows' ? WINDOWS_STORE_PROTOCOL_URL : undefined}
-                data-download-os={post.platform === 'windows' ? 'windows' : 'mac'}
-                data-download-source='blog-cta-sidebar'
-                data-download-channel={post.platform === 'windows' ? 'microsoft-store' : 'direct'}
-                data-article-cta
-                data-article-cta-label='Download'
-                data-article-cta-placement='download-sidebar'
-                rel={post.platform === 'windows' ? 'noopener noreferrer' : undefined}
-                target={post.platform === 'windows' ? '_blank' : undefined}
-              >
-                {post.platform === 'general' ? (
-                  <>
-                    <span class={styles.BlogPost__SidebarCtaIcon} data-blog-cta-icon='mac'>
-                      <BlogOSIcon os='mac' />
-                    </span>
-                    <span class={styles.BlogPost__SidebarCtaIcon} data-blog-cta-icon='windows' hidden>
-                      <BlogOSIcon os='windows' />
-                    </span>
-                  </>
-                ) : (
-                  <span class={styles.BlogPost__SidebarCtaIcon}>
-                    <BlogOSIcon os={post.platform === 'windows' ? 'windows' : 'mac'} />
-                  </span>
-                )}
-                <span>{sidebarDownloadLabel}</span>
-              </a>
-              <p
-                class={styles.BlogPost__SidebarCtaHint}
-                data-blog-cta-hint={post.platform === 'general' ? '' : undefined}
-                data-hint-mac={post.platform === 'general' ? sidebarHint('mac') : undefined}
-                data-hint-windows={post.platform === 'general' ? sidebarHint('windows') : undefined}
-              >
-                {sidebarHint(post.platform === 'windows' ? 'windows' : 'mac')}
-              </p>
-            </div>
           </aside>
         )}
 
@@ -325,6 +258,12 @@ const breadcrumbItems = [
         </div>
       </div>
 
+      {hasHeaderBanner && (
+        <footer class={styles.BlogPost__Footnotes}>
+          <time datetime={post.date}>{formatBlogDate(post.dateValue, copy.dateLocale)}</time>
+          <BlogPostLinks post={post} translationLink={translationLink} />
+        </footer>
+      )}
       <BlogCTA placement='footer' platform={post.platform} />
 
       {relatedPosts.length > 0 && (
@@ -407,20 +346,3 @@ const breadcrumbItems = [
     })();
   </script>
 </BaseLayout>
-
-<style>
-  .blog-post-translation {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    margin: 0 0 1.25rem;
-    font-size: 0.875rem;
-    color: var(--text-subtle, #666);
-  }
-
-  .blog-post-translation a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-</style>

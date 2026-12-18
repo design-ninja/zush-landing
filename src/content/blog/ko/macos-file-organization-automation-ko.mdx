@@ -13,7 +13,8 @@ tags:
 tldr: "Zush는 뒤섞인 파일에 내용에 맞는 이름을 붙이고, AI로 폴더에 나눠 넣을 수도 있습니다. 먼저 수동 묶음으로 미리 보고, 대상 폴더와 Folder rules를 Template에 저장한 뒤 Monitor에 지정하면 새로 들어오는 파일에도 적용됩니다. Folder rules는 날짜나 파일 형식으로도 분류합니다. Smart Folders는 저장된 보기 용도이고, Automator는 고정된 규칙 하나에, Hazel은 스크립트를 실행하거나 오래된 파일을 보관하는 규칙에 맞습니다."
 reviewed: "2026-12-01"
 ---
-import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 import BlogSafetyNote from '@/components/blog/BlogSafetyNote.astro';
 
@@ -93,7 +94,7 @@ ls -1 ~/Downloads | wc -l
   ]}
 />
 
-<BlogCTA placement='inline' platform='mac' />
+<BlogExampleBanner task="folder" platform="mac" />
 
 ## 뒤섞인 파일을 AI로 폴더에 분류하기
 
@@ -122,10 +123,11 @@ ls -1 ~/Downloads | wc -l
 - **실행 취소:** 모든 분류 앱이 한 번에 33개 파일을 모두 복원했습니다. Zush, NameQuick, RenameClick, Files Magic AI는 이름 변경 묶음을 클릭 한 번으로 되돌리고, FilesDesk와 Floxtop은 파일을 하나씩 되돌립니다.
 - **중복:** Zush는 똑같은 사본 3개를 모두 이름에 표시했고, Sortio는 3개를 모두 `_Duplicates` 폴더로 옮겼습니다.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp" alt="Mac용 Zush 분류 미리보기. 33개 파일을 Financial Documents 등 폴더별로 묶고 사본에 DUPLICATE 표시, 아래에 Rename & sort 버튼." width="736" height="560" loading="lazy" decoding="async" />
-  <figcaption>Mac 테스트의 Zush: 파일이 옮겨지기 전에 새 이름과 대상 폴더를 모두 보여 주고, 똑같은 사본에는 DUPLICATE를 표시합니다.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/showcase/macos/duplicates-mark-light.webp"
+  alt="Zush는 내용이 완전히 같은 복사본의 이름 끝에 DUPLICATE를 붙여 제안합니다."
+  evidence={{ href: "/images/benchmarks/mac-ai-sorters-2026-12-01/zush-sort-review-duplicates.webp", label: "파일 33개 테스트 결과 보기" }}
+/>
 
 테스트 Mac: Apple M5와 16GB 메모리를 갖춘 MacBook, macOS 26.6.2, 앱은 네이티브로 실행했고 NameQuick은 두 번째 Apple M5 MacBook Pro에서 실행했습니다. Zush는 Pro 라이선스로, 경쟁 앱은 무료 요금제나 데모로, RenameClick은 저희 OpenAI 키로 실행했습니다. 전체 결과: [Mac 이름 변경 앱](/benchmarks/mac-ai-renamers-2026-12-01/README.md), [Mac 분류 앱](/benchmarks/mac-ai-sorters-2026-12-01/README.md).
 

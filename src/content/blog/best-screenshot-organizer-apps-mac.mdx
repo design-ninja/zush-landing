@@ -13,6 +13,7 @@ tldr: "Zush is our pick for organizing screenshots on a Mac: in our 16-screensho
 earlyTaskExample: false
 reviewed: "2026-12-17"
 ---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -77,10 +78,13 @@ This is what five of the files looked like afterwards:
 
 Zush looks at each screenshot and writes a filename for it. In the same pass it groups the files into folders. Our 16 went into Receipts & Bookings, Code & Errors, Recipes & How-Tos, Photos and Screenshots. We didn't write any rules or folder names.
 
-<figure class="markdown-figure">
-  <img class="markdown-image markdown-image--screenshot" src="/images/benchmarks/mac-screenshot-organizers-2026-12-17/zush-names-and-folders.webp" alt="Zush for Mac showing suggested names for 16 screenshots grouped into Code & Errors, Photos, and Receipts & Bookings folders, with one exact copy marked DUPLICATE." width="1840" height="1400" loading="lazy" decoding="async" />
-  <figcaption>Zush shows each new name and folder first. Nothing moves until you click Rename & sort.</figcaption>
-</figure>
+<BlogMarkdownImage
+  src="/images/benchmarks/mac-screenshot-organizers-2026-12-17/zush-names-and-folders.webp"
+  frame="window"
+  width="1840" height="1400"
+  alt="Zush for Mac showing suggested names for 16 screenshots grouped into Code & Errors, Photos, and Receipts & Bookings folders, with one exact copy marked DUPLICATE."
+  caption="Zush shows each new name and folder first. Nothing moves until you click Rename & sort."
+/>
 
 The result is ordinary PNG files with ordinary names. Spotlight finds `Harbor Electric Statement November 2026`, you can attach it to an email without renaming it, and it still makes sense on another computer or in cloud storage. If you want more to search by, Zush can also add Finder tags and save a description that Spotlight indexes.
 

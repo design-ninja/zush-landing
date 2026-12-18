@@ -14,10 +14,13 @@ tags:
 tldr: "Seleziona i file in File Explorer e premi F2 per una rapida sequenza numerata. Usa PowerRename per trova e sostituisci, date e regex con anteprima. Usa PowerShell per tutto ciò che si può automatizzare con uno script. Usa uno strumento di ridenominazione con AI come Zush quando ogni file ha bisogno di un nome descrittivo basato sul suo contenuto."
 reviewed: "2026-09-22"
 ---
+import BlogRenameComparison from '@/components/blog/BlogRenameComparison.astro';
 import BlogCTA from '@/components/blog/BlogCTA.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 
 Risposta rapida: per rinominare più file contemporaneamente in Windows 11, selezionali in File Explorer, premi **F2**, digita un nome e premi **Invio**. Windows li chiama `Name (1)`, `Name (2)` e così via. Per qualcosa di più intelligente, come sostituire testo, aggiungere date o dare a ogni file un nome vero, usa uno dei quattro metodi seguenti.
+
+<BlogRenameComparison task="batch" />
 
 | Metodo | Ideale per | Anteprima | Annulla |
 |---|---|---|---|
@@ -28,13 +31,6 @@ Risposta rapida: per rinominare più file contemporaneamente in Windows 11, sele
 | Zush (AI) | Un nome descrittivo per ogni file | Sì | Cronologia completa delle rinomine |
 
 Prima di qualsiasi ridenominazione in blocco, copia alcuni file in una cartella di prova e prova lì il metodo.
-
-<BlogCTA
-  placement="early"
-  platform="windows"
-  title="Un nome vero per ogni file, non Name (1), Name (2)"
-  description="Zush legge PDF, scansioni, foto, screenshot e file Office e propone un nome descrittivo per ciascuno. Controlla il gruppo prima di applicarlo e ripristinalo da Rename History. 50 rinomine gratuite."
-/>
 
 ## 1. File Explorer: F2 per una sequenza numerata
 
