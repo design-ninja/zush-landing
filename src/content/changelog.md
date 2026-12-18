@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.33.0] - 2026-12-19
+### New
+- Connect Zush to your AI assistant with MCP. Claude Desktop, Claude Code, ChatGPT (Codex), Gemini CLI and Antigravity can preview new names and folder sorting, apply them, find exact duplicates, create and edit templates, and undo changes. Everything runs on your Mac. See the [MCP setup guide](/docs/mcp).
+- New YYYYMMDD date format.
+### Improved
+- Undoing a folder sort now also removes the folders it created once they are empty.
+- Dates in names always use the Gregorian calendar, also on Macs set to the Japanese, Buddhist or Islamic calendar.
+- The long date and 12-hour time blocks follow your region's format, for example 2026年12月18日, and month names use their standalone form.
+- Zush reads Japanese dates in documents, including era dates such as 令和8年12月18日.
+- Czech titles are spelled more accurately.
+### Fixed
+- Created, modified and capture dates in names follow your template's date format. With MM-DD-YYYY, dates early in the month no longer swap the day and month.
+- The Monitor file types field keeps your selection when you type a type Zush doesn't support, and shows which types it skipped. If no type is allowed, the warning offers Include All File Types.
+
 ## [3.32.5] - 2026-12-17
 ### Improved
 - The app icon has a refreshed look.
