@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.24.0.0] - 2026-12-19
+
+### Added
+- Zush now works with the AI assistant you already use through MCP. Open the new MCP tab, connect Claude Desktop, Claude Code, Codex, Antigravity or Gemini CLI, and ask the assistant in chat to rename files, sort them into folders, set up templates or undo changes. The tab also has example prompts to copy.
+- YYYYMMDD is now available as a date format.
+
+### Improved
+- Month names, long dates and 12-hour times in names now follow the regional format set in Windows instead of always being written in English. The year is always in the Gregorian calendar.
+- Japanese dates in documents are now recognized, including era dates such as 令和8年12月18日 and short forms such as R8.12.18.
+
+### Fixed
+- When LM Studio cannot load the selected model, Zush now says so and suggests loading the model in LM Studio or choosing a smaller one, instead of asking you to start the server. Requests that LM Studio rejects get their own message.
+
+
 ## [3.23.7.0] - 2026-12-18
 
 ### Improved

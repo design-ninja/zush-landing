@@ -4,10 +4,10 @@ $packageName = $env:ChocolateyPackageName
 $toolsDir    = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $appDir      = Join-Path $toolsDir 'app'
 
-$urlX64      = 'https://github.com/design-ninja/zush-windows-releases/releases/download/v3.23.7.0/zush-3.23.7.0-win-x64.zip'
-$checksumX64 = '395629D99BB1F18B988925790CE5F59C3AAB98BF2E1BB06C570EFEF73AF35137'
-$urlArm64      = 'https://github.com/design-ninja/zush-windows-releases/releases/download/v3.23.7.0/zush-3.23.7.0-win-arm64.zip'
-$checksumArm64 = 'C90FDF4C1CC79541575E0EC68CC0AA0206394641416ED6A5E2D198177E0ACE31'
+$urlX64      = 'https://github.com/design-ninja/zush-windows-releases/releases/download/v3.24.0.0/zush-3.24.0.0-win-x64.zip'
+$checksumX64 = '7754CC211749BFE3DE23CBEAB910CFE1A412FAAC8FD1356FD59C9EA40280D56E'
+$urlArm64      = 'https://github.com/design-ninja/zush-windows-releases/releases/download/v3.24.0.0/zush-3.24.0.0-win-arm64.zip'
+$checksumArm64 = '7107CCDB9CD5B15ABF3F31AD7E7DF0B1F5AA7BF297D82EEF8AAF3DBDDE874446'
 
 $osBuild = [Environment]::OSVersion.Version.Build
 if ($osBuild -lt 19041) {
