@@ -1,0 +1,56 @@
+---
+title: Connect Zush to an AI assistant
+description: Set up Zush MCP on Mac. Ask your assistant to rename files or sort them into folders, then review the changes in chat.
+lastUpdated: 2026-12-18
+sidebar:
+  label: MCP setup
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Use Zush MCP to rename files and organize folders from chat. Zush MCP is available on Mac in Zush 3.33.0 and later. Keep Zush and your assistant open on the same Mac.
+
+## Connect your assistant
+
+<Steps>
+
+1. Open your assistant, then open Zush and click **MCP** in the sidebar.
+2. Under **AI assistants**, click **Connect** next to your assistant. Zush turns on MCP for you. If asked, allow access to the settings file or folder Zush shows you.
+3. Quit and reopen your assistant, then start a new chat.
+
+</Steps>
+
+<img src="/images/docs/mcp/zush-mcp-mac.webp" alt="The MCP screen in Zush with the switch on and a Connect button next to each available assistant." width="1640" height="1280" decoding="async" />
+
+## Check the connection
+
+See **Waiting for first request…**? Send this message in your assistant’s chat.
+
+> Ask Zush which plan I’m on and how many files I can rename right now.
+
+If you get your plan details back, you’re connected. This check uses no rename credits.
+
+## Try it on two files
+
+Put copies of two documents in a folder called **Zush Test** in Downloads. Send this message in the same chat.
+
+> Use Zush to suggest names for the documents in the Zush Test folder in Downloads. Show me the old and new names side by side and wait for my approval.
+
+Zush may ask for access to the folder. It remembers your choice. If you use [cloud AI](/docs/ai-modes), the provider may receive file contents during the preview.
+
+Review the names in chat. Your files stay in place until your assistant applies the changes. Zush won’t ask for confirmation again.
+
+- **To rename the files**, send “Apply these changes in Zush.”
+- **To undo**, send “Undo that change in Zush.” You can also use [Activity](/docs/undo-history).
+
+## More things to try
+
+- “Use Zush to show me how you’d sort my Downloads into folders without renaming anything.”
+- “Create a Zush template called Finance. Name invoices by date, company and total. Sort them by month.”
+- “Find exact duplicates in Downloads with Zush. Show me which copies you’d keep and wait for my approval.”
+
+## Need help?
+
+- **Assistant missing?** Open it once, then return to **MCP** in Zush.
+- **No response?** Check for a green dot next to **MCP**. If your assistant already shows **Disconnect**, restart the assistant and try the question in a new chat.
+- **Want to stop?** Click **Disconnect** next to one assistant or turn off **Zush MCP** to pause them all.

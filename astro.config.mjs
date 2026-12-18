@@ -104,6 +104,7 @@ export default defineConfig({
             { label: 'Folder sorting', link: '/docs/folder-sorting' },
             { label: 'Duplicate files', link: '/docs/duplicates' },
             { label: 'Quick Rename', link: '/docs/quick-rename' },
+            { label: 'MCP setup', link: '/docs/mcp' },
             { label: 'Undo history', link: '/docs/undo-history' },
             { label: 'Find files later', link: '/docs/file-search' },
           ],
