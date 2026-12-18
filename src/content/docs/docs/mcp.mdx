@@ -8,24 +8,34 @@ sidebar:
 
 import { Steps } from '@astrojs/starlight/components';
 
-With Model Context Protocol (MCP), you can ask Claude Desktop, Claude Code CLI, ChatGPT (Codex), Antigravity or Gemini CLI to rename documents or sort them into folders on your Mac. Review the proposed changes in chat. When your assistant sends the apply command, Zush makes those changes immediately without another confirmation window.
-
-Use a Mac version of Zush that has **MCP** in the sidebar. Both the direct download and the Mac App Store edition work. Open your assistant at least once before setup.
+Connect your AI assistant to Zush on your Mac to rename files, sort folders and manage [templates](/docs/templates) from chat. Zush shows you a preview before your assistant applies file changes. Keep Zush open while you work.
 
 ## Connect your assistant
 
 <Steps>
 
-1. Open **Zush → MCP**. Under **Assistant setup**, find your assistant. Each installed assistant has its own row.
-2. Click **Connect** next to the assistant you want to use. This turns on MCP and adds Zush to the assistant’s settings. A green dot beside MCP means the server is ready. Keep Zush open.
-3. If macOS asks for access to the assistant’s settings folder, leave the suggested folder selected and click **Grant Access**. For Claude Code CLI, select the settings file `.claude.json` instead.
-4. Restart the assistant or start a new CLI session. Start a new chat and send this message.
+1. Open your assistant once. In Zush, click **MCP** in the sidebar.
+2. Click **Connect** beside your assistant. Zush turns on MCP and sets up the connection.
+3. If macOS asks for access, confirm the suggested settings folder. For Claude Code CLI, select the file `.claude.json` in your home folder. Click **Grant Access**.
+4. Quit and reopen your assistant, or start a new CLI session. Open a new chat.
 
 </Steps>
 
-> Ask Zush to list my templates
+<img src="/images/docs/mcp/zush-mcp-mac.webp" alt="Zush on Mac with MCP on, Claude Desktop connected, and Connect buttons for Claude Code CLI, ChatGPT (Codex), Antigravity and Gemini CLI." width="1640" height="1280" decoding="async" />
 
-A reply from Zush confirms the connection, even if the list is empty. You can rename files with Smart Rename even if you have no saved [templates](/docs/templates).
+The green dot next to **MCP** means Zush is ready. **Disconnect** beside an assistant means you already set it up. Each assistant has its own connection.
+
+## Check your connection and plan
+
+Send this message in the new chat. It works even if you have no templates and costs no rename credits.
+
+> Ask Zush what plan I’m on and how many files I can rename right now
+
+Zush reports the plan and usage shown in the app. On **Free**, you’ll see how many rename credits you’ve used and how many are available. Credits in use by another batch are temporarily unavailable. Free credits have no scheduled refill. Switching AI modes or undoing a rename won’t restore them.
+
+On **Pro**, the Free rename allowance doesn’t apply. Both plans have a maximum number of files per batch. AI analyses are counted separately, so the number of analyses can be higher than the number of renames. Your assistant can report the analysis count when available, but it can’t see the exact analysis quota.
+
+## Which connection should I use?
 
 **Claude Desktop** covers Chat and [local Cowork sessions](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Cloud sessions cannot reach this local server. **Claude Code CLI** has a separate [user connection](https://code.claude.com/docs/en/mcp#user-scope) across projects. Choose Connect for each one you use. Disconnecting one leaves the other connected.
 
@@ -99,7 +109,7 @@ Starting a new preview, turning off MCP or quitting Zush clears any unapplied pr
 
 ## Privacy and disconnection
 
-While MCP is on, a connected assistant can request previews in folders Zush can access. Previews use your [AI mode](/docs/ai-modes). A cloud provider may receive file content for analysis even if you never apply the changes. Your assistant can read saved template settings, including instructions and output paths. Zush returns template and custom block names, IDs, filenames, proposed tags and destinations to the assistant. Its MCP tools do not return raw file contents.
+While MCP is on, a connected assistant can request previews in folders Zush can access. Previews use your [AI mode](/docs/ai-modes). A cloud provider may receive file content for analysis even if you never apply the changes. Your assistant can read your plan, usage counts and saved template settings, including instructions and output paths. Zush returns template and custom block names, IDs, filenames, proposed tags and destinations to the assistant. Its MCP tools do not return raw file contents.
 
 Zush saves a separate private connection token in each assistant’s local settings. Keep those settings private. You never need to paste a token into a chat.
 
