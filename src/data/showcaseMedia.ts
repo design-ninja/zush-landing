@@ -1,3 +1,4 @@
+import { MCP_FEATURES } from '@/i18n/mcpFeatures';
 import { mediaUrl } from '@/utils/mediaUrl';
 
 export type ShowcaseTheme = 'light' | 'dark';
@@ -231,6 +232,12 @@ const SHOWCASE_VIDEOS: ShowcaseVideoAsset[] = [
   },
 ];
 
+function mcpScreenshot(platform: 'macos' | 'windows'): ShowcaseScreenshotAsset {
+  const { title, description, alt } = MCP_FEATURES.en;
+  const path = `/images/showcase/${platform}/mcp`;
+  return { id: 'mcp', title, description, alt, images: { light: `${path}-light.webp`, dark: `${path}-dark.webp` } };
+}
+
 export const MACOS_SHOWCASE_SCREENSHOTS: ShowcaseScreenshotAsset[] = [
   {
     id: 'batch-rename',
@@ -356,6 +363,7 @@ export const MACOS_SHOWCASE_SCREENSHOTS: ShowcaseScreenshotAsset[] = [
     },
     alt: 'Bring your own key settings in Zush for macOS',
   },
+  mcpScreenshot('macos'),
   {
     id: 'template-transfer',
     title: 'Import / Export Templates',
@@ -474,6 +482,7 @@ export const WINDOWS_SHOWCASE_SCREENSHOTS: ShowcaseScreenshotAsset[] = [
     },
     alt: 'Bring your own key setup in Zush for Windows',
   },
+  mcpScreenshot('windows'),
   {
     id: 'offline-ai',
     title: 'Offline AI mode',

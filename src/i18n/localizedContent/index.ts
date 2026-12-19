@@ -1,5 +1,6 @@
 import { ORGANIZATION_FEATURES } from '@/i18n/organizationFeatures';
 import { DUPLICATE_FEATURES } from '@/i18n/duplicateFeatures';
+import { MCP_FEATURES } from '@/i18n/mcpFeatures';
 import { LOCALIZED_TOUR_EXTRAS } from '@/i18n/tourItems';
 import type { Locale } from '@/i18n/config';
 import type { HomeCopy } from '@/i18n/copy';
@@ -47,6 +48,7 @@ export function getLocalizedContent(
       faqItems: [
         { question: organization.sortingQuestion, answer: organization.sortingAnswer },
         { question: organization.bestSorterQuestion, answer: organization.bestSorterAnswer },
+        MCP_FEATURES[locale].faq,
         { question: duplicates.faqQuestion, answer: duplicates.faqAnswer },
         ...content.home.faqItems,
       ],

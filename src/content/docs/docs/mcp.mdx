@@ -1,14 +1,16 @@
 ---
 title: Connect Zush to an AI assistant
-description: Set up Zush MCP on Mac. Ask your assistant to rename files or sort them into folders, then review the changes in chat.
-lastUpdated: 2026-12-18
+description: Set up Zush MCP on Mac and Windows. Ask your assistant to rename files or sort them into folders, then review the changes in chat.
+lastUpdated: 2026-12-19
 sidebar:
   label: MCP setup
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
-Use Zush MCP to rename files and organize folders from chat. Zush MCP is available on Mac in Zush 3.33.0 and later. Keep Zush and your assistant open on the same Mac.
+Zush uses the Model Context Protocol (MCP) to let you rename files and organize folders from chat. You’ll need Zush 3.33.0 or later on Mac or 3.24.0.0 or later on Windows. Keep Zush and your assistant running on the same computer.
+
+You can connect Claude Desktop, Claude Code CLI, Codex, Antigravity or Gemini CLI. Connect Claude Desktop and Claude Code CLI separately. The Codex app and CLI share one connection.
 
 ## Connect your assistant
 
@@ -16,11 +18,11 @@ Use Zush MCP to rename files and organize folders from chat. Zush MCP is availab
 
 1. Open your assistant, then open Zush and click **MCP** in the sidebar.
 2. Under **AI assistants**, click **Connect** next to your assistant. Zush turns on MCP for you. If asked, allow access to the settings file or folder Zush shows you.
-3. Quit and reopen your assistant, then start a new chat.
+3. Quit and reopen your assistant, then start a new chat. For a command-line assistant, start a new session.
 
 </Steps>
 
-<img src="/images/docs/mcp/zush-mcp-mac.webp" alt="The MCP screen in Zush with the switch on and a Connect button next to each available assistant." width="1640" height="1280" decoding="async" />
+<img src="/images/docs/mcp/zush-mcp-mac.webp" alt="The MCP screen in Zush for Mac with the switch on and a Connect button next to each available assistant." width="1640" height="1280" decoding="async" />
 
 ## Check the connection
 
@@ -36,7 +38,7 @@ Put copies of two documents in a folder called **Zush Test** in Downloads. Send 
 
 > Use Zush to suggest names for the documents in the Zush Test folder in Downloads. Show me the old and new names side by side and wait for my approval.
 
-Zush may ask for access to the folder. It remembers your choice. If you use [cloud AI](/docs/ai-modes), the provider may receive file contents during the preview.
+Zush may ask for access to the folder. On Windows, choose a local folder and use its full path if Downloads is redirected. If you use [cloud AI](/docs/ai-modes), the provider may receive file contents during the preview.
 
 Review the names in chat. Your files stay in place until your assistant applies the changes. Zush won’t ask for confirmation again.
 
