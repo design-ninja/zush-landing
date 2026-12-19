@@ -12,6 +12,15 @@ export const MICROSOFT_STORE_IRELAND_REVIEW = {
 } as const;
 export const MICROSOFT_STORE_REVIEWS = [
   {
+    name: 'Ron',
+    title: 'Amazing app. A steal for this price.',
+    quote:
+      "I purchased a lifetime license after a small test. 15 minutes later I've renamed 1454 files. It's not obvious in the description of the app but it does a great job of renaming video files as well. I know I can build something similar with CC or OAI, but the out of the box experience and clean design make it a steal at this price.",
+    rating: 5,
+    publishedAt: '2026-12-20',
+    source: WINDOWS_STORE_US_URL,
+  },
+  {
     name: 'Deanna',
     title: 'Finally, developers who understand the problem!',
     quote:
