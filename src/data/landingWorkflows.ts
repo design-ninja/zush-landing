@@ -249,6 +249,28 @@ const germanBatch: LandingWorkflow = {
   links: [{ href: '/docs/batch-rename-files', label: 'Stapelvorschau und Umbenennen (Englisch)' }],
 };
 
+const germanScans: LandingWorkflow = {
+  heading: 'Vom Scan-Ordner zu Dateinamen, die du prüfen kannst',
+  answer: 'Zush liest auch reine Bild-Scans ohne OCR-Textebene. Fang mit dem Ordner an, in den dein Scanner speichert, und lege fest, welche Angaben jeder Name enthalten soll: meist Dokumentdatum, Absender und Dokumentart.',
+  steps: [
+    'Finde den Ordner, in den dein Scanner oder die Scanner-App speichert, und kopiere einige Scans in einen Testordner: eine gut lesbare Seite, ein mehrseitiges Dokument und einen schlechten Scan.',
+    'Füge die Testdateien in Zush hinzu und wähle einen KI-Modus mit Bildanalyse. Zush liest das Seitenbild, deshalb ist keine Texterkennung vorab nötig.',
+    'Baue eine Vorlage aus den Angaben, nach denen du später suchst, zum Beispiel Datum, Absender und Dokumentart. Für Aktenzeichen oder Kategorien ergänzt du einen eigenen KI-Baustein.',
+    'Vergleiche jeden Vorschlag mit dem Scan. Prüfe, ob das Datum vom Dokument stammt und nicht vom Scantag. Unlesbare Angaben korrigierst du oder lässt sie weg.',
+    'Wende die geprüften Namen an und sieh dir den Umbenennungsverlauf an. Wenn die Vorlage auch bei neuen Scans passt, weist du sie der Ordnerüberwachung zu.',
+  ],
+  image: {
+    src: '/images/landing/scans/zush-windows-scanned-pdf-names.webp',
+    width: 1920,
+    height: 783,
+    alt: 'Zush für Windows mit vier gescannten PDFs wie scan0001.pdf und doc04512320261113.pdf und je einem vorgeschlagenen beschreibenden Namen.',
+    caption: 'Zush für Windows mit vier reinen Bild-Scans aus unserem Testsatz und den vorgeschlagenen Namen. Umbenannt wird erst, wenn du den Stapel anwendest.',
+  },
+  example: { before: 'Scan0001.pdf', after: '2026-09-01_Finanzamt_Steuerbescheid.pdf', caption: 'Beispielmuster: geprüftes Dokumentdatum + Absender + Dokumentart. Der Scan selbst bleibt unverändert.' },
+  limit: 'Unscharfer Text, Handschrift und mehrere Daten auf einer Seite können zu plausiblen, aber falschen Vorschlägen führen. Das Umbenennen fügt dem PDF keine durchsuchbare Textebene hinzu.',
+  links: [{ href: '/de/blog/gescannte-dokumente-automatisch-umbenennen', label: 'Scanner-Einstellungen, OCR-Regeln und KI im Vergleich' }, { href: '/docs/folder-monitoring', label: 'Scan-Ordner überwachen (Englisch)' }],
+};
+
 export function getLandingWorkflow(route: string, locale: Locale): LandingWorkflow | undefined {
   if (locale !== 'en' && (route === '/ai-file-organizer' || route === '/rename-videos-with-ai')) {
     const { workflow } = (route === '/ai-file-organizer' ? AI_FILE_ORGANIZER_LOCALIZED : RENAME_VIDEOS_LOCALIZED)[locale];
@@ -261,5 +283,6 @@ export function getLandingWorkflow(route: string, locale: Locale): LandingWorkfl
   }
   if (route === '/rename-documents-with-ai') return documents[locale];
   if (route === '/batch-rename-files' && locale === 'de') return germanBatch;
+  if (route === '/rename-scanned-documents' && locale === 'de') return germanScans;
   return locale === 'en' ? workflows[route] : undefined;
 }

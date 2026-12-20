@@ -3883,6 +3883,10 @@ const COPY: Record<Locale, LocaleCopy> = {
         title: 'Dateien stapelweise umbenennen mit KI',
         description: 'Benenne viele Dateien auf Mac und Windows mit KI stapelweise nach Inhalt um. Prüfe jeden Vorschlag vorab und mache ganze Stapel rückgängig.',
       },
+      '/rename-scanned-documents': {
+        title: 'Gescannte Dokumente automatisch umbenennen · Zush',
+        description: 'Aus Scan0001.pdf wird 2026-09-01_Finanzamt_Steuerbescheid.pdf: Zush liest Scans per KI, auch ohne OCR-Textebene, auf Mac und Windows. Mit Vorschau und Rückgängig.',
+      },
     },
     featurePages: {
       ...localizedFeaturePages('Häufig gestellte Fragen', 'Verwandte Tools', 'Verwandte Anleitungen', [
@@ -3923,6 +3927,56 @@ const COPY: Record<Locale, LocaleCopy> = {
           {
             question: 'Kann ich einen ganzen Stapel rückgängig machen?',
             answer: 'Ja. Zush speichert den Umbenennungsverlauf. Du kannst die vorgeschlagenen Namen vor dem Anwenden prüfen und einen bereits ausgeführten Stapel später wieder auf die ursprünglichen Namen zurücksetzen.',
+          },
+        ],
+      },
+      '/rename-scanned-documents': {
+        h1: 'Gescannte Dokumente automatisch umbenennen',
+        accent: 'Gescannte Dokumente',
+        definitionText: 'Dein Scanner speichert Scan0001.pdf, Scan0002.pdf und so weiter. Zush liest jede gescannte Seite per KI-Bilderkennung und schlägt einen Namen aus Datum, Absender und Dokumentart vor, zum Beispiel 2026-09-01_Finanzamt_Steuerbescheid.pdf. Eine OCR-Textebene brauchen die PDFs dafür nicht.',
+        faqTitle: 'Häufig gestellte Fragen',
+        relatedToolsTitle: 'Verwandte Tools',
+        relatedGuidesTitle: 'Verwandte Anleitungen',
+        showcaseSlides: [
+          {
+            files: [
+              { before: 'Scan0001.pdf', after: '2026-09-01_Finanzamt_Steuerbescheid-2025.pdf', type: 'pdf' },
+              { before: 'Scan0002.pdf', after: '2026-08-14_TK_Beitragsbescheinigung.pdf', type: 'pdf' },
+              { before: 'Scan0003.pdf', after: '2026-07-30_Hausverwaltung-Meyer_Nebenkostenabrechnung.pdf', type: 'pdf' },
+              { before: 'doc04512320261113.pdf', after: '2026-11-13_Stadtwerke_Stromrechnung.pdf', type: 'pdf' },
+              { before: 'IMG_3381.jpg', after: '2026-10-02_Zahnarztpraxis-Kern_Rechnung.jpg', type: 'image' },
+              { before: 'Scan_20260915.pdf', after: '2026-09-15_Deutsche-Rentenversicherung_Renteninformation.pdf', type: 'pdf' },
+            ],
+          },
+        ],
+        faqItems: [
+          {
+            question: 'Wie benenne ich gescannte Dokumente automatisch um?',
+            answer: 'Ziehe die Scans in Zush oder lass Zush den Ordner überwachen, in den dein Scanner speichert. Zush liest jede Seite, erkennt Datum, Absender und Dokumentart und schlägt einen Namen nach deiner Vorlage vor. Du prüfst den Stapel und wendest ihn an; über den Umbenennungsverlauf kannst du ihn wieder zurücksetzen.',
+          },
+          {
+            question: 'Brauchen gescannte PDFs vorher eine OCR-Texterkennung?',
+            answer: 'Nein. Wenn ein PDF nur aus Seitenbildern besteht und keinen markierbaren Text enthält, liest Zush das Seitenbild direkt mit KI-Bilderkennung. Scans von ScanSnap, Brother, Epson, Canon und HP funktionieren ohne separaten OCR-Durchlauf. Eine durchsuchbare Textebene fügt Zush dem PDF allerdings nicht hinzu.',
+          },
+          {
+            question: 'Welches Datum landet im Dateinamen?',
+            answer: 'Zush sucht das Datum, das auf dem Dokument steht, etwa das Bescheiddatum oder das Rechnungsdatum, nicht den Tag, an dem du gescannt hast. Steht mehr als ein Datum auf der Seite, zum Beispiel Rechnungs- und Fälligkeitsdatum, prüfe den Vorschlag vor dem Anwenden.',
+          },
+          {
+            question: 'Kann Zush neue Scans gleich beim Eintreffen umbenennen?',
+            answer: 'Ja. Weise dem Scan-Ordner eine Vorlage zu. Jede neue Datei, die der Scanner dort ablegt, bekommt dann einen Namen nach derselben Konvention. Schalte die Ordnerüberwachung erst ein, wenn die Vorlage bei einigen typischen Scans passt.',
+          },
+          {
+            question: 'Wie gehe ich mit Arztbriefen, Steuerunterlagen und anderen sensiblen Scans um?',
+            answer: 'Wähle einen privaten Modus. Mit BYOK läuft die Analyse über dein eigenes Konto bei einem KI-Anbieter. Mit LM Studio oder Ollama bleibt die unterstützte Analyse auf deinem Rechner und funktioniert nach der Einrichtung offline. Dateinamen und Ordnerstruktur bleiben immer lokal.',
+          },
+          {
+            question: 'Wie benenne ich ein gescanntes PDF unter Windows um?',
+            answer: 'Im Datei-Explorer benennst du jede Datei einzeln von Hand um. In Zush für Windows 10 und 11 fügst du die gescannten PDFs hinzu oder weist dem Scan-Ordner eine Vorlage zu. Zush liest jedes Seitenbild, schlägt einen Namen vor und wendet ihn an, nachdem du den Stapel geprüft hast.',
+          },
+          {
+            question: 'Und auf dem Mac?',
+            answer: 'Der Finder kann mehrere Dateien gleichzeitig umbenennen, aber nur durch Ersetzen, Ergänzen oder Durchnummerieren. Was im Scan steht, liest er nicht. Zush auf dem Mac liest jede gescannte Seite und benennt sie nach Datum, Absender und Dokumentart, sodass du Scan0001.pdf später über die Suche wiederfindest.',
           },
         ],
       },

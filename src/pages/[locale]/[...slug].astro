@@ -128,6 +128,7 @@ const serviceSeo = isServiceLocalizedRoute(route)
   : null;
 const localizedHomeHref = getLocalizedPath('/', locale);
 const batchRenamePage = SEARCH_LANDING_PAGES['batch-rename-files'];
+const scannedDocumentsPage = SEARCH_LANDING_PAGES['rename-scanned-documents'];
 const fileSorterPage = SEARCH_LANDING_PAGES['ai-file-sorter'];
 const fileOrganizerPage = SEARCH_LANDING_PAGES['ai-file-organizer'];
 const organizer = route === '/ai-file-organizer'
@@ -387,6 +388,81 @@ const professionHeaderNav = professionPage
           {...localizedPage}
           locale={locale}
           localizedCopy={localizedCopy}
+        />
+      </BaseLayout>
+    );
+  })()
+}
+{
+  route === '/rename-scanned-documents' && (() => {
+    const localizedCopy = copy.featurePages[route];
+    const localizedPage = {
+      ...scannedDocumentsPage,
+      relatedPages: [
+        { title: 'PDFs mit KI umbenennen', href: '/rename-pdf-with-ai' },
+        { title: 'Dokumente mit KI umbenennen', href: '/rename-documents-with-ai' },
+        { title: 'Dateien stapelweise umbenennen', href: '/batch-rename-files' },
+        { title: 'KI-Dateiorganisator', href: '/ai-file-organizer' },
+        { title: 'Offline-KI-Dateiumbenenner', href: '/offline-ai-file-renamer' },
+        { title: 'Ordnerüberwachung (Englisch)', href: '/docs/folder-monitoring' },
+      ],
+    };
+    const localizedBlogPosts = [
+      { title: 'Gescannte Dokumente automatisch umbenennen: Scanner, OCR und KI', href: '/de/blog/gescannte-dokumente-automatisch-umbenennen' },
+      { title: 'PDF-Dateien automatisch umbenennen (Mac und Windows)', href: '/de/blog/pdf-dateien-automatisch-umbenennen' },
+      { title: 'Rechnungen automatisch umbenennen mit KI', href: '/de/blog/rechnungen-automatisch-umbenennen' },
+      { title: 'Steuerunterlagen digital organisieren', href: '/de/blog/steuerunterlagen-digital-organisieren' },
+    ];
+    const faqItems = localizedCopy?.faqItems ?? scannedDocumentsPage.faqItems;
+    const pageJsonLd = buildFeaturePageJsonLd({
+      pageName: localizedCopy?.h1 ?? scannedDocumentsPage.h1,
+      inLanguage: locale,
+      howTo: {
+        name: 'Gescannte Dokumente automatisch umbenennen',
+        description: 'Mit Zush Scans auf Mac und Windows nach Datum, Absender und Dokumentart benennen.',
+        steps: [
+          { name: 'Scans hinzufügen', text: 'Ziehe einen Ordner mit gescannten PDFs in Zush oder lass den Ordner überwachen, in den dein Scanner speichert.' },
+          { name: 'Vorlage anlegen', text: 'Kombiniere Datum, Absender und Dokumentart als Naming Blocks und ergänze bei Bedarf einen eigenen KI-Baustein für Aktenzeichen.' },
+          { name: 'Prüfen und anwenden', text: 'Prüfe jeden vorgeschlagenen Namen und wende den Stapel an. Über den Umbenennungsverlauf lässt er sich zurücksetzen.' },
+        ],
+      },
+      faqItems,
+      page: {
+        pagePath: localizedPath,
+        description: 'KI-Umbenenner für Scans auf Mac und Windows. Zush liest gescannte PDFs per Bilderkennung ohne OCR-Durchlauf und benennt sie nach Datum, Absender und Dokumentart, mit Ordnerüberwachung und Rückgängig-Funktion.',
+        featureList: [
+          'Scan0001.pdf nach dem Inhalt der Seite umbenennen',
+          'Reine Bild-Scans ohne OCR-Textebene lesen',
+          'Funktioniert mit Scans von ScanSnap, Brother, Epson, Canon und HP',
+          'Neue Scans per Ordnerüberwachung automatisch benennen',
+          'Einheitliche Namen mit Vorlagen und Naming Blocks',
+          'Private Modi: BYOK und lokale KI',
+          'Vorschau vor dem Anwenden und Rückgängig für jeden Stapel',
+        ],
+      },
+    });
+
+    return (
+      <BaseLayout
+        seo={seo}
+        locale={locale}
+        chromeBasePath={localizedHomeHref}
+        jsonLd={[
+          pageJsonLd,
+          buildFeatureBreadcrumbJsonLd(localizedCopy?.h1 ?? scannedDocumentsPage.h1, localizedPath, 'Zush', localizedHomeHref),
+        ]}
+      >
+        <FeatureLandingPageShell
+          {...localizedPage}
+          locale={locale}
+          localizedCopy={localizedCopy}
+          localizedBlogPosts={localizedBlogPosts}
+          localizedContextualGuideLink={{
+            before: 'Du kommst vom Dokumentenscanner? Die',
+            label: 'Anleitung zum automatischen Umbenennen von Scans',
+            href: '/de/blog/gescannte-dokumente-automatisch-umbenennen',
+            after: 'vergleicht Scanner-Einstellungen, OCR-Regeln und KI und zeigt, wie du einen Scan-Ordner einrichtest.',
+          }}
         />
       </BaseLayout>
     );

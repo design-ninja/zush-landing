@@ -100,9 +100,11 @@ const breadcrumbItems = [
   { label: currentLocale === DEFAULT_LOCALE ? 'Home' : 'Zush', href: getLocalizedPath('/', currentLocale) },
   { label: pageCopy?.h1 ?? h1 },
 ];
-const shouldRenderPdfDeepDive = category === 'pdf';
 const pdfDeepDive = getPdfDeepDiveCopy(currentLocale);
 const { route: currentRoute } = stripLocaleFromPath(Astro.url.pathname);
+// The German scan landing has its own text; the shared PDF block would repeat /de/rename-pdf-with-ai.
+const shouldRenderPdfDeepDive = category === 'pdf'
+  && !(currentLocale !== DEFAULT_LOCALE && currentRoute === '/rename-scanned-documents');
 const taskExample = currentLocale === DEFAULT_LOCALE ? RENAME_TASK_EXAMPLES[currentRoute] : undefined;
 const landingWorkflow = getLandingWorkflow(currentRoute, currentLocale);
 const showPdfScenariosEarly = currentRoute === '/rename-pdf-with-ai';

@@ -170,6 +170,7 @@ export const INDEXABLE_LOCALIZED_ROUTES = [
   '/for-hr',
   '/for-real-estate',
   '/batch-rename-files',
+  '/rename-scanned-documents',
   '/ai-file-sorter',
   '/ai-file-organizer',
   '/mac',
@@ -252,6 +253,7 @@ const ROUTE_LOCALES: Partial<Record<LocalizedRoute, readonly Locale[]>> = {
   '/for-real-estate': ['en'],
   '/methodology': ['en'],
   '/batch-rename-files': ['en', 'de'],
+  '/rename-scanned-documents': ['en', 'de'],
 };
 
 export function isLocale(value: string | undefined): value is Locale {

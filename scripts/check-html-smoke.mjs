@@ -50,7 +50,7 @@ const USE_CASES_BLOCK_ROUTES = [
 const FULL_SOFTWARE_APPLICATION_ROUTES = new Set(['/', '/mac', '/windows']);
 const BRANDED_PRODUCT_ROUTES = new Set(['/mac', '/windows', '/pricing', '/docs']);
 const WORKFLOW_LANDING_ROUTES = new Set([
-  '/batch-rename-files', '/de/batch-rename-files', '/ai-file-organizer',
+  '/batch-rename-files', '/de/batch-rename-files', '/de/rename-scanned-documents', '/ai-file-organizer',
   '/offline-ai-file-renamer', '/rename-scanned-documents',
   ...['', '/de', '/fr', '/es', '/pt-br', '/it', '/nl', '/tr', '/ja', '/ko', '/zh-cn']
     .flatMap((locale) => [`${locale}/rename-documents-with-ai`, `${locale}/rename-pdf-with-ai`]),
