@@ -4,6 +4,7 @@ import { accessPolicyMessage } from "@/utils/accessPolicyMessage";
 // fallow-ignore-file unused-export
 import { getAnalyticsDistinctId, trackAnalyticsEvent } from "@/utils/analytics";
 import { getCheckoutAnalyticsEvent, type CheckoutAnalyticsEvent } from "@/utils/checkoutAnalytics";
+import { clearCheckoutSessionHandoff, removeTransactionFromUrl } from "@/utils/checkoutParams";
 import { checkoutSessionUrl, isPinnedRegionUnavailable } from "@/utils/checkoutSessionRequest";
 import { SUPABASE_URL } from "@/utils/supabase";
 
@@ -237,6 +238,16 @@ async function verifyCheckoutCountry(event: PaddleEvent): Promise<void> {
   window.alert(accessPolicyMessage(response?.status === 403 ? result.code : undefined));
 }
 
+// The app's payment link stays in the URL while its checkout is open, so a reload reopens it.
+// Once the buyer closes checkout, a reload or a browser restoring its tabs must not reopen it:
+// by then the app may have cancelled that transaction (switching plans does), and Paddle answers
+// "Transaction not found".
+function forgetClosedPaymentLink(transactionId: string | null | undefined): void {
+  if (transactionId && removeTransactionFromUrl(transactionId)) {
+    clearCheckoutSessionHandoff();
+  }
+}
+
 function notifyPaddleEventListeners(event: PaddleEvent): void {
   paddleEventListeners.forEach((listener) => {
     try {
@@ -342,6 +353,10 @@ function initializePaddle(): boolean {
         });
       }
       notifyPaddleEventListeners(event);
+
+      if (event.name === "checkout.closed") {
+        forgetClosedPaymentLink(event.data?.transaction_id ?? activeCheckoutTransactionId);
+      }
 
       if (CHECKOUT_COUNTRY_EVENTS.has(event.name)) {
         void verifyCheckoutCountry(event);

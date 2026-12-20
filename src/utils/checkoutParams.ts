@@ -80,3 +80,35 @@ export function getCheckoutParam(
 
   return paramsFromHash(location.hash).get(name);
 }
+
+interface CheckoutUrlLocation extends CheckoutParamsLocation {
+  pathname: string;
+}
+
+interface CheckoutUrlHistory {
+  state: unknown;
+  replaceState: (data: unknown, unused: string, url: string) => void;
+}
+
+function withoutTransaction(part: string, transactionId: string): string {
+  const match = new RegExp(`([?#&])_ptxn=${transactionId}(?=&|$)`).exec(part);
+  if (!match) return part;
+  const before = part.slice(0, match.index);
+  const after = part.slice(match.index + match[0].length);
+  return after.startsWith("&") ? before + match[1] + after.slice(1) : before;
+}
+
+// Takes the app's payment link (`_ptxn`) for this transaction out of the page URL and reports
+// whether it was there. Other parameters and the rest of the hash stay as they were.
+export function removeTransactionFromUrl(
+  transactionId: string,
+  location: CheckoutUrlLocation = window.location,
+  history: CheckoutUrlHistory = window.history,
+): boolean {
+  if (!isPaddleTransactionId(transactionId)) return false;
+  const search = withoutTransaction(location.search, transactionId);
+  const hash = withoutTransaction(location.hash, transactionId);
+  if (search === location.search && hash === location.hash) return false;
+  history.replaceState(history.state, "", location.pathname + search + hash);
+  return true;
+}
