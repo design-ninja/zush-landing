@@ -1,0 +1,132 @@
+---
+title: "Screenshots in Windows 11 umbenennen (einzeln oder alle)"
+description: "Screenshot in Windows 11 mit F2 oder Snipping Tool umbenennen oder den ganzen Screenshots-Ordner per KI nach Inhalt benennen, auch neue Aufnahmen."
+date: "2026-12-20"
+slug: "rename-screenshots-automatically-windows-de"
+locale: "de"
+translationOf: "rename-screenshots-automatically-windows"
+platform: "windows"
+topic: "screenshots"
+tags:
+  - "Umbenennen mit KI"
+  - "Screenshots"
+  - "Dateibenennung"
+  - "File Explorer"
+tldr: "Windows-Screenshots eignen sich besonders gut für Automatisierung, weil die Standardnamen nutzlos sind und der Ordner immer nach demselben Muster gefüllt wird. Umbenennen mit KI macht aus Zeitstempel-Dateien aussagekräftige, durchsuchbare Referenzen."
+reviewed: "2026-10-08"
+---
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+Kurze Antwort: Um Windows-Screenshots automatisch umzubenennen, richten Sie [Zush](/windows) auf Ihren Ordner Bilder/Screenshots. Prüfen Sie einen kleinen Stapel und aktivieren Sie dann die Überwachung, damit neue Aufnahmen aussagekräftige Namen nach ihrem Inhalt erhalten. Über die Rename History stellen Sie die ursprünglichen Namen wieder her, falls ein Ergebnis nicht passt.
+
+Screenshots sind unter Windows schnell gemacht und später schwer zu finden. Das ist das ganze Problem.
+
+Die Standarddateinamen reichen, um eine Datei zu speichern, aber nicht, um sie wiederzuverwenden. Einen Monat später verrät `Screenshot 2026-04-23 141104.png` nicht, ob darauf ein Fehlerbericht, eine Preisseite, ein Figma-Entwurf oder ein Dashboard-Diagramm zu sehen ist.
+
+Gehören Screenshots fest zu Ihrem Arbeitsalltag, ist automatisches Umbenennen eine der Aufräumarbeiten unter Windows, die am meisten bringen.
+
+<BlogProductIntro
+  title="Screenshots mit Zeitstempel-Namen stapeln sich?"
+  description="Zush für Windows benennt Aufnahmen nach dem, was auf dem Bildschirm zu sehen ist, und kann den Ordner überwachen, sodass die Vorschau im File Explorer nicht mehr der einzige Weg ist, einen Screenshot zu finden."
+  links={[
+    { href: '/rename-screenshots-with-ai', label: 'Screenshots umbenennen' },
+    { href: '/windows', label: 'KI-Umbenenner für Windows' },
+    { href: '/ai-file-organizer', label: 'KI-Dateiorganizer' },
+    { href: '/docs/folder-monitoring', label: 'Ordnerüberwachung' },
+  ]}
+/>
+
+## Warum sich Screenshots so gut für Automatisierung eignen
+
+Screenshots haben drei nützliche Eigenschaften:
+
+- sie kommen häufig
+- ihre Standarddateinamen sind durchweg schlecht
+- der Ordner ist meist so klar abgegrenzt, dass Automatisierung sicher ist
+
+Damit eignen sie sich ideal für das Umbenennen nach Inhalt mit eingeschalteter Überwachung.
+
+## Wie ein guter Screenshot-Name aussieht
+
+Ein guter Dateiname für einen Screenshot ist:
+
+- aussagekräftig
+- kurz genug, um ihn im File Explorer zu überfliegen
+- später durchsuchbar
+- einheitlich mit dem Rest Ihres Archivs
+
+Beispiele:
+
+- `stripe-dashboard-revenue-monthly-view.png`
+- `figma-mobile-checkout-screen.png`
+- `slack-client-approval-thread.png`
+- `windows-settings-bluetooth-panel.png`
+
+Das ist viel nützlicher als ein Zeitstempel.
+
+![Die AI-Rename-Ansicht von Zush für Windows mit vielen Screenshots, die bereit für aussagekräftige Namen sind](/images/showcase/windows/batch-rename-light.webp)
+
+## So benennen Sie einen Screenshot in Windows 11 um
+
+Für eine oder zwei Dateien reicht der File Explorer:
+
+1. Öffnen Sie **Bilder › Screenshots**, wo Win + Druck Aufnahmen speichert, oder den Ordner, in dem das Snipping Tool speichert.
+2. Wählen Sie den Screenshot aus und drücken Sie **F2**, oder klicken Sie mit der rechten Maustaste darauf und wählen Sie **Umbenennen**.
+3. Geben Sie den neuen Namen ein, behalten Sie die Endung `.png` bei und drücken Sie **Enter**.
+
+Um eine Aufnahme schon beim Erstellen zu benennen, machen Sie den Screenshot im Snipping Tool, drücken **Strg + S** und geben im Speichern-Dialog einen Namen ein. Windows bietet keine Einstellung, mit der sich das Standardmuster `Screenshot (12).png` oder `Screenshot 2026-06-03 104217.png` ändern lässt, deshalb wird das Umbenennen eines Rückstands von Hand schnell mühsam. Hier hilft es, den ganzen Ordner nach Inhalt umzubenennen.
+
+<BlogExampleBanner task="screenshot" platform="windows" />
+
+## Der Ablauf unter Windows mit Zush
+
+Die praktische Einrichtung ist einfach:
+
+1. richten Sie den [KI-Umbenenner für Windows](/windows) auf den Screenshot-Ordner
+2. prüfen Sie zuerst einen kleinen Stapel
+3. wenden Sie die Umbenennung an
+4. schalten Sie die Überwachung ein, damit neue Screenshots beim Eintreffen umbenannt werden
+
+Sobald das läuft, vermehrt sich das Screenshot-Chaos nicht mehr.
+
+## Wann das am meisten hilft
+
+### Produkt- und Designarbeit
+
+UI-Referenzen, Fehler-Screenshots und Design-Iterationen sind viel leichter zu finden, wenn der Dateiname den Bildschirminhalt beschreibt statt den Aufnahmezeitpunkt.
+
+### Recherche und Dokumentation
+
+Wenn Sie Screenshots für Berichte, Kundennotizen oder interne Dokumentation sammeln, sparen aussagekräftige Namen jedes Mal Zeit, wenn Sie zum Ordner zurückkehren.
+
+### Vertrieb, Betrieb und Verwaltung
+
+Belege, Formulare, Dashboards, Einstellungsfenster und Freigabe-Threads: In all diesen Abläufen entstehen viele Screenshots, und später zählt, dass man sie wiederfindet.
+
+## Wie das in ein größeres Ordnungssystem unter Windows passt
+
+Die Screenshot-Automatisierung funktioniert am besten als ein Teil eines umfassenderen Aufräumsystems:
+
+- Screenshots bekommen automatisch aussagekräftige Namen
+- Downloads werden separat aufgeräumt
+- PDFs und Scans erhalten Namen, die sich nach dem Dokument richten
+- eine einfache Namenskonvention hält alles einheitlich
+
+Wenn Sie das komplette System aufbauen, lesen Sie weiter mit [Dateien unter Windows automatisch umbenennen](/blog/auto-rename-files-windows-guide) und [So organisieren Sie Ihren Downloads-Ordner unter Windows](/blog/organize-downloads-folder-windows).
+
+Für Ihre übrigen Ordner lesen Sie, [wie Sie Dateien unter Windows 11 automatisch organisieren](/blog/organize-files-automatically-windows-11).
+
+## Häufig gestellte Fragen
+
+### Braucht Windows eine eigene Anleitung für Screenshots statt einer allgemeinen Anleitung zum Umbenennen?
+
+Ja, denn Screenshot-Chaos verhält sich anders als allgemeine Downloads. Die Dateinamen sind durchweg schlecht und der Ordner bleibt gleich, deshalb wirkt Automatisierung hier besonders gut.
+
+### Sollte ich Screenshots einzeln oder im Stapel umbenennen?
+
+Nutzen Sie die Stapelumbenennung, um den Rückstand aufzuräumen, und aktivieren Sie dann die Überwachung für künftige Dateien. So haben Sie beides: die Bereinigung und die Vorbeugung.
+
+### Was, wenn meine Screenshots berufliche und private Dateien mischen?
+
+Das lässt sich trotzdem umsetzen, aber beginnen Sie mit einer Einrichtung, bei der Sie jedes Ergebnis prüfen, bevor Sie die unbeaufsichtigte Überwachung einschalten. Sobald Sie den Ergebnissen vertrauen, lassen Sie sie eingeschaltet.

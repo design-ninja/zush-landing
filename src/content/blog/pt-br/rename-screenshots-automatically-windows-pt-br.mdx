@@ -1,0 +1,132 @@
+---
+title: "Como renomear capturas de tela no Windows 11 (uma ou todas)"
+description: "Renomeie uma captura de tela no Windows 11 com F2 ou pela Ferramenta de Captura, ou a pasta inteira pelo conteúdo com IA, inclusive as novas capturas."
+date: "2026-12-20"
+slug: "rename-screenshots-automatically-windows-pt-br"
+locale: "pt-br"
+translationOf: "rename-screenshots-automatically-windows"
+platform: "windows"
+topic: "screenshots"
+tags:
+  - "Renomeação de arquivos com IA"
+  - "Capturas de tela"
+  - "Nomeação de arquivos"
+  - "File Explorer"
+tldr: "As capturas de tela do Windows são um dos melhores alvos para automação, porque os nomes padrão não servem para nada e a pasta segue sempre o mesmo padrão. A renomeação com IA transforma arquivos com carimbo de data e hora em referências descritivas e fáceis de pesquisar."
+reviewed: "2026-10-08"
+---
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+Resposta rápida: para renomear automaticamente as capturas de tela do Windows, aponte o [Zush](/windows) para a pasta Imagens/Capturas de tela. Revise um lote pequeno e depois ative o monitoramento para que as novas capturas recebam nomes descritivos, baseados no conteúdo. O Rename History permite restaurar os nomes originais se algum resultado parecer errado.
+
+Capturas de tela no Windows são fáceis de fazer e difíceis de encontrar depois. O problema é só esse.
+
+Os nomes de arquivo padrão servem para salvar o arquivo, mas são péssimos para reutilizá-lo. Um mês depois, `Screenshot 2026-04-23 141104.png` não diz se a imagem mostra um relatório de bug, uma página de preços, um rascunho no Figma ou um gráfico de painel.
+
+Se capturas de tela fazem parte do seu trabalho no dia a dia, a renomeação automática é uma das limpezas que mais rendem no Windows.
+
+<BlogProductIntro
+  title="Capturas de tela se acumulando com nomes de data e hora?"
+  description="O Zush para Windows renomeia as capturas pelo que aparece na tela e pode monitorar a pasta, então as miniaturas do File Explorer deixam de ser o único jeito de encontrar uma delas."
+  links={[
+    { href: '/rename-screenshots-with-ai', label: 'Renomear capturas de tela' },
+    { href: '/windows', label: 'Renomeador de arquivos com IA para Windows' },
+    { href: '/ai-file-organizer', label: 'Organizador de arquivos com IA' },
+    { href: '/docs/folder-monitoring', label: 'Monitoramento de pastas' },
+  ]}
+/>
+
+## Por que capturas de tela são um ótimo alvo para automação
+
+Capturas de tela têm três características úteis:
+
+- chegam com frequência
+- os nomes de arquivo padrão são ruins de forma consistente
+- a pasta costuma ser específica o bastante para que a automação seja segura
+
+Isso as torna ideais para a renomeação baseada no conteúdo com o monitoramento ativado.
+
+## Como é um bom nome para uma captura de tela
+
+Um bom nome de arquivo para uma captura de tela é:
+
+- descritivo
+- curto o bastante para ser lido de relance no File Explorer
+- fácil de pesquisar depois
+- coerente com o resto do seu arquivo
+
+Exemplos:
+
+- `stripe-dashboard-revenue-monthly-view.png`
+- `figma-mobile-checkout-screen.png`
+- `slack-client-approval-thread.png`
+- `windows-settings-bluetooth-panel.png`
+
+Isso é muito mais útil do que uma data e hora.
+
+![Tela de renomeação com IA do Zush para Windows mostrando vários arquivos de capturas de tela prontos para receber nomes descritivos](/images/showcase/windows/batch-rename-light.webp)
+
+## Como renomear uma captura de tela no Windows 11
+
+Para um ou dois arquivos, o File Explorer basta:
+
+1. Abra **Imagens › Capturas de tela**, onde o Win + Print Screen salva as capturas, ou a pasta em que a Ferramenta de Captura salva.
+2. Selecione a captura e pressione **F2**, ou clique com o botão direito nela e escolha **Renomear**.
+3. Digite o novo nome, mantenha a extensão `.png` e pressione **Enter**.
+
+Para dar nome a uma captura no momento em que você a faz, tire a captura na Ferramenta de Captura, pressione **Ctrl + S** e digite um nome na janela de salvar. O Windows não tem nenhuma configuração que mude o padrão `Screenshot (12).png` ou `Screenshot 2026-06-03 104217.png`, então renomear um acúmulo de arquivos à mão fica lento muito rápido. É aí que renomear a pasta inteira pelo conteúdo ajuda.
+
+<BlogExampleBanner task="screenshot" platform="windows" />
+
+## Fluxo no Windows com o Zush
+
+A configuração prática é simples:
+
+1. aponte o [renomeador de arquivos com IA para Windows](/windows) para a pasta de capturas de tela
+2. revise primeiro um lote pequeno
+3. aplique a renomeação
+4. ative o monitoramento para que as novas capturas sejam renomeadas assim que chegarem
+
+Com isso ativo, a bagunça de capturas de tela para de crescer.
+
+## Quando isso mais ajuda
+
+### Trabalho de produto e design
+
+Referências de interface, capturas de bugs e iterações de design ficam muito mais fáceis de encontrar quando o nome do arquivo descreve a tela, e não o horário da captura.
+
+### Pesquisa e documentação
+
+Se você junta capturas de tela para textos, anotações de clientes ou documentação interna, nomes descritivos economizam tempo toda vez que você volta à pasta.
+
+### Vendas, operações e administração
+
+Recibos, formulários, painéis, telas de configuração e conversas de aprovação são fluxos cheios de capturas de tela em que a facilidade de busca faz diferença depois.
+
+## Como isso se encaixa num sistema mais amplo no Windows
+
+A automação de capturas de tela funciona melhor como parte de uma organização mais ampla:
+
+- as capturas de tela recebem nomes descritivos automaticamente
+- os downloads são organizados à parte
+- PDFs e digitalizações usam nomes baseados no documento
+- uma convenção de nomes simples mantém tudo coerente
+
+Se você está montando o sistema completo, continue com [Renomear arquivos automaticamente no Windows](/blog/auto-rename-files-windows-guide) e [Como organizar a pasta Downloads no Windows](/blog/organize-downloads-folder-windows).
+
+Para as outras pastas, veja [como organizar arquivos automaticamente no Windows 11](/blog/organize-files-automatically-windows-11).
+
+## Perguntas frequentes
+
+### O Windows precisa de um guia específico para capturas de tela em vez de um guia geral de renomeação?
+
+Sim, porque a bagunça de capturas de tela se comporta de um jeito diferente da pasta de downloads em geral. Os nomes de arquivo são ruins de forma consistente e a pasta é estável, o que torna a automação especialmente eficaz.
+
+### Devo renomear as capturas de tela uma por uma ou em lote?
+
+Use a renomeação em lote para limpar o acúmulo e depois ative o monitoramento para os arquivos futuros. Assim você tem a limpeza e também a prevenção.
+
+### E se as minhas capturas de tela misturarem arquivos de trabalho e pessoais?
+
+Ainda dá certo, mas comece com uma configuração que exige revisão antes de ativar o monitoramento sem supervisão. Quando confiar no resultado, deixe-o ligado.

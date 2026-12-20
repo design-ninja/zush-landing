@@ -1,0 +1,163 @@
+---
+title: "Trouver et supprimer les doublons sur Mac (5 méthodes)"
+description: "Trouvez les fichiers en double sur Mac : Finder, empreinte dans le Terminal, album Doublons de Photos, outil dédié ou renommage qui élimine les copies."
+date: "2026-12-20"
+slug: "find-remove-duplicate-files-mac-fr"
+locale: "fr"
+translationOf: "find-remove-duplicate-files-mac"
+platform: "mac"
+topic: "organization"
+tags:
+  - "Fichiers en double"
+  - "Organisation des fichiers"
+tldr: "macOS n'a pas d'outil général pour trouver les doublons. Le Finder peut faire ressortir les copies probables par taille, une ligne de commande dans le Terminal trouve les copies exactes quel que soit leur nom, Photos a son propre album Doublons, les outils dédiés gèrent les grandes bibliothèques, et Zush élimine les copies exactes pendant un renommage, si bien que le nettoyage s'intègre à une opération que vous faisiez de toute façon."
+reviewed: "2026-11-13"
+---
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+
+Réponse rapide : macOS ne fournit aucun outil général pour trouver les fichiers en double. Le Finder peut regrouper les copies probables par taille, une seule commande dans le Terminal compare le contenu des fichiers et liste les doublons exacts quel que soit leur nom, l'app Photos a un album Doublons intégré pour votre photothèque, des apps dédiées gèrent les grandes collections, et [Zush](/) peut placer les copies exactes dans la Corbeille pendant un renommage.
+
+Voici cinq méthodes, dans l'ordre où la plupart des gens devraient les essayer.
+
+<BlogProductIntro
+  title="Des doublons et des noms illisibles dans le même dossier ?"
+  description="Zush lit chaque fichier, lui donne un nom que vous pourrez rechercher et repère les copies exactes dans la même passe. Les copies peuvent garder leur nom, être signalées dans le nom ou partir à la Corbeille."
+  links={[
+    { href: '/remove-duplicate-files', label: 'Supprimer les fichiers en double' },
+    { href: '/mac', label: 'Renommeur de fichiers IA pour Mac' },
+    { href: '/docs/duplicates', label: 'Documentation sur les doublons' },
+    { href: '/blog/files-named-copy-1-2-duplicates', label: 'Pourquoi des fichiers s’appellent copy et (1)' },
+  ]}
+/>
+
+## Pourquoi les doublons s'accumulent sur un Mac
+
+Presque tous viennent de quatre sources. Les téléchargements, où Safari et Chrome ajoutent `(1)` au lieu d'écraser le fichier. Messages et Mail, où la même pièce jointe est enregistrée deux jours différents. Les disques externes, où un dossier a été copié dans un sens puis recopié dans l'autre. Et le Finder lui-même, où Dupliquer est à un raccourci clavier près et où la copie reste dans le dossier sous un nom qui se termine par `copy`.
+
+Leur point commun : le doublon est identique à l'original, octet pour octet, mais porte un autre nom. C'est important, car cela détermine laquelle des méthodes ci-dessous le trouvera vraiment.
+
+## Méthode 1 : le Finder, trié par taille
+
+Rien à installer, aucune commande, et c'est suffisant pour un dossier que vous connaissez déjà à moitié.
+
+1. Ouvrez le dossier et passez en présentation par liste avec Commande-2.
+2. Choisissez Présentation, Afficher les options de présentation, et cochez Taille si la colonne manque.
+3. Cliquez sur la colonne Taille pour trier.
+4. Parcourez la liste. Les fichiers de taille strictement identique, côte à côte, sont vos candidats.
+
+Un dossier intelligent fait la même chose sur une zone plus large. Fichier, Nouveau dossier intelligent, puis ajoutez des critères comme Type est Document et Taille est supérieure à 10 Mo, enregistrez-le et triez le résultat par taille.
+
+Deux fichiers de même taille ne sont pas forcément identiques : vérifiez avant de supprimer. Un nombre d'octets égal est courant pour des images exportées et des documents créés à partir du même modèle. Cette méthode rate aussi toutes les paires où le doublon a été réenregistré et diffère de quelques octets.
+
+## Méthode 2 : une empreinte dans le Terminal
+
+C'est celle qui répond vraiment à la question. Elle compare le contenu de chaque fichier et ignore complètement les noms, si bien que `notes.txt`, `notes (1).txt` et `sub/copy.txt` apparaissent dans un même groupe.
+
+Lancez ces trois lignes, en remplaçant `~/Downloads` par le dossier à vérifier :
+
+```bash
+find ~/Downloads -type f -print0 | xargs -0 shasum -a 256 | sort > /tmp/hashes.txt
+awk '{print $1}' /tmp/hashes.txt | uniq -d > /tmp/dupes.txt
+grep -F -f /tmp/dupes.txt /tmp/hashes.txt
+```
+
+La première ligne calcule une somme de contrôle SHA-256 pour chaque fichier du dossier et de ses sous-dossiers. La deuxième ne garde que les sommes qui apparaissent plus d'une fois. La troisième affiche chaque fichier dont la somme figure dans cette liste, regroupés, de sorte que chaque bloc d'empreintes identiques forme un ensemble de doublons.
+
+Le résultat ressemble à ceci :
+
+```
+2f961146…aada4  /Users/you/Downloads/notes (1).txt
+2f961146…aada4  /Users/you/Downloads/notes.txt
+2f961146…aada4  /Users/you/Downloads/sub/copy.txt
+```
+
+Rien n'est supprimé. Les commandes ne font que lire, c'est pourquoi c'est un premier examen sans risque, même sur un dossier auquel vous tenez. Supprimez ensuite à la main à partir de la liste affichée, ou dans le Finder une fois que vous savez ce que vous cherchez.
+
+Deux réserves. Un gros dossier de vidéos prend du temps, car chaque octet doit être lu. Et la commande ne suit aucun alias et n'exclut rien : si vous la lancez sur tout votre dossier personnel, elle parcourra aussi Library. Visez plutôt un vrai dossier.
+
+## Méthode 3 : l'album Doublons de Photos
+
+Si les doublons se trouvent dans votre photothèque plutôt que dans des dossiers du Finder, ignorez les sections précédentes. Photos s'en charge lui-même depuis macOS Ventura : ouvrez Photos, cherchez Doublons dans la barre latérale, sous Utilitaires, et fusionnez ce qu'il trouve. La fusion conserve la version de meilleure qualité ainsi que les mots-clés, les favoris et l'appartenance aux albums.
+
+L'album ne couvre que la photothèque. Les photos rangées dans `~/Pictures` comme fichiers ordinaires, ou sur un disque externe, lui sont invisibles.
+
+## Méthode 4 : un outil dédié aux doublons
+
+Pour des dizaines de milliers de fichiers, une app conçue pour cela est plus pratique qu'une liste dans le Terminal, surtout pour l'étape de vérification plutôt que pour l'analyse. Gemini, CleanMyMac, Duplicate File Finder et dupeGuru, qui est open source, comparent tous le contenu, et plusieurs proposent aussi la détection d'images similaires, ce que la méthode par empreinte ne sait pas faire.
+
+Avant d'acheter l'une d'elles, regardez ce qui se passe après l'analyse. Cherchez un aperçu de chaque groupe, une confirmation explicite et un envoi à la Corbeille plutôt qu'une suppression immédiate. Les fonctions de sélection automatique sont la source des accidents : elles choisissent le fichier à garder selon des règles que vous n'avez pas écrites.
+
+Ces apps font une seule chose et s'arrêtent là. Si le dossier doit aussi être renommé, trié ou rangé, ce travail reste à faire.
+
+## Méthode 5 : éliminer les copies pendant le renommage
+
+Les dossiers qui accumulent les doublons sont généralement ceux qui regorgent de noms comme `scan_0041 (1).pdf` et `IMG_2291 copy.png`. Les deux problèmes ont la même cause, et on peut régler les deux en une seule passe.
+
+Activez Detect duplicate files dans un Template Zush : les copies sont identifiées par leur contenu avant toute analyse. Chacune est signalée dans la liste avec le fichier dont elle est la copie, pour que vous voyiez la correspondance avant de valider quoi que ce soit.
+
+![Zush sur Mac affichant les copies détectées dans la liste AI Rename, chacune signalée avec le fichier qu'elle duplique](/images/showcase/macos/duplicates-keep-light.webp)
+
+Choisissez ensuite ce qu'il advient des copies :
+
+| Réglage des copies | Ce qui se passe |
+|---|---|
+| Keep as is | Les copies sont décochées et laissées exactement où elles sont. Les originaux reçoivent leur nouveau nom. |
+| Mark in name | Chaque copie prend le nouveau nom de l'original, complété par le bloc Duplicate Mark, pour se trier à côté de son original. |
+| Move to Trash | Les copies partent à la Corbeille quand vous cliquez sur Rename, avec un compteur affiché à côté du bouton. |
+
+![Zush avec Move to Trash sélectionné, affichant une étiquette Moves to Trash sur chaque copie et le compteur Copies to Trash](/images/showcase/macos/duplicates-trash-light.webp)
+
+Deux détails comptent plus qu'il n'y paraît. Les copies ne sont jamais envoyées à l'IA : un dossier composé pour moitié de doublons ne coûte pas plus cher à traiter qu'un dossier propre. Et les suppressions sont enregistrées dans Activity à côté des renommages, si bien qu'Undo remet les copies dans leurs dossiers d'origine sous leurs noms d'origine, tant que vous n'avez pas vidé la Corbeille.
+
+Il existe aussi un Template Remove Duplicates pour le cas où les noms conviennent déjà : il se compose d'un seul bloc Original Name, donc rien n'est renommé et seules les copies exactes sont éliminées.
+
+![Le Template Remove Duplicates dans Zush AI Rename : un seul bloc Original Name conserve chaque nom de fichier, et trois copies exactes sont prêtes à partir à la Corbeille](/images/showcase/macos/duplicates-template-light.webp)
+
+<BlogCTA placement='inline' platform='mac' />
+
+## Quelle méthode choisir
+
+| Situation | Méthode |
+|---|---|
+| Un seul dossier dont vous connaissez à peu près le contenu | Le Finder trié par taille |
+| Vous voulez une réponse définitive sans rien supprimer | Une empreinte dans le Terminal |
+| Les doublons sont dans la photothèque Photos | L'album Doublons de Photos |
+| Des dizaines de milliers de fichiers, ou des images qui se ressemblent | Un outil dédié aux doublons |
+| Le dossier a aussi besoin de vrais noms de fichiers | Renommer et éliminer les copies en même temps |
+
+## Avant de supprimer quoi que ce soit
+
+Commencez par une sauvegarde. Un nettoyage de doublons est une suppression en masse, et c'est lors des suppressions en masse qu'on perd des fichiers qu'on voulait garder.
+
+Envoyez les fichiers à la Corbeille plutôt que de les supprimer définitivement, et ne la videz pas pendant quelques jours. Toutes les solutions de récupération décrites dans cet article supposent que les fichiers y sont encore.
+
+Ne touchez pas aux paquets d'applications. Une photothèque Photos, une bibliothèque Final Cut et un catalogue Lightroom sont des dossiers qui ressemblent à des fichiers uniques, et les doublons qu'ils contiennent sont souvent référencés par l'app. Faites le ménage depuis l'app à laquelle ils appartiennent.
+
+Enfin, méfiez-vous des dossiers où deux copies sont voulues : une copie de travail et une copie archivée, ou le même contrat classé pour deux clients. Les étiquettes Duplicate of et l'aperçu sont là pour ça ; lisez-les avant d'appliquer un lot.
+
+## FAQ
+
+### macOS a-t-il un outil intégré pour trouver les fichiers en double ?
+
+Pas pour les fichiers en général. L'app Photos trouve les doublons dans sa propre photothèque et Musique peut afficher les morceaux en double, mais le Finder n'a aucune fonction équivalente pour les documents, les téléchargements ou le contenu d'un disque externe.
+
+### Comment trouver les fichiers en double sur Mac sans rien installer ?
+
+Utilisez la commande Terminal de la méthode 2. Elle compare le contenu plutôt que les noms, affiche chaque groupe correspondant et ne modifie rien sur le disque. Le tri par taille dans le Finder fonctionne aussi, mais il ne trouve que des candidats qu'il faut ensuite vérifier.
+
+### Un outil de recherche de doublons repère-t-il deux numérisations de la même page ?
+
+Non. Chaque passage dans un scanner produit une image légèrement différente : les fichiers ne sont pas identiques et une comparaison de contenu ne les associera pas. Seuls les outils de détection d'images similaires peuvent les regrouper, et ils vous demandent de confirmer chaque paire.
+
+### Peut-on supprimer sans risque les fichiers qui se terminent par « copy » ou « (1) » ?
+
+Pas sans vérifier. Le suffixe indique seulement qu'un fichier portant ce nom existait déjà au moment de l'enregistrement ; le contenu peut être complètement différent, ce qui arrive souvent avec des rapports et des exports régénérés puis téléchargés à nouveau. Vérifiez d'abord le contenu.
+
+### Comment empêcher les doublons de revenir ?
+
+La plupart arrivent dans un seul dossier, généralement Téléchargements. Traitez ce dossier à intervalles réguliers au lieu de le laisser se remplir : éliminez les copies, donnez aux fichiers conservés des noms que vous pourrez rechercher, et rangez-les. Le [guide du dossier Téléchargements](/blog/how-to-organize-downloads-folder-mac) détaille la routine complète, et la [surveillance de dossiers](/docs/folder-monitoring) peut appliquer automatiquement un Template aux nouveaux fichiers.
+
+### Peut-on annuler un nettoyage de doublons ?
+
+Cela dépend de l'outil. Les fichiers envoyés à la Corbeille peuvent en être ressortis à la main. Dans Zush, les suppressions sont enregistrées dans Activity avec les renommages, et Undo remet les copies dans leurs dossiers d'origine sous leurs noms d'origine tant que la Corbeille n'a pas été vidée.

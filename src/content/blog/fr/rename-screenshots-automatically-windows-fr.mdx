@@ -1,0 +1,132 @@
+---
+title: "Renommer des captures d'écran sous Windows 11 (une ou toutes)"
+description: "Renommez une capture d'écran sous Windows 11 avec F2 ou Snipping Tool, ou tout le dossier selon le contenu avec l'IA, nouvelles captures comprises."
+date: "2026-12-20"
+slug: "rename-screenshots-automatically-windows-fr"
+locale: "fr"
+translationOf: "rename-screenshots-automatically-windows"
+platform: "windows"
+topic: "screenshots"
+tags:
+  - "Renommage de fichiers par IA"
+  - "Captures d'écran"
+  - "Nommage de fichiers"
+  - "File Explorer"
+tldr: "Les captures d'écran Windows se prêtent particulièrement bien à l'automatisation : les noms par défaut sont inutiles et le dossier suit toujours le même schéma. Le renommage par IA transforme des fichiers horodatés en références descriptives, faciles à retrouver."
+reviewed: "2026-10-08"
+---
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+Réponse rapide : pour renommer automatiquement les captures d'écran Windows, faites pointer [Zush](/windows) vers votre dossier Pictures/Screenshots. Vérifiez un petit lot, puis activez la surveillance pour que les nouvelles captures reçoivent des noms descriptifs, fondés sur leur contenu. Rename History vous permet de restaurer les noms d'origine si un résultat ne convient pas.
+
+Sous Windows, une capture d'écran se prend facilement et se retrouve difficilement. Tout le problème est là.
+
+Les noms de fichiers par défaut suffisent pour enregistrer un fichier, mais sont désastreux pour le réutiliser. Un mois plus tard, `Screenshot 2026-04-23 141104.png` ne vous dit pas s'il montre un rapport de bug, une page de tarifs, une maquette Figma ou un graphique de tableau de bord.
+
+Si les captures d'écran font régulièrement partie de votre travail, le renommage automatique est l'un des nettoyages les plus rentables que vous puissiez faire sous Windows.
+
+<BlogProductIntro
+  title="Des captures d'écran qui s'accumulent avec des noms horodatés ?"
+  description="Zush pour Windows renomme les captures d'après ce qui est à l'écran et peut surveiller le dossier : les aperçus de File Explorer ne sont plus le seul moyen d'en retrouver une."
+  links={[
+    { href: '/rename-screenshots-with-ai', label: 'Renommer des captures d’écran' },
+    { href: '/windows', label: 'Renommeur de fichiers IA pour Windows' },
+    { href: '/ai-file-organizer', label: 'Organiseur de fichiers IA' },
+    { href: '/docs/folder-monitoring', label: 'Surveillance de dossiers' },
+  ]}
+/>
+
+## Pourquoi les captures d'écran se prêtent si bien à l'automatisation
+
+Les captures d'écran ont trois propriétés utiles :
+
+- elles arrivent souvent
+- leurs noms par défaut sont mauvais de façon constante
+- le dossier est généralement assez délimité pour que l'automatisation soit sans risque
+
+Elles sont donc idéales pour un renommage fondé sur le contenu, avec la surveillance activée.
+
+## À quoi ressemble un bon nom de capture d'écran
+
+Un bon nom de fichier pour une capture d'écran est :
+
+- descriptif
+- assez court pour être parcouru d'un coup d'œil dans File Explorer
+- facile à retrouver par la recherche
+- cohérent avec le reste de vos archives
+
+Exemples :
+
+- `stripe-dashboard-revenue-monthly-view.png`
+- `figma-mobile-checkout-screen.png`
+- `slack-client-approval-thread.png`
+- `windows-settings-bluetooth-panel.png`
+
+C'est bien plus utile qu'un horodatage.
+
+![Vue de renommage IA de Zush pour Windows affichant des fichiers, surtout des captures d'écran, prêts à recevoir des noms descriptifs](/images/showcase/windows/batch-rename-light.webp)
+
+## Comment renommer une capture d'écran sous Windows 11
+
+Pour un ou deux fichiers, File Explorer suffit :
+
+1. Ouvrez **Pictures › Screenshots** (Images › Captures d'écran), où Win + Impr. écran enregistre les captures, ou le dossier dans lequel Snipping Tool enregistre les siennes.
+2. Sélectionnez la capture et appuyez sur **F2**, ou faites un clic droit et choisissez **Renommer**.
+3. Saisissez le nouveau nom, conservez l'extension `.png` et appuyez sur **Entrée**.
+
+Pour nommer une capture au moment où vous la prenez, faites-la dans Snipping Tool, appuyez sur **Ctrl + S** et saisissez un nom dans la boîte de dialogue d'enregistrement. Windows ne propose aucun réglage pour changer le modèle par défaut `Screenshot (12).png` ou `Screenshot 2026-06-03 104217.png` : renommer tout un arriéré à la main devient vite long. C'est là que renommer le dossier entier selon le contenu aide.
+
+<BlogExampleBanner task="screenshot" platform="windows" />
+
+## La méthode sous Windows avec Zush
+
+La mise en place est simple :
+
+1. faites pointer le [renommeur de fichiers IA pour Windows](/windows) vers le dossier des captures d'écran
+2. vérifiez d'abord un petit lot
+3. appliquez le renommage
+4. activez la surveillance pour que les nouvelles captures soient renommées dès leur arrivée
+
+Une fois que c'est actif, le désordre des captures d'écran cesse de se multiplier.
+
+## Quand c'est le plus utile
+
+### Travail produit et design
+
+Références d'interface, captures de bugs et itérations de design se retrouvent beaucoup plus facilement si le nom du fichier décrit l'écran plutôt que l'heure de la capture.
+
+### Recherche et documentation
+
+Si vous rassemblez des captures pour des rapports, des notes client ou de la documentation interne, des noms descriptifs vous font gagner du temps chaque fois que vous revenez au dossier.
+
+### Ventes, opérations et administration
+
+Reçus, formulaires, tableaux de bord, panneaux de réglages et fils de validation : autant de tâches qui reposent sur les captures d'écran et où il faut pouvoir les retrouver plus tard.
+
+## Comment cela s'intègre à une organisation plus large sous Windows
+
+L'automatisation des captures d'écran fonctionne mieux comme un élément d'un dispositif de rangement plus large :
+
+- les captures d'écran reçoivent automatiquement des noms descriptifs
+- les téléchargements sont nettoyés séparément
+- les PDF et les numérisations reçoivent des noms adaptés aux documents
+- une convention de nommage simple garde l'ensemble cohérent
+
+Si vous construisez tout le système, poursuivez avec [renommer automatiquement des fichiers sous Windows](/blog/auto-rename-files-windows-guide) et [organiser son dossier Téléchargements sous Windows](/blog/organize-downloads-folder-windows).
+
+Pour vos autres dossiers, consultez [comment organiser automatiquement ses fichiers sous Windows 11](/blog/organize-files-automatically-windows-11).
+
+## FAQ
+
+### Faut-il un guide spécifique aux captures d'écran sous Windows plutôt qu'un guide de renommage général ?
+
+Oui, car le désordre des captures d'écran ne se comporte pas comme celui des téléchargements en général. Les noms de fichiers sont toujours mauvais et le dossier reste le même, ce qui rend l'automatisation particulièrement efficace.
+
+### Faut-il renommer les captures d'écran une par une ou par lot ?
+
+Renommez par lot pour rattraper l'arriéré, puis activez la surveillance pour les fichiers à venir. Vous avez ainsi à la fois le nettoyage et la prévention.
+
+### Et si mes captures d'écran mélangent travail et vie privée ?
+
+Cela reste faisable, mais commencez par une configuration avec vérification avant d'activer la surveillance sans contrôle. Une fois que vous faites confiance aux résultats, laissez-la active.

@@ -1,0 +1,119 @@
+---
+title: "Fotos duplicadas en Mac: copias exactas y fotos parecidas"
+description: "Duplicados de Fotos, comprobar el contenido de archivos sueltos y descartar fotos parecidas son tres tareas distintas. Qué usar en cada caso."
+date: "2026-12-20"
+slug: "find-duplicate-photos-mac-es"
+locale: "es"
+translationOf: "find-duplicate-photos-mac"
+platform: "mac"
+topic: "photos"
+tags:
+  - "Archivos duplicados"
+  - "Fotos"
+tldr: "Fotos tiene un álbum Duplicados integrado que combina las copias dentro de la fototeca y conserva sus metadatos. Los archivos de imagen sueltos en Finder necesitan una comprobación de contenido, que encuentra copias exactas como IMG_2291 copy.png pero nunca empareja dos fotos parecidas. Descartar fotogramas casi idénticos es otra tarea y siempre hay que hacerla a mano."
+reviewed: "2026-11-13"
+---
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+
+Respuesta rápida: si las fotos están en la fototeca de Fotos, abre el álbum Duplicados en Fotos y combina lo que encuentre. Si son archivos normales en carpetas de Finder, una comprobación de contenido empareja las copias exactas, y para las fotos que solo se parecen hace falta una app de imágenes similares. Son tres herramientas distintas porque resuelven tres problemas distintos.
+
+<BlogProductIntro
+  title="¿Carpetas de fotos llenas de nombres IMG_ y copias?"
+  description="Zush pone nombre a las fotos según lo que aparece en ellas y empareja las copias exactas en el mismo lote, así que reconoce IMG_2291 copy.png como duplicado de IMG_2291.png digan lo que digan los nombres."
+  links={[
+    { href: '/rename-photos-with-ai', label: 'Renombrar fotos con IA' },
+    { href: '/docs/duplicates', label: 'Documentación sobre duplicados' },
+    { href: '/blog/best-ways-to-organize-photos-on-mac', label: 'Organizar fotos en Mac' },
+    { href: '/blog/why-your-photos-are-named-img-and-how-to-fix-it', label: 'Por qué las fotos se llaman IMG_' },
+  ]}
+/>
+
+## Tres problemas que reciben el mismo nombre
+
+**Copias exactas.** El mismo archivo de imagen guardado dos veces. `IMG_2291.png` y `IMG_2291 copy.png`, una carpeta importada dos veces desde un lector de tarjetas, un disco copiado de ida y vuelta. Los archivos son idénticos byte a byte y uno de ellos sobra.
+
+**Duplicados de la fototeca.** La misma foto importada en Fotos más de una vez, a veces con tamaños distintos o desde dispositivos distintos. Fotos sabe que existen.
+
+**Fotos parecidas.** Seis fotogramas de la misma escena, una edición guardada junto a su original, una exportación JPEG de un archivo RAW. Ninguno de estos archivos coincide con otro. Decidir cuál conservar es una cuestión de criterio sobre qué fotograma es mejor, y ninguna herramienta lo decide bien.
+
+Casi toda la frustración al limpiar fotos viene de usar una herramienta pensada para uno de estos problemas con otro.
+
+## Duplicados en la fototeca de Fotos
+
+Fotos se encarga de esto por sí misma desde macOS Ventura. Abre Fotos, busca Duplicados en la barra lateral, dentro de Utilidades, y revisa lo que ha reunido.
+
+Lo importante es combinar en lugar de borrar: Fotos conserva la versión de mayor calidad y traslada las palabras clave, los favoritos, los pies de foto y la pertenencia a álbumes de las copias que elimina. Hacer la misma limpieza a mano en Finder perdería todo eso.
+
+El álbum solo ve lo que hay en la fototeca. Las imágenes guardadas en `~/Pictures` como archivos normales, en un disco externo o en una carpeta de exportaciones no las ve.
+
+## Copias exactas en carpetas de Finder
+
+Con archivos sueltos, compara el contenido. Estas tres líneas listan todos los duplicados exactos de una carpeta y no cambian nada:
+
+```bash
+find ~/Pictures/Exports -type f -print0 | xargs -0 shasum -a 256 | sort > /tmp/hashes.txt
+awk '{print $1}' /tmp/hashes.txt | uniq -d > /tmp/dupes.txt
+grep -F -f /tmp/dupes.txt /tmp/hashes.txt
+```
+
+Los archivos que aparecen juntos son la misma imagen, se llamen como se llamen. Los que no aparecen son imágenes distintas, aunque en pantalla parezcan idénticas.
+
+Esa segunda frase es la que sorprende a la gente con sus fototecas. Girar una imagen, añadir una palabra clave a sus metadatos o volver a exportarla al mismo tamaño reescribe el archivo, así que el hash cambia. Los pares que encuentra una comprobación de contenido son copias en sentido estricto: algo copió el archivo sin modificarlo.
+
+## Las fotos parecidas necesitan otra herramienta
+
+Para fotogramas casi idénticos necesitas una app que compare imágenes en lugar de bytes. Gemini 2 y el modo de imágenes de dupeGuru lo hacen, con un umbral de similitud ajustable.
+
+Cuenta con revisar cada grupo. Un umbral lo bastante flexible para detectar fotos en ráfaga también lo es para emparejar dos fotos distintas de la misma habitación, y ningún ajuste evita ese compromiso. Borra a la Papelera, no la vacíes durante unos días y ten cuidado con cualquier función que elija por ti qué foto conservar.
+
+## Quitar copias mientras arreglas los nombres
+
+Las carpetas de fotos suelen llegar con los dos problemas: duplicados y nombres que no dicen nada. `IMG_2291.png` no dice nada de lo que hay en la imagen, y por eso cuesta buscar en la carpeta y nadie se fija en la copia que está justo al lado.
+
+[Zush](/rename-photos-with-ai) resuelve las dos cosas en un solo lote. Detect duplicate files empareja las copias por contenido, etiqueta cada una con el archivo con el que coincide y las deja fuera del análisis por completo, así que procesar una carpeta en la que un tercio son copias no cuesta nada más.
+
+![Zush mostrando IMG_2291 copy.jpg reconocido como duplicado de IMG_2291.jpg en la lista de archivos](/images/showcase/macos/duplicates-mark-light.webp)
+
+En la captura de arriba las copias toman el nuevo nombre del original con un Duplicate Mark añadido, así que `IMG_2291 copy.jpg` pasa a ser `Bridal Portrait With Wedding Dress And Ring DUPLICATE.jpg` y se ordena junto a su original. Las otras dos opciones son dejar las copias como están o moverlas a la Papelera al aplicar el lote, con las eliminaciones registradas en Activity para que Undo pueda devolverlas.
+
+Solo detecta coincidencias exactas. Zush no compara cuánto se parecen dos imágenes, no descarta fotos en ráfaga y no sustituye a la fototeca de Fotos: los álbumes, las caras y la edición siguen donde estaban.
+
+<BlogCTA placement='inline' platform='mac' />
+
+## Qué herramienta para cada carpeta
+
+| Dónde están las fotos | Qué usar |
+|---|---|
+| La fototeca de Fotos | El álbum Duplicados de Fotos |
+| Carpetas de Finder, copias exactas | Una comprobación de contenido o un renombrado que quite las copias |
+| Carpetas de Finder, fotos parecidas | Gemini 2 o el modo de imágenes de dupeGuru |
+| Una tarjeta o un disco que acabas de importar | Busca copias antes de importar, no después |
+
+## Dos cosas que es mejor no tocar
+
+**El paquete de la fototeca de Fotos.** Parece un solo archivo y se comporta como una carpeta. Las imágenes que contiene están referenciadas en una base de datos, así que quitar una a mano daña la fototeca. Límpiala desde Fotos.
+
+**Originales catalogados.** Lightroom y Capture One siguen los archivos por su ruta. Mover o borrar un original fuera de la app deja un enlace roto en el catálogo. Haz ese trabajo desde la app a la que pertenecen los archivos.
+
+## Preguntas frecuentes
+
+### ¿macOS tiene un buscador de fotos duplicadas?
+
+Sí, para la fototeca de Fotos. El álbum Duplicados aparece en Utilidades, en la barra lateral, y combina las copias conservando la mejor versión y sus metadatos. No ve los archivos de imagen que están en carpetas normales.
+
+### ¿Por qué Fotos no muestra el álbum Duplicados?
+
+El álbum solo aparece cuando Fotos ha encontrado duplicados, y analizar una fototeca grande lleva tiempo, normalmente mientras el Mac está inactivo y conectado a la corriente. Si no aparece nada es que no ha encontrado nada, no que falte la función.
+
+### ¿Un buscador de duplicados detectará dos fotos de lo mismo?
+
+Solo si está pensado para comparar imágenes parecidas, y te pedirá que confirmes cada par. Una comprobación de contenido empareja archivos que contienen los mismos datos, así que dos disparos distintos nunca coinciden.
+
+### ¿Una exportación JPEG es un duplicado de su archivo RAW?
+
+Para ninguna de estas herramientas. Formatos distintos implican datos distintos, y la mayoría de los fotógrafos conservan ambos a propósito. Esa relación se gestiona con nombres y carpetas, no eliminando duplicados.
+
+### ¿Cómo evito importar las mismas fotos dos veces?
+
+Importa en la fototeca de Fotos en lugar de copiar el contenido de la tarjeta a carpetas, porque Fotos busca duplicados al importar. Si trabajas con carpetas, importa cada tarjeta en una carpeta con fecha, para que una segunda importación de la misma tarjeta acabe en un sitio evidente en lugar de mezclarse con todo lo demás.

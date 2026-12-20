@@ -1,0 +1,163 @@
+---
+title: "Como achar e remover arquivos duplicados no Mac (5 formas)"
+description: "Encontre arquivos duplicados no Mac com o Finder, hash no Terminal, o álbum Duplicatas do Fotos, um app dedicado ou uma renomeação que limpa as cópias."
+date: "2026-12-20"
+slug: "find-remove-duplicate-files-mac-pt-br"
+locale: "pt-br"
+translationOf: "find-remove-duplicate-files-mac"
+platform: "mac"
+topic: "organization"
+tags:
+  - "Arquivos duplicados"
+  - "Organização de arquivos"
+tldr: "O macOS não tem um localizador geral de arquivos duplicados. O Finder mostra prováveis cópias pelo tamanho, uma verificação de hash de uma linha no Terminal encontra cópias exatas independentemente do nome, o Fotos tem seu próprio álbum Duplicatas, apps dedicados dão conta de coleções grandes e o Zush remove cópias exatas durante uma renomeação, então a limpeza entra numa tarefa que você já ia fazer."
+reviewed: "2026-11-13"
+---
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+
+Resposta rápida: o macOS não vem com um localizador geral de arquivos duplicados. O Finder consegue agrupar prováveis cópias pelo tamanho, um único comando no Terminal compara o conteúdo dos arquivos e lista as duplicatas exatas independentemente do nome, o app Fotos tem um álbum Duplicatas integrado para a sua fototeca, apps dedicados dão conta de coleções grandes e o [Zush](/) pode mover as cópias exatas para o Lixo durante uma renomeação.
+
+São cinco formas, na ordem em que a maioria das pessoas deveria testá-las.
+
+<BlogProductIntro
+  title="Duplicatas e nomes ruins na mesma pasta?"
+  description="O Zush lê cada arquivo, dá a ele um nome que você consegue pesquisar e identifica as cópias exatas na mesma passada. As cópias podem manter o nome, ser marcadas no nome ou ir para o Lixo."
+  links={[
+    { href: '/remove-duplicate-files', label: 'Remover arquivos duplicados' },
+    { href: '/mac', label: 'Renomeador de arquivos com IA para Mac' },
+    { href: '/docs/duplicates', label: 'Documentação sobre duplicatas' },
+    { href: '/blog/files-named-copy-1-2-duplicates', label: 'Por que os arquivos ganham copy e (1) no nome' },
+  ]}
+/>
+
+## Por que as duplicatas se acumulam no Mac
+
+Quase todas vêm de quatro lugares. Downloads, onde o Safari e o Chrome adicionam `(1)` em vez de sobrescrever. Mensagens e Mail, onde o mesmo anexo é salvo em dois dias diferentes. Discos externos, onde uma pasta foi copiada para lá e depois copiada de volta. E o próprio Finder, onde Duplicar está a um atalho de distância e a cópia fica na pasta com um nome terminado em `copy` (“cópia” no macOS em português).
+
+O que elas têm em comum é que a duplicata é idêntica ao original byte por byte, só que com outro nome. Isso importa, porque define quais dos métodos abaixo vão realmente encontrá-la.
+
+## Método 1: Finder, ordenado por tamanho
+
+Sem instalar nada, sem comandos, e bom o suficiente para uma pasta que você já conhece em parte.
+
+1. Abra a pasta e mude para a visualização em Lista com Command-2.
+2. Escolha Visualizar > Mostrar Opções de Visualização e marque Tamanho se a coluna não aparecer.
+3. Clique na coluna Tamanho para ordenar.
+4. Percorra a lista. Arquivos exatamente do mesmo tamanho, um ao lado do outro, são os seus candidatos.
+
+Uma Pasta Inteligente faz o mesmo numa área maior. Arquivo > Nova Pasta Inteligente, depois adicione critérios como Tipo é Documento e Tamanho é maior que 10 MB, salve e ordene o resultado por tamanho.
+
+Dois arquivos do mesmo tamanho não são necessariamente idênticos, então confira antes de apagar. Tamanhos iguais em bytes são comuns em imagens exportadas e em documentos feitos a partir do mesmo modelo. Este método também deixa passar todos os pares em que a duplicata foi salva de novo e ficou alguns bytes diferente.
+
+## Método 2: verificação de hash no Terminal
+
+Este é o que responde à pergunta de verdade. Ele compara o conteúdo de todos os arquivos e ignora completamente os nomes, então `notes.txt`, `notes (1).txt` e `sub/copy.txt` aparecem como um único grupo.
+
+Execute estas três linhas, trocando `~/Downloads` pela pasta que você quer verificar:
+
+```bash
+find ~/Downloads -type f -print0 | xargs -0 shasum -a 256 | sort > /tmp/hashes.txt
+awk '{print $1}' /tmp/hashes.txt | uniq -d > /tmp/dupes.txt
+grep -F -f /tmp/dupes.txt /tmp/hashes.txt
+```
+
+A primeira linha calcula um checksum SHA-256 para cada arquivo da pasta e das subpastas. A segunda mantém só os checksums que aparecem mais de uma vez. A terceira imprime todos os arquivos cujo checksum está nessa lista, agrupados, de modo que cada bloco de hashes idênticos é um conjunto de duplicatas.
+
+A saída fica assim:
+
+```
+2f961146…aada4  /Users/you/Downloads/notes (1).txt
+2f961146…aada4  /Users/you/Downloads/notes.txt
+2f961146…aada4  /Users/you/Downloads/sub/copy.txt
+```
+
+Nada é apagado. Os comandos apenas leem, por isso esta é uma primeira olhada segura mesmo numa pasta importante para você. Apague a partir da lista impressa, manualmente, ou no Finder quando já souber o que está procurando.
+
+Duas ressalvas. Uma pasta grande de vídeos demora, porque cada byte precisa ser lido. E o comando não segue apelidos nem pula nada, então apontá-lo para a sua pasta pessoal inteira vai varrer também a Biblioteca; use uma pasta específica.
+
+## Método 3: o álbum Duplicatas do Fotos
+
+Se as duplicatas estão na sua fototeca e não em pastas do Finder, pode ignorar as seções acima. O Fotos resolve isso sozinho desde o macOS Ventura: abra o Fotos, procure Duplicatas na barra lateral, em Utilitários, e combine o que ele encontrar. A combinação mantém a versão de melhor qualidade e preserva palavras-chave, favoritos e a participação em álbuns.
+
+O álbum cobre apenas a fototeca. Fotos guardadas em `~/Pictures` como arquivos comuns, ou num disco externo, ficam invisíveis para ele.
+
+## Método 4: um localizador de duplicatas dedicado
+
+Para dezenas de milhares de arquivos, um app feito para isso é mais prático do que uma listagem no Terminal, principalmente pela etapa de revisão, e não pela varredura. Gemini, CleanMyMac, Duplicate File Finder e o dupeGuru, de código aberto, comparam pelo conteúdo, e vários também oferecem comparação de imagens semelhantes, algo que o método de hash não faz.
+
+O que verificar antes de comprar qualquer um deles é o que acontece depois da varredura. Procure uma pré-visualização de cada grupo, uma confirmação explícita e o envio para o Lixo em vez da exclusão imediata. Os recursos de seleção automática são onde os acidentes acontecem: eles escolhem qual arquivo manter com regras que não foram escritas por você.
+
+Esses apps fazem um trabalho só e saem de cena quando terminam. Se a pasta também precisa ser renomeada, ordenada ou arquivada, isso continua por sua conta.
+
+## Método 5: limpe as cópias enquanto renomeia
+
+As pastas que acumulam duplicatas costumam ser as mesmas cheias de nomes como `scan_0041 (1).pdf` e `IMG_2291 copy.png`. Os dois problemas têm a mesma causa e podem ser resolvidos numa única passada.
+
+Ative Detect duplicate files num modelo do Zush, e as cópias são identificadas pelo conteúdo antes de qualquer análise. Cada uma aparece na lista com a indicação do arquivo de que é cópia, para você ver os pares antes de confirmar qualquer coisa.
+
+![Zush no Mac mostrando cópias detectadas na lista do AI Rename, cada uma com a indicação do arquivo que ela duplica](/images/showcase/macos/duplicates-keep-light.webp)
+
+Depois escolha o que deve acontecer com elas:
+
+| Configuração de cópias | O que acontece |
+|---|---|
+| Keep as is | As cópias ficam desmarcadas e permanecem exatamente onde estão. Os originais recebem nomes novos. |
+| Mark in name | Cada cópia recebe o novo nome do original com o bloco Duplicate Mark, para que as cópias fiquem ao lado dos originais na ordenação. |
+| Move to Trash | As cópias vão para o Lixo quando você clica em Rename, com a contagem exibida ao lado do botão. |
+
+![Zush com Move to Trash selecionado, mostrando o rótulo Moves to Trash em cada cópia e o contador de cópias que vão para o Lixo](/images/showcase/macos/duplicates-trash-light.webp)
+
+Dois detalhes importam mais do que parece. As cópias nunca são enviadas para a IA, então uma pasta com metade de duplicatas não custa mais para processar do que uma pasta limpa. E as remoções ficam registradas em Activity junto com as renomeações, então o Undo devolve as cópias às pastas de origem com os nomes originais, desde que você ainda não tenha esvaziado o Lixo.
+
+Há também um modelo Remove Duplicates para quando os nomes já estão bons: ele é formado por um único bloco Original Name, então nada é renomeado e só as cópias exatas são removidas.
+
+![O modelo Remove Duplicates no AI Rename do Zush: um bloco Original Name mantém todos os nomes de arquivo e três cópias exatas estão marcadas para ir para o Lixo](/images/showcase/macos/duplicates-template-light.webp)
+
+<BlogCTA placement='inline' platform='mac' />
+
+## Qual método usar
+
+| Situação | Método |
+|---|---|
+| Uma pasta cujo conteúdo você conhece mais ou menos | Finder ordenado por tamanho |
+| Você quer uma resposta definitiva sem apagar nada | Verificação de hash no Terminal |
+| As duplicatas estão na fototeca do Fotos | O álbum Duplicatas do Fotos |
+| Dezenas de milhares de arquivos, ou imagens parecidas | Um localizador de duplicatas dedicado |
+| A pasta também precisa de nomes de verdade | Renomear e limpar as cópias juntos |
+
+## Antes de apagar qualquer coisa
+
+Faça backup primeiro. Limpar duplicatas é uma exclusão em massa, e é nas exclusões em massa que as pessoas perdem arquivos que queriam manter.
+
+Mande os arquivos para o Lixo em vez de apagá-los direto e não esvazie o Lixo por alguns dias. Todas as formas de recuperação descritas neste artigo dependem de os arquivos ainda estarem lá.
+
+Não mexa em pacotes de aplicativos. Uma fototeca do Fotos, uma biblioteca do Final Cut e um catálogo do Lightroom são pastas que parecem arquivos únicos, e as duplicatas dentro delas muitas vezes são referenciadas pelo app. Limpe esses itens de dentro do app ao qual pertencem.
+
+E tome cuidado com pastas em que duas cópias são intencionais: uma cópia de trabalho e outra arquivada, ou o mesmo contrato guardado em dois clientes. As indicações Duplicate of e a pré-visualização existem para isso; leia antes de aplicar um lote.
+
+## Perguntas frequentes
+
+### O macOS tem um localizador de arquivos duplicados integrado?
+
+Não para arquivos em geral. O app Fotos encontra duplicatas dentro da própria fototeca, e o Música pode mostrar faixas duplicadas, mas o Finder não tem um recurso equivalente para documentos, downloads ou qualquer coisa num disco externo.
+
+### Como encontrar arquivos duplicados no Mac sem instalar nada?
+
+Use o comando do Terminal do Método 2. Ele compara conteúdo em vez de nomes, imprime cada grupo correspondente e não altera nada no disco. O Finder ordenado por tamanho também funciona, mas só encontra candidatos que você ainda precisa verificar.
+
+### Um localizador de duplicatas pega duas digitalizações da mesma página?
+
+Não. Cada passagem pelo scanner gera uma imagem um pouco diferente, então os arquivos não são idênticos e uma verificação de conteúdo não vai formar o par. Só ferramentas com comparação de imagens semelhantes agrupam esses arquivos, e elas pedem que você confirme cada par.
+
+### É seguro apagar arquivos que terminam em "copy" ou "(1)"?
+
+Não sem conferir. O sufixo só indica que já existia um arquivo com aquele nome quando este foi salvo; o conteúdo pode ser completamente diferente, o que acontece com frequência em downloads de relatórios e exportações gerados de novo. Verifique pelo conteúdo primeiro.
+
+### Como evitar que as duplicatas voltem?
+
+A maioria chega por uma única pasta, geralmente Downloads. Processe essa pasta com regularidade em vez de deixá-la acumular: limpe as cópias, dê aos arquivos que ficam nomes que você consegue pesquisar e arquive-os. O [guia da pasta Downloads](/blog/how-to-organize-downloads-folder-mac) cobre a rotina completa, e o [monitoramento de pastas](/docs/folder-monitoring) pode aplicar um modelo automaticamente aos arquivos novos.
+
+### Dá para desfazer uma limpeza de duplicatas?
+
+Depende da ferramenta. Arquivos enviados para o Lixo podem ser arrastados de volta manualmente. No Zush, as remoções ficam registradas em Activity junto com as renomeações, e o Undo devolve as cópias às pastas de origem com os nomes originais até o Lixo ser esvaziado.

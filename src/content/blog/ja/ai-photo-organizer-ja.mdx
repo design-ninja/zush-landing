@@ -1,0 +1,72 @@
+---
+title: "AI 写真整理アプリ:AI で写真を自動で仕分け・リネームする方法(2026年版)"
+description: "Mac と Windows で使える AI 写真整理の方法を比較します。フォルダーをそのまま AI でリネーム・仕分けする方法とクラウドのギャラリーの違い、RAW/HEIC への対応、オフラインのローカル AI まで解説します。"
+date: "2026-12-20"
+slug: "ai-photo-organizer-ja"
+locale: "ja"
+translationOf: "ai-photo-organizer"
+platform: "general"
+topic: "photos"
+tags:
+  - "写真"
+  - "AI ファイルの名前変更"
+  - "ファイル整理"
+  - "自動化"
+tldr: "AI 写真整理アプリの多くは、写真を独自のクラウドギャラリーやカタログのデータベースの中に閉じ込めます。Mac と Windows の実際のフォルダーで直接使える AI 写真整理ツールを探しているなら、Zush が候補になります。IMG_4821.jpg や RAW/HEIC の撮影データを写っている内容に合わせてリネームし、自然な言葉で書いたルールでフォルダーに仕分け、重複を検出し、オフラインのローカル AI にも対応しています。AI リネームは50回まで無料で、ライセンスは$48の買い切りです。"
+reviewed: "2026-12-02"
+---
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+結論から言うと、どの **AI 写真整理アプリ**が合うかは、**クラウドの写真ギャラリー**(Apple Photos、Google Photos、Mylio、Excire)を使いたいのか、**Mac や Windows の実際のフォルダーに、整理された検索しやすいファイルを置きたい**のかで決まります。
+
+クラウドギャラリーでは、アプリの中で「ビーチの犬」と検索できます。しかし元のファイルは `IMG_4821.HEIC` や `DSC09112.ARW` という名前のままです。クライアントとフォルダーを共有したり、写真を外付けドライブに移したり、Finder や File Explorer で検索したりした途端に、この名前では役に立ちません。[Zush](/rename-photos-with-ai) はフォルダーを起点にする方法をとります。AI で各写真を読み取り、被写体と日付で名前を付け、複数の撮影が混ざったデータをフォルダーに仕分け、重複を見つけます。一括処理はすべて元に戻せます。
+
+## フォルダー起点の AI 写真整理とクラウドギャラリーの比較
+
+| 方式 | 例 | ディスク上の実ファイルをリネーム | RAW / HEIC / 外付けドライブに対応 | オフラインのローカル AI | 料金 |
+|---|---|---|---|---|---|
+| **フォルダー起点の AI 整理ツール** | **Zush** | **対応**(`2026-08-14_lisbon-tram-28.jpg`) | **対応**(JPG、PNG、HEIC、WebP、RAW、PSD) | **対応**(Ollama / LM Studio) | 50回まで無料、その後は月額$10または$48の買い切り(3台) |
+| **OS 標準のギャラリー** | Apple Photos、Windows フォト | 非対応(ライブラリ内のみ) | 限定的 / ライブラリ内のみ | 端末上での検索のみ | 無料(iCloud/OneDrive のストレージは別料金) |
+| **デスクトップの DAM / カタログ** | Excire Foto、Lightroom、Mylio | 主にキーワードタグ / サイドカーファイル | 対応 | 対応(製品による) | 月額$10〜$20、または$199以上のライセンス |
+
+## 実際に役立つ AI 写真整理アプリの条件
+
+1. **写真と一緒に移動する、内容が分かるファイル名:** `IMG_4821.HEIC` を `2026-08-14_lisbon-tram-28-sunset.heic` に変えれば、Spotlight、Windows Search、Dropbox、Google Drive で、そしてどのクライアントでも、専用のカタログアプリなしで目的の写真を見つけられます。
+2. **複雑なルールを書かなくてよい自動のフォルダー仕分け:** 作りたい構成を自然な言葉で書き(例:「写真を年と場所でまとめる」、「商品写真と舞台裏の写真を分ける」)、計画を確認して適用します。
+3. **整理の前に行う重複検出:** AI Rename の中で完全な重複コピーを見つけるので、不要なファイルにクレジットを使わずに済みます。
+4. **カメラの形式にネイティブ対応:** 実際の写真ライブラリには、スマートフォンの HEIC、JPEG、PNG、カメラの RAW ファイル(CR2、CR3、NEF、ARW、DNG)が混在しています。
+5. **プレビューと、あとからでも使える取り消し:** 500枚の写真を黙って移動・リネームする整理ツールは信用できません。どの一括処理でも変更前と変更後をすべてプレビューでき、**Rename History** からいつでも元に戻せるべきです。
+
+<BlogProductIntro
+  title="実際のフォルダーを整理できる AI 写真整理アプリをお探しですか?"
+  description="Zush は Mac と Windows で、JPG、HEIC、PNG、RAW の写真を内容と EXIF の日付に基づいてリネーム・仕分けします。プレビュー、重複検出、一括取り消しに対応しています。"
+  links={[
+    { href: '/rename-photos-with-ai', label: 'AI で写真の名前を変更する' },
+    { href: '/for-photographers', label: '写真家向けの Zush' },
+    { href: '/ai-file-organizer', label: 'AI ファイル整理ツール' },
+    { href: '/ai-file-sorter', label: 'AI ファイル仕分けツール' },
+  ]}
+/>
+
+## Zush で散らかった写真フォルダーを整理する方法(4ステップ)
+
+1. **写真のフォルダーを Zush にドロップします**:[Mac](/mac) でも [Windows](/windows) でも使えます(カメラからの取り込み先フォルダーを **Monitor** で監視することもできます)。
+2. **[Naming Blocks](/docs/naming-blocks) で Template を選びます**:`EXIF Date`(または `Created Date`)と `AI Title` を組み合わせると、たとえば `2026-08-14_golden-gate-bridge-fog.jpg` のような名前になります。
+3. **AI Folder Sorting をオンにします(任意)**:Zush に一括処理の内容を自動でグループ分けさせることも、「年ごとに分け、その中をイベントや場所で分ける」のような仕分けのルールを自然な言葉で入力することもできます。
+4. **プレビューして適用します**:新しいファイル名と移動先のフォルダーをすべて確認し、ワンクリックで適用します。すべて **Rename History** に記録されるので、一括処理をすぐに取り消せます。
+
+プラットフォームごとの比較は、[Mac 向けのおすすめ写真整理ソフト](/blog/best-photo-organizing-software-mac)と [Windows 11 向けのおすすめ写真整理アプリ](/blog/best-photo-organizer-windows-11)をご覧ください。
+
+<BlogExampleBanner task="photo" platform="general" />
+
+## よくある質問
+
+### AI 写真整理アプリは EXIF メタデータを上書きしますか?
+いいえ。Zush で写真をリネーム・仕分けしても、変わるのはディスク上のファイル名とフォルダーのパスだけです。写真に埋め込まれた EXIF のカメラ情報、撮影日時、GPS のメタデータはそのまま残ります。
+
+### 家族やクライアントの非公開の写真を完全にオフラインで整理できますか?
+はい。Zush は Zush Cloud AI と BYOK に加えて **Ollama** と **LM Studio** にも対応しているので、画像の分析をすべて Mac や Windows PC 上で行い、写真をデバイスの外に出さずに済みます。
+
+### Zush は RAW 写真や iPhone の HEIC ファイルに対応していますか?
+はい。Zush は iPhone の HEIC 画像とカメラの RAW 形式を、JPG、PNG、WebP、デザインファイルと同じように読み取ります。内蔵ドライブのフォルダーでも外付けドライブでも使えます。

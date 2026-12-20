@@ -1,0 +1,163 @@
+---
+title: "Trovare ed eliminare file duplicati su Mac (5 metodi)"
+description: "Trova i file duplicati su Mac con Finder, un controllo hash da Terminale, l'album Duplicati di Foto, un'app dedicata o una rinomina che elimina le copie."
+date: "2026-12-20"
+slug: "find-remove-duplicate-files-mac-it"
+locale: "it"
+translationOf: "find-remove-duplicate-files-mac"
+platform: "mac"
+topic: "organization"
+tags:
+  - "File duplicati"
+  - "Organizzazione dei file"
+tldr: "macOS non ha uno strumento generale per trovare i file duplicati. Finder può mostrare le probabili copie in base alla dimensione, un controllo hash da Terminale in una riga trova le copie esatte qualunque sia il nome, Foto ha un proprio album Duplicati, le app dedicate gestiscono archivi grandi e Zush elimina le copie esatte durante una rinomina, così la pulizia rientra in un passaggio che stavi già facendo."
+reviewed: "2026-11-13"
+---
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+
+Risposta rapida: macOS non include uno strumento generale per trovare i file duplicati. Finder può raggruppare le probabili copie per dimensione, un solo comando da Terminale confronta il contenuto dei file ed elenca i duplicati esatti qualunque sia il loro nome, l'app Foto ha un album Duplicati integrato per la tua libreria, le app dedicate gestiscono raccolte grandi e [Zush](/) può spostare le copie esatte nel Cestino durante una rinomina.
+
+Ecco cinque metodi, nell'ordine in cui conviene provarli alla maggior parte delle persone.
+
+<BlogProductIntro
+  title="Duplicati e nomi illeggibili nella stessa cartella?"
+  description="Zush legge ogni file, gli dà un nome che puoi cercare e individua le copie esatte nello stesso passaggio. Le copie possono mantenere il loro nome, essere segnate nel nome o finire nel Cestino."
+  links={[
+    { href: '/remove-duplicate-files', label: 'Eliminare i file duplicati' },
+    { href: '/mac', label: 'Rinomina file con AI per Mac' },
+    { href: '/docs/duplicates', label: 'Documentazione sui file duplicati' },
+    { href: '/blog/files-named-copy-1-2-duplicates', label: 'Perché i file si chiamano copy e (1)' },
+  ]}
+/>
+
+## Perché i duplicati si accumulano su un Mac
+
+Quasi tutti arrivano da quattro posti. Download, dove Safari e Chrome aggiungono `(1)` invece di sovrascrivere. Messaggi e Mail, dove lo stesso allegato viene salvato in due giorni diversi. Dischi esterni, dove una cartella è stata copiata e poi ricopiata indietro. E lo stesso Finder, dove Duplica è a un tasto di distanza e la copia resta nella cartella con un nome che finisce in `copy`.
+
+Hanno tutti una cosa in comune: il duplicato è identico byte per byte all'originale, ma ha un nome diverso. È un dettaglio importante, perché decide quali dei metodi seguenti riusciranno davvero a trovarlo.
+
+## Metodo 1: Finder, ordinato per dimensione
+
+Niente da installare, niente comandi, e basta per una cartella di cui conosci già più o meno il contenuto.
+
+1. Apri la cartella e passa alla vista Elenco con Comando-2.
+2. Scegli Vista, Mostra opzioni vista, e spunta Dimensione se la colonna manca.
+3. Fai clic sulla colonna Dimensione per ordinare.
+4. Scorri l'elenco. I file con la stessa identica dimensione, uno accanto all'altro, sono i tuoi candidati.
+
+Una cartella smart fa la stessa cosa su un'area più ampia. Archivio, Nuova cartella smart, poi aggiungi criteri come Tipo è Documento e Dimensione è maggiore di 10 MB, salvala e ordina il risultato per dimensione.
+
+Due file della stessa dimensione non sono per forza identici, quindi controlla prima di eliminare. Lo stesso numero di byte è frequente nelle immagini esportate e nei documenti creati dallo stesso modello. Questo metodo perde anche ogni coppia in cui il duplicato è stato salvato di nuovo ed è finito per differire di qualche byte.
+
+## Metodo 2: un controllo hash da Terminale
+
+È il metodo che risponde davvero alla domanda. Confronta il contenuto di ogni file e ignora del tutto i nomi, quindi `notes.txt`, `notes (1).txt` e `sub/copy.txt` compaiono come un unico gruppo.
+
+Esegui queste tre righe, sostituendo `~/Downloads` con la cartella che vuoi controllare:
+
+```bash
+find ~/Downloads -type f -print0 | xargs -0 shasum -a 256 | sort > /tmp/hashes.txt
+awk '{print $1}' /tmp/hashes.txt | uniq -d > /tmp/dupes.txt
+grep -F -f /tmp/dupes.txt /tmp/hashes.txt
+```
+
+La prima riga calcola un checksum SHA-256 per ogni file della cartella e delle sue sottocartelle. La seconda tiene solo i checksum che compaiono più di una volta. La terza stampa ogni file il cui checksum è in quell'elenco, raggruppati, così ogni blocco di hash identici è un insieme di duplicati.
+
+L'output ha questo aspetto:
+
+```
+2f961146…aada4  /Users/you/Downloads/notes (1).txt
+2f961146…aada4  /Users/you/Downloads/notes.txt
+2f961146…aada4  /Users/you/Downloads/sub/copy.txt
+```
+
+Non viene eliminato nulla. I comandi si limitano a leggere, ed è per questo che sono un primo controllo sicuro anche su una cartella a cui tieni. Elimina a mano partendo dall'elenco stampato, oppure in Finder quando sai cosa cercare.
+
+Due avvertenze. Una cartella grande piena di video richiede un po' di tempo, perché ogni byte va letto. E il comando non segue gli alias e non salta nulla, quindi se lo punti sull'intera cartella Inizio attraverserà anche Libreria; usalo su una cartella vera e propria.
+
+## Metodo 3: l'album Duplicati di Foto
+
+Se i duplicati sono nella libreria di Foto e non in cartelle di Finder, puoi saltare le sezioni precedenti. Foto gestisce la cosa da solo da macOS Ventura: apri Foto, cerca Duplicati nella barra laterale sotto Utility e unisci ciò che trova. L'unione conserva la versione di qualità migliore e mantiene parole chiave, preferiti e appartenenza agli album.
+
+L'album copre solo la libreria. Le foto che si trovano in `~/Pictures` come file normali, o su un disco esterno, per lui sono invisibili.
+
+## Metodo 4: un'app dedicata per trovare i duplicati
+
+Con decine di migliaia di file, un'app pensata apposta è più comoda di un elenco nel Terminale, soprattutto per la fase di revisione più che per la scansione. Gemini, CleanMyMac, Duplicate File Finder e dupeGuru, che è open source, confrontano tutti il contenuto, e diversi offrono anche il confronto tra immagini simili, che il metodo hash non può fare.
+
+Prima di acquistarne una, verifica cosa succede dopo la scansione. Cerca un'anteprima di ogni gruppo, una conferma esplicita e lo spostamento nel Cestino invece della cancellazione immediata. Le funzioni di selezione automatica sono la fonte degli incidenti: scelgono il file da tenere secondo regole che non hai scritto tu.
+
+Queste app fanno un solo lavoro e finiscono lì. Se la cartella ha bisogno anche di essere rinominata, ordinata o archiviata, quel lavoro resta da fare.
+
+## Metodo 5: eliminare le copie mentre rinomini
+
+Le cartelle che accumulano duplicati di solito sono le stesse piene di nomi come `scan_0041 (1).pdf` e `IMG_2291 copy.png`. I due problemi hanno la stessa origine e si possono risolvere in un unico passaggio.
+
+Attiva Detect duplicate files in un Template di Zush e le copie vengono individuate in base al contenuto prima che venga analizzato qualsiasi file. Ognuna è segnalata nell'elenco con il file a cui corrisponde, così vedi l'abbinamento prima di confermare qualunque cosa.
+
+![Zush su Mac con le copie rilevate nell'elenco AI Rename, ognuna segnalata con il file di cui è un duplicato](/images/showcase/macos/duplicates-keep-light.webp)
+
+Poi scegli cosa deve succedere alle copie:
+
+| Impostazione per le copie | Cosa succede |
+|---|---|
+| Keep as is | Le copie vengono deselezionate e lasciate esattamente dove sono. Gli originali ricevono i nuovi nomi. |
+| Mark in name | Ogni copia prende il nuovo nome dell'originale con l'aggiunta del blocco Duplicate Mark, così le copie vengono ordinate accanto ai loro originali. |
+| Move to Trash | Le copie finiscono nel Cestino quando fai clic su Rename, con un conteggio mostrato accanto al pulsante. |
+
+![Zush con Move to Trash selezionato, l'etichetta Moves to Trash su ogni copia e il contatore Copies to Trash](/images/showcase/macos/duplicates-trash-light.webp)
+
+Due dettagli contano più di quanto sembri. Le copie non vengono mai inviate all'AI, quindi elaborare una cartella fatta per metà di duplicati non costa più che elaborarne una pulita. E le rimozioni vengono registrate in Activity accanto alle rinomine, quindi Undo riporta le copie nelle cartelle di origine con i nomi originali, purché tu non abbia ancora svuotato il Cestino.
+
+C'è anche un Template Remove Duplicates per i casi in cui i nomi vanno già bene: è composto da un solo blocco Original Name, quindi nessun file viene rinominato e vengono eliminate solo le copie esatte.
+
+![Il Template Remove Duplicates in Zush AI Rename: un solo blocco Original Name mantiene ogni nome di file e tre copie esatte sono impostate per finire nel Cestino](/images/showcase/macos/duplicates-template-light.webp)
+
+<BlogCTA placement='inline' platform='mac' />
+
+## Quale metodo usare
+
+| Situazione | Metodo |
+|---|---|
+| Una sola cartella, di cui sai più o meno cosa contiene | Finder ordinato per dimensione |
+| Vuoi una risposta certa senza eliminare nulla | Controllo hash da Terminale |
+| I duplicati sono nella libreria di Foto | L'album Duplicati di Foto |
+| Decine di migliaia di file, o immagini simili | Un'app dedicata per i duplicati |
+| La cartella ha bisogno anche di nomi veri | Rinominare ed eliminare le copie insieme |
+
+## Prima di eliminare qualcosa
+
+Fai prima un backup. Una pulizia dei duplicati è un'eliminazione in blocco, ed è con le eliminazioni in blocco che si perdono file che si volevano tenere.
+
+Sposta i file nel Cestino invece di eliminarli definitivamente, e non svuotare il Cestino per qualche giorno. Ogni possibilità di recupero descritta in questo articolo dipende dal fatto che i file siano ancora lì.
+
+Non toccare i pacchetti delle applicazioni. Una libreria di Foto, una libreria di Final Cut e un catalogo di Lightroom sono cartelle che sembrano singoli file, e i duplicati al loro interno sono spesso usati dall'app. Puliscili dall'interno dell'app a cui appartengono.
+
+E fai attenzione alle cartelle in cui due copie sono volute: una copia di lavoro e una archiviata, o lo stesso contratto archiviato sotto due clienti diversi. Le etichette Duplicate of e l'anteprima servono proprio a questo; leggile prima di applicare un gruppo di modifiche.
+
+## Domande frequenti
+
+### macOS ha uno strumento integrato per trovare i file duplicati?
+
+Non per i file in generale. L'app Foto trova i duplicati all'interno della propria libreria e Musica può mostrare i brani duplicati, ma Finder non ha una funzione equivalente per documenti, download o qualsiasi cosa si trovi su un disco esterno.
+
+### Come trovo i file duplicati su Mac senza installare nulla?
+
+Usa il comando da Terminale del Metodo 2. Confronta il contenuto invece dei nomi, stampa ogni gruppo di file corrispondenti e non modifica nulla sul disco. Funziona anche Finder ordinato per dimensione, ma trova solo dei candidati che poi devi verificare.
+
+### Un'app per i duplicati riconosce due scansioni della stessa pagina?
+
+No. Ogni passaggio nello scanner produce un'immagine leggermente diversa, quindi i file non sono identici e un controllo del contenuto non li abbina. Solo gli strumenti con confronto tra immagini simili possono raggrupparli, e ti chiedono di confermare ogni coppia.
+
+### È sicuro eliminare i file che finiscono con "copy" o "(1)"?
+
+Non senza controllare. Il suffisso indica solo che, quando questo file è stato salvato, ne esisteva già uno con quel nome; il contenuto può essere completamente diverso, cosa che succede spesso con i download di report ed esportazioni rigenerati. Verifica prima il contenuto.
+
+### Come evito che i duplicati ritornino?
+
+La maggior parte arriva in una sola cartella, di solito Download. Elabora quella cartella a intervalli regolari invece di lasciarla riempirsi: elimina le copie, dai ai file da tenere nomi che puoi cercare e archiviali. La [guida alla cartella Download](/blog/how-to-organize-downloads-folder-mac) descrive la routine completa, e il [monitoraggio delle cartelle](/docs/folder-monitoring) può applicare automaticamente un Template ai nuovi file.
+
+### Posso annullare una pulizia dei duplicati?
+
+Dipende dallo strumento. I file spostati nel Cestino si possono trascinare fuori a mano. In Zush, le rimozioni vengono registrate in Activity insieme alle rinomine, e Undo riporta le copie nelle cartelle di origine con i nomi originali finché il Cestino non viene svuotato.

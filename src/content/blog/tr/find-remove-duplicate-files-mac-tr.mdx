@@ -1,0 +1,163 @@
+---
+title: "Mac'te Yinelenen Dosyaları Bulma ve Silme (5 Yöntem)"
+description: "Mac'te yinelenen dosyaları Finder, Terminal hash kontrolü, Photos Duplicates albümü, özel uygulama veya kopyaları temizleyen yeniden adlandırmayla bulun."
+date: "2026-12-20"
+slug: "find-remove-duplicate-files-mac-tr"
+locale: "tr"
+translationOf: "find-remove-duplicate-files-mac"
+platform: "mac"
+topic: "organization"
+tags:
+  - "Yinelenen Dosyalar"
+  - "Dosya Düzenleme"
+tldr: "macOS'ta genel amaçlı bir yinelenen dosya bulucu yoktur. Finder olası kopyaları boyuta göre öne çıkarabilir, tek satırlık bir Terminal hash kontrolü adı ne olursa olsun birebir kopyaları bulur, Photos'un kendi Duplicates albümü vardır, büyük arşivler için özel bulucular kullanılır, Zush ise birebir kopyaları yeniden adlandırma sırasında temizler; böylece temizlik zaten yapacağınız bir işin parçası olur."
+reviewed: "2026-11-13"
+---
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+
+Kısa cevap: macOS genel amaçlı bir yinelenen dosya bulucuyla gelmez. Finder olası kopyaları boyuta göre gruplayabilir, tek bir Terminal komutu dosya içeriklerini karşılaştırıp adları ne olursa olsun birebir kopyaları listeler, Photos uygulamasında fotoğraf arşiviniz için yerleşik bir Duplicates albümü bulunur, büyük koleksiyonlar için özel uygulamalar vardır, [Zush](/) ise bir yeniden adlandırma sırasında birebir kopyaları Çöp Sepeti'ne taşıyabilir.
+
+Aşağıda beş yöntem var; çoğu kişinin denemesi gereken sırayla.
+
+<BlogProductIntro
+  title="Aynı klasörde hem kopyalar hem kötü dosya adları mı var?"
+  description="Zush her dosyayı okur, ona arayıp bulabileceğiniz bir ad verir ve aynı işlemde birebir kopyaları tespit eder. Kopyalar adlarını koruyabilir, adlarında işaretlenebilir ya da Çöp Sepeti'ne taşınabilir."
+  links={[
+    { href: '/remove-duplicate-files', label: 'Yinelenen dosyaları kaldırın' },
+    { href: '/mac', label: 'Mac için yapay zekâlı dosya yeniden adlandırıcı' },
+    { href: '/docs/duplicates', label: 'Yinelenen dosyalar belgeleri' },
+    { href: '/blog/files-named-copy-1-2-duplicates', label: 'Dosyalar neden copy ve (1) adını alır' },
+  ]}
+/>
+
+## Mac'te kopyalar neden birikir
+
+Neredeyse hepsi dört kaynaktan gelir. Birincisi İndirilenler: Safari ve Chrome mevcut dosyanın üzerine yazmak yerine `(1)` ekler. İkincisi Mesajlar ve Mail: aynı ek iki farklı günde kaydedilir. Üçüncüsü harici diskler: bir klasör diske kopyalanır, sonra geri kopyalanır. Dördüncüsü de Finder'ın kendisi: Duplicate komutu tek tuş uzaklıktadır ve kopya, adı `copy` ile biten bir dosya olarak klasörde kalır.
+
+Hepsinin ortak noktası, kopyanın orijinalle bayt bayt aynı olup farklı bir ada sahip olmasıdır. Bu önemlidir, çünkü aşağıdaki yöntemlerden hangisinin onu gerçekten bulacağını bu belirler.
+
+## Yöntem 1: Boyuta göre sıralanmış Finder
+
+Kurulum yok, komut yok; içeriğini kabaca bildiğiniz bir klasör için yeterli.
+
+1. Klasörü açın ve Command-2 ile List görünümüne geçin.
+2. View, Show View Options yolunu izleyin ve sütun yoksa Size seçeneğini işaretleyin.
+3. Sıralamak için Size sütununa tıklayın.
+4. Listeyi yukarıdan aşağı inceleyin. Yan yana duran, boyutu tam olarak aynı dosyalar adaylarınızdır.
+
+Smart Folder aynı işi daha geniş bir alanda yapar. File, New Smart Folder yolunu izleyin, ardından Kind is Document ve Size is greater than 10 MB gibi ölçütler ekleyin, klasörü kaydedin ve sonucu boyuta göre sıralayın.
+
+Aynı boyuttaki iki dosya mutlaka aynı değildir; bu yüzden silmeden önce kontrol edin. Dışa aktarılmış görsellerde ve aynı şablondan çıkan belgelerde bayt sayısının eşit olması sık görülür. Bu yöntem, kopyanın yeniden kaydedilip birkaç bayt farklı hale geldiği her çifti de kaçırır.
+
+## Yöntem 2: Terminal'de hash kontrolü
+
+Soruyu gerçekten yanıtlayan yöntem bu. Her dosyanın içeriğini karşılaştırır ve adları tamamen yok sayar; böylece `notes.txt`, `notes (1).txt` ve `sub/copy.txt` tek bir grup olarak görünür.
+
+Şu üç satırı çalıştırın; `~/Downloads` yerine kontrol etmek istediğiniz klasörü yazın:
+
+```bash
+find ~/Downloads -type f -print0 | xargs -0 shasum -a 256 | sort > /tmp/hashes.txt
+awk '{print $1}' /tmp/hashes.txt | uniq -d > /tmp/dupes.txt
+grep -F -f /tmp/dupes.txt /tmp/hashes.txt
+```
+
+İlk satır, klasördeki ve alt klasörlerindeki her dosya için bir SHA-256 sağlama toplamı hesaplar. İkinci satır yalnızca birden fazla kez görünen sağlama toplamlarını tutar. Üçüncü satır, sağlama toplamı bu listede bulunan her dosyayı gruplanmış halde yazdırır; aynı hash'lerden oluşan her blok bir kopya kümesidir.
+
+Çıktı şöyle görünür:
+
+```
+2f961146…aada4  /Users/you/Downloads/notes (1).txt
+2f961146…aada4  /Users/you/Downloads/notes.txt
+2f961146…aada4  /Users/you/Downloads/sub/copy.txt
+```
+
+Hiçbir şey silinmez. Komutlar yalnızca okur; bu yüzden önemsediğiniz bir klasörde bile ilk bakış için güvenlidir. Yazdırılan listeye bakarak elle silin ya da ne aradığınızı öğrendikten sonra Finder'da silin.
+
+İki uyarı var. Büyük bir video klasörü biraz zaman alır, çünkü her baytın okunması gerekir. Ayrıca komut takma adları izlemez ve hiçbir şeyi atlamaz; tüm ana klasörünüze yönelttiğinizde Library klasörünü de tarar. Bunun yerine gerçek bir klasörü hedefleyin.
+
+## Yöntem 3: Photos Duplicates albümü
+
+Kopyalar Finder klasörlerinde değil de fotoğraf arşivinizdeyse yukarıdaki bölümleri bırakın. Photos, macOS Ventura'dan beri bu işi kendisi yapıyor: Photos'u açın, kenar çubuğunda Utilities altındaki Duplicates öğesini bulun ve bulduklarını birleştirin. Birleştirme en yüksek kaliteli sürümü tutar; anahtar sözcükleri, favorileri ve albüm üyeliklerini korur.
+
+Albüm yalnızca arşivi kapsar. `~/Pictures` içinde sıradan dosya olarak duran ya da harici bir diskteki fotoğrafları görmez.
+
+## Yöntem 4: Özel bir kopya bulucu
+
+On binlerce dosya söz konusuysa amaca yönelik bir uygulamayla çalışmak Terminal listesinden daha hızlıdır; bunun nedeni taramadan çok gözden geçirme adımıdır. Gemini, CleanMyMac, Duplicate File Finder ve açık kaynaklı dupeGuru içerik tabanlı eşleştirme yapar; birçoğu hash yönteminin yapamadığı benzer görsel eşleştirmeyi de sunar.
+
+Herhangi birini satın almadan önce taramadan sonra ne olduğuna bakın. Her grubun önizlemesi, açık bir onay adımı ve dosyayı hemen silmek yerine Çöp Sepeti'ne taşıma seçeneği arayın. Kazalar otomatik seçim özelliklerinden çıkar: bu özellikler, saklanacak dosyayı sizin yazmadığınız kurallara göre seçer.
+
+Bu uygulamalar tek bir iş yapar ve iş bitince devreden çıkar. Klasörün yeniden adlandırılması, sıralanması veya dosyalanması da gerekiyorsa o iş hâlâ önünüzdedir.
+
+## Yöntem 5: Yeniden adlandırırken kopyaları temizleyin
+
+Kopyaların biriktiği klasörler genellikle `scan_0041 (1).pdf` ve `IMG_2291 copy.png` gibi adlarla dolu klasörlerdir. İki sorunun kökü aynıdır ve ikisi de tek seferde çözülebilir.
+
+Bir Zush Template'inde Detect duplicate files seçeneğini açtığınızda kopyalar, analiz başlamadan önce içeriklerine göre belirlenir. Listede her biri eşleştiği dosyayla etiketlenir; böylece herhangi bir işlemi onaylamadan önce eşleşmeleri görebilirsiniz.
+
+![Mac'te Zush, AI Rename listesinde tespit edilen kopyaları gösteriyor; her kopya hangi dosyanın aynısı olduğunu belirten bir etiket taşıyor](/images/showcase/macos/duplicates-keep-light.webp)
+
+Ardından kopyalara ne olacağını seçin:
+
+| Copies ayarı | Ne olur |
+|---|---|
+| Keep as is | Kopyaların işareti kaldırılır ve oldukları yerde aynen bırakılır. Orijinaller yeni adlarını alır. |
+| Mark in name | Her kopya, orijinalin yeni adını Duplicate Mark bloğu eklenmiş olarak alır; böylece kopyalar orijinallerinin yanında sıralanır. |
+| Move to Trash | Rename'e tıkladığınızda kopyalar Çöp Sepeti'ne gider; düğmenin yanında kaç dosya olduğu gösterilir. |
+
+![Move to Trash seçili Zush; her kopyada Moves to Trash etiketi ve Copies to Trash sayacı görünüyor](/images/showcase/macos/duplicates-trash-light.webp)
+
+İki ayrıntı göründüğünden daha önemlidir. Kopyalar yapay zekâya hiç gönderilmez; bu yüzden yarısı kopya olan bir klasörü işlemek temiz bir klasörden daha pahalıya gelmez. Ayrıca silmeler Activity'de yeniden adlandırmaların yanında kaydedilir; Çöp Sepeti'ni henüz boşaltmadıysanız Undo kopyaları özgün klasörlerine, özgün adlarıyla geri koyar.
+
+Adlar zaten iyiyse kullanabileceğiniz bir Remove Duplicates Template'i de var: tek bir Original Name bloğundan oluşur, bu yüzden hiçbir şey yeniden adlandırılmaz ve yalnızca birebir kopyalar temizlenir.
+
+![Zush AI Rename'deki Remove Duplicates Template'i: tek bir Original Name bloğu tüm dosya adlarını koruyor, üç birebir kopya Çöp Sepeti'ne taşınmak üzere ayarlanmış](/images/showcase/macos/duplicates-template-light.webp)
+
+<BlogCTA placement='inline' platform='mac' />
+
+## Hangi yöntemi kullanmalı
+
+| Durum | Yöntem |
+|---|---|
+| Tek bir klasör, içinde ne olduğunu kabaca biliyorsunuz | Boyuta göre sıralanmış Finder |
+| Kesin bir yanıt istiyorsunuz ve hiçbir şeyin silinmemesini istiyorsunuz | Terminal'de hash kontrolü |
+| Kopyalar Photos arşivinde | Photos'taki Duplicates albümü |
+| On binlerce dosya ya da birbirine benzeyen görseller | Özel bir kopya bulucu |
+| Klasördeki dosyaların gerçek adlara da ihtiyacı var | Yeniden adlandırın ve kopyaları aynı anda temizleyin |
+
+## Bir şey silmeden önce
+
+Önce yedek alın. Kopya temizliği toplu bir silme işlemidir ve insanlar saklamak istedikleri dosyaları en çok toplu silmelerde kaybeder.
+
+Dosyaları doğrudan silmek yerine Çöp Sepeti'ne gönderin ve Çöp Sepeti'ni birkaç gün boşaltmayın. Bu makalede anlatılan her kurtarma yolu, dosyaların hâlâ orada olmasına bağlıdır.
+
+Uygulama paketlerine dokunmayın. Bir Photos arşivi, bir Final Cut arşivi ve bir Lightroom kataloğu tek dosya gibi görünen klasörlerdir ve içlerindeki kopyalara çoğu zaman uygulama başvurur. Bunları, sahibi olan uygulamanın içinden temizleyin.
+
+İki kopyanın bilerek tutulduğu klasörlerde de dikkatli olun: bir çalışma kopyası ve bir arşiv kopyası ya da iki ayrı müşteri altında dosyalanmış aynı sözleşme gibi. Duplicate of etiketleri ve önizleme bunun için var; bir toplu işlemi uygulamadan önce onları okuyun.
+
+## SSS
+
+### macOS'ta yerleşik bir yinelenen dosya bulucu var mı?
+
+Genel dosyalar için yok. Photos uygulaması kendi arşivindeki kopyaları bulur, Music de yinelenen parçaları gösterebilir; ama Finder'da belgeler, indirilenler veya harici diskteki dosyalar için eşdeğer bir özellik yoktur.
+
+### Mac'te hiçbir şey yüklemeden yinelenen dosyaları nasıl bulurum?
+
+Yöntem 2'deki Terminal komutunu kullanın. Adları değil içerikleri karşılaştırır, eşleşen her grubu yazdırır ve diskte hiçbir şeyi değiştirmez. Boyuta göre sıralanmış Finder da işe yarar, ama yalnızca sonradan doğrulamanız gereken adayları bulur.
+
+### Bir kopya bulucu aynı sayfanın iki taramasını yakalar mı?
+
+Hayır. Tarayıcıdan her geçiş biraz farklı bir görüntü üretir; dosyalar aynı olmadığı için içerik kontrolü onları eşleştirmez. Bunları yalnızca benzer görsel eşleştirmesi olan araçlar gruplayabilir ve bu araçlar her çifti onaylamanızı ister.
+
+### Adı "copy" ya da "(1)" ile biten dosyaları silmek güvenli mi?
+
+Kontrol etmeden değil. Bu ek, yalnızca dosya kaydedilirken aynı adda bir dosyanın zaten var olduğunu gösterir; içerik tamamen farklı olabilir. Yeniden oluşturulmuş raporların ve dışa aktarımların indirilmesinde bu sık görülür. Önce içeriğe göre doğrulayın.
+
+### Kopyaların geri gelmesini nasıl önlerim?
+
+Çoğu tek bir klasöre, genellikle İndirilenler'e düşer. O klasörün birikmesine izin vermek yerine onu düzenli aralıklarla işleyin: kopyaları temizleyin, saklananlara arayıp bulabileceğiniz adlar verin ve onları dosyalayın. Daha geniş rutini [İndirilenler klasörü rehberi](/blog/how-to-organize-downloads-folder-mac) anlatıyor; [klasör izleme](/docs/folder-monitoring) ise yeni gelen dosyalara bir Template'i otomatik olarak uygulayabilir.
+
+### Bir kopya temizliğini geri alabilir miyim?
+
+Araca bağlıdır. Çöp Sepeti'ne gönderilen dosyaları elle geri sürükleyebilirsiniz. Zush'ta silmeler Activity'de yeniden adlandırmaların yanında kaydedilir ve Çöp Sepeti boşaltılana kadar Undo kopyaları özgün klasörlerine, özgün adlarıyla geri yükler.

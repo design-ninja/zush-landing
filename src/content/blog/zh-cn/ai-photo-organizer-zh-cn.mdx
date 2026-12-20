@@ -1,0 +1,72 @@
+---
+title: "AI 照片整理工具：用 AI 分类和重命名照片（2026）"
+description: "比较 Mac 和 Windows 上的 AI 照片整理方式：直接处理文件夹的 AI 重命名和分类与云端图库的区别，以及 RAW/HEIC 支持和离线本地 AI。"
+date: "2026-12-20"
+slug: "ai-photo-organizer-zh-cn"
+locale: "zh-cn"
+translationOf: "ai-photo-organizer"
+platform: "general"
+topic: "photos"
+tags:
+  - "照片"
+  - "AI 文件重命名"
+  - "文件整理"
+  - "自动化"
+tldr: "大多数 AI 照片整理工具会把你的照片锁在专有的云端图库或目录数据库里。如果你想要一个直接处理 Mac 和 Windows 上真实文件夹的 AI 照片整理工具，能按每张照片的内容重命名 IMG_4821.jpg 以及 RAW/HEIC 照片，按日常语言描述的规则把它们分到文件夹，检测重复文件，并支持离线本地 AI，那么 Zush 提供 50 次免费 AI 重命名，一次性许可证为 $48。"
+reviewed: "2026-12-02"
+---
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+简短回答：合适的 **AI 照片整理工具**取决于你想要的是**云端照片图库**（Apple Photos、Google Photos、Mylio、Excire），还是**在 Mac 和 Windows 的真实文件夹中保留整洁、可搜索的文件**。
+
+云端图库可以让你在它们自己的 App 里搜索“海滩上的狗”，但底层文件的名称仍然是 `IMG_4821.HEIC` 或 `DSC09112.ARW`。一旦你把文件夹分享给客户、把照片移到外置硬盘，或者在 Finder 和 File Explorer 中搜索，这些名称就毫无用处。[Zush](/rename-photos-with-ai) 采用以文件夹为中心的方式：它用 AI 读取每张照片，按主体和日期重命名，把混在一起的拍摄内容分到不同文件夹，找出重复文件，并支持完整的批量撤销。
+
+## 以文件夹为中心的 AI 照片整理工具与云端图库对比
+
+| 方式 | 示例 | 重命名磁盘上的真实文件 | 支持 RAW / HEIC / 外置硬盘 | 离线本地 AI | 价格 |
+|---|---|---|---|---|---|
+| **以文件夹为中心的 AI 整理工具** | **Zush** | **是**（`2026-08-14_lisbon-tram-28.jpg`） | **是**（JPG、PNG、HEIC、WebP、RAW、PSD） | **是**（Ollama / LM Studio） | 50 次免费重命名；$10/月或 $48 一次性买断（3 台设备） |
+| **系统内置图库** | Apple Photos、Windows 照片 | 否（仅限内部图库） | 有限 / 锁定在图库内 | 仅设备端搜索 | 免费（iCloud/OneDrive 存储空间另计） |
+| **桌面 DAM / 目录软件** | Excire Foto、Lightroom、Mylio | 主要是关键词标签 / 附属文件 | 是 | 是（视软件而定） | $10–$20/月或 $199+ 许可证 |
+
+## 好用的 AI 照片整理工具实际上要具备什么
+
+1. **随照片一起走的描述性文件名：** 把 `IMG_4821.HEIC` 改成 `2026-08-14_lisbon-tram-28-sunset.heic`，意味着 Spotlight、Windows 搜索、Dropbox、Google Drive 以及任何客户都能找到这张照片，无需安装专门的目录 App。
+2. **无需编写复杂规则的自动文件夹分类：** 用日常语言描述你想要的结构（例如 *“按年份和地点给照片分组”* 或 *“把产品照片和幕后花絮照片分开”*），检查方案，然后应用。
+3. **整理前先检测重复文件：** 在 AI Rename 中找出完全相同的副本，不必为多余的文件消耗额度。
+4. **原生支持相机格式：** 真实的照片库里混着手机拍的 HEIC、JPEG、PNG 和相机 RAW 文件（CR2、CR3、NEF、ARW、DNG）。
+5. **预览和持久的撤销：** 不要信任那些悄无声息地移动或重命名 500 张照片的整理工具。每一批操作都应显示完整的前后对比预览，并能在 **Rename History** 中随时还原。
+
+<BlogProductIntro
+  title="想要一个能整理你实际文件夹的 AI 照片整理工具？"
+  description="Zush 在 Mac 和 Windows 上按内容和 EXIF 日期重命名并分类 JPG、HEIC、PNG 和 RAW 照片，提供预览、重复文件检测和批量撤销。"
+  links={[
+    { href: '/rename-photos-with-ai', label: '用 AI 重命名照片' },
+    { href: '/for-photographers', label: '面向摄影师的 Zush' },
+    { href: '/ai-file-organizer', label: 'AI 文件整理工具' },
+    { href: '/ai-file-sorter', label: 'AI 文件分类工具' },
+  ]}
+/>
+
+## 如何用 Zush 整理杂乱的照片文件夹（4 个步骤）
+
+1. **把照片文件夹拖进 Zush**，支持 [Mac](/mac) 和 [Windows](/windows)（或者把 **Monitor** 指向相机导入文件夹）。
+2. **使用 [Naming Blocks](/docs/naming-blocks) 选择一个 Template：** 将 `EXIF Date`（或 `Created Date`）与 `AI Title` 组合，例如 `2026-08-14_golden-gate-bridge-fog.jpg`。
+3. **开启 AI Folder Sorting（可选）：** 让 Zush 自动为这批照片分组，或者输入一条日常语言的分类规则，例如 *“先按年份分组，再按活动或地点分组。”*
+4. **预览并应用：** 检查每个新文件名和目标文件夹，然后一键应用。所有操作都会记录在 **Rename History** 中，可以立即批量撤销。
+
+如需按平台比较，请参阅 [Mac 上最好的照片整理软件](/blog/best-photo-organizing-software-mac)和 [Windows 11 上最好的照片整理工具](/blog/best-photo-organizer-windows-11)。
+
+<BlogExampleBanner task="photo" platform="general" />
+
+## 常见问题
+
+### AI 照片整理工具会覆盖 EXIF 元数据吗？
+不会。用 Zush 重命名和分类照片，只会更改磁盘上的文件名和文件夹路径，嵌入的 EXIF 相机数据、拍摄时间戳和 GPS 元数据都保持不变。
+
+### 可以完全离线整理私人家庭照片或客户照片吗？
+可以。除了 Zush Cloud AI 和 BYOK，Zush 还支持 **Ollama** 和 **LM Studio**，图像分析可以 100% 在你的 Mac 或 Windows PC 上本地运行，照片不会离开你的设备。
+
+### Zush 能处理 RAW 照片和 iPhone 的 HEIC 文件吗？
+能。Zush 可以读取 iPhone 的 HEIC 图片和相机 RAW 格式，也支持 JPG、PNG、WebP 和设计文件，并且既能处理内部文件夹，也能处理外置硬盘。

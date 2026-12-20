@@ -1,0 +1,132 @@
+---
+title: "Rinominare gli screenshot su Windows 11 (uno o tutti)"
+description: "Rinomina uno screenshot su Windows 11 con F2 o lo Strumento di cattura, o tutta la cartella Screenshot in base al contenuto con l'AI, anche in automatico."
+date: "2026-12-20"
+slug: "rename-screenshots-automatically-windows-it"
+locale: "it"
+translationOf: "rename-screenshots-automatically-windows"
+platform: "windows"
+topic: "screenshots"
+tags:
+  - "Rinomina file con AI"
+  - "Screenshot"
+  - "Denominazione dei file"
+  - "File Explorer"
+tldr: "Gli screenshot di Windows sono tra i candidati migliori per l'automazione, perché i nomi predefiniti sono inutili e la cartella è sempre la stessa. La rinomina con AI trasforma file con un timestamp in riferimenti descrittivi e facili da cercare."
+reviewed: "2026-10-08"
+---
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+Risposta rapida: per rinominare automaticamente gli screenshot di Windows, punta [Zush](/windows) sulla cartella Immagini/Screenshot. Controlla un piccolo gruppo di file, poi attiva il monitoraggio così le nuove catture ricevono nomi descrittivi basati sul contenuto. Rename History ti permette di ripristinare i nomi originali se un risultato non ti convince.
+
+Su Windows gli screenshot sono facili da catturare e difficili da ritrovare. Tutto il problema è qui.
+
+I nomi di file predefiniti vanno bene per salvare un file, ma sono pessimi per riutilizzarlo. Dopo un mese, `Screenshot 2026-04-23 141104.png` non ti dice se mostra una segnalazione di bug, una pagina dei prezzi, una bozza in Figma o il grafico di una dashboard.
+
+Se gli screenshot fanno parte del tuo lavoro di tutti i giorni, la rinomina automatica è una delle pulizie più utili che puoi fare su Windows.
+
+<BlogProductIntro
+  title="Screenshot che si accumulano con nomi a timestamp?"
+  description="Zush per Windows rinomina le catture in base a ciò che si vede sullo schermo e può monitorare la cartella, così le anteprime di File Explorer non sono più l'unico modo per trovarne una."
+  links={[
+    { href: '/rename-screenshots-with-ai', label: 'Rinominare gli screenshot' },
+    { href: '/windows', label: 'Rinomina file con AI per Windows' },
+    { href: '/ai-file-organizer', label: 'Organizzatore di file con AI' },
+    { href: '/docs/folder-monitoring', label: 'Monitoraggio delle cartelle' },
+  ]}
+/>
+
+## Perché gli screenshot sono ideali da automatizzare
+
+Gli screenshot hanno tre caratteristiche utili:
+
+- arrivano spesso
+- i loro nomi predefiniti sono sempre ugualmente scadenti
+- la cartella di solito è abbastanza circoscritta da rendere l'automazione sicura
+
+Questo li rende perfetti per una rinomina basata sul contenuto con il monitoraggio attivo.
+
+## Com'è fatto un buon nome per uno screenshot
+
+Un buon nome per uno screenshot è:
+
+- descrittivo
+- abbastanza corto da leggerlo a colpo d'occhio in File Explorer
+- facile da cercare in seguito
+- coerente con il resto del tuo archivio
+
+Esempi:
+
+- `stripe-dashboard-revenue-monthly-view.png`
+- `figma-mobile-checkout-screen.png`
+- `slack-client-approval-thread.png`
+- `windows-settings-bluetooth-panel.png`
+
+È molto più utile di un timestamp.
+
+![Vista AI Rename di Zush per Windows con molti screenshot pronti a ricevere nomi descrittivi](/images/showcase/windows/batch-rename-light.webp)
+
+## Come rinominare uno screenshot su Windows 11
+
+Per uno o due file basta File Explorer:
+
+1. Apri **Immagini › Screenshot**, dove Win + Stamp salva le catture, oppure la cartella in cui salva lo Strumento di cattura.
+2. Seleziona lo screenshot e premi **F2**, oppure fai clic con il pulsante destro e scegli **Rinomina**.
+3. Digita il nuovo nome, mantieni l'estensione `.png` e premi **Invio**.
+
+Per dare un nome a una cattura mentre la fai, scatta lo screenshot con lo Strumento di cattura, premi **Ctrl + S** e digita un nome nella finestra di salvataggio. Windows non ha un'impostazione per cambiare lo schema predefinito `Screenshot (12).png` o `Screenshot 2026-06-03 104217.png`, quindi rinominare a mano gli arretrati diventa presto lento. È qui che aiuta rinominare l'intera cartella in base al contenuto.
+
+<BlogExampleBanner task="screenshot" platform="windows" />
+
+## Il flusso di lavoro su Windows con Zush
+
+La configurazione pratica è semplice:
+
+1. punta il [programma per rinominare file con AI per Windows](/windows) sulla cartella degli screenshot
+2. controlla prima un piccolo gruppo di file
+3. applica la rinomina
+4. attiva il monitoraggio così i nuovi screenshot vengono rinominati appena arrivano
+
+Una volta attivo, il disordine degli screenshot smette di crescere.
+
+## Quando è più utile
+
+### Lavoro di prodotto e design
+
+Riferimenti dell'interfaccia, screenshot di bug e iterazioni di design diventano molto più facili da trovare se il nome del file descrive la schermata invece del momento della cattura.
+
+### Ricerca e documentazione
+
+Se raccogli screenshot per articoli, note per i clienti o documentazione interna, i nomi descrittivi ti fanno risparmiare tempo ogni volta che torni nella cartella.
+
+### Vendite, operazioni e amministrazione
+
+Ricevute, moduli, dashboard, pannelli delle impostazioni e conversazioni di approvazione sono tutti flussi di lavoro pieni di screenshot, in cui poterli cercare in seguito fa la differenza.
+
+## Come si inserisce in un sistema più ampio su Windows
+
+L'automazione degli screenshot funziona meglio come parte di un sistema di pulizia più ampio:
+
+- gli screenshot ricevono automaticamente nomi descrittivi
+- i download vengono riordinati a parte
+- PDF e scansioni ricevono nomi basati sul documento
+- una convenzione di denominazione semplice mantiene tutto coerente
+
+Se stai costruendo il sistema completo, continua con [Rinominare automaticamente i file su Windows](/blog/auto-rename-files-windows-guide) e [Come organizzare la cartella Download su Windows](/blog/organize-downloads-folder-windows).
+
+Per le altre cartelle, leggi [come organizzare automaticamente i file su Windows 11](/blog/organize-files-automatically-windows-11).
+
+## Domande frequenti
+
+### Su Windows serve una guida dedicata agli screenshot invece di una guida generica alla rinomina?
+
+Sì, perché il disordine degli screenshot si comporta in modo diverso dai normali download. I nomi dei file sono sempre ugualmente scadenti e la cartella resta la stessa, il che rende l'automazione particolarmente efficace.
+
+### Conviene rinominare gli screenshot uno alla volta o in blocco?
+
+Usa la rinomina in blocco per smaltire gli arretrati, poi attiva il monitoraggio per i file futuri. Così hai sia la pulizia sia la prevenzione.
+
+### E se i miei screenshot mescolano file di lavoro e personali?
+
+Si può fare comunque, ma inizia con una configurazione in cui controlli i risultati prima di attivare il monitoraggio senza supervisione. Quando ti fidi dei risultati, lascialo attivo.

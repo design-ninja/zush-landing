@@ -1,0 +1,119 @@
+---
+title: "Dubbele foto's op Mac: exacte kopieën en gelijkende foto's"
+description: "Duplicaten in Foto's, een inhoudscontrole voor losse bestanden en gelijkende foto's schiften zijn drie aparte taken. Zo kies je het juiste hulpmiddel."
+date: "2026-12-20"
+slug: "find-duplicate-photos-mac-nl"
+locale: "nl"
+translationOf: "find-duplicate-photos-mac"
+platform: "mac"
+topic: "photos"
+tags:
+  - "Dubbele bestanden"
+  - "Foto's"
+tldr: "Foto's heeft een ingebouwd album Duplicaten dat kopieën in de bibliotheek samenvoegt en hun metadata bewaart. Losse afbeeldingen in Finder hebben een controle op inhoud nodig, die exacte kopieën zoals IMG_2291 copy.png vindt, maar nooit twee gelijkende foto's aan elkaar koppelt. Bijna identieke opnamen schiften is een aparte taak, en die doe je altijd met de hand."
+reviewed: "2026-11-13"
+---
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+
+Kort antwoord: staan de foto's in de bibliotheek van Foto's, open dan het album Duplicaten in Foto's en voeg samen wat de app vindt. Zijn het gewone bestanden in Finder-mappen, dan koppelt een controle op inhoud de exacte kopieën, en voor foto's die alleen op elkaar lijken heb je een app nodig die afbeeldingen vergelijkt. Dit zijn drie aparte hulpmiddelen, omdat ze drie aparte problemen oplossen.
+
+<BlogProductIntro
+  title="Fotomappen vol IMG_-namen en kopieën?"
+  description="Zush geeft foto's een naam op basis van wat erop staat en herkent de exacte kopieën in dezelfde batch, zodat IMG_2291 copy.png als kopie van IMG_2291.png wordt herkend, wat de namen ook zeggen."
+  links={[
+    { href: '/rename-photos-with-ai', label: "Foto's hernoemen met AI" },
+    { href: '/docs/duplicates', label: 'Documentatie over dubbele bestanden' },
+    { href: '/blog/best-ways-to-organize-photos-on-mac', label: "Foto's ordenen op een Mac" },
+    { href: '/blog/why-your-photos-are-named-img-and-how-to-fix-it', label: "Waarom foto's IMG_ heten" },
+  ]}
+/>
+
+## Drie problemen met dezelfde naam
+
+**Exacte kopieën.** Hetzelfde afbeeldingsbestand dat twee keer is bewaard. `IMG_2291.png` en `IMG_2291 copy.png`, een map die twee keer van een kaartlezer is geïmporteerd, een schijf die heen en terug is gekopieerd. De bestanden zijn byte voor byte identiek en een ervan is overbodig.
+
+**Dubbelen in de bibliotheek.** Dezelfde foto die meer dan eens in Foto's is geïmporteerd, soms in verschillende formaten of vanaf verschillende apparaten. Foto's weet hiervan.
+
+**Gelijkende foto's.** Zes opnamen van hetzelfde tafereel, een bewerking die naast het origineel is bewaard, een JPEG-export van een RAW-bestand. Geen twee van deze bestanden zijn gelijk. Kiezen welke je houdt, is een kwestie van oordelen welke opname het best is, en geen enkel hulpmiddel maakt die keuze goed.
+
+De meeste frustratie bij het opruimen van foto's komt doordat een hulpmiddel dat voor een van deze problemen is gemaakt, op een ander probleem wordt losgelaten.
+
+## Dubbelen in de bibliotheek van Foto's
+
+Foto's regelt dit zelf sinds macOS Ventura. Open Foto's, zoek Duplicaten in de navigatiekolom onder Hulpmiddelen en bekijk wat de app heeft verzameld.
+
+Het belangrijkste is dat je samenvoegt in plaats van verwijdert: Foto's houdt de versie met de hoogste kwaliteit en neemt trefwoorden, favorieten, bijschriften en albumlidmaatschap over van de kopieën die verdwijnen. Als je hetzelfde met de hand in Finder opruimt, gaat dat allemaal verloren.
+
+Het album ziet alleen wat in de bibliotheek staat. Afbeeldingen die als gewone bestanden in `~/Pictures` staan, op een externe schijf of in een map met exports, ziet het niet.
+
+## Exacte kopieën in Finder-mappen
+
+Vergelijk bij losse bestanden de inhoud. Deze drie regels tonen elke exacte kopie in een map en veranderen niets:
+
+```bash
+find ~/Pictures/Exports -type f -print0 | xargs -0 shasum -a 256 | sort > /tmp/hashes.txt
+awk '{print $1}' /tmp/hashes.txt | uniq -d > /tmp/dupes.txt
+grep -F -f /tmp/dupes.txt /tmp/hashes.txt
+```
+
+Bestanden die samen worden getoond, zijn dezelfde afbeelding, hoe ze ook heten. Bestanden die niet worden getoond, zijn verschillende afbeeldingen, ook als ze er op het scherm identiek uitzien.
+
+Die tweede zin is waar fotobibliotheken mensen verrassen. Een afbeelding draaien, een trefwoord aan de metadata toevoegen of hem opnieuw exporteren op hetzelfde formaat herschrijft allemaal het bestand, dus de hash verandert. De paren die een controle op inhoud vindt, zijn kopieën in strikte zin: iets heeft het bestand gekopieerd zonder het aan te raken.
+
+## Gelijkende foto's vragen een ander hulpmiddel
+
+Voor bijna identieke opnamen heb je een app nodig die afbeeldingen vergelijkt in plaats van bytes. Gemini 2 en de afbeeldingsmodus van dupeGuru doen dat allebei, met een instelbare drempel voor gelijkenis.
+
+Reken erop dat je elke groep moet nakijken. Een drempel die ruim genoeg is voor serieopnamen, is ook ruim genoeg om twee verschillende foto's van dezelfde kamer te koppelen, en geen enkele instelling ontloopt die afweging. Verwijder naar de prullenmand, laat de prullenmand een paar dagen staan en wees voorzichtig met functies die voor jou kiezen welke foto blijft.
+
+## Kopieën opruimen terwijl je de namen verbetert
+
+Fotomappen hebben meestal beide problemen: dubbelen, en namen die niets zeggen. `IMG_2291.png` vertelt je niets over wat er op de foto staat, en daarom is de map lastig te doorzoeken en ziet niemand de kopie die ernaast staat.
+
+[Zush](/rename-photos-with-ai) pakt beide aan in één batch. Detect duplicate files koppelt kopieën op inhoud, geeft elke kopie een label met het bestand waarmee ze overeenkomt en houdt ze helemaal buiten de analyse, zodat een map die voor een derde uit kopieën bestaat niets extra kost om te verwerken.
+
+![Zush toont in de bestandslijst dat IMG_2291 copy.jpg is herkend als kopie van IMG_2291.jpg](/images/showcase/macos/duplicates-mark-light.webp)
+
+In de schermafbeelding hierboven krijgen de kopieën de nieuwe naam van het origineel met een Duplicate Mark erbij, dus `IMG_2291 copy.jpg` wordt `Bridal Portrait With Wedding Dress And Ring DUPLICATE.jpg` en staat gesorteerd naast het origineel. De twee andere opties zijn de kopieën ongemoeid laten, of ze naar de prullenmand verplaatsen wanneer de batch wordt toegepast, waarbij de verwijderingen in Activity worden vastgelegd zodat Undo ze kan terugzetten.
+
+Dit herkent alleen exacte kopieën. Zush vergelijkt niet hoe sterk twee foto's op elkaar lijken, schift geen serieopnamen en vervangt de bibliotheek van Foto's niet: albums, gezichten en bewerkingen blijven waar ze zijn.
+
+<BlogCTA placement='inline' platform='mac' />
+
+## Welk hulpmiddel voor welke map
+
+| Waar de foto's staan | Gebruik |
+|---|---|
+| De bibliotheek van Foto's | Het album Duplicaten in Foto's |
+| Finder-mappen, exacte kopieën | Een controle op inhoud, of een hernoemronde die kopieën opruimt |
+| Finder-mappen, gelijkende foto's | Gemini 2 of de afbeeldingsmodus van dupeGuru |
+| Een kaart of schijf die je net hebt geïmporteerd | Controleer op kopieën vóór het importeren, niet erna |
+
+## Twee dingen waar je beter van afblijft
+
+**Het bibliotheekpakket van Foto's.** Het ziet eruit als één bestand en gedraagt zich als een map. De afbeeldingen erin worden door een database gebruikt, dus als je er met de hand een verwijdert, raakt de bibliotheek beschadigd. Ruim op vanuit Foto's.
+
+**Gecatalogiseerde originelen.** Lightroom en Capture One volgen bestanden via hun pad. Een origineel buiten de app verplaatsen of verwijderen laat een verbroken koppeling in de catalogus achter. Doe dat werk via de app waar de bestanden bij horen.
+
+## Veelgestelde vragen
+
+### Heeft macOS een zoekfunctie voor dubbele foto's?
+
+Ja, voor de bibliotheek van Foto's. Het album Duplicaten verschijnt onder Hulpmiddelen in de navigatiekolom en voegt kopieën samen, waarbij de beste versie en de metadata bewaard blijven. Afbeeldingen in gewone mappen ziet het niet.
+
+### Waarom toont Foto's geen album Duplicaten?
+
+Het album verschijnt pas als Foto's dubbelen heeft gevonden, en het analyseren van een grote bibliotheek kost tijd, meestal terwijl de Mac niet in gebruik is en aan de stroom hangt. Een leeg resultaat betekent dat er niets is gevonden, niet dat de functie ontbreekt.
+
+### Vindt een app voor dubbele bestanden twee foto's van hetzelfde onderwerp?
+
+Alleen een app die is gebouwd om vergelijkbare afbeeldingen te zoeken, en die vraagt je elk paar te bevestigen. Een controle op inhoud koppelt bestanden met dezelfde gegevens, dus twee aparte keren op de ontspanknop drukken levert nooit een paar op.
+
+### Is een JPEG-export een kopie van het RAW-bestand?
+
+Niet voor deze hulpmiddelen. Andere formaten betekenen andere gegevens, en de meeste fotografen bewaren bewust allebei. Dat paar beheer je met namen en mappen, niet door dubbelen te verwijderen.
+
+### Hoe voorkom ik dat ik dezelfde foto's twee keer importeer?
+
+Importeer in de bibliotheek van Foto's in plaats van de inhoud van de kaart naar mappen te kopiëren, want Foto's controleert bij het importeren op dubbelen. Werk je met mappen, importeer dan per kaart in een map met een datum, zodat een tweede import van dezelfde kaart op een duidelijke plek terechtkomt in plaats van tussen de rest te verdwijnen.

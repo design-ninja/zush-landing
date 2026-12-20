@@ -1,0 +1,72 @@
+---
+title: "AI 사진 정리 프로그램: AI로 사진 분류하고 이름 바꾸기 (2026)"
+description: "Mac과 Windows용 AI 사진 정리 방식을 비교합니다. 폴더 중심의 AI 이름 변경 및 분류와 클라우드 갤러리, RAW/HEIC 지원, 오프라인 로컬 AI까지 살펴봅니다."
+date: "2026-12-20"
+slug: "ai-photo-organizer-ko"
+locale: "ko"
+translationOf: "ai-photo-organizer"
+platform: "general"
+topic: "photos"
+tags:
+  - "사진"
+  - "AI 파일 이름 변경"
+  - "파일 정리"
+  - "자동화"
+tldr: "대부분의 AI 사진 정리 프로그램은 사진을 자체 클라우드 갤러리나 카탈로그 데이터베이스 안에 가둡니다. Mac과 Windows의 실제 폴더에서 바로 작동하는 AI 사진 정리 프로그램을 원한다면 Zush를 사용해 보세요. IMG_4821.jpg나 RAW/HEIC 촬영본의 이름을 사진에 담긴 내용으로 바꾸고, 일상적인 문장으로 쓴 규칙에 따라 폴더로 분류하고, 중복 파일을 찾아내며, 오프라인 로컬 AI도 지원합니다. AI 이름 변경 50회는 무료이고, 1회 결제 라이선스는 $48입니다."
+reviewed: "2026-12-02"
+---
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+간단한 답: 어떤 **AI 사진 정리 프로그램**이 맞는지는 **클라우드 사진 갤러리**(Apple Photos, Google Photos, Mylio, Excire)를 원하는지, 아니면 **Mac과 Windows의 실제 폴더 안에 깔끔하고 검색 가능한 파일**을 원하는지에 달려 있습니다.
+
+클라우드 갤러리에서는 자체 앱 안에서 "해변의 강아지"를 검색할 수 있지만, 실제 파일 이름은 여전히 `IMG_4821.HEIC`나 `DSC09112.ARW`입니다. 고객과 폴더를 공유하거나, 사진을 외장 드라이브로 옮기거나, Finder와 File Explorer에서 검색하는 순간 이런 이름은 쓸모가 없어집니다. [Zush](/rename-photos-with-ai)는 폴더 중심 방식을 택합니다. AI로 각 사진을 읽고, 피사체와 날짜로 이름을 바꾸고, 섞여 있는 촬영본을 폴더로 분류하고, 중복 파일을 잡아내며, 일괄 작업 전체를 되돌릴 수 있습니다.
+
+## 폴더 중심 AI 사진 정리 프로그램과 클라우드 갤러리 비교
+
+| 방식 | 예시 | 디스크의 실제 파일 이름 변경 | RAW / HEIC / 외장 드라이브 지원 | 오프라인 로컬 AI | 가격 |
+|---|---|---|---|---|---|
+| **폴더 중심 AI 정리 프로그램** | **Zush** | **예** (`2026-08-14_lisbon-tram-28.jpg`) | **예** (JPG, PNG, HEIC, WebP, RAW, PSD) | **예** (Ollama / LM Studio) | 이름 변경 50회 무료, 월 $10 또는 1회 $48(기기 3대) |
+| **OS 기본 갤러리** | Apple Photos, Windows Photos | 아니요(내부 보관함만) | 제한적 / 보관함에 묶임 | 기기 내 검색만 | 무료(iCloud/OneDrive 저장 공간은 별도) |
+| **데스크톱 DAM / 카탈로그** | Excire Foto, Lightroom, Mylio | 주로 키워드 태그 / 사이드카 파일 | 예 | 예(제품마다 다름) | 월 $10–$20 또는 $199 이상 라이선스 |
+
+## 실제로 좋은 AI 사진 정리 프로그램의 조건
+
+1. **사진과 함께 따라다니는 설명적인 파일 이름:** `IMG_4821.HEIC`를 `2026-08-14_lisbon-tram-28-sunset.heic`로 바꾸면 Spotlight, Windows Search, Dropbox, Google Drive는 물론 어떤 고객이든 별도의 카탈로그 앱을 설치하지 않고도 사진을 찾을 수 있습니다.
+2. **복잡한 규칙을 작성하지 않아도 되는 자동 폴더 분류:** 원하는 구조를 일상적인 문장으로 설명하고(예: *"연도와 장소별로 사진을 묶어 줘"* 또는 *"제품 사진과 비하인드 사진을 분리해 줘"*), 계획을 검토한 뒤 적용합니다.
+3. **정리하기 전에 중복 파일 감지:** AI Rename 안에서 완전히 같은 사본을 잡아내므로, 불필요한 파일에 크레딧을 쓰지 않습니다.
+4. **카메라 형식 기본 지원:** 실제 사진 보관함에는 휴대폰 HEIC, JPEG, PNG, 카메라 RAW 파일(CR2, CR3, NEF, ARW, DNG)이 섞여 있습니다.
+5. **미리보기와 언제든 가능한 실행 취소:** 사진 500장을 아무 표시 없이 옮기거나 이름을 바꾸는 정리 프로그램은 믿지 마세요. 모든 일괄 작업은 변경 전후를 전부 미리 보여 주고, **Rename History**에서 되돌릴 수 있어야 합니다.
+
+<BlogProductIntro
+  title="실제 폴더를 정리해 주는 AI 사진 정리 프로그램을 찾고 있나요?"
+  description="Zush는 Mac과 Windows에서 JPG, HEIC, PNG, RAW 사진을 내용과 EXIF 날짜에 따라 이름을 바꾸고 분류합니다. 미리보기, 중복 파일 감지, 일괄 실행 취소를 지원합니다."
+  links={[
+    { href: '/rename-photos-with-ai', label: 'AI로 사진 이름 바꾸기' },
+    { href: '/for-photographers', label: '사진가를 위한 Zush' },
+    { href: '/ai-file-organizer', label: 'AI 파일 정리 도구' },
+    { href: '/ai-file-sorter', label: 'AI 파일 분류 도구' },
+  ]}
+/>
+
+## Zush로 어수선한 사진 폴더 정리하기 (4단계)
+
+1. [Mac](/mac) 또는 [Windows](/windows)용 **Zush에 사진 폴더를 끌어다 놓습니다**(또는 카메라 사진이 들어오는 가져오기 폴더에 **Monitor**를 지정합니다).
+2. **[Naming Blocks](/docs/naming-blocks)로 Template을 고릅니다:** `EXIF Date`(또는 `Created Date`)와 `AI Title`을 조합하면 `2026-08-14_golden-gate-bridge-fog.jpg` 같은 이름이 됩니다.
+3. **AI Folder Sorting 켜기(선택 사항):** Zush가 일괄 작업 파일을 자동으로 묶게 하거나, *"연도별로, 그다음 이벤트나 장소별로 묶어 줘"* 같은 분류 규칙을 일상적인 문장으로 입력합니다.
+4. **미리 보고 적용하기:** 새 파일 이름과 대상 폴더를 하나하나 확인한 다음 클릭 한 번으로 적용합니다. 모든 작업은 **Rename History**에 기록되어 일괄 작업을 바로 되돌릴 수 있습니다.
+
+플랫폼별 비교는 [Mac용 사진 정리 소프트웨어 추천](/blog/best-photo-organizing-software-mac)과 [Windows 11용 사진 정리 프로그램 추천](/blog/best-photo-organizer-windows-11)을 참고하세요.
+
+<BlogExampleBanner task="photo" platform="general" />
+
+## 자주 묻는 질문
+
+### AI 사진 정리 프로그램이 EXIF 메타데이터를 덮어쓰나요?
+아니요. Zush로 사진 이름을 바꾸고 분류하면 디스크의 파일 이름과 폴더 경로만 바뀌고, 파일에 담긴 EXIF 카메라 정보, 촬영 시각, GPS 메타데이터는 그대로 유지됩니다.
+
+### 개인 가족 사진이나 고객 사진을 완전히 오프라인으로 정리할 수 있나요?
+네. Zush는 Zush Cloud AI와 BYOK 외에도 **Ollama**와 **LM Studio**를 지원하므로, 이미지 분석을 Mac이나 Windows PC에서 100% 로컬로 실행할 수 있고 사진이 기기 밖으로 나가지 않습니다.
+
+### Zush는 RAW 사진과 iPhone HEIC 파일도 처리하나요?
+네. Zush는 JPG, PNG, WebP, 디자인 파일과 함께 iPhone HEIC 이미지와 카메라 RAW 형식을 읽으며, 내부 폴더와 외장 드라이브 모두에서 작동합니다.

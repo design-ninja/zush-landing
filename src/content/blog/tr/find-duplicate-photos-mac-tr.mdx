@@ -1,0 +1,119 @@
+---
+title: "Mac'te Kopya Fotoğraflar: Birebir Kopya ve Benzer Kareler"
+description: "Photos Duplicates albümü, dağınık dosyalar için içerik kontrolü ve benzer kareleri ayıklamak üç ayrı iştir. Hangi aracın hangisini çözdüğünü görün."
+date: "2026-12-20"
+slug: "find-duplicate-photos-mac-tr"
+locale: "tr"
+translationOf: "find-duplicate-photos-mac"
+platform: "mac"
+topic: "photos"
+tags:
+  - "Yinelenen Dosyalar"
+  - "Fotoğraflar"
+tldr: "Photos'ta arşiv içindeki kopyaları birleştiren ve meta verilerini koruyan yerleşik bir Duplicates albümü vardır. Finder'daki dağınık görsel dosyaları için içerik kontrolü gerekir; bu kontrol IMG_2291 copy.png gibi birebir kopyaları bulur, ama birbirine benzeyen iki kareyi asla eşleştirmez. Neredeyse aynı kareleri ayıklamak ayrı bir iştir ve her zaman elle yapılır."
+reviewed: "2026-11-13"
+---
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+
+Kısa cevap: fotoğraflar Photos arşivindeyse Photos'ta Duplicates albümünü açın ve bulduklarını birleştirin. Finder klasörlerinde sıradan dosyalar olarak duruyorlarsa birebir kopyaları içerik kontrolü eşleştirir; yalnızca birbirine benzeyen kareler içinse benzer görsel bulan bir uygulama gerekir. Bunlar üç ayrı araçtır, çünkü üç ayrı sorunu çözerler.
+
+<BlogProductIntro
+  title="Fotoğraf klasörleriniz IMG_ adları ve kopyalarla mı dolu?"
+  description="Zush fotoğraflara içlerinde ne olduğuna göre ad verir ve aynı toplu işlemde birebir kopyaları eşleştirir; böylece adlar ne derse desin IMG_2291 copy.png, IMG_2291.png dosyasının kopyası olarak tanınır."
+  links={[
+    { href: '/rename-photos-with-ai', label: 'Fotoğrafları yapay zekâ ile yeniden adlandırın' },
+    { href: '/docs/duplicates', label: 'Yinelenen dosyalar belgeleri' },
+    { href: '/blog/best-ways-to-organize-photos-on-mac', label: "Mac'te fotoğrafları düzenleyin" },
+    { href: '/blog/why-your-photos-are-named-img-and-how-to-fix-it', label: 'Fotoğraflar neden IMG_ diye adlandırılır' },
+  ]}
+/>
+
+## Aynı adla anılan üç farklı sorun
+
+**Birebir kopyalar.** Aynı görsel dosyasının iki kez kaydedilmesi. `IMG_2291.png` ve `IMG_2291 copy.png`, kart okuyucudan iki kez aktarılmış bir klasör, bir diske kopyalanıp geri getirilmiş bir sürücü. Dosyalar bayt bayt aynıdır ve biri fazladır.
+
+**Arşivdeki kopyalar.** Aynı fotoğrafın Photos'a birden fazla kez, bazen farklı boyutlarda ya da farklı cihazlardan aktarılması. Photos bunlardan haberdardır.
+
+**Benzer kareler.** Aynı sahnenin altı karesi, orijinalinin yanına kaydedilmiş bir düzenleme, bir RAW dosyasının JPEG dışa aktarımı. Bu dosyaların hiçbiri birbirinin aynısı değildir. Hangisinin saklanacağına karar vermek, hangi karenin en iyi olduğuna dair bir takdir meselesidir ve bu kararı iyi veren bir araç yoktur.
+
+Fotoğraf temizliğindeki hayal kırıklığının çoğu, bunlardan biri için yapılmış bir aracı ötekine yöneltmekten kaynaklanır.
+
+## Photos arşivindeki kopyalar
+
+Photos, macOS Ventura'dan beri bu işi kendisi yapıyor. Photos'u açın, kenar çubuğunda Utilities altındaki Duplicates öğesini bulun ve topladıklarını gözden geçirin.
+
+Önemli olan silmek değil, birleştirmektir: Photos en yüksek kaliteli sürümü tutar ve kaldırdığı kopyalardaki anahtar sözcükleri, favorileri, açıklamaları ve albüm üyeliklerini ona aktarır. Aynı temizliği Finder'da elle yapmak bunların hepsini kaybettirir.
+
+Albüm yalnızca arşivde olanı görür. `~/Pictures` içinde sıradan dosya olarak duran, harici bir diskte ya da bir dışa aktarım klasöründe bulunan görselleri görmez.
+
+## Finder klasörlerindeki birebir kopyalar
+
+Dağınık dosyalarda içerikleri karşılaştırın. Şu üç satır bir klasördeki her birebir kopyayı listeler ve hiçbir şeyi değiştirmez:
+
+```bash
+find ~/Pictures/Exports -type f -print0 | xargs -0 shasum -a 256 | sort > /tmp/hashes.txt
+awk '{print $1}' /tmp/hashes.txt | uniq -d > /tmp/dupes.txt
+grep -F -f /tmp/dupes.txt /tmp/hashes.txt
+```
+
+Birlikte yazdırılan dosyalar, adları ne olursa olsun aynı görseldir. Yazdırılmayan dosyalar ise ekranda aynı görünseler bile farklı görsellerdir.
+
+İnsanları fotoğraf arşivlerinde şaşırtan şey bu ikinci cümledir. Bir görseli döndürmek, meta verisine bir anahtar sözcük eklemek ya da aynı boyutta yeniden dışa aktarmak dosyayı yeniden yazar, dolayısıyla hash değişir. İçerik kontrolünün bulduğu çiftler kelimenin tam anlamıyla kopyalardır: bir şey dosyayı hiç dokunmadan kopyalamıştır.
+
+## Benzer kareler farklı bir araç ister
+
+Neredeyse aynı kareler için baytları değil görselleri karşılaştıran bir uygulama gerekir. Gemini 2 ve dupeGuru'nun picture modu bunu ayarlanabilir bir benzerlik eşiğiyle yapar.
+
+Her grubu gözden geçirmeyi bekleyin. Seri çekim karelerini yakalayacak kadar gevşek bir eşik, aynı odanın iki farklı fotoğrafını da eşleştirecek kadar gevşektir ve bu ödünleşimi ortadan kaldıran bir ayar yoktur. Çöp Sepeti'ne silin, Çöp Sepeti'ni birkaç gün boşaltmayın ve saklanacak dosyayı sizin yerinize seçen her özelliğe karşı dikkatli olun.
+
+## Adları düzeltirken kopyaları temizlemek
+
+Fotoğraf klasörleri genellikle iki sorunla birlikte gelir: kopyalar ve hiçbir şey anlatmayan adlar. `IMG_2291.png` resimde ne olduğunu söylemez; klasörde arama yapmanın zor olması ve yanındaki kopyayı kimsenin fark etmemesi de bu yüzdendir.
+
+[Zush](/rename-photos-with-ai) ikisini tek bir toplu işlemde halleder. Detect duplicate files kopyaları içeriğe göre eşleştirir, her birini eşleştiği dosyayla etiketler ve analizin tamamen dışında tutar; böylece üçte biri kopya olan bir klasörü işlemek ek bir maliyet getirmez.
+
+![Zush, dosya listesinde IMG_2291 copy.jpg dosyasını IMG_2291.jpg dosyasının kopyası olarak tanımış halde gösteriyor](/images/showcase/macos/duplicates-mark-light.webp)
+
+Yukarıdaki ekran görüntüsünde kopyalar, orijinalin yeni adını bir Duplicate Mark eklenmiş olarak alıyor; böylece `IMG_2291 copy.jpg` dosyası `Bridal Portrait With Wedding Dress And Ring DUPLICATE.jpg` adını alır ve orijinalinin yanında sıralanır. Diğer iki seçenek, kopyalara hiç dokunmamak ya da toplu işlem uygulandığında onları Çöp Sepeti'ne taşımaktır; bu durumda silmeler Activity'ye kaydedilir ve Undo onları geri koyabilir.
+
+Bu yalnızca birebir eşleştirmedir. Zush iki resmin ne kadar benzer göründüğünü karşılaştırmaz, seri çekim karelerini ayıklamaz ve Photos arşivinin yerini tutmaz: albümler, yüzler ve düzenleme oldukları yerde kalır.
+
+<BlogCTA placement='inline' platform='mac' />
+
+## Hangi klasör için hangi araç
+
+| Fotoğraflar nerede | Kullanın |
+|---|---|
+| Photos arşivi | Photos'taki Duplicates albümü |
+| Finder klasörleri, birebir kopyalar | İçerik kontrolü ya da kopyaları temizleyen bir yeniden adlandırma |
+| Finder klasörleri, benzer kareler | Gemini 2 veya dupeGuru'nun picture modu |
+| Az önce aktardığınız bir kart veya disk | Kopyaları aktarımdan sonra değil, önce kontrol edin |
+
+## Dokunmamanız gereken iki şey
+
+**Photos arşiv paketi.** Tek bir dosya gibi görünür ama klasör gibi davranır. İçindeki görsellere bir veritabanı başvurur; birini elle kaldırmak arşivi bozar. Temizliği Photos'un içinden yapın.
+
+**Kataloglanmış orijinaller.** Lightroom ve Capture One dosyaları yollarına göre izler. Bir orijinali uygulamanın dışında taşımak veya silmek katalogda kırık bir bağlantı bırakır. Bu işi dosyaların sahibi olan uygulama üzerinden yapın.
+
+## SSS
+
+### macOS'ta bir kopya fotoğraf bulucu var mı?
+
+Evet, Photos arşivi için. Duplicates albümü kenar çubuğunda Utilities altında görünür ve kopyaları birleştirirken en iyi sürümü ve meta verilerini korur. Sıradan klasörlerde duran görsel dosyalarını görmez.
+
+### Photos neden Duplicates albümü göstermiyor?
+
+Albüm yalnızca Photos kopya bulduğunda görünür ve büyük bir arşivi analiz etmek zaman alır; bu genellikle Mac boştayken ve prize takılıyken olur. Boş bir sonuç özelliğin eksik olduğunu değil, hiçbir şey bulunamadığını gösterir.
+
+### Bir kopya bulucu aynı şeyin iki fotoğrafını yakalar mı?
+
+Yalnızca benzer görsel eşleştirmesi için yapılmış bir bulucu yakalar ve her çifti onaylamanızı ister. İçerik kontrolü aynı veriyi taşıyan dosyaları eşleştirir; bu yüzden deklanşöre iki ayrı basış asla eşleşmez.
+
+### JPEG dışa aktarımı, RAW dosyasının kopyası sayılır mı?
+
+Bu araçların hiçbirine göre sayılmaz. Farklı biçimler farklı veri demektir ve çoğu fotoğrafçı ikisini de bilerek saklar. Bu eşleşmeyi kopya temizliğiyle değil, adlandırma ve klasörlemeyle yönetirsiniz.
+
+### Aynı fotoğrafları iki kez aktarmayı nasıl önlerim?
+
+Kart içeriğini klasörlere kopyalamak yerine Photos arşivine aktarın, çünkü Photos aktarım sırasında kopyaları kontrol eder. Klasör tabanlı iş akışlarında her kartı tarihli ayrı bir klasöre aktarın; böylece aynı kartın ikinci kez aktarılması yığına karışmak yerine göze çarpan bir yere düşer.

@@ -1,0 +1,132 @@
+---
+title: "Windows 11'de Ekran Görüntülerini Yeniden Adlandırma"
+description: "Windows 11'de bir ekran görüntüsünü F2 veya Snipping Tool ile yeniden adlandırın ya da tüm Screenshots klasörünü yapay zekâ ile içeriğe göre adlandırın."
+date: "2026-12-20"
+slug: "rename-screenshots-automatically-windows-tr"
+locale: "tr"
+translationOf: "rename-screenshots-automatically-windows"
+platform: "windows"
+topic: "screenshots"
+tags:
+  - "Yapay Zekâ ile Dosya Adlandırma"
+  - "Ekran Görüntüleri"
+  - "Dosya Adlandırma"
+  - "File Explorer"
+tldr: "Windows ekran görüntüleri otomasyon için en iyi hedeflerden biridir, çünkü varsayılan adlar işe yaramaz ve klasör düzeni tutarlıdır. Yapay zekâ ile yeniden adlandırma, zaman damgalı dosyaları açıklayıcı ve aranabilir kayıtlara dönüştürür."
+reviewed: "2026-10-08"
+---
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+Kısa cevap: Windows ekran görüntülerini otomatik olarak yeniden adlandırmak için [Zush](/windows) uygulamasını Pictures/Screenshots klasörünüze yönlendirin. Önce küçük bir grubu gözden geçirin, ardından izlemeyi açın; böylece yeni ekran görüntüleri içeriklerine göre açıklayıcı adlar alır. Bir sonuç yanlış görünürse Rename History ile orijinal adları geri yükleyebilirsiniz.
+
+Windows'ta ekran görüntüsü almak kolaydır, sonradan bulmak zordur. Sorunun tamamı bu.
+
+Varsayılan dosya adları bir dosyayı kaydetmek için yeterlidir, ama onu yeniden kullanmak için berbattır. Bir ay sonra `Screenshot 2026-04-23 141104.png` adı, görüntüde bir hata raporu mu, bir fiyatlandırma sayfası mı, bir Figma taslağı mı yoksa bir pano grafiği mi olduğu hakkında hiçbir şey söylemez.
+
+Ekran görüntüleri iş akışınızın düzenli bir parçasıysa otomatik yeniden adlandırma, Windows'ta yapabileceğiniz en çok fayda sağlayan temizliklerden biridir.
+
+<BlogProductIntro
+  title="Zaman damgalı adlarla biriken ekran görüntüleri mi var?"
+  description="Windows için Zush, ekran görüntülerini ekranda ne olduğuna göre yeniden adlandırır ve klasörü izleyebilir; böylece bir görüntüyü bulmanın tek yolu File Explorer önizlemeleri olmaktan çıkar."
+  links={[
+    { href: '/rename-screenshots-with-ai', label: 'Ekran görüntülerini yeniden adlandırın' },
+    { href: '/windows', label: 'Windows için yapay zekâlı dosya yeniden adlandırıcı' },
+    { href: '/ai-file-organizer', label: 'Yapay zekâlı dosya düzenleyici' },
+    { href: '/docs/folder-monitoring', label: 'Klasör izleme' },
+  ]}
+/>
+
+## Ekran görüntüleri neden otomasyon için bu kadar iyi bir hedef
+
+Ekran görüntülerinin üç kullanışlı özelliği vardır:
+
+- sık gelirler
+- varsayılan dosya adları her seferinde kötüdür
+- klasör genellikle otomasyonun güvenli olacağı kadar dar kapsamlıdır
+
+Bu da onları, izleme açıkken içeriğe göre yeniden adlandırma için ideal kılar.
+
+## İyi bir ekran görüntüsü adı nasıl olur
+
+İyi bir ekran görüntüsü dosya adı:
+
+- açıklayıcıdır
+- File Explorer'da göz gezdirirken okunacak kadar kısadır
+- sonradan aranabilir
+- arşivinizin geri kalanıyla tutarlıdır
+
+Örnekler:
+
+- `stripe-dashboard-revenue-monthly-view.png`
+- `figma-mobile-checkout-screen.png`
+- `slack-client-approval-thread.png`
+- `windows-settings-bluetooth-panel.png`
+
+Bu, bir zaman damgasından çok daha kullanışlıdır.
+
+![Windows için Zush'un yapay zekâ ile yeniden adlandırma görünümü; çoğu ekran görüntüsü olan dosyalar açıklayıcı adlar almaya hazır](/images/showcase/windows/batch-rename-light.webp)
+
+## Windows 11'de bir ekran görüntüsü nasıl yeniden adlandırılır
+
+Bir iki dosya için File Explorer yeterlidir:
+
+1. Win + Print Screen'in ekran görüntülerini kaydettiği **Pictures › Screenshots** klasörünü ya da Snipping Tool'un kaydettiği klasörü açın.
+2. Ekran görüntüsünü seçip **F2**'ye basın veya sağ tıklayıp **Yeniden adlandır**'ı seçin.
+3. Yeni adı yazın, `.png` uzantısını koruyun ve **Enter**'a basın.
+
+Bir ekran görüntüsüne alırken ad vermek için görüntüyü Snipping Tool ile alın, **Ctrl + S**'ye basın ve kaydetme penceresine bir ad yazın. Windows, varsayılan `Screenshot (12).png` veya `Screenshot 2026-06-03 104217.png` kalıbını değiştiren bir ayar sunmaz; bu yüzden biriken görüntüleri elle yeniden adlandırmak çabucak yavaşlar. Tüm klasörü içeriğe göre yeniden adlandırmak tam burada işe yarar.
+
+<BlogExampleBanner task="screenshot" platform="windows" />
+
+## Zush ile Windows iş akışı
+
+Pratik kurulum basittir:
+
+1. [Windows için yapay zekâlı dosya yeniden adlandırıcıyı](/windows) ekran görüntüsü klasörüne yönlendirin
+2. önce küçük bir grubu gözden geçirin
+3. yeniden adlandırmayı uygulayın
+4. yeni ekran görüntüleri geldikçe yeniden adlandırılsın diye izlemeyi açın
+
+Bu etkinleştiğinde ekran görüntüsü karmaşası çoğalmayı bırakır.
+
+## En çok ne zaman işe yarar
+
+### Ürün ve tasarım işleri
+
+Dosya adı çekim zamanını değil ekranı yansıttığında arayüz referanslarını, hata ekran görüntülerini ve tasarım yinelemelerini bulmak çok daha kolay hale gelir.
+
+### Araştırma ve dokümantasyon
+
+Yazılar, müşteri notları veya şirket içi belgeler için ekran görüntüsü topluyorsanız açıklayıcı adlar klasöre her döndüğünüzde zaman kazandırır.
+
+### Satış, operasyon ve idari işler
+
+Makbuzlar, formlar, panolar, ayar panelleri ve onay yazışmaları, sonradan aranabilirliğin önemli olduğu, ekran görüntüsünün yoğun kullanıldığı iş akışlarıdır.
+
+## Daha geniş bir Windows düzenine nasıl oturur
+
+Ekran görüntüsü otomasyonu, daha geniş bir temizlik düzeninin bir parçası olduğunda en iyi sonucu verir:
+
+- ekran görüntüleri otomatik olarak açıklayıcı adlar alır
+- indirilenler ayrıca temizlenir
+- PDF'ler ve taramalar belge içeriğine uygun adlar alır
+- basit bir adlandırma kuralı her şeyi tutarlı tutar
+
+Tüm düzeni kuruyorsanız [Windows'ta Dosyaları Otomatik Yeniden Adlandırma](/blog/auto-rename-files-windows-guide) ve [Windows'ta İndirilenler Klasörünü Düzenleme](/blog/organize-downloads-folder-windows) yazılarıyla devam edin.
+
+Diğer klasörleriniz için [Windows 11'de dosyaları otomatik olarak düzenleme](/blog/organize-files-automatically-windows-11) yazısına bakın.
+
+## SSS
+
+### Windows için genel bir yeniden adlandırma rehberi yerine ayrı bir ekran görüntüsü rehberi gerekir mi?
+
+Evet, çünkü ekran görüntüsü karmaşası genel indirilenlerden farklı davranır. Dosya adları her seferinde kötüdür ve klasör sabittir; bu da otomasyonu özellikle etkili kılar.
+
+### Ekran görüntülerini tek tek mi yoksa toplu olarak mı yeniden adlandırmalıyım?
+
+Birikmiş görüntüleri temizlemek için toplu yeniden adlandırmayı kullanın, ardından gelecekteki dosyalar için izlemeyi açın. Böylece hem temizliği hem de önleme katmanını elde edersiniz.
+
+### Ekran görüntülerimde iş ve kişisel dosyalar karışıksa ne olur?
+
+Bu da yönetilebilir, ama gözetimsiz izlemeyi açmadan önce önce gözden geçirmeye dayalı bir kurulumla başlayın. Sonuçlara güvendiğinizde izlemeyi açık bırakın.

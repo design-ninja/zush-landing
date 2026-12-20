@@ -1,0 +1,72 @@
+---
+title: "Yapay Zekâ ile Fotoğrafları Sıralama ve Adlandırma (2026)"
+description: "Mac ve Windows'ta fotoğrafları yapay zekâ ile düzenleme yolları: klasör tabanlı adlandırma ve sıralama ya da bulut galeri, RAW/HEIC ve yerel yapay zekâ."
+date: "2026-12-20"
+slug: "ai-photo-organizer-tr"
+locale: "tr"
+translationOf: "ai-photo-organizer"
+platform: "general"
+topic: "photos"
+tags:
+  - "Fotoğraflar"
+  - "Yapay Zekâ ile Dosya Adlandırma"
+  - "Dosya Düzenleme"
+  - "Otomasyon"
+tldr: "Yapay zekâlı fotoğraf düzenleyicilerin çoğu fotoğraflarınızı kendine özgü bir bulut galerisine veya katalog veritabanına kapatır. Mac ve Windows'ta doğrudan gerçek klasörleriniz üzerinde çalışan bir araç istiyorsanız, yani IMG_4821.jpg dosyalarını ve RAW/HEIC çekimlerini her fotoğrafta ne olduğuna göre yeniden adlandıran, sade dille yazılmış kurallarla klasörlere ayıran, kopyaları tespit eden ve çevrimdışı yerel yapay zekâyı destekleyen bir araç arıyorsanız, Zush 50 ücretsiz yapay zekâ ile yeniden adlandırma ve tek seferlik $48 lisansla başlar."
+reviewed: "2026-12-02"
+---
+import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+Kısa cevap: doğru **yapay zekâlı fotoğraf düzenleyici**, bir **bulut fotoğraf galerisi** (Apple Photos, Google Photos, Mylio, Excire) mi yoksa **gerçek Mac ve Windows klasörlerinizde temiz, aranabilir dosyalar** mı istediğinize bağlıdır.
+
+Bulut galeriler kendi uygulamalarının içinde "sahilde köpek" diye arama yapmanızı sağlar, ama alttaki dosyaların adı `IMG_4821.HEIC` veya `DSC09112.ARW` olarak kalır. Bir klasörü müşteriyle paylaştığınız, fotoğrafları harici bir diske taşıdığınız ya da Finder ve File Explorer'da arama yaptığınız anda bu adlar işe yaramaz. [Zush](/rename-photos-with-ai) klasör odaklı yaklaşımı benimser: her fotoğrafı yapay zekâ ile okur, konusuna ve tarihine göre yeniden adlandırır, karışık çekimleri klasörlere ayırır, kopyaları yakalar ve toplu işlemleri tamamen geri almanızı sağlar.
+
+## Klasör odaklı yapay zekâlı fotoğraf düzenleyici ve bulut galeriler
+
+| Yaklaşım | Örnekler | Diskteki gerçek dosyaları yeniden adlandırır | RAW / HEIC / harici disklerde çalışır | Çevrimdışı yerel yapay zekâ | Fiyat |
+|---|---|---|---|---|---|
+| **Klasör odaklı yapay zekâlı düzenleyici** | **Zush** | **Evet** (`2026-08-14_lisbon-tram-28.jpg`) | **Evet** (JPG, PNG, HEIC, WebP, RAW, PSD) | **Evet** (Ollama / LM Studio) | 50 ücretsiz yeniden adlandırma; aylık $10 veya tek seferlik $48 (3 cihaz) |
+| **İşletim sistemiyle gelen galeriler** | Apple Photos, Windows Photos | Hayır (yalnızca kendi arşivi) | Sınırlı / arşive bağlı | Yalnızca cihaz üzerinde arama | Ücretsiz (iCloud/OneDrive depolama ayrıca ücretli) |
+| **Masaüstü DAM / kataloglar** | Excire Foto, Lightroom, Mylio | Çoğunlukla anahtar sözcük etiketleri / sidecar dosyaları | Evet | Evet (değişir) | Aylık $10–$20 veya $199+ lisans |
+
+## İyi bir yapay zekâlı fotoğraf düzenleyiciyi pratikte ne iyi yapar
+
+1. **Fotoğrafla birlikte giden açıklayıcı dosya adları:** `IMG_4821.HEIC` dosyasını `2026-08-14_lisbon-tram-28-sunset.heic` yapmak, Spotlight'ın, Windows Search'ün, Dropbox'ın, Google Drive'ın ve herhangi bir müşterinin özel bir katalog uygulaması yüklemeden fotoğrafı bulabilmesi demektir.
+2. **Karmaşık kurallar yazmadan otomatik klasör sıralama:** İstediğiniz yapıyı sade bir dille anlatın (örneğin *"Fotoğrafları yıla ve konuma göre grupla"* veya *"Ürün çekimlerini kamera arkası fotoğraflardan ayır"*), planı gözden geçirin ve uygulayın.
+3. **Düzenlemeden önce kopya tespiti:** AI Rename içinde birebir kopyaları yakalayın ve gereksiz dosyalara kredi harcamayın.
+4. **Kamera biçimleri için yerel destek:** Gerçek fotoğraf arşivlerinde telefon HEIC'leri, JPEG'ler, PNG'ler ve kamera RAW dosyaları (CR2, CR3, NEF, ARW, DNG) bir aradadır.
+5. **Önizleme ve kalıcı geri alma:** 500 fotoğrafı sessizce taşıyan veya yeniden adlandıran bir düzenleyiciye asla güvenmeyin. Her toplu işlem önce ve sonrayı eksiksiz göstermeli ve **Rename History** içinde geri alınabilir kalmalıdır.
+
+<BlogProductIntro
+  title="Gerçek klasörlerinizi düzelten bir yapay zekâlı fotoğraf düzenleyici mi istiyorsunuz?"
+  description="Zush, Mac ve Windows'ta JPG, HEIC, PNG ve RAW fotoğrafları içeriğe ve EXIF tarihine göre yeniden adlandırır ve sıralar; önizleme, kopya tespiti ve toplu geri alma ile."
+  links={[
+    { href: '/rename-photos-with-ai', label: 'Fotoğrafları yapay zekâ ile yeniden adlandırın' },
+    { href: '/for-photographers', label: 'Fotoğrafçılar için Zush' },
+    { href: '/ai-file-organizer', label: 'Yapay zekâlı dosya düzenleyici' },
+    { href: '/ai-file-sorter', label: 'Yapay zekâlı dosya sıralayıcı' },
+  ]}
+/>
+
+## Dağınık bir fotoğraf klasörünü Zush ile düzenleme (4 adım)
+
+1. **Bir fotoğraf klasörünü Zush'a bırakın**; [Mac](/mac) veya [Windows](/windows) üzerinde (ya da **Monitor** özelliğini kameradan veya içe aktarmadan gelen bir klasöre yönlendirin).
+2. **[Naming Blocks](/docs/naming-blocks) ile bir Template seçin:** `EXIF Date` (veya `Created Date`) ile `AI Title` bloğunu birleştirin; örneğin `2026-08-14_golden-gate-bridge-fog.jpg`.
+3. **AI Folder Sorting'i açın (isteğe bağlı):** Zush toplu işlemi kendisi gruplasın ya da *"Yıla göre, sonra etkinliğe veya konuma göre grupla"* gibi sade bir sıralama kuralı yazın.
+4. **Önizleyin ve uygulayın:** her yeni dosya adını ve hedef klasörü inceleyin, ardından tek tıkla uygulayın. Her şey **Rename History** içine kaydedilir, böylece toplu işlemi anında geri alabilirsiniz.
+
+Platforma özel karşılaştırmalar için [Mac için en iyi fotoğraf düzenleme yazılımları](/blog/best-photo-organizing-software-mac) ve [Windows 11 için en iyi fotoğraf düzenleyiciler](/blog/best-photo-organizer-windows-11) yazılarına bakın.
+
+<BlogExampleBanner task="photo" platform="general" />
+
+## Sık sorulan sorular
+
+### Yapay zekâlı bir fotoğraf düzenleyici EXIF meta verilerinin üzerine yazar mı?
+Hayır. Fotoğrafları Zush ile yeniden adlandırmak ve sıralamak diskteki dosya adlarını ve klasör yollarını değiştirir; gömülü EXIF kamera verilerine, çekim zaman damgalarına ve GPS meta verilerine dokunmaz.
+
+### Özel aile fotoğraflarını veya müşteri fotoğraflarını tamamen çevrimdışı düzenleyebilir miyim?
+Evet. Zush Cloud AI ve BYOK'un yanı sıra Zush **Ollama** ve **LM Studio** desteği de sunar; böylece görsel analizi tamamen Mac'inizde veya Windows bilgisayarınızda yerel olarak çalışır ve hiçbir fotoğraf cihazınızdan çıkmaz.
+
+### Zush RAW fotoğrafları ve iPhone HEIC dosyalarını işler mi?
+Evet. Zush iPhone HEIC görsellerini ve kamera RAW biçimlerini JPG, PNG, WebP ve tasarım dosyalarıyla birlikte okur; hem dahili klasörlerde hem de harici disklerde çalışır.

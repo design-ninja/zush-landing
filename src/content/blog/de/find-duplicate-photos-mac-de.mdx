@@ -1,0 +1,119 @@
+---
+title: "Doppelte Fotos am Mac: exakte Kopien vs. ähnliche Bilder"
+description: "Duplikate in Fotos, Inhaltsprüfung für lose Dateien und das Aussortieren ähnlicher Bilder sind drei Aufgaben. Welches Tool löst welche?"
+date: "2026-12-20"
+slug: "find-duplicate-photos-mac-de"
+locale: "de"
+translationOf: "find-duplicate-photos-mac"
+platform: "mac"
+topic: "photos"
+tags:
+  - "Doppelte Dateien"
+  - "Fotos"
+tldr: "Fotos hat ein eingebautes Album „Duplikate“, das Kopien innerhalb der Mediathek zusammenführt und ihre Metadaten erhält. Lose Bilddateien im Finder brauchen eine Inhaltsprüfung, die exakte Kopien wie IMG_2291 copy.png findet, aber nie zwei ähnliche Aufnahmen einander zuordnet. Fast identische Bilder auszusortieren ist eine eigene Aufgabe und immer Handarbeit."
+reviewed: "2026-11-13"
+---
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+
+Kurze Antwort: Liegen die Fotos in der Fotos-Mediathek, öffnen Sie in Fotos das Album „Duplikate“ und führen zusammen, was es findet. Sind es gewöhnliche Dateien in Finder-Ordnern, ordnet eine Inhaltsprüfung die exakten Kopien zu, und für Aufnahmen, die sich nur ähneln, braucht es eine App für ähnliche Bilder. Das sind drei getrennte Tools, weil sie drei getrennte Probleme lösen.
+
+<BlogProductIntro
+  title="Fotoordner voller IMG_-Namen und Kopien?"
+  description="Zush benennt Fotos nach ihrem Inhalt und erkennt im selben Stapel die exakten Kopien, sodass IMG_2291 copy.png als Duplikat von IMG_2291.png erkannt wird, egal was die Namen sagen."
+  links={[
+    { href: '/rename-photos-with-ai', label: 'Fotos mit KI umbenennen' },
+    { href: '/docs/duplicates', label: 'Dokumentation zu Duplikaten' },
+    { href: '/blog/best-ways-to-organize-photos-on-mac', label: 'Fotos auf dem Mac organisieren' },
+    { href: '/blog/why-your-photos-are-named-img-and-how-to-fix-it', label: 'Warum Fotos IMG_ heißen' },
+  ]}
+/>
+
+## Drei Probleme, die gleich genannt werden
+
+**Exakte Kopien.** Dieselbe Bilddatei, zweimal gespeichert. `IMG_2291.png` und `IMG_2291 copy.png`, ein Ordner, der zweimal von einem Kartenleser importiert wurde, ein Laufwerk, das hin- und zurückkopiert wurde. Die Dateien sind Byte für Byte identisch, und eine davon ist überflüssig.
+
+**Duplikate in der Mediathek.** Dasselbe Foto, mehr als einmal in Fotos importiert, manchmal in unterschiedlichen Größen oder von verschiedenen Geräten. Diese kennt Fotos.
+
+**Ähnliche Aufnahmen.** Sechs Bilder derselben Szene, eine Bearbeitung neben ihrem Original, ein JPEG-Export einer RAW-Datei. Keine zwei dieser Dateien stimmen überein. Welche man behält, ist eine Ermessensfrage, welches Bild das beste ist, und kein Tool trifft diese Entscheidung gut.
+
+Der meiste Frust beim Aufräumen von Fotos entsteht, wenn man ein Tool, das für eines dieser Probleme gebaut ist, auf ein anderes ansetzt.
+
+## Duplikate in der Fotos-Mediathek
+
+Fotos erledigt das seit macOS Ventura selbst. Öffnen Sie Fotos, suchen Sie in der Seitenleiste unter Sonstige nach Duplikate und prüfen Sie, was dort gesammelt wurde.
+
+Entscheidend ist, zusammenzuführen statt zu löschen: Fotos behält die Version mit der höchsten Qualität und übernimmt Schlagwörter, Favoriten, Bildunterschriften und Albumzugehörigkeit von den Kopien, die es entfernt. Dieselbe Bereinigung von Hand im Finder würde all das verlieren.
+
+Das Album sieht nur, was in der Mediathek liegt. Bilder, die als gewöhnliche Dateien in `~/Pictures`, auf einem externen Laufwerk oder in einem Ordner mit Exporten liegen, sieht es nicht.
+
+## Exakte Kopien in Finder-Ordnern
+
+Bei losen Dateien vergleichen Sie die Inhalte. Diese drei Zeilen listen jedes exakte Duplikat in einem Ordner auf und ändern nichts:
+
+```bash
+find ~/Pictures/Exports -type f -print0 | xargs -0 shasum -a 256 | sort > /tmp/hashes.txt
+awk '{print $1}' /tmp/hashes.txt | uniq -d > /tmp/dupes.txt
+grep -F -f /tmp/dupes.txt /tmp/hashes.txt
+```
+
+Dateien, die zusammen ausgegeben werden, sind dasselbe Bild, egal wie sie heißen. Dateien, die nicht ausgegeben werden, sind verschiedene Bilder, auch wenn sie auf dem Bildschirm identisch aussehen.
+
+Am zweiten Satz scheitern bei Fotosammlungen viele Erwartungen. Ein Bild zu drehen, seinen Metadaten ein Schlagwort hinzuzufügen oder es in derselben Größe erneut zu exportieren schreibt die Datei neu, und der Hash ändert sich. Die Paare, die eine Inhaltsprüfung findet, sind Kopien im strengen Sinn: Etwas hat die Datei kopiert, ohne sie anzufassen.
+
+## Ähnliche Aufnahmen brauchen ein anderes Tool
+
+Für fast identische Bilder brauchen Sie eine App, die Bilder statt Bytes vergleicht. Gemini 2 und der Bildmodus von dupeGuru können das, jeweils mit einstellbarem Ähnlichkeitsschwellenwert.
+
+Rechnen Sie damit, jede Gruppe prüfen zu müssen. Ein Schwellenwert, der locker genug ist, um Serienbilder zu erfassen, ist auch locker genug, um zwei verschiedene Fotos desselben Raums zuzuordnen, und keine Einstellung umgeht diesen Zielkonflikt. Löschen Sie in den Papierkorb, lassen Sie ihn ein paar Tage stehen, und seien Sie vorsichtig mit jeder Funktion, die für Sie entscheidet, was behalten wird.
+
+## Kopien entfernen, während Sie die Namen korrigieren
+
+Fotoordner kommen meist mit beiden Problemen: Duplikaten und Namen, die nichts aussagen. `IMG_2291.png` verrät nichts über den Bildinhalt, deshalb ist der Ordner schwer zu durchsuchen, und deshalb bemerkt niemand die Kopie direkt daneben.
+
+[Zush](/rename-photos-with-ai) erledigt beides in einem Stapel. Detect duplicate files erkennt Kopien anhand des Inhalts, beschriftet jede mit der Datei, der sie entspricht, und hält sie komplett aus der Analyse heraus, sodass ein Ordner, der zu einem Drittel aus Kopien besteht, in der Verarbeitung nichts extra kostet.
+
+![Zush zeigt in der Dateiliste IMG_2291 copy.jpg als erkanntes Duplikat von IMG_2291.jpg](/images/showcase/macos/duplicates-mark-light.webp)
+
+Im Screenshot oben übernehmen die Kopien den neuen Namen des Originals mit angehängtem Duplicate Mark, sodass aus `IMG_2291 copy.jpg` der Name `Bridal Portrait With Wedding Dress And Ring DUPLICATE.jpg` wird, der direkt neben dem Original einsortiert wird. Die beiden anderen Optionen: die Kopien unverändert lassen oder sie beim Anwenden des Stapels in den Papierkorb verschieben, wobei die Entfernungen in Activity protokolliert werden, damit Undo sie zurückholen kann.
+
+Das ist ausschließlich exakter Abgleich. Zush vergleicht nicht, wie ähnlich zwei Bilder aussehen, sortiert keine Serienbilder aus und ersetzt nicht die Fotos-Mediathek: Alben, Gesichter und Bearbeitung bleiben, wo sie sind.
+
+<BlogCTA placement='inline' platform='mac' />
+
+## Welches Tool für welchen Ordner
+
+| Wo die Fotos liegen | Verwenden |
+|---|---|
+| In der Fotos-Mediathek | Das Album „Duplikate“ in Fotos |
+| Finder-Ordner, exakte Kopien | Eine Inhaltsprüfung oder ein Umbenennungsdurchgang, der Kopien entfernt |
+| Finder-Ordner, ähnliche Aufnahmen | Gemini 2 oder der Bildmodus von dupeGuru |
+| Eine Karte oder ein Laufwerk, das Sie gerade importiert haben | Vor dem Import auf Kopien prüfen, nicht danach |
+
+## Zwei Dinge, die Sie in Ruhe lassen sollten
+
+**Das Paket der Fotos-Mediathek.** Es sieht aus wie eine einzelne Datei und verhält sich wie ein Ordner. Die Bilder darin werden von einer Datenbank referenziert, wer also eines von Hand entfernt, beschädigt die Mediathek. Bereinigen Sie sie aus Fotos heraus.
+
+**Katalogisierte Originale.** Lightroom und Capture One verfolgen Dateien über ihren Pfad. Wird ein Original außerhalb der App verschoben oder gelöscht, bleibt im Katalog eine defekte Verknüpfung zurück. Erledigen Sie diese Arbeit in der App, der die Dateien gehören.
+
+## Häufig gestellte Fragen
+
+### Hat macOS eine Funktion zum Finden doppelter Fotos?
+
+Ja, für die Fotos-Mediathek. Das Album „Duplikate“ erscheint in der Seitenleiste unter Sonstige und führt Kopien zusammen, wobei die beste Version und ihre Metadaten erhalten bleiben. Bilddateien in gewöhnlichen Ordnern sieht es nicht.
+
+### Warum zeigt Fotos kein Album „Duplikate“ an?
+
+Das Album erscheint erst, wenn Fotos Duplikate gefunden hat, und die Analyse einer großen Mediathek braucht Zeit, meist während der Mac im Ruhezustand und am Strom ist. Ein leeres Ergebnis bedeutet, dass nichts gefunden wurde, nicht dass die Funktion fehlt.
+
+### Erkennt ein Duplikatfinder zwei Fotos desselben Motivs?
+
+Nur einer, der für die Suche nach ähnlichen Bildern gebaut ist, und er lässt Sie jedes Paar bestätigen. Eine Inhaltsprüfung ordnet Dateien mit denselben Daten zu, zwei separate Auslösungen werden also nie ein Paar.
+
+### Ist ein JPEG-Export ein Duplikat seiner RAW-Datei?
+
+Für keines dieser Tools. Verschiedene Formate bedeuten verschiedene Daten, und die meisten Fotografen behalten bewusst beides. Diese Zuordnung regeln Sie über Benennung und Ordnerstruktur, nicht über Deduplizierung.
+
+### Wie verhindere ich, dass ich dieselben Fotos zweimal importiere?
+
+Importieren Sie in die Fotos-Mediathek, statt Karteninhalte in Ordner zu kopieren, denn Fotos prüft beim Import auf Duplikate. Bei ordnerbasierten Abläufen importieren Sie jede Karte in einen eigenen datierten Ordner, sodass ein zweiter Import derselben Karte an einer offensichtlichen Stelle landet, statt im Stapel unterzugehen.

@@ -1,0 +1,163 @@
+---
+title: "Dubbele bestanden vinden en verwijderen op Mac (5 manieren)"
+description: "Vind dubbele bestanden op je Mac met Finder, een hashcontrole in Terminal, Duplicaten in Foto's, een aparte app of een hernoemronde die kopieën opruimt."
+date: "2026-12-20"
+slug: "find-remove-duplicate-files-mac-nl"
+locale: "nl"
+translationOf: "find-remove-duplicate-files-mac"
+platform: "mac"
+topic: "organization"
+tags:
+  - "Dubbele bestanden"
+  - "Bestanden ordenen"
+tldr: "macOS heeft geen algemene zoekfunctie voor dubbele bestanden. Finder kan waarschijnlijke kopieën op grootte laten zien, een hashcontrole van één regel in Terminal vindt exacte kopieën ongeacht de naam, Foto's heeft een eigen album Duplicaten, aparte apps kunnen grote verzamelingen aan, en Zush ruimt exacte kopieën op tijdens het hernoemen, zodat het opruimen meeloopt in een ronde die je toch al deed."
+reviewed: "2026-11-13"
+---
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+
+Kort antwoord: macOS heeft geen algemene zoekfunctie voor dubbele bestanden. Finder kan waarschijnlijke kopieën op grootte groeperen, één Terminal-opdracht vergelijkt de inhoud van bestanden en toont exacte dubbelen ongeacht hun naam, de app Foto's heeft een ingebouwd album Duplicaten voor je fotobibliotheek, aparte apps kunnen grote verzamelingen aan, en [Zush](/) kan exacte kopieën tijdens het hernoemen naar de prullenmand verplaatsen.
+
+Vijf manieren, in de volgorde waarin de meeste mensen ze het best kunnen proberen.
+
+<BlogProductIntro
+  title="Dubbele bestanden en slechte namen in dezelfde map?"
+  description="Zush leest elk bestand, geeft het een naam waarop je kunt zoeken en herkent in dezelfde ronde de exacte kopieën. Kopieën kunnen hun naam houden, een markering in de naam krijgen of naar de prullenmand gaan."
+  links={[
+    { href: '/remove-duplicate-files', label: 'Dubbele bestanden verwijderen' },
+    { href: '/mac', label: 'AI-bestandshernoemer voor Mac' },
+    { href: '/docs/duplicates', label: 'Documentatie over dubbele bestanden' },
+    { href: '/blog/files-named-copy-1-2-duplicates', label: 'Waarom bestanden copy en (1) heten' },
+  ]}
+/>
+
+## Waarom dubbele bestanden zich ophopen op een Mac
+
+Bijna allemaal komen ze van vier plekken. Downloads, waar Safari en Chrome `(1)` toevoegen in plaats van te overschrijven. Berichten en Mail, waar dezelfde bijlage op twee verschillende dagen wordt bewaard. Externe schijven, waar een map naartoe is gekopieerd en daarna weer terug. En Finder zelf, waar Dupliceer één toetscombinatie verwijderd is en de kopie in de map blijft staan met een naam die eindigt op `copy`.
+
+Wat ze gemeen hebben, is dat de kopie byte voor byte gelijk is aan het origineel, met een andere naam. Dat is belangrijk, want het bepaalt welke van de methoden hieronder hem echt vindt.
+
+## Methode 1: Finder, gesorteerd op grootte
+
+Geen installatie, geen opdrachten, en goed genoeg voor een map die je al half kent.
+
+1. Open de map en schakel met Command-2 over naar de lijstweergave.
+2. Kies Weergave, Toon weergaveopties, en vink Grootte aan als die kolom ontbreekt.
+3. Klik op de kolom Grootte om te sorteren.
+4. Loop de lijst langs. Bestanden met precies dezelfde grootte, naast elkaar, zijn je kandidaten.
+
+Een slimme map doet hetzelfde over een groter gebied. Kies Archief, Nieuwe slimme map, voeg criteria toe zoals Soort is Document en Grootte is groter dan 10 MB, bewaar de map en sorteer het resultaat op grootte.
+
+Twee bestanden van dezelfde grootte zijn niet per se identiek, dus controleer voordat je iets verwijdert. Een gelijk aantal bytes komt vaak voor bij geëxporteerde afbeeldingen en bij documenten uit hetzelfde sjabloon. Deze methode mist ook elk paar waarbij de kopie opnieuw is bewaard en een paar bytes anders is geworden.
+
+## Methode 2: een hashcontrole in Terminal
+
+Dit is de methode die de vraag echt beantwoordt. Ze vergelijkt de inhoud van elk bestand en negeert namen volledig, dus `notes.txt`, `notes (1).txt` en `sub/copy.txt` verschijnen als één groep.
+
+Voer deze drie regels uit en vervang `~/Downloads` door de map die je wilt controleren:
+
+```bash
+find ~/Downloads -type f -print0 | xargs -0 shasum -a 256 | sort > /tmp/hashes.txt
+awk '{print $1}' /tmp/hashes.txt | uniq -d > /tmp/dupes.txt
+grep -F -f /tmp/dupes.txt /tmp/hashes.txt
+```
+
+De eerste regel berekent een SHA-256-controlesom voor elk bestand in de map en de submappen. De tweede regel houdt alleen de controlesommen over die meer dan één keer voorkomen. De derde toont elk bestand waarvan de controlesom in die lijst staat, gegroepeerd, zodat elk blok met identieke hashes één set dubbele bestanden is.
+
+De uitvoer ziet er zo uit:
+
+```
+2f961146…aada4  /Users/you/Downloads/notes (1).txt
+2f961146…aada4  /Users/you/Downloads/notes.txt
+2f961146…aada4  /Users/you/Downloads/sub/copy.txt
+```
+
+Er wordt niets verwijderd. De opdrachten lezen alleen, en daarom is dit een veilige eerste blik, zelfs bij een map die je belangrijk vindt. Verwijder handmatig aan de hand van de getoonde lijst, of in Finder zodra je weet waar je naar zoekt.
+
+Twee kanttekeningen. Een grote map met video's duurt een tijdje, omdat elke byte gelezen moet worden. En de opdracht volgt geen aliassen en slaat niets over, dus als je hem op je hele thuismap richt, loopt hij ook door Library; richt hem liever op een echte map.
+
+## Methode 3: het album Duplicaten in Foto's
+
+Staan de dubbele bestanden in je fotobibliotheek en niet in Finder-mappen, sla de secties hierboven dan over. Foto's regelt dit zelf sinds macOS Ventura: open Foto's, zoek Duplicaten in de navigatiekolom onder Hulpmiddelen en voeg samen wat de app vindt. Bij samenvoegen blijft de versie met de beste kwaliteit bewaard, samen met trefwoorden, favorieten en albumlidmaatschap.
+
+Het album dekt alleen de bibliotheek. Foto's die als gewone bestanden in `~/Pictures` of op een externe schijf staan, ziet het niet.
+
+## Methode 4: een aparte app voor dubbele bestanden
+
+Bij tienduizenden bestanden werkt een speciaal gebouwde app prettiger dan een lijst in Terminal, vooral door de controlestap en minder door de scan. Gemini, CleanMyMac, Duplicate File Finder en het opensourceprogramma dupeGuru vergelijken allemaal op inhoud, en een aantal kan ook vergelijkbare afbeeldingen vinden, wat met de hashmethode niet lukt.
+
+Kijk voordat je er een koopt vooral naar wat er na de scan gebeurt. Let op een voorbeeld van elke groep, een expliciete bevestiging en verwijderen naar de prullenmand in plaats van direct wissen. Functies die automatisch selecteren zijn waar ongelukken vandaan komen: ze kiezen welk bestand blijft volgens regels die je niet zelf hebt opgesteld.
+
+Deze apps doen één taak en zijn daarna klaar. Moet de map ook hernoemd, gesorteerd of opgeborgen worden, dan ligt dat nog voor je.
+
+## Methode 5: ruim de kopieën op terwijl je hernoemt
+
+De mappen waarin dubbele bestanden zich verzamelen, zijn meestal dezelfde mappen vol namen als `scan_0041 (1).pdf` en `IMG_2291 copy.png`. Beide problemen hebben dezelfde oorzaak en zijn in één ronde op te lossen.
+
+Zet Detect duplicate files aan in een Zush-Template en de kopieën worden op inhoud herkend voordat er iets wordt geanalyseerd. Elke kopie krijgt in de lijst een label met het bestand waarvan ze een kopie is, zodat je de koppeling ziet voordat je ergens aan vastzit.
+
+![Zush op Mac toont gevonden kopieën in de AI Rename-lijst, elk met een label van het bestand waarvan het een kopie is](/images/showcase/macos/duplicates-keep-light.webp)
+
+Kies daarna wat er met ze moet gebeuren:
+
+| Instelling voor kopieën | Wat er gebeurt |
+|---|---|
+| Keep as is | Kopieën worden uitgevinkt en blijven precies staan waar ze staan. De originelen krijgen nieuwe namen. |
+| Mark in name | Elke kopie krijgt de nieuwe naam van het origineel met het blok Duplicate Mark erbij, zodat kopieën naast hun originelen worden gesorteerd. |
+| Move to Trash | Kopieën gaan naar de prullenmand wanneer je op Rename klikt, met een teller naast de knop. |
+
+![Zush met Move to Trash geselecteerd: bij elke kopie staat het label Moves to Trash en de teller Copies to Trash is zichtbaar](/images/showcase/macos/duplicates-trash-light.webp)
+
+Twee details zijn belangrijker dan ze lijken. Kopieën worden nooit naar de AI gestuurd, dus een map die voor de helft uit dubbelen bestaat, kost niet meer om te verwerken dan een schone map. En verwijderingen worden in Activity vastgelegd naast de hernoemingen, zodat Undo de kopieën terugzet in hun oorspronkelijke mappen met hun oorspronkelijke namen, zolang je de prullenmand nog niet hebt geleegd.
+
+Er is ook een Template Remove Duplicates voor het geval dat de namen al goed zijn: die bestaat uit één blok Original Name, dus er wordt niets hernoemd en alleen de exacte kopieën worden opgeruimd.
+
+![De Template Remove Duplicates in Zush AI Rename: één blok Original Name behoudt elke bestandsnaam en drie exacte kopieën worden naar de prullenmand verplaatst](/images/showcase/macos/duplicates-template-light.webp)
+
+<BlogCTA placement='inline' platform='mac' />
+
+## Welke methode je gebruikt
+
+| Situatie | Methode |
+|---|---|
+| Eén map waarvan je ongeveer weet wat erin staat | Finder gesorteerd op grootte |
+| Je wilt een definitief antwoord en niets verwijderd | Hashcontrole in Terminal |
+| De dubbelen staan in de bibliotheek van Foto's | Het album Duplicaten in Foto's |
+| Tienduizenden bestanden, of afbeeldingen die op elkaar lijken | Een aparte app voor dubbele bestanden |
+| De map heeft ook echte bestandsnamen nodig | Hernoemen en de kopieën tegelijk opruimen |
+
+## Voordat je iets verwijdert
+
+Maak eerst een back-up. Dubbele bestanden opruimen is verwijderen in bulk, en juist daarbij raken mensen bestanden kwijt die ze wilden houden.
+
+Stuur bestanden naar de prullenmand in plaats van ze meteen te wissen, en laat de prullenmand een paar dagen staan. Elke herstelmogelijkheid in dit artikel hangt ervan af dat de bestanden er nog zijn.
+
+Blijf van app-pakketten af. Een bibliotheek van Foto's, een Final Cut-bibliotheek en een Lightroom-catalogus zijn mappen die eruitzien als losse bestanden, en de dubbelen erin worden vaak door de app gebruikt. Ruim die op vanuit de app waar ze bij horen.
+
+En wees voorzichtig met mappen waarin twee kopieën bewust bestaan: een werkkopie en een gearchiveerde, of hetzelfde contract bij twee klanten. Daarvoor zijn de labels Duplicate of en het voorbeeld bedoeld; lees ze voordat je een batch toepast.
+
+## Veelgestelde vragen
+
+### Heeft macOS een ingebouwde zoekfunctie voor dubbele bestanden?
+
+Niet voor gewone bestanden. De app Foto's vindt dubbelen in de eigen bibliotheek en Muziek kan dubbele nummers tonen, maar Finder heeft geen vergelijkbare functie voor documenten, downloads of bestanden op een externe schijf.
+
+### Hoe vind ik dubbele bestanden op een Mac zonder iets te installeren?
+
+Gebruik de Terminal-opdracht uit methode 2. Die vergelijkt inhoud in plaats van namen, toont elke groep die overeenkomt en verandert niets op de schijf. Finder gesorteerd op grootte werkt ook, maar vindt alleen kandidaten die je daarna moet controleren.
+
+### Vindt een app voor dubbele bestanden twee scans van dezelfde pagina?
+
+Nee. Elke keer dat een pagina door de scanner gaat, ontstaat een iets ander beeld, dus de bestanden zijn niet identiek en een controle op inhoud koppelt ze niet. Alleen hulpmiddelen die vergelijkbare afbeeldingen zoeken, kunnen die groeperen, en ze vragen je elk paar te bevestigen.
+
+### Kan ik bestanden die eindigen op "copy" of "(1)" veilig verwijderen?
+
+Niet zonder te controleren. Het achtervoegsel zegt alleen dat er al een bestand met die naam bestond toen dit bestand werd bewaard; de inhoud kan totaal anders zijn, wat vaak gebeurt bij downloads van opnieuw gegenereerde rapporten en exports. Controleer eerst op inhoud.
+
+### Hoe voorkom ik dat dubbele bestanden terugkomen?
+
+De meeste komen in één map binnen, meestal Downloads. Verwerk die map volgens een vast schema in plaats van hem te laten vollopen: ruim de kopieën op, geef de bestanden die je houdt namen waarop je kunt zoeken en berg ze op. De [handleiding voor de map Downloads](/blog/how-to-organize-downloads-folder-mac) beschrijft de bredere routine, en [mapbewaking](/docs/folder-monitoring) kan automatisch een Template toepassen op nieuwe bestanden.
+
+### Kan ik het opruimen van dubbele bestanden ongedaan maken?
+
+Dat hangt af van het hulpmiddel. Bestanden in de prullenmand kun je met de hand terugslepen. In Zush worden verwijderingen in Activity vastgelegd naast de hernoemingen, en Undo zet de kopieën terug in hun oorspronkelijke mappen met hun oorspronkelijke namen, zolang de prullenmand niet is geleegd.

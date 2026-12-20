@@ -1,0 +1,119 @@
+---
+title: "Photos en double sur Mac : copies exactes ou similaires"
+description: "L'album Doublons de Photos, la comparaison de contenu et le tri des photos similaires sont trois tâches distinctes. Voici l'outil adapté à chacune."
+date: "2026-12-20"
+slug: "find-duplicate-photos-mac-fr"
+locale: "fr"
+translationOf: "find-duplicate-photos-mac"
+platform: "mac"
+topic: "photos"
+tags:
+  - "Fichiers en double"
+  - "Photos"
+tldr: "Photos a un album Doublons intégré qui fusionne les copies dans la photothèque en conservant leurs métadonnées. Les fichiers image rangés dans le Finder demandent une comparaison de contenu, qui trouve les copies exactes comme IMG_2291 copy.png mais n'associe jamais deux clichés similaires. Trier des images presque identiques est une autre tâche, et elle reste toujours manuelle."
+reviewed: "2026-11-13"
+---
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+
+Réponse rapide : si les photos sont dans la photothèque Photos, ouvrez l'album Doublons dans Photos et fusionnez ce qu'il trouve. Si ce sont des fichiers ordinaires dans des dossiers du Finder, une comparaison de contenu associe les copies exactes, et il faut une app de détection d'images similaires pour les clichés qui se ressemblent seulement. Ce sont trois outils distincts, parce qu'ils règlent trois problèmes distincts.
+
+<BlogProductIntro
+  title="Des dossiers photo remplis de noms IMG_ et de copies ?"
+  description="Zush nomme les photos d'après ce qu'elles montrent et repère les copies exactes dans le même lot : IMG_2291 copy.png est reconnu comme doublon de IMG_2291.png, quels que soient les noms."
+  links={[
+    { href: '/rename-photos-with-ai', label: 'Renommer des photos avec l’IA' },
+    { href: '/docs/duplicates', label: 'Documentation sur les doublons' },
+    { href: '/blog/best-ways-to-organize-photos-on-mac', label: 'Organiser ses photos sur Mac' },
+    { href: '/blog/why-your-photos-are-named-img-and-how-to-fix-it', label: 'Pourquoi les photos s’appellent IMG_' },
+  ]}
+/>
+
+## Trois problèmes qu'on désigne par le même mot
+
+**Les copies exactes.** Le même fichier image enregistré deux fois. `IMG_2291.png` et `IMG_2291 copy.png`, un dossier importé deux fois depuis un lecteur de cartes, un disque copié dans un sens puis dans l'autre. Les fichiers sont identiques octet pour octet et l'un d'eux est superflu.
+
+**Les doublons de la photothèque.** La même photo importée plusieurs fois dans Photos, parfois en tailles différentes ou depuis des appareils différents. Photos les connaît.
+
+**Les clichés similaires.** Six prises de la même scène, une retouche enregistrée à côté de l'original, un export JPEG d'un fichier RAW. Aucun de ces fichiers n'est identique à un autre. Choisir lequel garder relève du jugement, il s'agit de savoir quelle prise est la meilleure, et aucun outil ne fait bien ce choix.
+
+L'essentiel de la frustration liée au nettoyage des photos vient de l'utilisation d'un outil conçu pour l'un de ces problèmes sur un autre.
+
+## Les doublons dans la photothèque Photos
+
+Photos s'en charge lui-même depuis macOS Ventura. Ouvrez Photos, trouvez Doublons dans la barre latérale, sous Utilitaires, et passez en revue ce qu'il a rassemblé.
+
+Fusionner plutôt que supprimer, c'est là l'essentiel : Photos conserve la version de meilleure qualité et reprend les mots-clés, les favoris, les légendes et l'appartenance aux albums des copies qu'il retire. Le même nettoyage fait à la main dans le Finder ferait perdre tout cela.
+
+L'album ne voit que ce qui se trouve dans la photothèque. Les images rangées dans `~/Pictures` comme fichiers ordinaires, sur un disque externe ou dans un dossier d'exports lui sont invisibles.
+
+## Les copies exactes dans les dossiers du Finder
+
+Pour des fichiers isolés, comparez le contenu. Ces trois lignes listent chaque doublon exact d'un dossier sans rien modifier :
+
+```bash
+find ~/Pictures/Exports -type f -print0 | xargs -0 shasum -a 256 | sort > /tmp/hashes.txt
+awk '{print $1}' /tmp/hashes.txt | uniq -d > /tmp/dupes.txt
+grep -F -f /tmp/dupes.txt /tmp/hashes.txt
+```
+
+Les fichiers affichés ensemble sont la même image, quel que soit leur nom. Ceux qui ne sont pas affichés sont des images différentes, même s'ils paraissent identiques à l'écran.
+
+C'est cette deuxième phrase qui surprend avec les photothèques. Faire pivoter une image, ajouter un mot-clé à ses métadonnées ou la réexporter à la même taille réécrit le fichier, donc l'empreinte change. Les paires qu'une comparaison de contenu trouve sont des copies au sens strict : quelque chose a copié le fichier sans y toucher.
+
+## Les clichés similaires demandent un autre outil
+
+Pour des prises presque identiques, il faut une app qui compare les images plutôt que les octets. Gemini 2 et le mode image de dupeGuru le font tous les deux, avec un seuil de similarité réglable.
+
+Attendez-vous à vérifier chaque groupe. Un seuil assez souple pour attraper les photos en rafale l'est aussi assez pour associer deux photos différentes de la même pièce, et aucun réglage n'évite ce compromis. Supprimez vers la Corbeille, gardez-la quelques jours, et méfiez-vous de toute fonction qui choisit à votre place la photo à garder.
+
+## Éliminer les copies en corrigeant les noms
+
+Les dossiers photo arrivent généralement avec les deux problèmes : des doublons, et des noms qui ne disent rien. `IMG_2291.png` ne vous apprend rien sur le contenu de l'image, c'est pourquoi le dossier est difficile à fouiller et pourquoi personne ne remarque la copie juste à côté.
+
+[Zush](/rename-photos-with-ai) traite les deux dans un même lot. Detect duplicate files associe les copies par leur contenu, signale chacune avec le fichier dont elle est la copie et les exclut entièrement de l'analyse : un dossier composé pour un tiers de copies ne coûte rien de plus à traiter.
+
+![Zush affichant IMG_2291 copy.jpg reconnu comme doublon de IMG_2291.jpg dans la liste des fichiers](/images/showcase/macos/duplicates-mark-light.webp)
+
+Dans la capture ci-dessus, les copies prennent le nouveau nom de l'original avec un Duplicate Mark ajouté : `IMG_2291 copy.jpg` devient `Bridal Portrait With Wedding Dress And Ring DUPLICATE.jpg` et se trie à côté de son original. Les deux autres options consistent à laisser les copies telles quelles ou à les placer dans la Corbeille quand le lot est appliqué, avec les suppressions enregistrées dans Activity pour qu'Undo puisse les restaurer.
+
+Il s'agit uniquement de correspondance exacte. Zush ne compare pas la ressemblance entre deux images, ne trie pas les photos en rafale et ne remplace pas la photothèque Photos : les albums, les visages et les retouches restent là où ils sont.
+
+<BlogCTA placement='inline' platform='mac' />
+
+## Quel outil pour quel dossier
+
+| Où se trouvent les photos | Outil |
+|---|---|
+| La photothèque Photos | L'album Doublons de Photos |
+| Dossiers du Finder, copies exactes | Une comparaison de contenu, ou un renommage qui élimine les copies |
+| Dossiers du Finder, clichés similaires | Gemini 2 ou le mode image de dupeGuru |
+| Une carte ou un disque que vous venez d'importer | Cherchez les copies avant l'importation, pas après |
+
+## Deux choses à ne pas toucher
+
+**Le paquet de la photothèque Photos.** Il ressemble à un fichier unique et se comporte comme un dossier. Les images qu'il contient sont référencées par une base de données : en retirer une à la main endommage la photothèque. Faites le ménage depuis Photos.
+
+**Les originaux catalogués.** Lightroom et Capture One suivent les fichiers par leur chemin. Déplacer ou supprimer un original en dehors de l'app laisse un lien cassé dans le catalogue. Faites ce travail dans l'app à laquelle appartiennent les fichiers.
+
+## FAQ
+
+### macOS a-t-il un outil pour trouver les photos en double ?
+
+Oui, pour la photothèque Photos. L'album Doublons apparaît sous Utilitaires dans la barre latérale et fusionne les copies en conservant la meilleure version et ses métadonnées. Il ne voit pas les fichiers image rangés dans des dossiers ordinaires.
+
+### Pourquoi Photos n'affiche-t-il pas d'album Doublons ?
+
+L'album n'apparaît que lorsque Photos a trouvé des doublons, et l'analyse d'une grande photothèque prend du temps, généralement quand le Mac est inactif et branché. Un résultat vide signifie qu'il n'a rien trouvé, pas que la fonction manque.
+
+### Un outil de recherche de doublons repère-t-il deux photos du même sujet ?
+
+Seulement s'il est conçu pour détecter les images similaires, et il vous demande alors de confirmer chaque paire. Une comparaison de contenu associe les fichiers qui contiennent les mêmes données : deux déclenchements distincts ne forment jamais une paire.
+
+### Un export JPEG est-il un doublon de son fichier RAW ?
+
+Pas pour ces outils. Des formats différents contiennent des données différentes, et la plupart des photographes gardent les deux volontairement. Cette association se gère par le nommage et le classement en dossiers, pas par la déduplication.
+
+### Comment éviter d'importer deux fois les mêmes photos ?
+
+Importez dans la photothèque Photos plutôt que de copier le contenu des cartes dans des dossiers, car Photos vérifie les doublons à l'importation. Si vous travaillez par dossiers, importez chaque carte dans un dossier daté : une seconde importation de la même carte arrivera alors à un endroit évident au lieu de se fondre dans la masse.
