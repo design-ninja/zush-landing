@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.34.0] - 2026-12-20
+### New
+- Both date format lists now offer every layout: the template's Date format list adds DD.MM.YYYY, and a date block's own menu adds DD-MM-YYYY and MM-DD-YYYY. A date block's Default option shows the layout it writes.
+### Improved
+- Rename rules now decide the format of dates, whether a book title includes the author, and how recognized music is titled.
+- Document numbers and legal abbreviations keep their form in title, sentence, lower and upper case, for example INV-2026-0417 or S.L.U.
+- Folder sorting keeps the spelling your files use for Japanese and Chinese names, so books by one author no longer end up in a misspelled second folder.
+### Fixed
+- When a song match from ShazamKit doesn't fit a meaningful file name, such as your own recording, Zush keeps the name's meaning instead of using the unrelated match.
+
 ## [3.33.0] - 2026-12-19
 ### New
 - Connect Zush to your AI assistant with MCP. Claude Desktop, Claude Code, ChatGPT (Codex), Gemini CLI and Antigravity can preview new names and folder sorting, apply them, find exact duplicates, create and edit templates, and undo changes. Everything runs on your Mac. See the [MCP setup guide](/docs/mcp).
