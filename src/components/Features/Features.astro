@@ -113,7 +113,12 @@ const items = [
           <span class={b.Badge}>NEW</span>
         </div>
         <p class={b.ColumnText}>{item.summary}</p>
-        <p class={b.Links}><a href={`/docs/${item.id}`}>{item.docsLink} <span aria-hidden="true">→</span></a></p>
+        <p class={b.Links}>
+          <a href={`/docs/${item.id}`}>{item.docsLink} <span aria-hidden="true">→</span></a>
+          {item.id === 'mcp' && locale === DEFAULT_LOCALE && Astro.url.pathname.replace(/\/$/, '') !== '/mcp' && (
+            <a href="/mcp">What you can ask Zush from chat <span aria-hidden="true">→</span></a>
+          )}
+        </p>
       </li>
     ))}
   </ul>
