@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.25.1.0] - 2026-12-20
+
+### Improved
+- When a drive or network share disconnects during an analysis, Zush pauses the files on it, keeps analyzing files from other locations and asks you to reconnect it. Once it is back, Reanalyze retries the files that failed and keeps the suggestions that are already ready.
+- Renaming a folder in a folder plan for a large batch no longer freezes Zush for several seconds.
+
+### Fixed
+- A PDF whose text takes very long to read no longer holds up the whole batch. After two minutes Zush moves on and analyzes the PDF from its page previews.
+- Files named with Rename All are now recognized as named by Zush when they are added again, so their names are not generated again. A rename now uses a credit only when the file's name changes, or when Sort files moves it to another folder.
+- E-books whose author is given as "Unknown", as calibre writes it, no longer get "by Unknown" in their names.
+
+
 ## [3.25.0.0] - 2026-12-20
 
 ### Added
