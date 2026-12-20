@@ -1,0 +1,190 @@
+---
+title: "Ollama 模型重命名，以及在 Mac 上用 Ollama 重命名文件"
+description: "Ollama 没有重命名命令：先用 ollama cp 复制模型，再删除旧名称。另外介绍如何在 Mac 上用本地 Ollama 模型重命名文件。"
+date: "2026-12-20"
+slug: "rename-files-with-ollama-mac-zh-cn"
+locale: "zh-cn"
+translationOf: "rename-files-with-ollama-mac"
+platform: "mac"
+topic: "local-ai"
+tags:
+  - "AI 文件重命名"
+  - "Ollama"
+tldr: "要在 Mac 上用 Ollama 重命名文件，请安装 Ollama，拉取一个支持视觉的模型，确认本地服务正在运行，在 Zush 的 Settings → AI Modes 中选择 Ollama，并在用于重要文件夹之前先用一小批文件测试。"
+reviewed: "2026-09-24"
+---
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+**想重命名 Ollama 模型？** Ollama 没有 `rename` 命令。先用新名称复制模型，检查无误后，再删除旧名称：
+
+```bash
+ollama cp llama3.2 my-assistant
+ollama list
+ollama rm llama3.2
+```
+
+副本复用磁盘上相同的模型层，因此不会重新下载，也不会复制一份权重。本指南其余部分讲的是另一层意思：用 Ollama 模型来重命名你的文件。
+
+快速回答：在 Mac 上用 Ollama 本地重命名文件，只需安装 Ollama，拉取当前推荐的模型 `qwen3.5:4b`，然后在 [Zush](/mac) 中打开 **Settings → AI Modes → Ollama**。受支持的分析内容会留在你的设备上，也不会产生服务商 API 费用。
+
+## 在 Mac 上用 Ollama 重命名文件：快速设置
+
+1. 安装并打开 [Ollama macOS 版](https://ollama.com/download)。
+2. 拉取推荐模型：`ollama pull qwen3.5:4b`。
+3. 用 `ollama list` 确认模型可用。
+4. 在 Zush 中打开 **Settings → AI Modes → Ollama**，刷新模型列表，选择该模型，然后运行连接测试。
+5. 在给重要文件夹应用新名称之前，先预览一小批文件。
+
+Mac 用户终于有了一种实用的方法，可以用 AI 重命名文件，而不必让受支持的分析内容经过云端服务商。Zush 的 Ollama 模式会连接本地运行时，由它在你的 Mac 上运行模型，并为截图、视频、图片、PDF 和受支持的文档返回文件名建议。
+
+本指南是 Mac 上 Ollama 的实操设置教程：安装、拉取模型、连接、测试。如果你还没决定是否要在本地运行模型，请先阅读[本地 AI 文件重命名何时值得权衡](/blog/local-ai-file-renaming-ollama-guide)，再回到这里查看命令。Zush Windows 版已经上线，但本文并不假定 Windows 上的本地模型设置流程与此相同。当前的应用页面见 [Mac 版 AI 文件重命名工具](/mac)。如需了解更完整的产品功能，请查看[适用于 Mac 和 Windows 的文件重命名工具](/)。简短的设置参考请打开 [Ollama 设置指南](/docs/offline-ai)。如果你在比较本地优先的替代方案，请阅读 [Zush 与 AI Renamer 对比](/blog/zush-vs-airenamer)。
+
+<BlogProductIntro
+  title="想用本地模型，又不想写脚本？"
+  description="Zush 连接你本地安装的 Ollama，完全在设备上重命名截图、PDF 和照片，支持预览和撤销。"
+  links={[
+    { href: '/offline-ai-file-renamer', label: '离线 AI 重命名工具' },
+    { href: '/mac', label: 'Mac 版 AI 文件重命名工具' },
+    { href: '/', label: 'AI 文件重命名工具' },
+    { href: '/docs/offline-ai', label: '离线 AI 文档' },
+  ]}
+/>
+
+## 开始之前需要准备什么
+
+你需要三样东西：
+
+- 运行在 macOS 15 Sequoia 或更高版本上、可在 Settings → AI Modes 中选择 Ollama 的 Zush Mac 版
+- [Ollama macOS 版](https://ollama.com/download)
+- 一个支持视觉的 Ollama 模型
+
+Ollama 在其下载页面上列出了自己的 macOS 要求。Zush Mac 版需要 macOS 15 Sequoia 或更高版本，专为现代 macOS 工作流打造，支持 Finder、便于 Spotlight 检索的元数据、批量重命名、文件夹监控和一键查看重命名历史。
+
+关键在于模型。纯文本模型不足以胜任文件重命名，因为很多文件是视觉内容：截图、视频、照片、扫描件和文档预览。在尝试大模型之前，先从一个小型视觉模型开始。
+
+## 第 1 步：安装 Ollama
+
+从官方 [Ollama 下载页面](https://ollama.com/download)下载 Ollama，安装后打开一次。打开应用就会启动 Zush 所连接的本地运行时。
+
+如果你更喜欢用终端，Ollama 也在下载页面上提供了命令行安装说明。对大多数 Mac 用户来说，安装常规的 macOS 应用更简单。
+
+## 第 2 步：拉取一个视觉模型
+
+打开终端，下载一个模型。大多数用户可以从这个开始：
+
+```bash
+ollama pull qwen3.5:4b
+```
+
+[qwen3.5](https://ollama.com/library/qwen3.5) 模型库页面列出了多模态版本；`qwen3.5:4b` 是 Zush 的 Ollama 设置中当前的默认模型。先用这个模型，让指南和应用保持一致；只有当你的硬件或命名效果有需要时，再去比较其他兼容的视觉模型。
+
+先用一个模型，而不是五个。第一个能用之后，再比较速度和命名质量。
+
+## 第 3 步：确认 Ollama 正在运行
+
+在终端中运行：
+
+```bash
+ollama list
+```
+
+你应该能看到刚才拉取的模型。如果列表为空，说明模型没有下载完成，或者模型名称输错了。
+
+如果 Zush 无法连接，请确认 Ollama 已打开。你也可以手动启动本地服务：
+
+```bash
+ollama serve
+```
+
+设置指南使用的默认本地地址是 `http://127.0.0.1:11434`。
+
+## 第 4 步：在 Zush 中选择 Ollama
+
+打开 Zush，进入 **Settings → AI Modes → Ollama**。刷新模型列表，选择 `qwen3.5:4b`，然后运行连接测试。
+
+Ollama 是 Zush 可选的 AI 路线之一：
+
+| 模式 | 最适合 | 处理时是否需要联网 |
+|---|---|---|
+| Cloud | 设置最简单，质量出色 | 是 |
+| BYOK | 用你自己的服务商密钥进行云端重命名 | 是 |
+| Ollama | 对受支持的文件进行私密的本地模型处理 | 设置完成后不需要 |
+
+如果你要处理大量文件，但仍想使用云端模型，请阅读[用自己的 API 密钥进行 BYOK AI 文件重命名](/blog/byok-ai-file-renaming-unlimited)。如果你还不确定本地处理是否适合你的文件，可以回到[本地 AI 文件重命名何时值得权衡](/blog/local-ai-file-renaming-ollama-guide)，其中介绍了本地模型擅长什么、云端 AI 在哪些方面仍更强；也可以阅读更全面的[云端 AI 与本地 AI 文件重命名对比](/blog/cloud-vs-local-ai-file-renaming)。
+
+## 第 5 步：用一小批文件测试
+
+不要一开始就在庞大的工作档案上测试。挑一个包含 10 个文件的示例文件夹：
+
+- 几张截图
+- 一两张照片
+- 一份 PDF 或扫描件
+- 一份导出的文档
+
+运行重命名预览，检查建议的名称。好的名称应当有描述性，但不啰嗦：
+
+| 之前 | 好的本地 AI 名称 |
+|---|---|
+| `Screenshot 2026-04-28 at 11.10.04.png` | `notion-roadmap-database-sprint-plan.png` |
+| `IMG_7742.HEIC` | `workspace-desk-laptop-window-light.heic` |
+| `scan_08.pdf` | `utility-bill-april-2026.pdf` |
+| `Untitled.xlsx` | `marketing-budget-q2-forecast.xlsx` |
+
+如果名称太长，就收紧自定义提示词。如果太笼统，就换一个模型试试。命名规范可参考[文件命名规范：让文件便于搜索的最佳实践](/blog/file-naming-conventions-best-practices)。
+
+<BlogCTA placement='inline' platform='mac' />
+
+## 最适合先处理的 Mac 文件夹
+
+### 截图
+
+macOS 的截图文件夹里堆满了时间戳名称。本地 AI 可以根据可见的界面、图表、消息和文档，把它们改成有意义的名称。更完整的工作流请参阅[如何在 Mac 上自动重命名截图](/blog/rename-screenshots-automatically-mac)。
+
+### 下载
+
+“下载”文件夹是随机文件名的聚集地。当文件是视觉内容或文字可读时，本地 AI 能派上用场。可以搭配[如何整理 Mac 上的“下载”文件夹](/blog/how-to-organize-downloads-folder-mac)中的每周清理习惯一起使用。
+
+### 扫描件和 PDF
+
+PDF 经常以 `scan_001.pdf` 或 `document.pdf` 的名称出现。如果文档预览中有足够的可见上下文，本地视觉模型就能帮上忙。PDF 专项指南请阅读[在 Mac 上用 AI 重命名 PDF 文件](/blog/rename-pdf-files-with-ai-mac)。
+
+### 导入的照片
+
+对于日常照片文件夹，本地 AI 可以把 `IMG_` 名称替换为便于搜索的描述。对于大型专业照片档案，请谨慎测试，因为本地模型的速度会因硬件和图片大小而异。更多照片工作流细节，请阅读[在 Mac 上整理照片的最佳方法](/blog/best-ways-to-organize-photos-on-mac)。
+
+## 故障排除
+
+### Zush 看不到任何模型
+
+运行 `ollama list`。如果没有显示任何模型，请先拉取一个模型。然后在 **Settings → AI Modes → Ollama** 中刷新模型列表。
+
+### 连接测试失败
+
+请确认 Ollama 已打开。如有需要，运行 `ollama serve`，并确认 Zush 中的地址设置指向 `http://127.0.0.1:11434`。
+
+### 重命名很慢
+
+试试更小的模型，关闭占用大量内存的应用，或者在速度比本地处理更重要的大批量任务中切换回 Cloud。
+
+### 名称含糊
+
+试试更强的模型，添加自定义提示词，或者在命名质量比离线处理更重要的文件上使用 Cloud/BYOK。
+
+## FAQ
+
+### 如何重命名 Ollama 模型？
+
+运行 `ollama cp old-name new-name`，用 `ollama list` 确认新名称，然后用 `ollama rm old-name` 删除旧名称。Ollama 没有直接的重命名命令，副本会共享磁盘上已有的模型层。
+
+### 任何 Mac 都能用 Ollama 重命名文件吗？
+
+你需要一台能运行当前 Ollama macOS 应用、并且有足够内存和磁盘空间容纳所选模型的 Mac。对于日常使用的 Mac，从较小的模型开始更合适。
+
+### 在 Ollama 模式下，Zush 会把我的文件发送到云端吗？
+
+在受支持的 Ollama 处理中，分析内容由本地模型处理，而不是由 Zush 云端或第三方 AI 服务商处理。授权、更新、支持或与内容无关的运行检查仍可能使用后端服务。详情请参阅[隐私政策](/privacy-policy)。
+
+### 应该用 Ollama 还是 BYOK？
+
+如果本地处理是首要考虑，就用 Ollama。如果你想要云端重命名，并按服务商计费、使用其模型质量，就用 BYOK。两者都可以在 50 次免费重命名额度内使用，升级 PRO 后不限次数。

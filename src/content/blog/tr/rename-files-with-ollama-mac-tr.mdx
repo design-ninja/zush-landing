@@ -1,0 +1,190 @@
+---
+title: "Ollama Model Adı Değiştirme ve Mac'te Dosya Adlandırma"
+description: "Ollama'da yeniden adlandırma komutu yok: modeli ollama cp ile kopyalayın, sonra eski adı silin. Ayrıca yerel bir Ollama modeliyle Mac'te dosyaları nasıl yeniden adlandıracağınız."
+date: "2026-12-20"
+slug: "rename-files-with-ollama-mac-tr"
+locale: "tr"
+translationOf: "rename-files-with-ollama-mac"
+platform: "mac"
+topic: "local-ai"
+tags:
+  - "Yapay Zekâ ile Dosya Adlandırma"
+  - "Ollama"
+tldr: "Mac'te dosyaları Ollama ile yeniden adlandırmak için Ollama'yı kurun, görüntü anlayabilen bir model indirin, yerel hizmetin çalıştığını doğrulayın, Zush'ta Settings → AI Modes altında Ollama'yı seçin ve önemli klasörlerde kullanmadan önce küçük bir grup dosyayla deneyin."
+reviewed: "2026-09-24"
+---
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+**Bir Ollama modelinin adını mı değiştirmek istiyorsunuz?** Ollama'da `rename` komutu yok. Modeli yeni adla kopyalayın, kontrol edin, ardından eski adı kaldırın:
+
+```bash
+ollama cp llama3.2 my-assistant
+ollama list
+ollama rm llama3.2
+```
+
+Kopya, diskteki aynı model katmanlarını kullanır; yani ağırlıklar yeniden indirilmez ve çoğaltılmaz. Bu rehberin geri kalanı diğer anlamı ele alıyor: dosyalarınızı bir Ollama modeliyle yeniden adlandırmak.
+
+Kısa cevap: Mac'te dosyaları Ollama ile yerel olarak yeniden adlandırmak için Ollama'yı kurun, şu an önerilen `qwen3.5:4b` modelini indirin, ardından [Zush](/mac) içinde **Settings → AI Modes → Ollama** bölümünü açın. Desteklenen analiz içeriği cihazınızda kalır ve sağlayıcı API maliyeti oluşmaz.
+
+## Mac'te Ollama ile dosya adlandırma: hızlı kurulum
+
+1. [macOS için Ollama](https://ollama.com/download) uygulamasını kurun ve açın.
+2. Önerilen modeli indirin: `ollama pull qwen3.5:4b`.
+3. Modelin hazır olduğunu `ollama list` ile doğrulayın.
+4. Zush'ta **Settings → AI Modes → Ollama** bölümünü açın, model listesini yenileyin, modeli seçin ve bağlantı testini çalıştırın.
+5. Önemli bir klasöre ad uygulamadan önce küçük bir grubu önizleyin.
+
+Mac kullanıcılarının artık desteklenen analiz içeriğini bir bulut sağlayıcısından geçirmeden dosyaları yapay zekâyla yeniden adlandırmasının pratik bir yolu var. Zush'un Ollama modu yerel çalışma ortamına bağlanır; bu ortam modeli Mac'inizde çalıştırır ve ekran görüntüleri, videolar, görseller, PDF'ler ve desteklenen belgeler için dosya adı önerileri döndürür.
+
+Bu rehber, Mac'te Ollama için uygulamalı kurulum anlatımıdır: kurun, model indirin, bağlanın, test edin. Modelleri yerelde çalıştırıp çalıştırmamaya henüz karar vermediyseniz önce [yerel yapay zekâyla dosya adlandırmanın ne zaman değdiğini](/blog/local-ai-file-renaming-ollama-guide) okuyun, komutlar için buraya geri dönün. Windows için Zush yayında, ancak bu yazı Windows'taki yerel model kurulum akışının aynı olduğunu varsaymıyor. Güncel uygulama sayfası için [Mac için yapay zekâlı dosya adlandırıcı](/mac) sayfasına bakın. Ürünün genel kapsamı için [Mac ve Windows için dosya adlandırıcı](/) sayfasına göz atın. Kısa kurulum başvurusu için [Ollama kurulum rehberini](/docs/offline-ai) açın. Yerel öncelikli alternatifleri karşılaştırıyorsanız [Zush ve AI Renamer karşılaştırmasını](/blog/zush-vs-airenamer) okuyun.
+
+<BlogProductIntro
+  title="Betik yazmadan yerel modeller mi istiyorsunuz?"
+  description="Zush yerel Ollama kurulumunuza bağlanır ve ekran görüntülerini, PDF'leri ve fotoğrafları tamamen cihaz üzerinde, önizleme ve geri alma ile yeniden adlandırır."
+  links={[
+    { href: '/offline-ai-file-renamer', label: 'Çevrimdışı yapay zekâlı adlandırıcı' },
+    { href: '/mac', label: 'Mac için yapay zekâlı dosya adlandırıcı' },
+    { href: '/', label: 'Yapay zekâlı dosya adlandırıcı' },
+    { href: '/docs/offline-ai', label: 'Çevrimdışı yapay zekâ belgeleri' },
+  ]}
+/>
+
+## Başlamadan önce gerekenler
+
+Üç şeye ihtiyacınız var:
+
+- macOS 15 Sequoia veya sonrasında, Settings → AI Modes altında Ollama seçeneği bulunan Mac için Zush
+- [macOS için Ollama](https://ollama.com/download)
+- görüntü anlayabilen bir Ollama modeli
+
+Ollama'nın kendi macOS gereksinimi indirme sayfasında yazıyor. Mac için Zush, macOS 15 Sequoia veya sonrasını gerektirir ve Finder, Spotlight dostu meta veriler, toplu yeniden adlandırma, klasör izleme ve tek tıkla yeniden adlandırma geçmişi gibi modern macOS iş akışları için tasarlanmıştır.
+
+Asıl önemli olan model. Yalnızca metin işleyen modeller dosya adlandırma için yeterli değildir, çünkü birçok dosya görseldir: ekran görüntüleri, videolar, fotoğraflar, taramalar ve belge önizlemeleri. Büyük bir model denemeden önce küçük bir görsel modelle başlayın.
+
+## Adım 1: Ollama'yı kurun
+
+Ollama'yı resmi [Ollama indirme sayfasından](https://ollama.com/download) indirin, kurun ve bir kez açın. Ollama uygulamasını açmak, Zush'un iletişim kurduğu yerel çalışma ortamını başlatır.
+
+Terminal'i tercih ederseniz, Ollama indirme sayfasında komut satırından kurulumu da anlatıyor. Çoğu Mac kullanıcısı için normal macOS uygulaması kurulumu daha basit yoldur.
+
+## Adım 2: görsel bir model indirin
+
+Terminal'i açın ve tek bir model indirin. Çoğu kullanıcı için başlangıç:
+
+```bash
+ollama pull qwen3.5:4b
+```
+
+[qwen3.5](https://ollama.com/library/qwen3.5) kütüphane sayfasında çok kipli varyantlar listeleniyor; `qwen3.5:4b`, Zush'un Ollama kurulumundaki güncel varsayılandır. Rehber ile uygulama aynı şeyi söylesin diye bu modelle başlayın; başka bir uyumlu görsel modeli ancak donanımınız veya adlandırma sonuçlarınız gerektirirse karşılaştırın.
+
+Beş modelle değil, tek modelle başlayın. İlki çalıştıktan sonra hızı ve adlandırma kalitesini karşılaştırabilirsiniz.
+
+## Adım 3: Ollama'nın çalıştığını doğrulayın
+
+Terminal'de şunu çalıştırın:
+
+```bash
+ollama list
+```
+
+İndirdiğiniz modeli görmelisiniz. Liste boşsa model indirme işlemi tamamlanmamış ya da model adı yanlış yazılmıştır.
+
+Zush bağlanamıyorsa Ollama'nın açık olduğundan emin olun. Yerel hizmeti elle de başlatabilirsiniz:
+
+```bash
+ollama serve
+```
+
+Kurulum rehberinin kullandığı varsayılan yerel adres `http://127.0.0.1:11434`.
+
+## Adım 4: Zush'ta Ollama'yı seçin
+
+Zush'u açın ve **Settings → AI Modes → Ollama** bölümüne gidin. Model listesini yenileyin, `qwen3.5:4b` modelini seçin ve bağlantı testini çalıştırın.
+
+Ollama, Zush'ta seçilebilen yapay zekâ yollarından biridir:
+
+| Mod | En uygun olduğu durum | İşleme için internet gerekir mi |
+|---|---|---|
+| Cloud | En kolay kurulum ve güçlü kalite | Evet |
+| BYOK | Kendi sağlayıcı anahtarınızla bulutta yeniden adlandırma | Evet |
+| Ollama | Desteklenen dosyalar için yerel modelle gizli işleme | Kurulumdan sonra hayır |
+
+Çok sayıda dosya işliyor ama yine de bulut modelleri istiyorsanız [kendi API anahtarınızla BYOK yapay zekâ dosya adlandırma](/blog/byok-ai-file-renaming-unlimited) yazısını okuyun. Yerel işlemenin dosyalarınız için doğru mod olduğundan henüz emin değilseniz, yerel modellerin neyi iyi yaptığını ve bulut yapay zekânın nerede hâlâ daha güçlü olduğunu anlatan [yerel yapay zekâyla dosya adlandırmanın ne zaman değdiği](/blog/local-ai-file-renaming-ollama-guide) yazısına ya da daha genel [bulut ve yerel yapay zekâyla dosya adlandırma karşılaştırmasına](/blog/cloud-vs-local-ai-file-renaming) dönün.
+
+## Adım 5: küçük bir grupla test edin
+
+İlk testi devasa bir iş arşivinde yapmayın. 10 dosyalık bir örnek klasör seçin:
+
+- birkaç ekran görüntüsü
+- bir iki fotoğraf
+- bir PDF veya tarama
+- dışa aktarılmış bir belge
+
+Yeniden adlandırma önizlemesini çalıştırın ve önerilen adları inceleyin. İyi adlar uzun olmadan açıklayıcı olmalıdır:
+
+| Önce | İyi bir yerel yapay zekâ adı |
+|---|---|
+| `Screenshot 2026-04-28 at 11.10.04.png` | `notion-roadmap-database-sprint-plan.png` |
+| `IMG_7742.HEIC` | `workspace-desk-laptop-window-light.heic` |
+| `scan_08.pdf` | `utility-bill-april-2026.pdf` |
+| `Untitled.xlsx` | `marketing-budget-q2-forecast.xlsx` |
+
+Adlar çok uzunsa özel isteminizi sıkılaştırın. Fazla genelse başka bir model deneyin. Adlandırma kuralları için [dosya adlandırma kuralları: aranabilir dosyalar için en iyi uygulamalar](/blog/file-naming-conventions-best-practices) yazısına bakın.
+
+<BlogCTA placement='inline' platform='mac' />
+
+## Başlamak için en uygun Mac klasörleri
+
+### Ekran görüntüleri
+
+macOS ekran görüntüsü klasörü zaman damgalı adlarla dolar. Yerel yapay zekâ bunları görünen arayüze, grafiklere, mesajlara ve belgelere dayanan adlara dönüştürebilir. Daha ayrıntılı bir iş akışı için [Mac'te ekran görüntülerini otomatik yeniden adlandırma](/blog/rename-screenshots-automatically-mac) yazısına bakın.
+
+### İndirilenler
+
+İndirilenler, rastgele dosya adlarının biriktiği yerdir. Dosyalar görselse veya metni okunabiliyorsa yerel yapay zekâ işe yarar. Bunu [Mac'te İndirilenler klasörünü düzenleme](/blog/how-to-organize-downloads-folder-mac) yazısındaki haftalık temizlik rutiniyle birlikte kullanın.
+
+### Taramalar ve PDF'ler
+
+PDF'ler çoğu zaman `scan_001.pdf` veya `document.pdf` olarak gelir. Belge önizlemesinde yeterince görünür bağlam varsa yerel bir görsel model yardımcı olabilir. PDF'e özel rehber için [Mac'te PDF dosyalarını yapay zekâyla yeniden adlandırma](/blog/rename-pdf-files-with-ai-mac) yazısını okuyun.
+
+### Fotoğraf aktarımları
+
+Sıradan fotoğraf klasörlerinde yerel yapay zekâ `IMG_` adlarını aranabilir açıklamalarla değiştirebilir. Büyük profesyonel fotoğraf arşivlerinde dikkatli test edin, çünkü yerel modelin hızı donanıma ve görsel boyutuna göre değişebilir. Fotoğraf iş akışıyla ilgili daha fazla ayrıntı için [Mac'te fotoğrafları düzenlemenin en iyi yolları](/blog/best-ways-to-organize-photos-on-mac) yazısını okuyun.
+
+## Sorun giderme
+
+### Zush hiç model görmüyor
+
+`ollama list` komutunu çalıştırın. Hiç model görünmüyorsa önce bir model indirin. Ardından **Settings → AI Modes → Ollama** bölümünde model listesini yenileyin.
+
+### Bağlantı testi başarısız oluyor
+
+Ollama'nın açık olduğundan emin olun. Gerekirse `ollama serve` komutunu çalıştırın ve Zush'taki adres ayarının `http://127.0.0.1:11434` olduğunu doğrulayın.
+
+### Yeniden adlandırma yavaş
+
+Daha küçük bir model deneyin, belleği yoğun kullanan uygulamaları kapatın ya da hızın yerel işlemeden daha önemli olduğu büyük gruplar için Cloud moduna geri dönün.
+
+### Adlar belirsiz
+
+Daha güçlü bir model deneyin, özel bir istem ekleyin ya da adlandırma kalitesinin çevrimdışı işlemeden daha önemli olduğu dosyalar için Cloud/BYOK kullanın.
+
+## Sık Sorulan Sorular
+
+### Bir Ollama modelinin adını nasıl değiştiririm?
+
+`ollama cp old-name new-name` komutunu çalıştırın, yeni adı `ollama list` ile doğrulayın, ardından eski adı `ollama rm old-name` ile silin. Ollama'da doğrudan yeniden adlandırma komutu yoktur ve kopya, diskteki mevcut model katmanlarını paylaşır.
+
+### Ollama ile her Mac'te dosya adlandırabilir miyim?
+
+Güncel Ollama macOS uygulamasını çalıştırabilen ve seçtiğiniz model için yeterli belleğe ve disk alanına sahip bir Mac gerekir. Günlük kullanılan Mac'ler için küçük modellerle başlamak daha iyidir.
+
+### Zush, Ollama modunda dosyalarımı buluta gönderir mi?
+
+Desteklenen Ollama işlemesinde analiz içeriği, Zush bulutu veya üçüncü taraf yapay zekâ sağlayıcıları yerine yerel model tarafından işlenir. Lisanslama, güncellemeler, destek veya içerikle ilgisi olmayan işletimsel kontroller yine de arka uç hizmetlerini kullanabilir. Ayrıntılar için [gizlilik politikasına](/privacy-policy) bakın.
+
+### Ollama mı kullanmalıyım, BYOK mu?
+
+Yerel işleme öncelikliyse Ollama'yı kullanın. Sağlayıcı düzeyinde faturalandırma ve model kalitesiyle bulutta yeniden adlandırma istiyorsanız BYOK kullanın. İkisi de 50 yeniden adlandırmalık ücretsiz sınır içinde kullanılabilir ve PRO ile sınırsız hale gelir.

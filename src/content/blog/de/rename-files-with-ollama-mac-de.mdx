@@ -1,0 +1,190 @@
+---
+title: "Ollama-Modell umbenennen oder Mac-Dateien mit Ollama benennen"
+description: "Ollama hat keinen Befehl zum Umbenennen: Modell mit ollama cp kopieren, alten Namen löschen. Außerdem: Dateien am Mac lokal mit Ollama umbenennen."
+date: "2026-12-20"
+slug: "rename-files-with-ollama-mac-de"
+locale: "de"
+translationOf: "rename-files-with-ollama-mac"
+platform: "mac"
+topic: "local-ai"
+tags:
+  - "KI-Dateiumbenennung"
+  - "Ollama"
+tldr: "Um Dateien am Mac mit Ollama umzubenennen, installieren Sie Ollama, laden ein Modell mit Bildverständnis herunter, prüfen, ob der lokale Dienst läuft, wählen Ollama in Zush unter Settings → AI Modes aus und testen mit einem kleinen Stapel, bevor Sie wichtige Ordner bearbeiten."
+reviewed: "2026-09-24"
+---
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+**Sie möchten ein Ollama-Modell umbenennen?** Ollama hat keinen `rename`-Befehl. Kopieren Sie das Modell unter dem neuen Namen, prüfen Sie es und entfernen Sie dann den alten Namen:
+
+```bash
+ollama cp llama3.2 my-assistant
+ollama list
+ollama rm llama3.2
+```
+
+Die Kopie verwendet dieselben Modellschichten auf der Festplatte, es wird also nichts heruntergeladen und die Gewichte werden nicht doppelt gespeichert. Der Rest dieser Anleitung behandelt die andere Bedeutung: Ihre Dateien mit einem Ollama-Modell umbenennen.
+
+Kurze Antwort: Um Dateien am Mac lokal mit Ollama umzubenennen, installieren Sie Ollama, laden das derzeit empfohlene Modell `qwen3.5:4b` herunter und öffnen dann **Settings → AI Modes → Ollama** in [Zush](/mac). Unterstützte Analyseinhalte bleiben auf Ihrem Gerät, und es fallen keine API-Kosten bei einem Anbieter an.
+
+## Dateien am Mac mit Ollama umbenennen: Schnelleinrichtung
+
+1. Installieren und öffnen Sie [Ollama für macOS](https://ollama.com/download).
+2. Laden Sie das empfohlene Modell herunter: `ollama pull qwen3.5:4b`.
+3. Prüfen Sie mit `ollama list`, ob es verfügbar ist.
+4. Öffnen Sie in Zush **Settings → AI Modes → Ollama**, aktualisieren Sie die Modellliste, wählen Sie das Modell aus und führen Sie den Verbindungstest aus.
+5. Sehen Sie sich einen kleinen Stapel in der Vorschau an, bevor Sie Namen in einem wichtigen Ordner übernehmen.
+
+Mac-Nutzer haben endlich einen praktischen Weg, Dateien mit KI umzubenennen, ohne unterstützte Analyseinhalte über einen Cloud-Anbieter zu leiten. Der Ollama-Modus von Zush verbindet sich mit der lokalen Laufzeitumgebung, die ein Modell auf Ihrem Mac ausführt und Dateinamenvorschläge für Screenshots, Videos, Bilder, PDFs und unterstützte Dokumente liefert.
+
+Diese Anleitung ist das praktische Mac-Tutorial zur Einrichtung von Ollama: installieren, Modell herunterladen, verbinden, testen. Wenn Sie noch überlegen, ob Sie Modelle überhaupt lokal ausführen möchten, lesen Sie zuerst, [wann sich lokale KI-Dateiumbenennung lohnt](/blog/local-ai-file-renaming-ollama-guide), und kommen Sie für die Befehle hierher zurück. Zush für Windows ist verfügbar, aber dieser Artikel geht nicht davon aus, dass die Einrichtung lokaler Modelle unter Windows genauso abläuft. Die aktuelle App-Seite finden Sie unter [KI-Dateiumbenenner für Mac](/mac). Den gesamten Funktionsumfang zeigt [Datei-Umbenenner für Mac und Windows](/). Als kurze Einrichtungsreferenz öffnen Sie die [Ollama-Einrichtungsanleitung](/docs/offline-ai). Wenn Sie lokal arbeitende Alternativen vergleichen, lesen Sie [Zush vs AI Renamer](/blog/zush-vs-airenamer).
+
+<BlogProductIntro
+  title="Lokale Modelle ohne eigenes Skript?"
+  description="Zush verbindet sich mit Ihrer lokalen Ollama-Installation und benennt Screenshots, PDFs und Fotos vollständig auf dem Gerät um, mit Vorschau und Rückgängig."
+  links={[
+    { href: '/offline-ai-file-renamer', label: 'Offline-KI-Umbenenner' },
+    { href: '/mac', label: 'KI-Dateiumbenenner für Mac' },
+    { href: '/', label: 'KI-Dateiumbenenner' },
+    { href: '/docs/offline-ai', label: 'Offline-KI-Dokumentation' },
+  ]}
+/>
+
+## Was Sie vor dem Start brauchen
+
+Sie benötigen drei Dinge:
+
+- Zush für Mac mit Ollama unter Settings → AI Modes auf macOS 15 Sequoia oder neuer
+- [Ollama für macOS](https://ollama.com/download)
+- ein Ollama-Modell mit Bildverständnis
+
+Ollama nennt auf seiner Download-Seite eigene macOS-Voraussetzungen. Zush für Mac erfordert macOS 15 Sequoia oder neuer und ist für moderne macOS-Arbeitsabläufe mit Finder, Spotlight-freundlichen Metadaten, Stapelumbenennung, Ordnerüberwachung und Umbenennungsverlauf mit einem Klick gebaut.
+
+Entscheidend ist das Modell. Reine Textmodelle reichen zum Umbenennen von Dateien nicht aus, weil viele Dateien visuell sind: Screenshots, Videos, Fotos, Scans und Dokumentvorschauen. Beginnen Sie mit einem kleinen Bildmodell, bevor Sie etwas Großes ausprobieren.
+
+## Schritt 1: Ollama installieren
+
+Laden Sie Ollama von der offiziellen [Ollama-Download-Seite](https://ollama.com/download) herunter, installieren Sie es und öffnen Sie es einmal. Beim Öffnen der App startet die lokale Laufzeitumgebung, mit der Zush kommuniziert.
+
+Wenn Sie das Terminal bevorzugen: Ollama beschreibt auf seiner Download-Seite auch die Installation über die Kommandozeile. Für die meisten Mac-Nutzer ist die normale Installation der macOS-App der einfachere Weg.
+
+## Schritt 2: ein Bildmodell herunterladen
+
+Öffnen Sie das Terminal und laden Sie ein Modell herunter. Für die meisten Nutzer ist dies der beste Einstieg:
+
+```bash
+ollama pull qwen3.5:4b
+```
+
+Die Bibliotheksseite von [qwen3.5](https://ollama.com/library/qwen3.5) listet multimodale Varianten auf; `qwen3.5:4b` ist derzeit die Voreinstellung in der Ollama-Einrichtung von Zush. Beginnen Sie mit diesem Modell, damit Anleitung und App übereinstimmen, und vergleichen Sie ein anderes kompatibles Bildmodell nur dann, wenn Ihre Hardware oder die Namensergebnisse es erfordern.
+
+Beginnen Sie mit einem Modell, nicht mit fünf. Sobald das erste funktioniert, können Sie Geschwindigkeit und Namensqualität vergleichen.
+
+## Schritt 3: prüfen, ob Ollama läuft
+
+Führen Sie im Terminal Folgendes aus:
+
+```bash
+ollama list
+```
+
+Dort sollte das heruntergeladene Modell erscheinen. Ist die Liste leer, wurde der Download nicht abgeschlossen oder der Modellname falsch eingegeben.
+
+Wenn Zush keine Verbindung herstellen kann, prüfen Sie, ob Ollama geöffnet ist. Sie können den lokalen Dienst auch manuell starten:
+
+```bash
+ollama serve
+```
+
+Der Standard-Host, den die Einrichtungsanleitung verwendet, ist `http://127.0.0.1:11434`.
+
+## Schritt 4: Ollama in Zush auswählen
+
+Öffnen Sie Zush und gehen Sie zu **Settings → AI Modes → Ollama**. Aktualisieren Sie die Modellliste, wählen Sie `qwen3.5:4b` und führen Sie den Verbindungstest aus.
+
+Ollama ist einer der auswählbaren KI-Wege in Zush:
+
+| Modus | Am besten für | Internet für die Verarbeitung nötig |
+|---|---|---|
+| Cloud | Einfachste Einrichtung und hohe Qualität | Ja |
+| BYOK | Cloud-Umbenennung mit Ihrem eigenen Anbieterschlüssel | Ja |
+| Ollama | Private lokale Modellverarbeitung für unterstützte Dateien | Nein, nach der Einrichtung |
+
+Wenn Sie viele Dateien verarbeiten und trotzdem Cloud-Modelle nutzen möchten, lesen Sie [BYOK-KI-Dateiumbenennung mit Ihrem eigenen API-Schlüssel](/blog/byok-ai-file-renaming-unlimited). Wenn Sie noch nicht sicher sind, ob lokale Verarbeitung der richtige Modus für Ihre Dateien ist, gehen Sie einen Schritt zurück zu [wann sich lokale KI-Dateiumbenennung lohnt](/blog/local-ai-file-renaming-ollama-guide). Dort steht, was lokale Modelle gut können und wo Cloud-KI noch stärker ist. Den größeren Überblick gibt [Cloud-KI vs. lokale KI zum Umbenennen von Dateien](/blog/cloud-vs-local-ai-file-renaming).
+
+## Schritt 5: mit einem kleinen Stapel testen
+
+Testen Sie nicht zuerst an einem riesigen Arbeitsarchiv. Wählen Sie einen Beispielordner mit 10 Dateien:
+
+- ein paar Screenshots
+- ein oder zwei Fotos
+- ein PDF oder einen Scan
+- einen Dokumentexport
+
+Starten Sie die Umbenennungsvorschau und prüfen Sie die vorgeschlagenen Namen. Gute Namen sind aussagekräftig, ohne ausufernd zu sein:
+
+| Vorher | Guter Name von lokaler KI |
+|---|---|
+| `Screenshot 2026-04-28 at 11.10.04.png` | `notion-roadmap-database-sprint-plan.png` |
+| `IMG_7742.HEIC` | `workspace-desk-laptop-window-light.heic` |
+| `scan_08.pdf` | `utility-bill-april-2026.pdf` |
+| `Untitled.xlsx` | `marketing-budget-q2-forecast.xlsx` |
+
+Sind die Namen zu lang, formulieren Sie Ihren eigenen Prompt knapper. Sind sie zu allgemein, probieren Sie ein anderes Modell. Für Namenskonventionen nutzen Sie [Dateinamenskonventionen: Best Practices für auffindbare Dateien](/blog/file-naming-conventions-best-practices).
+
+<BlogCTA placement='inline' platform='mac' />
+
+## Die besten Mac-Ordner für den Einstieg
+
+### Screenshots
+
+Der Screenshot-Ordner von macOS füllt sich mit Zeitstempel-Namen. Lokale KI kann daraus Namen machen, die auf sichtbaren Oberflächen, Diagrammen, Nachrichten und Dokumenten beruhen. Einen ausführlicheren Ablauf finden Sie unter [Screenshots am Mac automatisch umbenennen](/blog/rename-screenshots-automatically-mac).
+
+### Downloads
+
+Im Downloads-Ordner sammeln sich zufällige Dateinamen. Lokale KI hilft, wenn Dateien visuell sind oder lesbaren Text enthalten. Kombinieren Sie das mit einer wöchentlichen Aufräumroutine aus [Downloads-Ordner am Mac organisieren](/blog/how-to-organize-downloads-folder-mac).
+
+### Scans und PDFs
+
+PDFs kommen oft als `scan_001.pdf` oder `document.pdf` an. Ein lokales Bildmodell kann helfen, wenn die Dokumentvorschau genug sichtbaren Kontext enthält. Speziell für PDFs lesen Sie [PDF-Dateien am Mac mit KI umbenennen](/blog/rename-pdf-files-with-ai-mac).
+
+### Fotoimporte
+
+Bei privaten Fotoordnern kann lokale KI `IMG_`-Namen durch durchsuchbare Beschreibungen ersetzen. Große professionelle Fotoarchive sollten Sie sorgfältig testen, denn die Geschwindigkeit lokaler Modelle hängt von Hardware und Bildgröße ab. Mehr zu Foto-Abläufen lesen Sie unter [Fotos am Mac organisieren: die besten Methoden](/blog/best-ways-to-organize-photos-on-mac).
+
+## Fehlerbehebung
+
+### Zush zeigt keine Modelle an
+
+Führen Sie `ollama list` aus. Erscheinen keine Modelle, laden Sie zuerst ein Modell herunter. Aktualisieren Sie dann die Modellliste unter **Settings → AI Modes → Ollama**.
+
+### Der Verbindungstest schlägt fehl
+
+Prüfen Sie, ob Ollama geöffnet ist. Führen Sie bei Bedarf `ollama serve` aus und prüfen Sie, ob die Host-Einstellung in Zush auf `http://127.0.0.1:11434` zeigt.
+
+### Die Umbenennung ist langsam
+
+Probieren Sie ein kleineres Modell, schließen Sie speicherhungrige Apps oder wechseln Sie für große Stapel, bei denen Geschwindigkeit wichtiger ist als lokale Verarbeitung, zurück zu Cloud.
+
+### Die Namen sind zu vage
+
+Probieren Sie ein stärkeres Modell, ergänzen Sie einen eigenen Prompt oder nutzen Sie Cloud/BYOK für Dateien, bei denen die Namensqualität wichtiger ist als die Offline-Verarbeitung.
+
+## FAQ
+
+### Wie benenne ich ein Ollama-Modell um?
+
+Führen Sie `ollama cp old-name new-name` aus, prüfen Sie den neuen Namen mit `ollama list` und löschen Sie dann den alten Namen mit `ollama rm old-name`. Ollama hat keinen direkten Befehl zum Umbenennen, und die Kopie teilt sich die vorhandenen Modellschichten auf der Festplatte.
+
+### Kann ich auf jedem Mac Dateien mit Ollama umbenennen?
+
+Sie brauchen einen Mac, auf dem die aktuelle Ollama-App für macOS läuft und der genug Arbeitsspeicher und Speicherplatz für das gewählte Modell hat. Kleinere Modelle sind auf alltäglichen Macs der bessere Einstieg.
+
+### Sendet Zush im Ollama-Modus meine Dateien in die Cloud?
+
+Bei der unterstützten Ollama-Verarbeitung werden Analyseinhalte vom lokalen Modell verarbeitet statt von der Zush-Cloud oder KI-Anbietern von Drittfirmen. Für Lizenzierung, Updates, Support oder betriebliche Prüfungen ohne Dateiinhalte können weiterhin Backend-Dienste genutzt werden. Details finden Sie in der [Datenschutzerklärung](/privacy-policy).
+
+### Sollte ich Ollama oder BYOK verwenden?
+
+Nutzen Sie Ollama, wenn lokale Verarbeitung Vorrang hat. Nutzen Sie BYOK, wenn Sie Cloud-Umbenennungen mit Abrechnung direkt beim Anbieter und dessen Modellqualität möchten. Beides ist im kostenlosen Kontingent von 50 Umbenennungen enthalten und wird mit PRO unbegrenzt.

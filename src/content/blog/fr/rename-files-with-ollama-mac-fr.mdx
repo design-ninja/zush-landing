@@ -1,0 +1,190 @@
+---
+title: "Renommer un modèle Ollama ou des fichiers avec Ollama sur Mac"
+description: "Ollama n’a pas de commande rename : copiez le modèle avec ollama cp, puis supprimez l’ancien nom. Et comment renommer vos fichiers Mac avec Ollama."
+date: "2026-12-20"
+slug: "rename-files-with-ollama-mac-fr"
+locale: "fr"
+translationOf: "rename-files-with-ollama-mac"
+platform: "mac"
+topic: "local-ai"
+tags:
+  - "Renommage de fichiers par IA"
+  - "Ollama"
+tldr: "Pour renommer des fichiers avec Ollama sur Mac, installez Ollama, téléchargez un modèle capable d’analyser les images, vérifiez que le service local tourne, sélectionnez Ollama dans Zush sous Settings → AI Modes, puis faites un essai sur un petit lot avant de l’utiliser sur des dossiers importants."
+reviewed: "2026-09-24"
+---
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+
+**Vous voulez renommer un modèle Ollama ?** Ollama n’a pas de commande `rename`. Copiez le modèle sous le nouveau nom, vérifiez-le, puis supprimez l’ancien nom :
+
+```bash
+ollama cp llama3.2 my-assistant
+ollama list
+ollama rm llama3.2
+```
+
+La copie réutilise les mêmes couches du modèle sur le disque : elle ne télécharge ni ne duplique les poids. La suite de ce guide traite l’autre sens de la question : utiliser un modèle Ollama pour renommer vos fichiers.
+
+Réponse rapide : pour renommer des fichiers en local sur Mac avec Ollama, installez Ollama, téléchargez le modèle actuellement recommandé `qwen3.5:4b`, puis ouvrez **Settings → AI Modes → Ollama** dans [Zush](/mac). Le contenu analysé pris en charge reste sur votre appareil et il n’y a aucun coût d’API chez un fournisseur.
+
+## Renommer des fichiers avec Ollama sur Mac : configuration rapide
+
+1. Installez et ouvrez [Ollama pour macOS](https://ollama.com/download).
+2. Téléchargez le modèle recommandé : `ollama pull qwen3.5:4b`.
+3. Vérifiez qu’il est disponible avec `ollama list`.
+4. Dans Zush, ouvrez **Settings → AI Modes → Ollama**, actualisez la liste des modèles, sélectionnez le modèle et lancez le test de connexion.
+5. Prévisualisez un petit lot avant d’appliquer les noms à un dossier important.
+
+Les utilisateurs de Mac ont enfin un moyen pratique de renommer des fichiers avec l’IA sans faire passer le contenu analysé pris en charge par un fournisseur cloud. Le mode Ollama de Zush se connecte au moteur local, qui exécute un modèle sur votre Mac et renvoie des suggestions de noms pour les captures d’écran, vidéos, images, PDF et documents pris en charge.
+
+Ce guide est le tutoriel pratique de configuration d’Ollama sur Mac : installer, télécharger un modèle, connecter, tester. Si vous hésitez encore à exécuter des modèles en local, lisez d’abord [quand le renommage de fichiers par IA locale vaut le compromis](/blog/local-ai-file-renaming-ollama-guide), puis revenez ici pour les commandes. Zush pour Windows est disponible, mais cet article ne part pas du principe que la configuration des modèles locaux sous Windows est identique. Pour la page actuelle de l’app, consultez [Outil de renommage de fichiers par IA pour Mac](/mac). Pour une vue d’ensemble du produit, consultez [Renommeur de fichiers pour Mac et Windows](/). Pour la référence de configuration courte, ouvrez le [guide de configuration d’Ollama](/docs/offline-ai). Si vous comparez des alternatives qui privilégient le local, lisez [Zush vs AI Renamer](/blog/zush-vs-airenamer).
+
+<BlogProductIntro
+  title="Des modèles locaux sans écrire de script ?"
+  description="Zush se connecte à votre installation locale d’Ollama et renomme captures d’écran, PDF et photos entièrement sur l’appareil, avec aperçu et annulation."
+  links={[
+    { href: '/offline-ai-file-renamer', label: 'Renommeur IA hors ligne' },
+    { href: '/mac', label: 'Renommeur de fichiers IA pour Mac' },
+    { href: '/', label: 'Renommeur de fichiers IA' },
+    { href: '/docs/offline-ai', label: 'Documentation IA hors ligne' },
+  ]}
+/>
+
+## Ce qu’il vous faut avant de commencer
+
+Il vous faut trois éléments :
+
+- Zush pour Mac avec Ollama disponible sous Settings → AI Modes, sur macOS 15 Sequoia ou version ultérieure
+- [Ollama pour macOS](https://ollama.com/download)
+- un modèle Ollama capable d’analyser les images
+
+Ollama indique sa propre configuration macOS requise sur sa page de téléchargement. Zush pour Mac nécessite macOS 15 Sequoia ou version ultérieure et est conçu pour les usages modernes de macOS : Finder, métadonnées compatibles avec Spotlight, renommage par lot, surveillance de dossiers et historique des renommages en un clic.
+
+L’élément décisif, c’est le modèle. Les modèles texte seul ne suffisent pas pour renommer des fichiers, car beaucoup de fichiers sont visuels : captures d’écran, vidéos, photos, scans et aperçus de documents. Commencez par un petit modèle de vision avant d’essayer quoi que ce soit de volumineux.
+
+## Étape 1 : installer Ollama
+
+Téléchargez Ollama depuis la [page de téléchargement officielle d’Ollama](https://ollama.com/download), installez-le et ouvrez-le une fois. Ouvrir l’app démarre le moteur local avec lequel Zush communique.
+
+Si vous préférez le Terminal, Ollama documente aussi une installation en ligne de commande sur sa page de téléchargement. Pour la plupart des utilisateurs de Mac, l’installation classique de l’app macOS reste la voie la plus simple.
+
+## Étape 2 : télécharger un modèle de vision
+
+Ouvrez le Terminal et téléchargez un modèle. Pour la plupart des utilisateurs, commencez par :
+
+```bash
+ollama pull qwen3.5:4b
+```
+
+La page de la bibliothèque [qwen3.5](https://ollama.com/library/qwen3.5) liste des variantes multimodales ; `qwen3.5:4b` est le modèle par défaut actuel de la configuration Ollama de Zush. Commencez par ce modèle pour que le guide et l’app concordent, puis comparez un autre modèle de vision compatible seulement si votre matériel ou vos résultats de nommage le justifient.
+
+Commencez avec un seul modèle, pas cinq. Une fois le premier fonctionnel, vous pourrez comparer la vitesse et la qualité des noms.
+
+## Étape 3 : vérifier qu’Ollama tourne
+
+Dans le Terminal, exécutez :
+
+```bash
+ollama list
+```
+
+Le modèle téléchargé doit apparaître. Si la liste est vide, le téléchargement du modèle n’est pas allé au bout ou le nom du modèle a été mal saisi.
+
+Si Zush n’arrive pas à se connecter, assurez-vous qu’Ollama est ouvert. Vous pouvez aussi démarrer le service local manuellement :
+
+```bash
+ollama serve
+```
+
+L’hôte local par défaut utilisé par le guide de configuration est `http://127.0.0.1:11434`.
+
+## Étape 4 : sélectionner Ollama dans Zush
+
+Ouvrez Zush et allez dans **Settings → AI Modes → Ollama**. Actualisez la liste des modèles, choisissez `qwen3.5:4b` et lancez le test de connexion.
+
+Ollama fait partie des modes IA sélectionnables dans Zush :
+
+| Mode | Idéal pour | Internet requis pour le traitement |
+|---|---|---|
+| Cloud | Configuration la plus simple et bonne qualité | Oui |
+| BYOK | Renommages dans le cloud avec votre propre clé de fournisseur | Oui |
+| Ollama | Traitement privé par un modèle local pour les fichiers pris en charge | Non, après la configuration |
+
+Si vous traitez beaucoup de fichiers et souhaitez garder les modèles cloud, lisez [Renommage de fichiers par IA en BYOK avec votre propre clé API](/blog/byok-ai-file-renaming-unlimited). Si vous n’êtes pas encore sûr que le traitement local convienne à vos fichiers, revenez à [quand le renommage de fichiers par IA locale vaut le compromis](/blog/local-ai-file-renaming-ollama-guide), qui explique ce que les modèles locaux gèrent bien et où l’IA cloud reste plus performante, ou au guide plus général [IA cloud ou IA locale pour renommer des fichiers](/blog/cloud-vs-local-ai-file-renaming).
+
+## Étape 5 : faire un essai sur un petit lot
+
+Ne faites pas votre premier essai sur une énorme archive de travail. Choisissez un dossier d’exemple avec 10 fichiers :
+
+- quelques captures d’écran
+- une ou deux photos
+- un PDF ou un scan
+- un document exporté
+
+Lancez l’aperçu du renommage et examinez les noms proposés. Un bon nom doit être descriptif sans être verbeux :
+
+| Avant | Bon nom par IA locale |
+|---|---|
+| `Screenshot 2026-04-28 at 11.10.04.png` | `notion-roadmap-database-sprint-plan.png` |
+| `IMG_7742.HEIC` | `workspace-desk-laptop-window-light.heic` |
+| `scan_08.pdf` | `utility-bill-april-2026.pdf` |
+| `Untitled.xlsx` | `marketing-budget-q2-forecast.xlsx` |
+
+Si les noms sont trop longs, resserrez votre prompt personnalisé. S’ils sont trop génériques, essayez un autre modèle. Pour les conventions de nommage, consultez [Conventions de nommage des fichiers : bonnes pratiques pour des fichiers faciles à retrouver](/blog/file-naming-conventions-best-practices).
+
+<BlogCTA placement='inline' platform='mac' />
+
+## Les meilleurs dossiers Mac pour commencer
+
+### Captures d’écran
+
+Le dossier des captures d’écran de macOS se remplit de noms horodatés. L’IA locale peut les transformer en noms fondés sur l’interface, les graphiques, les messages et les documents visibles. Pour un workflow plus complet, consultez [Renommer automatiquement les captures d’écran sur Mac](/blog/rename-screenshots-automatically-mac).
+
+### Téléchargements
+
+Le dossier Téléchargements accumule les noms de fichiers aléatoires. L’IA locale aide quand les fichiers sont visuels ou contiennent du texte lisible. Associez-la à un rangement hebdomadaire grâce à [Comment organiser le dossier Téléchargements sur Mac](/blog/how-to-organize-downloads-folder-mac).
+
+### Scans et PDF
+
+Les PDF arrivent souvent sous le nom `scan_001.pdf` ou `document.pdf`. Un modèle de vision local peut aider quand l’aperçu du document contient assez de contexte visible. Pour des conseils propres aux PDF, lisez [Renommer des fichiers PDF avec l’IA sur Mac](/blog/rename-pdf-files-with-ai-mac).
+
+### Imports de photos
+
+Pour des dossiers de photos personnelles, l’IA locale peut remplacer les noms `IMG_` par des descriptions faciles à rechercher. Pour de grandes archives photo professionnelles, testez avec soin, car la vitesse d’un modèle local varie selon le matériel et la taille des images. Pour plus de détails sur le workflow photo, lisez [Les meilleures façons d’organiser ses photos sur Mac](/blog/best-ways-to-organize-photos-on-mac).
+
+## Dépannage
+
+### Zush ne voit aucun modèle
+
+Exécutez `ollama list`. Si aucun modèle n’apparaît, téléchargez d’abord un modèle. Actualisez ensuite la liste des modèles dans **Settings → AI Modes → Ollama**.
+
+### Le test de connexion échoue
+
+Assurez-vous qu’Ollama est ouvert. Si nécessaire, exécutez `ollama serve` et vérifiez que le réglage d’hôte dans Zush pointe vers `http://127.0.0.1:11434`.
+
+### Le renommage est lent
+
+Essayez un modèle plus petit, fermez les apps gourmandes en mémoire ou repassez en Cloud pour les gros lots où la vitesse compte plus que le traitement local.
+
+### Les noms sont vagues
+
+Essayez un modèle plus puissant, ajoutez un prompt personnalisé ou utilisez Cloud/BYOK pour les fichiers où la qualité des noms compte plus que le traitement hors ligne.
+
+## FAQ
+
+### Comment renommer un modèle Ollama ?
+
+Exécutez `ollama cp old-name new-name`, vérifiez le nouveau nom avec `ollama list`, puis supprimez l’ancien nom avec `ollama rm old-name`. Ollama n’a pas de commande de renommage directe, et la copie partage les couches du modèle déjà présentes sur le disque.
+
+### Peut-on renommer des fichiers avec Ollama sur n’importe quel Mac ?
+
+Il vous faut un Mac capable d’exécuter l’app macOS actuelle d’Ollama, avec assez de mémoire et d’espace disque pour le modèle choisi. Les modèles plus petits sont un meilleur point de départ pour les Mac du quotidien.
+
+### Zush envoie-t-il mes fichiers dans le cloud en mode Ollama ?
+
+Pour le traitement Ollama pris en charge, le contenu analysé est traité par le modèle local plutôt que par le cloud de Zush ou par des fournisseurs d’IA tiers. Les licences, les mises à jour, le support ou des vérifications opérationnelles sans lien avec le contenu peuvent encore utiliser des services backend. Consultez la [politique de confidentialité](/privacy-policy) pour plus de détails.
+
+### Faut-il choisir Ollama ou BYOK ?
+
+Choisissez Ollama quand le traitement local est la priorité. Choisissez BYOK quand vous voulez des renommages dans le cloud, avec une facturation au niveau du fournisseur et la qualité de ses modèles. Les deux sont disponibles dans la limite gratuite de 50 renommages et deviennent illimités avec PRO.
