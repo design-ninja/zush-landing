@@ -589,7 +589,7 @@ const mcpFaq = [
     answer:
       'No. Asking Zush which plan you are on uses no rename credits. Renames count the same as in the app: 50 free AI renames, then PRO at $10 a month or $48 once for up to 3 devices.',
   },
-] as const;
+];
 
 const duplicateSlides: FeatureLandingPageProps['showcaseSlides'] = [
   {
