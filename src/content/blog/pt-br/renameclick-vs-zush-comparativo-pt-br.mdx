@@ -8,8 +8,8 @@ topic: "comparisons"
 tags:
   - "Renomeação de arquivos com IA"
   - "Comparativos de ferramentas"
-tldr: "Os dois apps renomeiam pelo conteúdo no Mac e no Windows, e desde a v4.1.2 o RenameClick trata vídeos MP4, MOV, M4V e 3GP. Escolha o Zush para MKV e legendas embutidas, RAW e arquivos de design, Rename History persistente com desfazer em lote e uma licença única de $48 que inclui IA na nuvem gerenciada em até 3 dispositivos. Escolha o RenameClick para um modelo local embutido, um espaço de trabalho AI Search ou um servidor MCP para agentes de IA."
-reviewed: "2026-12-01"
+tldr: "Os dois apps renomeiam pelo conteúdo no Mac e no Windows, e desde a v4.1.2 o RenameClick trata vídeos MP4, MOV, M4V e 3GP. Escolha o Zush para MKV e legendas embutidas, RAW e arquivos de design, Rename History persistente com desfazer em lote e uma licença única de $48 que inclui IA na nuvem gerenciada em até 3 dispositivos. Os dois se conectam a assistentes de IA por MCP: no Zush, o assistente aplica e desfaz renomeações direto do chat. Escolha o RenameClick para um modelo local embutido ou um espaço de trabalho AI Search."
+reviewed: "2026-12-20"
 featuredOrder: 5
 locale: "pt-br"
 translationOf: "zush-vs-renameclick"
@@ -20,7 +20,7 @@ import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 import BlogToolMeta from '@/components/blog/BlogToolMeta.astro';
 import BlogSources from '@/components/blog/BlogSources.astro';
 
-Resposta rápida: escolha o [Zush](/) se suas pastas misturam fotos RAW, arquivos de design, vídeos MKV e documentos, ou se você quer que todo lote continue reversível depois de reiniciar. A licença única de $48 inclui IA na nuvem gerenciada, então ele funciona no primeiro dia sem download de modelo. Escolha o RenameClick se você quer um modelo local embutido, busca pelo conteúdo dos arquivos ou um servidor MCP que deixa agentes de IA executarem renomeações. O RenameClick agora também lida com formatos de vídeo comuns, então só o vídeo já não decide a escolha.
+Resposta rápida: escolha o [Zush](/) se suas pastas misturam fotos RAW, arquivos de design, vídeos MKV e documentos, ou se você quer que todo lote continue reversível depois de reiniciar. A licença única de $48 inclui IA na nuvem gerenciada, então ele funciona no primeiro dia sem download de modelo. Escolha o RenameClick se você quer um modelo local embutido ou busca pelo conteúdo dos arquivos. Os dois apps agora funcionam com assistentes de IA por MCP. No Zush, o assistente mostra a prévia, aplica e desfaz renomeações pelo chat; o RenameClick deixa os arquivos na fila para você aplicar no app. O RenameClick agora também lida com formatos de vídeo comuns, então só o vídeo já não decide a escolha.
 
 **Como verificamos:** escrito pelo criador do [Zush](/). Em 25 de novembro de 2026 rodamos o Zush e o RenameClick no Windows 11 com os mesmos 30 arquivos, e em 1º de dezembro de 2026 num Mac ([resultados abaixo](#testados-lado-a-lado-no-windows)). Preços, recursos e avaliações foram conferidos nos sites dos fornecedores e nas lojas oficiais em 17 de novembro de 2026 ([fontes abaixo](#sources-and-how-we-checked)).
 
@@ -43,7 +43,7 @@ Quer comparar várias ferramentas em vez de só estas duas? Veja as [alternativa
 | Duplicatas | Detectadas dentro do AI Rename; as cópias não gastam créditos, o Undo as restaura | Não informado pelo fornecedor |
 | Monitoramento de pastas | Sim, inclusive discos externos, que retomam após a reconexão (Mac) | Auto Flow, só enquanto o app está aberto |
 | Busca pelo conteúdo | Sem espaço de trabalho separado; nomes, tags do Finder e metadados do Spotlight | Espaço de trabalho AI Search dedicado |
-| Agentes de IA | Não oferecido | Servidor MCP (v4.0.1) |
+| Assistentes de IA (MCP) | <BlogHighlight>Claude Desktop, Claude Code, Codex, Antigravity, Gemini CLI; veja a prévia, aplique e desfaça renomeações pelo chat</BlogHighlight> | Claude, Codex, Cursor, VS Code, Gemini CLI e outros; o agente coloca os arquivos na fila e você aplica no app |
 | Hardware para IA | Modo na nuvem: mínimo de 4 GB de RAM, app de ~200 MB | Modelo local: 16 GB de RAM recomendados |
 | Avaliações (em 17 de dezembro de 2026) | Microsoft Store (EUA) 5,0 com 9 avaliações; editor do Softpedia 4,5/5 | Microsoft Store (EUA) 3,0 com 6 avaliações; editor do Softpedia 3,5/5 |
 
@@ -122,7 +122,7 @@ O plano gratuito dá 50 renomeações com IA no Zush Cloud AI, sem conta, cartã
 
 O RenameClick é um app de desktop com foco local para macOS e Windows, agora em rename.click. O provedor embutido roda um modelo local de cerca de 4 GB no seu dispositivo, sem chave de API; o fornecedor recomenda 16 GB de RAM. Ele também se conecta ao LM Studio, ao Ollama e a APIs compatíveis com a OpenAI, como o OpenRouter, nas versões diretas para Mac e Windows (não na versão da Mac App Store), com o uso do provedor cobrado à parte.
 
-Duas versões recentes mudaram o quadro. A versão 4.0.1 trouxe um servidor MCP, para que agentes de IA possam comandar o RenameClick. A versão 4.1.2 (10 de novembro de 2026) trouxe vídeo: arquivos MP4, MOV, M4V e 3GP são nomeados a partir de quadros amostrados e de transcrição de fala local. MKV, WebM e AVI continuam listados como não suportados.
+Duas versões recentes mudaram o quadro. A versão 4.0.1 trouxe um servidor MCP: um agente pode configurar formatos e conjuntos de pastas e enviar arquivos para a tela Rename, onde você mesmo aplica os nomes. A versão 4.1.2 (10 de novembro de 2026) trouxe vídeo: arquivos MP4, MOV, M4V e 3GP são nomeados a partir de quadros amostrados e de transcrição de fala local. MKV, WebM e AVI continuam listados como não suportados.
 
 O RenameClick está mais perto de um organizador de arquivos do que de um renomeador puro. Ele renomeia, move arquivos para conjuntos de pastas, executa regras de monitoramento do Auto Flow e tem um espaço de trabalho AI Search que encontra arquivos pelo significado, então uma busca por faturas pode encontrar uma digitalização chamada `scan_001.pdf`.
 
@@ -177,12 +177,13 @@ O Auto Flow do RenameClick é um conjunto de linhas de regra, cada uma com pasta
 - Você quer um preço único que inclua IA na nuvem gerenciada, sem download de modelo nem conta de provedor
 - Você quer uma licença para máquinas Mac e Windows, até 3 dispositivos
 - Você quer as duplicatas tratadas na mesma passada da renomeação
+- Você quer que seu assistente de IA mostre a prévia, aplique e desfaça renomeações pelo chat
 
 **Escolha o RenameClick se:**
 
 - Você quer renomear offline com um modelo embutido e sem configurar o Ollama, e seu Mac ou PC tem memória para isso
 - Você precisa pesquisar arquivos pelo conteúdo em um espaço de trabalho dedicado
-- Você quer que agentes de IA executem renomeações por um servidor MCP
+- Você trabalha no Cursor ou no VS Code e quer que um agente prepare renomeações para você aprovar no app
 - Você prefere escolher entre conjuntos de pastas a escrever regras de pasta
 
 Antes de comprar qualquer um, copie dez arquivos representativos para uma pasta de teste e rode os dois planos gratuitos. Compare os nomes, a prévia, os formatos não suportados e se dá para reverter o lote inteiro.
@@ -201,11 +202,15 @@ Teste primeiro os arquivos que o RenameClick não cobre: vídeos MKV, fotos RAW,
 
 ### Quando devo escolher o Zush em vez do RenameClick?
 
-Escolha o Zush quando uma pasta mistura fotos RAW, arquivos de design, documentos do iWork, áudio e vídeo MKV e você quer que os nomes sigam um Template reutilizável. O Zush mostra a prévia de cada nome, mantém um Rename History persistente com desfazer em lote, e a licença de $48 inclui IA na nuvem gerenciada em até 3 dispositivos. O RenameClick se encaixa melhor se você precisa do modelo local embutido, do AI Search ou do servidor MCP.
+Escolha o Zush quando uma pasta mistura fotos RAW, arquivos de design, documentos do iWork, áudio e vídeo MKV e você quer que os nomes sigam um Template reutilizável. O Zush mostra a prévia de cada nome, mantém um Rename History persistente com desfazer em lote, e a licença de $48 inclui IA na nuvem gerenciada em até 3 dispositivos. O RenameClick se encaixa melhor se você precisa do modelo local embutido ou do AI Search.
 
 ### O RenameClick aceita arquivos de vídeo?
 
 Sim, desde a versão 4.1.2 (10 de novembro de 2026). Ele nomeia vídeos MP4, MOV, M4V e 3GP a partir de quadros amostrados e de transcrição de fala local, além de arquivos de áudio como MP3, WAV, FLAC, M4A e AAC. MKV, WebM e AVI continuam listados como não suportados. O Zush lida com MP4, MOV, MKV, AVI, WMV e mais, e também lê faixas de legenda embutidas. Veja a [lista de formatos compatíveis](/docs/supported-file-types).
+
+### Dá para renomear arquivos pelo Claude ou pelo Codex com o Zush ou o RenameClick?
+
+Sim, os dois têm um servidor MCP. No Zush 3.33.0 no Mac ou 3.24.0.0 no Windows, abra MCP, clique em Connect ao lado de Claude Desktop, Claude Code, Codex, Antigravity ou Gemini CLI e reinicie o assistente. Peça uma prévia e depois diga para ele aplicar os nomes; o lote pode ser desfeito no mesmo chat. O agente do RenameClick pode enviar arquivos para a tela Rename, e você aplica os nomes no app. Veja a [configuração do MCP](/docs/mcp).
 
 ### O RenameClick é mais barato que o Zush?
 
@@ -229,8 +234,8 @@ A lista publicada de arquivos compatíveis não inclui formatos RAW de câmera c
 
 ## Veredito
 
-A sobreposição agora é grande: os dois rodam no Mac e no Windows, renomeiam pelo conteúdo, lidam com vídeo e áudio comuns, monitoram pastas, aceitam IA local e vendem uma licença vitalícia.
+A sobreposição agora é grande: os dois rodam no Mac e no Windows, renomeiam pelo conteúdo, lidam com vídeo e áudio comuns, monitoram pastas, aceitam IA local, se conectam a assistentes de IA por MCP e vendem uma licença vitalícia.
 
-Escolha o <BlogHighlight>Zush</BlogHighlight> para nomes de vídeo que entendem MKV e legendas, para RAW e arquivos de design, desfazer persistente e um preço único que inclui IA na nuvem gerenciada. Escolha o RenameClick pelo modelo local embutido, pelo AI Search ou pelo servidor MCP.
+Escolha o <BlogHighlight>Zush</BlogHighlight> para nomes de vídeo que entendem MKV e legendas, para RAW e arquivos de design, desfazer persistente, renomeações que você aplica e desfaz pelo seu assistente de IA e um preço único que inclui IA na nuvem gerenciada. Escolha o RenameClick pelo modelo local embutido ou pelo AI Search.
 
 Para o mercado mais amplo, veja a [comparação de renomeadores com IA para Mac](/blog/best-ai-file-renamer-tools-mac-compared), a [comparação do mercado de renomeadores com IA](/blog/best-ai-file-renamer-tools-2026) e [Zush vs NameQuick](/blog/zush-vs-namequick).

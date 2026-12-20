@@ -10,8 +10,8 @@ topic: "comparisons"
 tags:
   - "AI文件重命名"
   - "工具比较"
-tldr: "两款应用都能在 Mac 和 Windows 上按内容重命名，RenameClick 自 v4.1.2 起也能处理 MP4、MOV、M4V 和 3GP 视频。如果你需要 MKV 和内嵌字幕、RAW 和设计文件、带批量撤销的持久 Rename History，以及包含托管云端 AI、最多可用于 3 台设备的 $48 一次性许可证，就选 Zush。如果你想要自带的本地模型、AI Search 工作区或供 AI 代理使用的 MCP 服务器，就选 RenameClick。"
-reviewed: "2026-12-01"
+tldr: "两款应用都能在 Mac 和 Windows 上按内容重命名，RenameClick 自 v4.1.2 起也能处理 MP4、MOV、M4V 和 3GP 视频。如果你需要 MKV 和内嵌字幕、RAW 和设计文件、带批量撤销的持久 Rename History，以及包含托管云端 AI、最多可用于 3 台设备的 $48 一次性许可证，就选 Zush。两者都能通过 MCP 连接 AI 助手：在 Zush 中，助手可以直接在聊天里应用和撤销重命名。如果你想要自带的本地模型或 AI Search 工作区，就选 RenameClick。"
+reviewed: "2026-12-20"
 featuredOrder: 5
 ---
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
@@ -20,7 +20,7 @@ import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 import BlogToolMeta from '@/components/blog/BlogToolMeta.astro';
 import BlogSources from '@/components/blog/BlogSources.astro';
 
-快速结论：如果你的文件夹里混杂着 RAW 照片、设计文件、MKV 视频和文档，或者你希望每一批操作在重启后仍可撤销，就选 [Zush](/)。它的 $48 一次性许可证包含托管云端 AI，所以第一天就能用，不需要下载模型。如果你想要自带的本地模型、按文件内容搜索，或者一个能让 AI 代理执行重命名的 MCP 服务器，就选 RenameClick。RenameClick 现在也能处理常见的视频格式，所以单凭视频已经不再是决定因素。
+快速结论：如果你的文件夹里混杂着 RAW 照片、设计文件、MKV 视频和文档，或者你希望每一批操作在重启后仍可撤销，就选 [Zush](/)。它的 $48 一次性许可证包含托管云端 AI，所以第一天就能用，不需要下载模型。如果你想要自带的本地模型或按文件内容搜索，就选 RenameClick。两款应用现在都能通过 MCP 配合 AI 助手使用。在 Zush 中，助手可以在聊天里预览、应用和撤销重命名；RenameClick 则把文件排进队列，由你在应用里自己执行。RenameClick 现在也能处理常见的视频格式，所以单凭视频已经不再是决定因素。
 
 **我们如何核查：** 本文由 [Zush](/) 的开发者撰写。2026 年 11 月 25 日，我们在 Windows 11 上用同样的 30 个文件运行了 Zush 和 RenameClick，2026 年 12 月 1 日又在 Mac 上重复了测试（[结果见下文](#在-windows-上并排实测)）。价格、功能和评分均于 2026 年 11 月 17 日在厂商官网和官方应用商店核查（[来源见下文](#sources-and-how-we-checked)）。
 
@@ -43,7 +43,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | 重复文件 | 在 AI Rename 中检测；副本不消耗额度，Undo 可以恢复 | 厂商未说明 |
 | 文件夹监控 | 是，包括重新连接后自动恢复的外置硬盘（Mac） | Auto Flow，仅在应用打开时运行 |
 | 按内容搜索 | 没有单独的工作区；依靠名称、Finder 标签和 Spotlight 元数据 | 专门的 AI Search 工作区 |
-| AI 代理 | 不提供 | MCP 服务器（v4.0.1） |
+| AI 助手（MCP） | <BlogHighlight>Claude Desktop、Claude Code、Codex、Antigravity、Gemini CLI；在聊天里预览、应用和撤销重命名</BlogHighlight> | Claude、Codex、Cursor、VS Code、Gemini CLI 等；代理把文件排进队列，由你在应用里执行 |
 | AI 硬件要求 | 云端模式：至少 4 GB 内存，应用约 200 MB | 本地模型：建议 16 GB 内存 |
 | 评分（截至 2026 年 12 月 17 日） | Microsoft Store（美国区）5.0 分（9 个评分）；Softpedia 编辑 4.5/5 | Microsoft Store（美国区）3.0 分（6 个评分）；Softpedia 编辑 3.5/5 |
 
@@ -122,7 +122,7 @@ Zush 是一款面向混合文件夹的桌面 AI 文件重命名工具。它会�
 
 RenameClick 是一款本地优先的 macOS 和 Windows 桌面应用，官网现为 rename.click。它的内置服务商在你的设备上运行一个约 4 GB 的本地模型，无需 API 密钥；厂商建议 16 GB 内存。在直接下载的 Mac 和 Windows 版本中（不含 Mac App Store 版），它还能连接 LM Studio、Ollama 以及 OpenRouter 等兼容 OpenAI 的 API，服务商用量单独计费。
 
-最近两个版本改变了局面。4.0.1 版新增了 MCP 服务器，让 AI 代理可以操作 RenameClick。4.1.2 版（2026 年 11 月 10 日）新增了视频支持：MP4、MOV、M4V 和 3GP 文件会根据抽样画面加本地语音转写来命名。MKV、WebM 和 AVI 仍被列为不支持。
+最近两个版本改变了局面。4.0.1 版新增了 MCP 服务器：代理可以设置格式和文件夹集合，并把文件发送到 Rename 界面，由你自己在那里执行。4.1.2 版（2026 年 11 月 10 日）新增了视频支持：MP4、MOV、M4V 和 3GP 文件会根据抽样画面加本地语音转写来命名。MKV、WebM 和 AVI 仍被列为不支持。
 
 RenameClick 更像文件整理工具，而不是单纯的重命名工具。它可以重命名、把文件移进文件夹集合、运行 Auto Flow 监控规则，还有一个按含义查找文件的 AI Search 工作区，所以搜索“发票”也能匹配到名为 `scan_001.pdf` 的扫描件。
 
@@ -177,12 +177,13 @@ RenameClick 的 Auto Flow 由一行行规则组成，每行包含源文件夹、
 - 你想要一个包含托管云端 AI 的一次性价格，不用下载模型，也没有服务商账单
 - 你想要一份许可证覆盖多台 Mac 和 Windows 电脑，最多 3 台设备
 - 你希望在重命名的同一轮中处理重复文件
+- 你希望 AI 助手在聊天里预览、应用和撤销重命名
 
 **以下情况选 RenameClick**：
 
 - 你想用自带模型离线重命名，不配置 Ollama，而且你的 Mac 或 PC 内存足够
 - 你需要在专门的工作区中按内容搜索文件
-- 你想让 AI 代理通过 MCP 服务器执行重命名
+- 你在 Cursor 或 VS Code 里工作，希望由代理准备好重命名，再由你在应用里确认
 - 你更喜欢从文件夹集合中挑选，而不是编写文件夹规则
 
 购买之前，把十个有代表性的文件复制到一个测试文件夹，分别用两款应用的免费版运行。对比名称、预览、不支持的格式，以及能否撤销整批操作。
@@ -201,11 +202,15 @@ RenameClick 的 Auto Flow 由一行行规则组成，每行包含源文件夹、
 
 ### 什么时候应该选 Zush 而不是 RenameClick？
 
-当文件夹里混杂着 RAW 照片、设计文件、iWork 文档、音频和 MKV 视频，并且你希望名称遵循可复用的 Template 时，就选 Zush。Zush 会预览每个名称，持久保存带批量撤销的 Rename History，其 $48 许可证包含托管云端 AI，最多可用于 3 台设备。如果你需要自带的本地模型、AI Search 或 MCP 服务器，RenameClick 更合适。
+当文件夹里混杂着 RAW 照片、设计文件、iWork 文档、音频和 MKV 视频，并且你希望名称遵循可复用的 Template 时，就选 Zush。Zush 会预览每个名称，持久保存带批量撤销的 Rename History，其 $48 许可证包含托管云端 AI，最多可用于 3 台设备。如果你需要自带的本地模型或 AI Search，RenameClick 更合适。
 
 ### RenameClick 支持视频文件吗？
 
 支持，自 4.1.2 版（2026 年 11 月 10 日）起。它会根据抽样画面加本地语音转写为 MP4、MOV、M4V 和 3GP 视频命名，也支持 MP3、WAV、FLAC、M4A 和 AAC 等音频文件。MKV、WebM 和 AVI 仍被列为不支持。Zush 支持 MP4、MOV、MKV、AVI、WMV 等格式，还能读取内嵌字幕轨。请看 [支持的格式列表](/docs/supported-file-types)。
+
+### 我能通过 Zush 或 RenameClick 在 Claude 或 Codex 里重命名文件吗？
+
+可以，两者都有 MCP 服务器。在 Mac 版 Zush 3.33.0 或 Windows 版 Zush 3.24.0.0 中打开 MCP，点击 Claude Desktop、Claude Code、Codex、Antigravity 或 Gemini CLI 旁边的 Connect，然后重启助手。先让它预览，再让它应用这些名称；整批操作也可以在同一个聊天里撤销。RenameClick 的代理可以把文件发送到它的 Rename 界面，由你在应用里执行。请看 [MCP 设置](/docs/mcp)。
 
 ### RenameClick 比 Zush 便宜吗？
 
@@ -229,8 +234,8 @@ RenameClick 的内置模型在下载约 4 GB 后于你的设备上运行；你�
 
 ## 结论
 
-两者的重叠已经很大：都支持 Mac 和 Windows，都按内容重命名，都能处理常见的视频和音频，都能监控文件夹，都支持本地 AI，也都出售终身许可证。
+两者的重叠已经很大：都支持 Mac 和 Windows，都按内容重命名，都能处理常见的视频和音频，都能监控文件夹，都支持本地 AI，都能通过 MCP 连接 AI 助手，也都出售终身许可证。
 
-如果你需要 MKV 和能识别字幕的视频命名、RAW 和设计文件、持久撤销，以及包含托管云端 AI 的一次性价格，就选 <BlogHighlight>Zush</BlogHighlight>。如果你需要自带的本地模型、AI Search 或 MCP 服务器，就选 RenameClick。
+如果你需要 MKV 和能识别字幕的视频命名、RAW 和设计文件、持久撤销、可以在 AI 助手里应用和撤销的重命名，以及包含托管云端 AI 的一次性价格，就选 <BlogHighlight>Zush</BlogHighlight>。如果你需要自带的本地模型或 AI Search，就选 RenameClick。
 
 想了解更大范围的市场，请看 [Mac AI 重命名工具对比](/blog/best-ai-file-renamer-tools-mac-compared)、[AI 重命名工具市场对比](/blog/best-ai-file-renamer-tools-2026) 和 [Zush 与 NameQuick 对比](/blog/zush-vs-namequick)。

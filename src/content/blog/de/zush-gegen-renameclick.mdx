@@ -8,8 +8,8 @@ topic: "comparisons"
 tags:
   - "AI File Renaming"
   - "Tool Comparisons"
-tldr: "Beide Apps benennen auf Mac und Windows nach Inhalt um, und seit v4.1.2 verarbeitet RenameClick MP4-, MOV-, M4V- und 3GP-Videos. Wählen Sie Zush für MKV und eingebettete Untertitel, RAW- und Designdateien, dauerhafte Rename History mit Rückgängig für ganze Stapel und eine Einmallizenz für 48 $, die verwaltete Cloud-KI auf bis zu 3 Geräten enthält. Wählen Sie RenameClick für ein mitgeliefertes lokales Modell, einen AI-Search-Bereich oder einen MCP-Server für KI-Agenten."
-reviewed: "2026-12-01"
+tldr: "Beide Apps benennen auf Mac und Windows nach Inhalt um, und seit v4.1.2 verarbeitet RenameClick MP4-, MOV-, M4V- und 3GP-Videos. Wählen Sie Zush für MKV und eingebettete Untertitel, RAW- und Designdateien, dauerhafte Rename History mit Rückgängig für ganze Stapel und eine Einmallizenz für 48 $, die verwaltete Cloud-KI auf bis zu 3 Geräten enthält. Beide lassen sich über MCP mit KI-Assistenten verbinden: In Zush kann der Assistent Umbenennungen direkt im Chat anwenden und rückgängig machen. Wählen Sie RenameClick für ein mitgeliefertes lokales Modell oder einen AI-Search-Bereich."
+reviewed: "2026-12-20"
 featuredOrder: 5
 locale: "de"
 translationOf: "zush-vs-renameclick"
@@ -20,7 +20,7 @@ import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 import BlogToolMeta from '@/components/blog/BlogToolMeta.astro';
 import BlogSources from '@/components/blog/BlogSources.astro';
 
-Kurze Antwort: Nehmen Sie [Zush](/), wenn Ihre Ordner RAW-Fotos, Designdateien, MKV-Videos und Dokumente mischen oder wenn jeder Stapel auch nach einem Neustart umkehrbar bleiben soll. Die Einmallizenz für 48 $ enthält verwaltete Cloud-KI, es funktioniert also ab dem ersten Tag ohne Modell-Download. Nehmen Sie RenameClick, wenn Sie ein mitgeliefertes lokales Modell, eine Suche nach Dateiinhalt oder einen MCP-Server wollen, über den KI-Agenten Umbenennungen ausführen. RenameClick verarbeitet inzwischen auch gängige Videoformate, Video allein entscheidet also nicht mehr.
+Kurze Antwort: Nehmen Sie [Zush](/), wenn Ihre Ordner RAW-Fotos, Designdateien, MKV-Videos und Dokumente mischen oder wenn jeder Stapel auch nach einem Neustart umkehrbar bleiben soll. Die Einmallizenz für 48 $ enthält verwaltete Cloud-KI, es funktioniert also ab dem ersten Tag ohne Modell-Download. Nehmen Sie RenameClick, wenn Sie ein mitgeliefertes lokales Modell oder eine Suche nach Dateiinhalt wollen. Beide Apps arbeiten inzwischen über MCP mit KI-Assistenten zusammen. In Zush zeigt der Assistent Umbenennungen im Chat als Vorschau, wendet sie an und macht sie rückgängig; bei RenameClick reiht er Dateien ein, die Sie dann selbst in der App anwenden. RenameClick verarbeitet inzwischen auch gängige Videoformate, Video allein entscheidet also nicht mehr.
 
 **So haben wir geprüft:** Verfasst vom Entwickler von [Zush](/). Am 25. November 2026 haben wir Zush und RenameClick unter Windows 11 mit denselben 30 Dateien laufen lassen und am 1. Dezember 2026 auf einem Mac ([Ergebnisse unten](#im-direkten-test-unter-windows)). Preise, Funktionen und Bewertungen haben wir am 17. November 2026 auf den Websites der Anbieter und in den offiziellen Stores geprüft ([Quellen unten](#sources-and-how-we-checked)).
 
@@ -43,7 +43,7 @@ Sie wollen mehrere Tools statt nur dieser beiden vergleichen? Siehe [RenameClick
 | Duplikate | Werden in AI Rename erkannt; Kopien kosten keine Credits, Undo stellt sie wieder her | Vom Anbieter nicht angegeben |
 | Ordnerüberwachung | Ja, auch externe Laufwerke, die nach dem erneuten Anschließen weiterlaufen (Mac) | Auto Flow, läuft nur bei geöffneter App |
 | Suche nach Inhalt | Kein eigener Bereich; Namen, Finder-Tags und Spotlight-Metadaten | Eigener Bereich AI Search |
-| KI-Agenten | Nicht angeboten | MCP-Server (v4.0.1) |
+| KI-Assistenten (MCP) | <BlogHighlight>Claude Desktop, Claude Code, Codex, Antigravity, Gemini CLI; Umbenennungen im Chat ansehen, anwenden und rückgängig machen</BlogHighlight> | Claude, Codex, Cursor, VS Code, Gemini CLI und weitere; der Agent reiht Dateien ein, Sie wenden sie in der App an |
 | Hardware für KI | Cloud-Modus: mindestens 4 GB RAM, App ~200 MB | Lokales Modell: 16 GB RAM empfohlen |
 | Bewertungen (Stand 17. Dezember 2026) | Microsoft Store (USA) 5,0 aus 9 Bewertungen; Softpedia-Redaktion 4,5/5 | Microsoft Store (USA) 3,0 aus 6 Bewertungen; Softpedia-Redaktion 3,5/5 |
 
@@ -122,7 +122,7 @@ Die Gratis-Stufe bietet 50 KI-Umbenennungen über Zush Cloud AI ohne Konto, Kart
 
 RenameClick ist eine Desktop-App für macOS und Windows, die lokal zuerst arbeitet, inzwischen unter rename.click. Der eingebaute Anbieter führt ein lokales Modell von etwa 4 GB ohne API-Schlüssel auf Ihrem Gerät aus; der Hersteller empfiehlt 16 GB RAM. In den Direkt-Builds für Mac und Windows (nicht im Build für den Mac App Store) verbindet es sich außerdem mit LM Studio, Ollama und OpenAI-kompatiblen APIs wie OpenRouter, wobei die Nutzung beim Anbieter separat abgerechnet wird.
 
-Zwei neuere Versionen haben das Bild verändert. Version 4.0.1 brachte einen MCP-Server, über den KI-Agenten RenameClick steuern können. Version 4.1.2 (10. November 2026) brachte Video: MP4-, MOV-, M4V- und 3GP-Dateien werden anhand ausgewählter Einzelbilder plus lokaler Sprachtranskription benannt. MKV, WebM und AVI stehen weiterhin als nicht unterstützt in der Liste.
+Zwei neuere Versionen haben das Bild verändert. Version 4.0.1 brachte einen MCP-Server: Ein Agent kann Formate und Ordnersets einrichten und Dateien an den Rename-Bereich schicken, wo Sie sie selbst anwenden. Version 4.1.2 (10. November 2026) brachte Video: MP4-, MOV-, M4V- und 3GP-Dateien werden anhand ausgewählter Einzelbilder plus lokaler Sprachtranskription benannt. MKV, WebM und AVI stehen weiterhin als nicht unterstützt in der Liste.
 
 RenameClick ist näher an einem Dateiorganisator als an einem reinen Umbenenner. Es benennt um, verschiebt Dateien in Ordnersets, führt Überwachungsregeln mit Auto Flow aus und hat einen Bereich AI Search, der Dateien nach Bedeutung findet; eine Suche nach Rechnungen kann so auch einen Scan namens `scan_001.pdf` treffen.
 
@@ -177,12 +177,13 @@ Auto Flow von RenameClick besteht aus Regelzeilen, jede mit Quellordner, Ziel, N
 - Sie einen Einmalpreis wollen, der verwaltete Cloud-KI enthält, ohne Modell-Download oder Anbieterrechnung
 - Sie eine Lizenz für Mac- und Windows-Rechner wollen, bis zu 3 Geräte
 - Duplikate im selben Durchgang wie das Umbenennen erledigt werden sollen
+- Ihr KI-Assistent Umbenennungen im Chat als Vorschau zeigen, anwenden und rückgängig machen soll
 
 **Wählen Sie RenameClick, wenn:**
 
 - Sie offline mit einem mitgelieferten Modell und ohne Ollama-Einrichtung umbenennen wollen und Ihr Mac oder PC genug Arbeitsspeicher dafür hat
 - Sie Dateien in einem eigenen Bereich nach Inhalt durchsuchen müssen
-- KI-Agenten über einen MCP-Server Umbenennungen ausführen sollen
+- Sie in Cursor oder VS Code arbeiten und ein Agent Umbenennungen vorbereiten soll, die Sie in der App freigeben
 - Sie lieber aus Ordnersets wählen, als Ordnerregeln zu schreiben
 
 Bevor Sie eines davon kaufen, kopieren Sie zehn repräsentative Dateien in einen Testordner und probieren beide Gratis-Stufen aus. Vergleichen Sie Namen, Vorschau, nicht unterstützte Formate und ob Sie den ganzen Stapel rückgängig machen können.
@@ -201,11 +202,15 @@ Testen Sie zuerst die Dateien, die RenameClick nicht abdeckt: MKV-Videos, RAW-Fo
 
 ### Wann sollte ich Zush statt RenameClick wählen?
 
-Wählen Sie Zush, wenn ein Ordner RAW-Fotos, Designdateien, iWork-Dokumente, Audio und MKV-Videos mischt und die Namen einem wiederverwendbaren Template folgen sollen. Zush zeigt jeden Namen in der Vorschau, führt eine dauerhafte Rename History mit Rückgängig für Stapel, und die Lizenz für 48 $ enthält verwaltete Cloud-KI auf bis zu 3 Geräten. RenameClick passt besser, wenn Sie sein mitgeliefertes lokales Modell, AI Search oder den MCP-Server brauchen.
+Wählen Sie Zush, wenn ein Ordner RAW-Fotos, Designdateien, iWork-Dokumente, Audio und MKV-Videos mischt und die Namen einem wiederverwendbaren Template folgen sollen. Zush zeigt jeden Namen in der Vorschau, führt eine dauerhafte Rename History mit Rückgängig für Stapel, und die Lizenz für 48 $ enthält verwaltete Cloud-KI auf bis zu 3 Geräten. RenameClick passt besser, wenn Sie sein mitgeliefertes lokales Modell oder AI Search brauchen.
 
 ### Unterstützt RenameClick Videodateien?
 
 Ja, seit Version 4.1.2 (10. November 2026). Es benennt MP4-, MOV-, M4V- und 3GP-Videos anhand ausgewählter Einzelbilder plus lokaler Sprachtranskription sowie Audiodateien wie MP3, WAV, FLAC, M4A und AAC. MKV, WebM und AVI stehen weiterhin als nicht unterstützt in der Liste. Zush verarbeitet MP4, MOV, MKV, AVI, WMV und mehr und liest auch eingebettete Untertitelspuren. Siehe die [Liste der unterstützten Formate](/docs/supported-file-types).
+
+### Kann ich mit Zush oder RenameClick Dateien aus Claude oder Codex heraus umbenennen?
+
+Ja, beide haben einen MCP-Server. Öffnen Sie in Zush 3.33.0 auf dem Mac oder 3.24.0.0 unter Windows den Bereich MCP, klicken Sie neben Claude Desktop, Claude Code, Codex, Antigravity oder Gemini CLI auf Connect und starten Sie den Assistenten neu. Lassen Sie sich zuerst eine Vorschau zeigen und sagen Sie ihm dann, dass er die Namen anwenden soll; den Stapel können Sie im selben Chat rückgängig machen. Der Agent von RenameClick kann Dateien an den Rename-Bereich schicken, angewendet werden sie in der App. Siehe die [MCP-Einrichtung](/docs/mcp).
 
 ### Ist RenameClick günstiger als Zush?
 
@@ -229,8 +234,8 @@ Die veröffentlichte Liste unterstützter Dateien enthält keine Kamera-RAW-Form
 
 ## Urteil
 
-Die Überschneidung ist inzwischen groß: Beide laufen auf Mac und Windows, benennen nach Inhalt um, verarbeiten gängige Video- und Audioformate, überwachen Ordner, unterstützen lokale KI und verkaufen eine Lifetime-Lizenz.
+Die Überschneidung ist inzwischen groß: Beide laufen auf Mac und Windows, benennen nach Inhalt um, verarbeiten gängige Video- und Audioformate, überwachen Ordner, unterstützen lokale KI, verbinden sich über MCP mit KI-Assistenten und verkaufen eine Lifetime-Lizenz.
 
-Wählen Sie <BlogHighlight>Zush</BlogHighlight> für Videobenennung mit MKV und Untertiteln, RAW- und Designdateien, dauerhaftes Rückgängig und einen Einmalpreis, der verwaltete Cloud-KI enthält. Wählen Sie RenameClick für sein mitgeliefertes lokales Modell, AI Search oder den MCP-Server.
+Wählen Sie <BlogHighlight>Zush</BlogHighlight> für Videobenennung mit MKV und Untertiteln, RAW- und Designdateien, dauerhaftes Rückgängig, Umbenennungen, die Sie aus Ihrem KI-Assistenten heraus anwenden und rückgängig machen, und einen Einmalpreis, der verwaltete Cloud-KI enthält. Wählen Sie RenameClick für sein mitgeliefertes lokales Modell oder AI Search.
 
 Einen Blick auf den ganzen Markt bieten der [Vergleich der KI-Umbenenner für Mac](/blog/best-ai-file-renamer-tools-mac-compared), der [Marktvergleich der KI-Umbenenner](/blog/best-ai-file-renamer-tools-2026) und [Zush vs. NameQuick](/blog/zush-vs-namequick).

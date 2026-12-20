@@ -10,8 +10,8 @@ topic: "comparisons"
 tags:
   - "AI Dosyasını Yeniden Adlandırma"
   - "Takım Karşılaştırmaları"
-tldr: "İki uygulama da Mac ve Windows'ta dosyaları içeriğe göre yeniden adlandırır; RenameClick v4.1.2'den bu yana MP4, MOV, M4V ve 3GP videoları da işler. MKV ve gömülü altyazılar, RAW ve tasarım dosyaları, toplu geri almalı kalıcı Rename History ve en fazla 3 cihazda yönetilen bulut yapay zekâsını içeren tek seferlik $48'lık lisans için Zush'u seçin. Pakete dahil yerel model, AI Search çalışma alanı ya da yapay zekâ ajanları için bir MCP sunucusu istiyorsanız RenameClick'i seçin."
-reviewed: "2026-12-01"
+tldr: "İki uygulama da Mac ve Windows'ta dosyaları içeriğe göre yeniden adlandırır; RenameClick v4.1.2'den bu yana MP4, MOV, M4V ve 3GP videoları da işler. MKV ve gömülü altyazılar, RAW ve tasarım dosyaları, toplu geri almalı kalıcı Rename History ve en fazla 3 cihazda yönetilen bulut yapay zekâsını içeren tek seferlik $48'lık lisans için Zush'u seçin. İkisi de MCP üzerinden yapay zekâ asistanlarına bağlanır: Zush'ta asistan yeniden adlandırmaları sohbetten uygulayıp geri alabilir. Pakete dahil yerel model ya da AI Search çalışma alanı istiyorsanız RenameClick'i seçin."
+reviewed: "2026-12-20"
 featuredOrder: 5
 ---
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
@@ -20,7 +20,7 @@ import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 import BlogToolMeta from '@/components/blog/BlogToolMeta.astro';
 import BlogSources from '@/components/blog/BlogSources.astro';
 
-Kısa cevap: Klasörlerinizde RAW fotoğraflar, tasarım dosyaları, MKV videolar ve belgeler karışık duruyorsa ya da her grubun yeniden başlatmadan sonra da geri alınabilir kalmasını istiyorsanız [Zush](/)'u seçin. Tek seferlik $48'lık lisansı yönetilen bulut yapay zekâsını içerir; bu yüzden model indirmeden ilk gün çalışır. Pakete dahil yerel bir model, dosya içeriğine göre arama ya da yapay zekâ ajanlarının yeniden adlandırma çalıştırmasını sağlayan bir MCP sunucusu istiyorsanız RenameClick'i seçin. RenameClick artık yaygın video biçimlerini de işliyor; yani tek başına video artık belirleyici etken değil.
+Kısa cevap: Klasörlerinizde RAW fotoğraflar, tasarım dosyaları, MKV videolar ve belgeler karışık duruyorsa ya da her grubun yeniden başlatmadan sonra da geri alınabilir kalmasını istiyorsanız [Zush](/)'u seçin. Tek seferlik $48'lık lisansı yönetilen bulut yapay zekâsını içerir; bu yüzden model indirmeden ilk gün çalışır. Pakete dahil yerel bir model ya da dosya içeriğine göre arama istiyorsanız RenameClick'i seçin. İki uygulama da artık MCP üzerinden yapay zekâ asistanlarıyla çalışıyor. Zush'ta asistan yeniden adlandırmaları sohbetten önizler, uygular ve geri alır; RenameClick'te ise asistan dosyaları sıraya alır, adları uygulamanın içinde kendiniz uygularsınız. RenameClick artık yaygın video biçimlerini de işliyor; yani tek başına video artık belirleyici etken değil.
 
 **Nasıl kontrol ettik:** Bu yazı [Zush](/) geliştiricisi tarafından yazıldı. 25 Kasım 2026'da Zush ve RenameClick'i Windows 11'de aynı 30 dosyayla, 1 Aralık 2026'da da bir Mac'te çalıştırdık ([sonuçlar aşağıda](#windowsta-yan-yana-test-ettik)). Fiyatlar, özellikler ve puanlar 17 Kasım 2026'da üretici sitelerinde ve resmî mağazalarda kontrol edildi ([kaynaklar aşağıda](#sources-and-how-we-checked)).
 
@@ -43,7 +43,7 @@ Yalnızca bu ikisi yerine birkaç araca mı bakıyorsunuz? [RenameClick alternat
 | Yinelenenler | AI Rename içinde algılanır; kopyalar kredi harcamaz, Undo onları geri getirir | Üretici belirtmiyor |
 | Klasör izleme | Evet, yeniden bağlandığında kaldığı yerden devam eden harici diskler dahil (Mac) | Auto Flow, yalnızca uygulama açıkken çalışır |
 | İçeriğe göre arama | Ayrı çalışma alanı yok; adlar, Finder etiketleri ve Spotlight meta verisi | Ayrı bir AI Search çalışma alanı |
-| Yapay zekâ ajanları | Sunulmuyor | MCP sunucusu (v4.0.1) |
+| Yapay zekâ asistanları (MCP) | <BlogHighlight>Claude Desktop, Claude Code, Codex, Antigravity, Gemini CLI; yeniden adlandırmaları sohbetten önizleme, uygulama ve geri alma</BlogHighlight> | Claude, Codex, Cursor, VS Code, Gemini CLI ve diğerleri; ajan dosyaları sıraya alır, adları uygulamanın içinde siz uygularsınız |
 | Yapay zekâ için donanım | Bulut modu: en az 4 GB RAM, ~200 MB uygulama | Yerel model: 16 GB RAM önerilir |
 | Puanlar (17 Aralık 2026 itibarıyla) | Microsoft Store (ABD) 9 değerlendirmeden 5,0; Softpedia editörü 4,5/5 | Microsoft Store (ABD) 6 değerlendirmeden 3,0; Softpedia editörü 3,5/5 |
 
@@ -122,7 +122,7 @@ Zush, karışık klasörler için bir masaüstü yapay zekâ dosya yeniden adlan
 
 RenameClick, macOS ve Windows için yerel öncelikli bir masaüstü uygulamasıdır; artık rename.click adresinde. Yerleşik sağlayıcısı, API anahtarı olmadan cihazınızda yaklaşık 4 GB'lık yerel bir model çalıştırır; üretici 16 GB RAM öneriyor. Doğrudan satılan Mac ve Windows sürümlerinde (Mac App Store sürümünde değil) LM Studio, Ollama ve OpenRouter gibi OpenAI uyumlu API'lere de bağlanır; sağlayıcı kullanımı ayrıca faturalandırılır.
 
-Son iki sürüm tabloyu değiştirdi. Sürüm 4.0.1, yapay zekâ ajanlarının RenameClick'i yönetebilmesi için bir MCP sunucusu ekledi. Sürüm 4.1.2 (10 Kasım 2026) video desteği ekledi: MP4, MOV, M4V ve 3GP dosyaları örneklenen karelerden ve yerel konuşma dökümünden adlandırılıyor. MKV, WebM ve AVI hâlâ desteklenmeyenler arasında listeleniyor.
+Son iki sürüm tabloyu değiştirdi. Sürüm 4.0.1 bir MCP sunucusu ekledi: bir ajan biçimleri ve klasör setlerini ayarlayıp dosyaları Rename ekranına gönderebilir, adları orada kendiniz uygularsınız. Sürüm 4.1.2 (10 Kasım 2026) video desteği ekledi: MP4, MOV, M4V ve 3GP dosyaları örneklenen karelerden ve yerel konuşma dökümünden adlandırılıyor. MKV, WebM ve AVI hâlâ desteklenmeyenler arasında listeleniyor.
 
 RenameClick saf bir yeniden adlandırıcıdan çok bir dosya düzenleyiciye yakındır. Yeniden adlandırır, dosyaları klasör setlerine taşır, Auto Flow izleme kurallarını çalıştırır ve dosyaları anlamlarına göre bulan bir AI Search çalışma alanına sahiptir; böylece fatura araması `scan_001.pdf` adlı bir taramayla eşleşebilir.
 
@@ -177,12 +177,13 @@ RenameClick'in Auto Flow özelliği, her biri bir kaynak klasör, hedef, adland�
 - Model indirmeden ya da sağlayıcı faturası olmadan yönetilen bulut yapay zekâsını içeren tek seferlik bir fiyat istiyorsanız
 - Mac ve Windows makineleri arasında en fazla 3 cihazı kapsayan tek bir lisans istiyorsanız
 - Yinelenenlerin yeniden adlandırmayla aynı geçişte halledilmesini istiyorsanız
+- Yapay zekâ asistanınızın yeniden adlandırmaları sohbetten önizlemesini, uygulamasını ve geri almasını istiyorsanız
 
 **Şu durumlarda RenameClick'i seçin:**
 
 - Ollama kurmadan, pakete dahil bir modelle çevrimdışı yeniden adlandırma istiyorsanız ve Mac'inizin ya da PC'nizin bunun için yeterli belleği varsa
 - Dosyaları ayrı bir çalışma alanında içeriğe göre aramanız gerekiyorsa
-- Yapay zekâ ajanlarının bir MCP sunucusu üzerinden yeniden adlandırma çalıştırmasını istiyorsanız
+- Cursor ya da VS Code'da çalışıyorsanız ve bir ajanın yeniden adlandırmaları hazırlayıp uygulamada onayınıza sunmasını istiyorsanız
 - Klasör kuralları yazmak yerine klasör setlerinden seçmeyi tercih ediyorsanız
 
 İkisinden birini satın almadan önce on temsil edici dosyayı bir test klasörüne kopyalayın ve iki ücretsiz sürümü de çalıştırın. Adları, önizlemeyi, desteklenmeyen biçimleri ve tüm grubu geri alıp alamadığınızı karşılaştırın.
@@ -201,11 +202,15 @@ RenameClick'in Auto Flow özelliği, her biri bir kaynak klasör, hedef, adland�
 
 ### Ne zaman RenameClick yerine Zush'u seçmeliyim?
 
-Bir klasörde RAW fotoğraflar, tasarım dosyaları, iWork belgeleri, ses ve MKV video karışık duruyorsa ve adların yeniden kullanılabilir bir Template'i izlemesini istiyorsanız Zush'u seçin. Zush her adı önizler, toplu geri almalı kalıcı bir Rename History tutar ve $48'lık lisansı en fazla 3 cihazda yönetilen bulut yapay zekâsını içerir. Pakete dahil yerel modele, AI Search'e ya da MCP sunucusuna ihtiyacınız varsa RenameClick daha uygundur.
+Bir klasörde RAW fotoğraflar, tasarım dosyaları, iWork belgeleri, ses ve MKV video karışık duruyorsa ve adların yeniden kullanılabilir bir Template'i izlemesini istiyorsanız Zush'u seçin. Zush her adı önizler, toplu geri almalı kalıcı bir Rename History tutar ve $48'lık lisansı en fazla 3 cihazda yönetilen bulut yapay zekâsını içerir. Pakete dahil yerel modele ya da AI Search'e ihtiyacınız varsa RenameClick daha uygundur.
 
 ### RenameClick video dosyalarını destekliyor mu?
 
 Evet, sürüm 4.1.2'den (10 Kasım 2026) bu yana. MP4, MOV, M4V ve 3GP videolarını örneklenen karelerden ve yerel konuşma dökümünden, MP3, WAV, FLAC, M4A ve AAC gibi ses dosyalarını da adlandırır. MKV, WebM ve AVI hâlâ desteklenmeyenler arasında listeleniyor. Zush MP4, MOV, MKV, AVI, WMV ve daha fazlasını işler, gömülü altyazı parçalarını da okur. [Desteklenen biçim listesine](/docs/supported-file-types) bakın.
+
+### Zush ya da RenameClick ile Claude veya Codex'ten dosya yeniden adlandırabilir miyim?
+
+Evet, ikisinin de MCP sunucusu var. Mac'te Zush 3.33.0'da ya da Windows'ta 3.24.0.0'da MCP'yi açın, Claude Desktop, Claude Code, Codex, Antigravity veya Gemini CLI satırındaki Connect düğmesine tıklayın ve asistanı yeniden başlatın. Önce önizleme isteyin, ardından adları uygulamasını söyleyin; grubu aynı sohbetten geri alabilirsiniz. RenameClick'in ajanı dosyaları Rename ekranına gönderebilir, adları uygulamanın içinde siz uygularsınız. [MCP kurulumuna](/docs/mcp) bakın.
 
 ### RenameClick, Zush'tan daha mı ucuz?
 
@@ -229,8 +234,8 @@ Yayımlanmış desteklenen dosyalar listesi CR2, CR3, NEF, ARW ya da DNG gibi ka
 
 ## Karar
 
-Ortak alan artık geniş: ikisi de Mac ve Windows'ta çalışır, içeriğe göre yeniden adlandırır, yaygın video ve sesi işler, klasörleri izler, yerel yapay zekâyı destekler ve Lifetime lisans satar.
+Ortak alan artık geniş: ikisi de Mac ve Windows'ta çalışır, içeriğe göre yeniden adlandırır, yaygın video ve sesi işler, klasörleri izler, yerel yapay zekâyı destekler, MCP üzerinden yapay zekâ asistanlarına bağlanır ve Lifetime lisans satar.
 
-MKV ve altyazıları dikkate alan video adlandırma, RAW ve tasarım dosyaları, kalıcı geri alma ve yönetilen bulut yapay zekâsını içeren tek seferlik bir fiyat için <BlogHighlight>Zush</BlogHighlight>'u seçin. Pakete dahil yerel modeli, AI Search'ü ya da MCP sunucusu için RenameClick'i seçin.
+MKV ve altyazıları dikkate alan video adlandırma, RAW ve tasarım dosyaları, kalıcı geri alma, yapay zekâ asistanınızdan uygulayıp geri alabildiğiniz yeniden adlandırmalar ve yönetilen bulut yapay zekâsını içeren tek seferlik bir fiyat için <BlogHighlight>Zush</BlogHighlight>'u seçin. Pakete dahil yerel modeli ya da AI Search'ü için RenameClick'i seçin.
 
 Pazarın geneli için [Mac yapay zekâ yeniden adlandırıcı karşılaştırmasına](/blog/best-ai-file-renamer-tools-mac-compared), [yapay zekâ yeniden adlandırıcı pazar karşılaştırmasına](/blog/best-ai-file-renamer-tools-2026) ve [Zush ve NameQuick](/blog/zush-vs-namequick) yazısına bakın.

@@ -10,8 +10,8 @@ topic: "comparisons"
 tags:
   - "AI 파일 이름 바꾸기"
   - "도구 비교"
-tldr: "두 앱 모두 Mac과 Windows에서 내용으로 이름을 바꾸며, RenameClick도 v4.1.2부터 MP4, MOV, M4V, 3GP 동영상을 처리합니다. MKV와 내장 자막, RAW와 디자인 파일, 묶음 단위 실행 취소가 되는 영구 Rename History, 그리고 최대 3대에서 관리형 클라우드 AI를 포함하는 $48 1회 결제 라이선스가 필요하면 Zush를 고르세요. 내장 로컬 모델, AI Search 작업 공간, AI 에이전트용 MCP 서버가 필요하면 RenameClick을 고르세요."
-reviewed: "2026-12-01"
+tldr: "두 앱 모두 Mac과 Windows에서 내용으로 이름을 바꾸며, RenameClick도 v4.1.2부터 MP4, MOV, M4V, 3GP 동영상을 처리합니다. MKV와 내장 자막, RAW와 디자인 파일, 묶음 단위 실행 취소가 되는 영구 Rename History, 그리고 최대 3대에서 관리형 클라우드 AI를 포함하는 $48 1회 결제 라이선스가 필요하면 Zush를 고르세요. 두 앱 모두 MCP로 AI 어시스턴트와 연결되며, Zush에서는 어시스턴트가 채팅에서 이름 변경을 적용하고 되돌릴 수 있습니다. 내장 로컬 모델이나 AI Search 작업 공간이 필요하면 RenameClick을 고르세요."
+reviewed: "2026-12-20"
 featuredOrder: 5
 ---
 import BlogHighlight from '@/components/blog/BlogHighlight.astro';
@@ -20,7 +20,7 @@ import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 import BlogToolMeta from '@/components/blog/BlogToolMeta.astro';
 import BlogSources from '@/components/blog/BlogSources.astro';
 
-짧은 답: 폴더에 RAW 사진, 디자인 파일, MKV 동영상, 문서가 섞여 있거나, 재시작 후에도 모든 묶음을 되돌릴 수 있어야 한다면 [Zush](/)를 고르세요. $48 1회 결제 라이선스에 관리형 클라우드 AI가 포함되므로 모델을 내려받지 않고 첫날부터 쓸 수 있습니다. 내장 로컬 모델, 파일 내용 검색, AI 에이전트가 이름 변경을 실행하는 MCP 서버가 필요하다면 RenameClick을 고르세요. 이제 RenameClick도 일반적인 동영상 형식을 처리하므로 동영상만으로는 결정이 나지 않습니다.
+짧은 답: 폴더에 RAW 사진, 디자인 파일, MKV 동영상, 문서가 섞여 있거나, 재시작 후에도 모든 묶음을 되돌릴 수 있어야 한다면 [Zush](/)를 고르세요. $48 1회 결제 라이선스에 관리형 클라우드 AI가 포함되므로 모델을 내려받지 않고 첫날부터 쓸 수 있습니다. 내장 로컬 모델이나 파일 내용 검색이 필요하다면 RenameClick을 고르세요. 이제 두 앱 모두 MCP로 AI 어시스턴트와 함께 쓸 수 있습니다. Zush에서는 어시스턴트가 채팅에서 이름 변경을 미리 보고, 적용하고, 되돌립니다. RenameClick은 파일을 대기열에 넣고, 적용은 사용자가 앱에서 직접 합니다. 이제 RenameClick도 일반적인 동영상 형식을 처리하므로 동영상만으로는 결정이 나지 않습니다.
 
 **확인 방법:** 이 글은 [Zush](/) 제작사가 썼습니다. 2026년 11월 25일에는 Windows 11에서, 2026년 12월 1일에는 Mac에서 Zush와 RenameClick에 같은 파일 30개를 넣어 실행했습니다([아래 결과](#windows에서-나란히-테스트한-결과)). 가격, 기능, 평점은 2026년 11월 17일에 각 제조사 사이트와 공식 스토어에서 확인했습니다([아래 출처](#sources-and-how-we-checked)).
 
@@ -43,7 +43,7 @@ import BlogSources from '@/components/blog/BlogSources.astro';
 | 중복 | AI Rename 안에서 감지, 사본은 크레딧 미사용, Undo로 복원 | 제조사 미기재 |
 | 폴더 감시 | 예, 다시 연결하면 재개되는 외장 드라이브 포함(Mac) | Auto Flow, 앱이 열려 있을 때만 |
 | 내용으로 검색 | 별도 작업 공간 없음, 이름, Finder 태그, Spotlight 메타데이터 | 전용 AI Search 작업 공간 |
-| AI 에이전트 | 제공하지 않음 | MCP 서버(v4.0.1) |
+| AI 어시스턴트(MCP) | <BlogHighlight>Claude Desktop, Claude Code, Codex, Antigravity, Gemini CLI 지원, 채팅에서 이름 변경 미리 보기, 적용, 실행 취소</BlogHighlight> | Claude, Codex, Cursor, VS Code, Gemini CLI 등, 에이전트가 파일을 대기열에 넣고 적용은 앱에서 직접 |
 | AI용 하드웨어 | 클라우드 모드: RAM 최소 4 GB, 앱 약 200 MB | 로컬 모델: RAM 16 GB 권장 |
 | 평점(2026년 12월 17일 기준) | 미국 Microsoft Store 평가 9개 기준 5.0, Softpedia 편집자 4.5/5 | 미국 Microsoft Store 평가 6개 기준 3.0, Softpedia 편집자 3.5/5 |
 
@@ -122,7 +122,7 @@ Zush는 섞인 폴더를 위한 데스크톱 AI 파일 이름 변경 도구입�
 
 RenameClick은 macOS와 Windows용 로컬 우선 데스크톱 앱으로, 현재 주소는 rename.click입니다. 내장 제공자는 API 키 없이 기기에서 약 4 GB 로컬 모델을 실행하며, 제조사는 RAM 16 GB를 권장합니다. Mac과 Windows 직접 배포 빌드(Mac App Store 빌드 제외)에서는 LM Studio, Ollama, OpenRouter 같은 OpenAI 호환 API에도 연결할 수 있고, 제공업체 사용료는 따로 청구됩니다.
 
-최근 두 번의 릴리스로 상황이 달라졌습니다. 4.0.1 버전은 MCP 서버를 추가해 AI 에이전트가 RenameClick을 조작할 수 있게 했습니다. 4.1.2 버전(2026년 11월 10일)은 동영상을 추가했습니다. MP4, MOV, M4V, 3GP 파일을 샘플링한 프레임과 로컬 음성 받아쓰기로 이름 짓습니다. MKV, WebM, AVI는 여전히 미지원으로 나와 있습니다.
+최근 두 번의 릴리스로 상황이 달라졌습니다. 4.0.1 버전은 MCP 서버를 추가했습니다. 에이전트가 형식과 폴더 세트를 설정하고 파일을 Rename 화면으로 보내면, 적용은 사용자가 직접 합니다. 4.1.2 버전(2026년 11월 10일)은 동영상을 추가했습니다. MP4, MOV, M4V, 3GP 파일을 샘플링한 프레임과 로컬 음성 받아쓰기로 이름 짓습니다. MKV, WebM, AVI는 여전히 미지원으로 나와 있습니다.
 
 RenameClick은 순수한 이름 변경 도구라기보다 파일 정리 도구에 가깝습니다. 이름을 바꾸고, 파일을 폴더 세트로 옮기고, Auto Flow 감시 규칙을 실행하며, 의미로 파일을 찾는 AI Search 작업 공간이 있어서 청구서를 검색하면 `scan_001.pdf`라는 스캔본도 찾을 수 있습니다.
 
@@ -177,12 +177,13 @@ RenameClick의 Auto Flow는 규칙 행의 모음으로, 행마다 원본 폴더,
 - 모델 다운로드나 제공업체 청구서 없이 관리형 클라우드 AI가 포함된 1회 결제 가격을 원한다
 - Mac과 Windows 컴퓨터를 아우르는 라이선스 하나로 최대 3대를 쓰고 싶다
 - 이름 변경과 같은 단계에서 중복까지 처리하고 싶다
+- AI 어시스턴트가 채팅에서 이름 변경을 미리 보고, 적용하고, 되돌리게 하고 싶다
 
 **RenameClick을 고를 때:**
 
 - Ollama 설정 없이 내장 모델로 오프라인 이름 변경을 원하고, Mac이나 PC의 메모리가 충분하다
 - 전용 작업 공간에서 내용으로 파일을 검색해야 한다
-- AI 에이전트가 MCP 서버로 이름 변경을 실행하게 하고 싶다
+- Cursor나 VS Code에서 작업하며, 에이전트가 준비한 이름 변경을 앱에서 승인하고 싶다
 - 폴더 규칙을 쓰기보다 폴더 세트에서 고르는 편이 좋다
 
 어느 쪽이든 사기 전에 대표적인 파일 10개를 테스트 폴더에 복사해 두 무료 요금제를 모두 써 보세요. 이름, 미리 보기, 미지원 형식, 묶음 전체를 되돌릴 수 있는지 비교하세요.
@@ -201,11 +202,15 @@ RenameClick이 지원하지 않는 파일부터 시험하세요. MKV 동영상, 
 
 ### 언제 RenameClick 대신 Zush를 골라야 하나요?
 
-폴더에 RAW 사진, 디자인 파일, iWork 문서, 오디오, MKV 동영상이 섞여 있고 이름이 재사용 가능한 Template을 따르길 원할 때 Zush를 고르세요. Zush는 모든 이름을 미리 보여 주고, 묶음 단위 실행 취소가 되는 영구 Rename History를 남기며, $48 라이선스에 최대 3대용 관리형 클라우드 AI가 포함됩니다. 내장 로컬 모델, AI Search, MCP 서버가 필요하다면 RenameClick이 더 맞습니다.
+폴더에 RAW 사진, 디자인 파일, iWork 문서, 오디오, MKV 동영상이 섞여 있고 이름이 재사용 가능한 Template을 따르길 원할 때 Zush를 고르세요. Zush는 모든 이름을 미리 보여 주고, 묶음 단위 실행 취소가 되는 영구 Rename History를 남기며, $48 라이선스에 최대 3대용 관리형 클라우드 AI가 포함됩니다. 내장 로컬 모델이나 AI Search가 필요하다면 RenameClick이 더 맞습니다.
 
 ### RenameClick은 동영상 파일을 지원하나요?
 
 네, 4.1.2 버전(2026년 11월 10일)부터 지원합니다. MP4, MOV, M4V, 3GP 동영상을 샘플링한 프레임과 로컬 음성 받아쓰기로, MP3, WAV, FLAC, M4A, AAC 같은 오디오 파일도 이름 짓습니다. MKV, WebM, AVI는 여전히 미지원으로 나와 있습니다. Zush는 MP4, MOV, MKV, AVI, WMV 등을 처리하고 내장 자막 트랙도 읽습니다. [지원 형식 목록](/docs/supported-file-types)을 참고하세요.
+
+### Zush나 RenameClick으로 Claude나 Codex에서 파일 이름을 바꿀 수 있나요?
+
+네, 둘 다 MCP 서버가 있습니다. Mac의 Zush 3.33.0 또는 Windows의 3.24.0.0에서 MCP를 열고 Claude Desktop, Claude Code, Codex, Antigravity, Gemini CLI 옆의 Connect를 클릭한 뒤 어시스턴트를 다시 시작하세요. 먼저 미리 보기를 요청하고, 그다음 이름을 적용하라고 하면 됩니다. 묶음 실행 취소도 같은 채팅에서 할 수 있습니다. RenameClick의 에이전트는 파일을 Rename 화면으로 보낼 수 있고, 적용은 앱에서 합니다. [MCP 설정](/docs/mcp)을 참고하세요.
 
 ### RenameClick이 Zush보다 싼가요?
 
@@ -229,8 +234,8 @@ Zush에서는 됩니다. Rename History가 디스크에 저장되고, Undo All�
 
 ## 결론
 
-이제 겹치는 부분이 많습니다. 둘 다 Mac과 Windows에서 동작하고, 내용으로 이름을 바꾸고, 일반적인 동영상과 오디오를 처리하고, 폴더를 감시하고, 로컬 AI를 지원하고, 평생 라이선스를 판매합니다.
+이제 겹치는 부분이 많습니다. 둘 다 Mac과 Windows에서 동작하고, 내용으로 이름을 바꾸고, 일반적인 동영상과 오디오를 처리하고, 폴더를 감시하고, 로컬 AI를 지원하고, MCP로 AI 어시스턴트와 연결되고, 평생 라이선스를 판매합니다.
 
-MKV와 자막을 활용한 동영상 이름 짓기, RAW와 디자인 파일, 영구 실행 취소, 관리형 클라우드 AI가 포함된 1회 결제 가격이 필요하면 <BlogHighlight>Zush</BlogHighlight>를 고르세요. 내장 로컬 모델, AI Search, MCP 서버가 필요하면 RenameClick을 고르세요.
+MKV와 자막을 활용한 동영상 이름 짓기, RAW와 디자인 파일, 영구 실행 취소, AI 어시스턴트에서 적용하고 되돌릴 수 있는 이름 변경, 관리형 클라우드 AI가 포함된 1회 결제 가격이 필요하면 <BlogHighlight>Zush</BlogHighlight>를 고르세요. 내장 로컬 모델이나 AI Search가 필요하면 RenameClick을 고르세요.
 
 더 넓은 시장은 [Mac AI 이름 변경 도구 비교](/blog/best-ai-file-renamer-tools-mac-compared), [AI 이름 변경 도구 시장 비교](/blog/best-ai-file-renamer-tools-2026), [Zush vs NameQuick](/blog/zush-vs-namequick)을 보세요.

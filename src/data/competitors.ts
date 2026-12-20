@@ -59,6 +59,7 @@ export const COMPETITORS = {
       { label: 'changelog', url: 'https://rename.click/changelogs' },
       { label: 'supported files', url: 'https://rename.click/docs/getting-started/supported-files' },
       { label: 'how it works', url: 'https://rename.click/docs/getting-started/how-it-works' },
+      { label: 'MCP server', url: 'https://rename.click/docs/features/mcp-server' },
     ],
     ratings: [
       { source: 'Microsoft Store (US)', value: '3.0/5', count: 6, url: 'https://apps.microsoft.com/detail/9nwf30k6gfqg?hl=en-us&gl=US' },

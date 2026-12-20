@@ -8,8 +8,8 @@ topic: "comparisons"
 tags:
   - "AI File Renaming"
   - "Tool Comparisons"
-tldr: "Beide apps hernoemen op inhoud op Mac en Windows, en sinds v4.1.2 kan RenameClick MP4-, MOV-, M4V- en 3GP-video aan. Kies Zush voor MKV en ingesloten ondertitels, RAW- en ontwerpbestanden, blijvende Rename History met batch ongedaan maken, en een eenmalige licentie van $48 inclusief beheerde cloud-AI op maximaal 3 apparaten. Kies RenameClick voor een meegeleverd lokaal model, een AI Search-werkruimte of een MCP-server voor AI-agents."
-reviewed: "2026-12-01"
+tldr: "Beide apps hernoemen op inhoud op Mac en Windows, en sinds v4.1.2 kan RenameClick MP4-, MOV-, M4V- en 3GP-video aan. Kies Zush voor MKV en ingesloten ondertitels, RAW- en ontwerpbestanden, blijvende Rename History met batch ongedaan maken, en een eenmalige licentie van $48 inclusief beheerde cloud-AI op maximaal 3 apparaten. Beide koppelen via MCP aan AI-assistenten: in Zush kan de assistent hernoemingen vanuit de chat toepassen en ongedaan maken. Kies RenameClick voor een meegeleverd lokaal model of een AI Search-werkruimte."
+reviewed: "2026-12-20"
 featuredOrder: 5
 locale: "nl"
 translationOf: "zush-vs-renameclick"
@@ -20,7 +20,7 @@ import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
 import BlogToolMeta from '@/components/blog/BlogToolMeta.astro';
 import BlogSources from '@/components/blog/BlogSources.astro';
 
-Kort antwoord: kies [Zush](/) als je mappen RAW-foto's, ontwerpbestanden, MKV-video's en documenten door elkaar bevatten, of als je wilt dat elke batch ook na een herstart terug te draaien is. De eenmalige licentie van $48 bevat beheerde cloud-AI, dus het werkt vanaf dag één zonder modeldownload. Kies RenameClick als je een meegeleverd lokaal model wilt, op bestandsinhoud wilt zoeken, of een MCP-server zoekt waarmee AI-agents hernoemingen uitvoeren. RenameClick kan nu ook gangbare videoformaten aan, dus video alleen is niet meer doorslaggevend.
+Kort antwoord: kies [Zush](/) als je mappen RAW-foto's, ontwerpbestanden, MKV-video's en documenten door elkaar bevatten, of als je wilt dat elke batch ook na een herstart terug te draaien is. De eenmalige licentie van $48 bevat beheerde cloud-AI, dus het werkt vanaf dag één zonder modeldownload. Kies RenameClick als je een meegeleverd lokaal model wilt of op bestandsinhoud wilt zoeken. Beide apps werken nu via MCP samen met AI-assistenten. In Zush toont de assistent de nieuwe namen vooraf, voert ze uit en draait ze terug vanuit de chat; RenameClick zet bestanden klaar die je zelf in de app toepast. RenameClick kan nu ook gangbare videoformaten aan, dus video alleen is niet meer doorslaggevend.
 
 **Hoe we dit controleerden:** geschreven door de maker van [Zush](/). Op 25 november 2026 draaiden we Zush en RenameClick op Windows 11 met dezelfde 30 bestanden, en op 1 december 2026 op een Mac ([resultaten hieronder](#naast-elkaar-getest-op-windows)). Prijzen, functies en beoordelingen zijn op 17 november 2026 gecontroleerd op de sites van de makers en in de officiële stores ([bronnen onderaan](#sources-and-how-we-checked)).
 
@@ -43,7 +43,7 @@ Wil je meer tools bekijken dan alleen deze twee? Zie [RenameClick-alternatieven]
 | Duplicaten | Herkend binnen AI Rename; kopieën kosten geen credits, Undo zet ze terug | Niet vermeld door de maker |
 | Mapbewaking | Ja, ook externe schijven die na opnieuw aansluiten verdergaan (Mac) | Auto Flow, draait alleen zolang de app open is |
 | Zoeken op inhoud | Geen aparte werkruimte; namen, Finder-tags en Spotlight-metadata | Aparte AI Search-werkruimte |
-| AI-agents | Niet aangeboden | MCP-server (v4.0.1) |
+| AI-assistenten (MCP) | <BlogHighlight>Claude Desktop, Claude Code, Codex, Antigravity, Gemini CLI; hernoemingen vooraf bekijken, toepassen en ongedaan maken vanuit de chat</BlogHighlight> | Claude, Codex, Cursor, VS Code, Gemini CLI en andere; de agent zet bestanden klaar, jij past ze toe in de app |
 | Hardware voor AI | Cloudmodus: minimaal 4 GB RAM, app van ~200 MB | Lokaal model: 16 GB RAM aanbevolen |
 | Beoordelingen (per 17 december 2026) | Microsoft Store (VS) 5,0 uit 9 beoordelingen; Softpedia-redactie 4,5/5 | Microsoft Store (VS) 3,0 uit 6 beoordelingen; Softpedia-redactie 3,5/5 |
 
@@ -122,7 +122,7 @@ De gratis versie geeft 50 AI-hernoemingen op Zush Cloud AI zonder account, kaart
 
 RenameClick is een local-first desktop-app voor macOS en Windows, nu te vinden op rename.click. De ingebouwde aanbieder draait een lokaal model van ongeveer 4 GB op je apparaat, zonder API-sleutel; de maker raadt 16 GB RAM aan. In de directe Mac- en Windows-versies (niet de Mac App Store-versie) kan het ook verbinden met LM Studio, Ollama en OpenAI-compatibele API's zoals OpenRouter, waarbij het gebruik bij de aanbieder apart wordt gefactureerd.
 
-Twee recente releases veranderden het beeld. Versie 4.0.1 voegde een MCP-server toe, zodat AI-agents RenameClick kunnen aansturen. Versie 4.1.2 (10 november 2026) voegde video toe: MP4-, MOV-, M4V- en 3GP-bestanden krijgen een naam op basis van gesamplede beelden plus lokale spraaktranscriptie. MKV, WebM en AVI staan nog als niet ondersteund vermeld.
+Twee recente releases veranderden het beeld. Versie 4.0.1 voegde een MCP-server toe: een agent kan formaten en mapsets instellen en bestanden naar het Rename-scherm sturen, waar je ze zelf toepast. Versie 4.1.2 (10 november 2026) voegde video toe: MP4-, MOV-, M4V- en 3GP-bestanden krijgen een naam op basis van gesamplede beelden plus lokale spraaktranscriptie. MKV, WebM en AVI staan nog als niet ondersteund vermeld.
 
 RenameClick zit dichter bij een bestandsorganizer dan bij een pure hernoemer. Het hernoemt, verplaatst bestanden naar mapsets, voert bewakingsregels van Auto Flow uit en heeft een AI Search-werkruimte die bestanden op betekenis vindt, zodat een zoekopdracht naar facturen ook een scan met de naam `scan_001.pdf` kan vinden.
 
@@ -177,12 +177,13 @@ Auto Flow van RenameClick is een set regelrijen, elk met een bronmap, bestemming
 - Je een eenmalige prijs wilt inclusief beheerde cloud-AI, zonder modeldownload of rekening van een aanbieder
 - Je één licentie wilt voor Mac- en Windows-computers, maximaal 3 apparaten
 - Je duplicaten in dezelfde ronde als het hernoemen wilt afhandelen
+- Je wilt dat je AI-assistent hernoemingen vanuit de chat vooraf toont, toepast en ongedaan maakt
 
 **Kies RenameClick als:**
 
 - Je offline wilt hernoemen met een meegeleverd model, zonder Ollama in te stellen, en je Mac of pc daar genoeg geheugen voor heeft
 - Je bestanden op inhoud moet doorzoeken in een aparte werkruimte
-- Je AI-agents via een MCP-server hernoemingen wilt laten uitvoeren
+- Je in Cursor of VS Code werkt en een agent hernoemingen wilt laten voorbereiden die je in de app goedkeurt
 - Je liever uit mapsets kiest dan mapregels schrijft
 
 Kopieer voordat je een van beide koopt tien representatieve bestanden naar een testmap en draai beide gratis versies. Vergelijk namen, voorbeeldweergave, niet-ondersteunde formaten, en of je de hele batch kunt terugdraaien.
@@ -201,11 +202,15 @@ Test eerst de bestanden die RenameClick niet dekt: MKV-video's, RAW-foto's, ontw
 
 ### Wanneer kies ik Zush in plaats van RenameClick?
 
-Kies Zush als een map RAW-foto's, ontwerpbestanden, iWork-documenten, audio en MKV-video door elkaar bevat, en je wilt dat namen een herbruikbare Template volgen. Zush toont elke naam vooraf, bewaart een blijvende Rename History met batch ongedaan maken, en de licentie van $48 bevat beheerde cloud-AI op maximaal 3 apparaten. RenameClick past beter als je het meegeleverde lokale model, AI Search of de MCP-server nodig hebt.
+Kies Zush als een map RAW-foto's, ontwerpbestanden, iWork-documenten, audio en MKV-video door elkaar bevat, en je wilt dat namen een herbruikbare Template volgen. Zush toont elke naam vooraf, bewaart een blijvende Rename History met batch ongedaan maken, en de licentie van $48 bevat beheerde cloud-AI op maximaal 3 apparaten. RenameClick past beter als je het meegeleverde lokale model of AI Search nodig hebt.
 
 ### Ondersteunt RenameClick videobestanden?
 
 Ja, sinds versie 4.1.2 (10 november 2026). Het geeft MP4-, MOV-, M4V- en 3GP-video's een naam op basis van gesamplede beelden plus lokale spraaktranscriptie, en ook audiobestanden zoals MP3, WAV, FLAC, M4A en AAC. MKV, WebM en AVI staan nog als niet ondersteund vermeld. Zush kan MP4, MOV, MKV, AVI, WMV en meer aan, en leest ook ingesloten ondertitelsporen. Zie de [lijst met ondersteunde formaten](/docs/supported-file-types).
+
+### Kan ik bestanden hernoemen vanuit Claude of Codex met Zush of RenameClick?
+
+Ja, beide hebben een MCP-server. Open in Zush 3.33.0 op de Mac of 3.24.0.0 op Windows het onderdeel MCP, klik op Connect naast Claude Desktop, Claude Code, Codex, Antigravity of Gemini CLI, en start de assistent opnieuw. Vraag eerst om een voorbeeld en laat de assistent daarna de namen toepassen; de batch maak je in dezelfde chat ongedaan. De agent van RenameClick kan bestanden naar het Rename-scherm sturen, waarna je ze in de app toepast. Zie [MCP instellen](/docs/mcp).
 
 ### Is RenameClick goedkoper dan Zush?
 
@@ -229,8 +234,8 @@ De gepubliceerde lijst met ondersteunde bestanden bevat geen camera-RAW-formaten
 
 ## Conclusie
 
-De overlap is nu groot: beide draaien op Mac en Windows, hernoemen op inhoud, kunnen gangbare video en audio aan, bewaken mappen, ondersteunen lokale AI en verkopen een Lifetime-licentie.
+De overlap is nu groot: beide draaien op Mac en Windows, hernoemen op inhoud, kunnen gangbare video en audio aan, bewaken mappen, ondersteunen lokale AI, koppelen via MCP aan AI-assistenten en verkopen een Lifetime-licentie.
 
-Kies <BlogHighlight>Zush</BlogHighlight> voor MKV en video-naamgeving die ondertitels meeneemt, RAW- en ontwerpbestanden, blijvend ongedaan maken, en een eenmalige prijs inclusief beheerde cloud-AI. Kies RenameClick voor het meegeleverde lokale model, AI Search of de MCP-server.
+Kies <BlogHighlight>Zush</BlogHighlight> voor MKV en video-naamgeving die ondertitels meeneemt, RAW- en ontwerpbestanden, blijvend ongedaan maken, hernoemingen die je vanuit je AI-assistent toepast en terugdraait, en een eenmalige prijs inclusief beheerde cloud-AI. Kies RenameClick voor het meegeleverde lokale model of AI Search.
 
 Voor de bredere markt, zie de [vergelijking van AI-hernoemers voor de Mac](/blog/best-ai-file-renamer-tools-mac-compared), de [marktvergelijking van AI-hernoemers](/blog/best-ai-file-renamer-tools-2026) en [Zush vs NameQuick](/blog/zush-vs-namequick).
