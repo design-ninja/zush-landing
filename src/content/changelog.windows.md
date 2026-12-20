@@ -1,5 +1,25 @@
 # Changelog
 
+## [3.25.0.0] - 2026-12-20
+
+### Added
+- Every date layout is now offered in both date format lists. The template's Date format list adds DD.MM.YYYY, and a date block's own menu adds DD-MM-YYYY and MM-DD-YYYY. A date block's Default option now shows the layout it writes, such as "Default (DD.MM.YYYY)".
+
+### Improved
+- Zush no longer shows an empty white window while it starts, and your chosen theme appears right away.
+- Dragging files onto Zush and switching back to its window take less work, so the app stays responsive.
+- When folder sorting loses its connection, Zush retries once on its own and then offers Retry Sorting. The message now tells DNS, secure connection and interrupted connection problems apart.
+
+### Fixed
+- Document numbers, abbreviations and numbers written with dots or hyphens, such as INV-2026-0417, S.L.U. or 3.669,96, now stay intact when a name style is applied.
+- Text exports saved with an .xls extension are now read as text.
+- PDF files over 64 MB open much faster and no longer run out of time during analysis.
+- PDF previews and analysis no longer fail as busy right after many PDF previews were cancelled at once, for example while scrolling through a large batch.
+- When Windows takes too long to decode a video, Zush no longer starts more decodes next to it. This could crash the app with some graphics drivers.
+- Zush no longer freezes briefly when Explorer is slow to answer while a reminder could be shown.
+- The MCP tab shows a generic icon for Codex when the Codex app is not installed.
+
+
 ## [3.24.0.0] - 2026-12-19
 
 ### Added
