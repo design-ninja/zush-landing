@@ -535,7 +535,7 @@ export function getBlogSeo(post: BlogPost): SeoMeta {
     robots: shouldNoIndex ? 'noindex, nofollow' : 'index, follow',
     ogType: 'article',
     publishedTime: toIsoDateTime(post.date),
-    modifiedTime: toIsoDateTime(post.reviewedAt || post.date),
+    modifiedTime: post.modifiedAt,
   };
 }
 

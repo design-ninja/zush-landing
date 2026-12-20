@@ -1,3 +1,4 @@
+import { join } from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import {
   BLOG_PUBLIC_TAGS,
@@ -11,6 +12,7 @@ import {
   type BlogTopic,
 } from '@/data/blogSchema';
 import { LOCALE_META, type Locale } from '@/i18n/config';
+import { getGitDate } from '@/utils/gitDate';
 
 const DEFAULT_BLOG_LOCALE: BlogLocale = 'en';
 
@@ -38,6 +40,12 @@ export interface BlogPost {
   reviewerName: string;
   reviewedAt: string;
   reviewedDateValue: Date;
+  /**
+   * When the post last changed, as an ISO date-time: the later of the last commit
+   * to its source file and its `reviewed` date. Feeds dateModified,
+   * article:modified_time and the sitemap lastmod. Read lazily, since it asks git.
+   */
+  readonly modifiedAt: string;
   noindex: boolean;
   canonical?: string;
   featuredOrder?: number;
@@ -254,10 +262,32 @@ function toBlogPost(entry: BlogEntry): BlogPost {
   return post;
 }
 
+function getBlogSourceFile(entry: BlogEntry): string {
+  // The loader id comes from the frontmatter slug, so translations living in
+  // blog/<locale>/ cannot be rebuilt from it; prefer the loader's own file path.
+  if (entry.filePath) {
+    return entry.filePath.startsWith('/') ? entry.filePath : join(process.cwd(), entry.filePath);
+  }
+  return join(process.cwd(), 'src', 'content', 'blog', `${entry.id}.mdx`);
+}
+
+function resolveModifiedAt(entry: BlogEntry, reviewedDateValue: Date): string {
+  // No filesystem-mtime fallback: on a shallow clone mtime is the checkout time.
+  // Without git history the post falls back to its own frontmatter dates.
+  const gitDate = getGitDate(getBlogSourceFile(entry));
+  const sourceDate = gitDate ? new Date(gitDate) : entry.data.date;
+  const latest = [sourceDate, reviewedDateValue, entry.data.date]
+    .filter((date) => !Number.isNaN(date.getTime()))
+    .sort((a, b) => b.getTime() - a.getTime())[0];
+
+  return latest.toISOString().replace('.000Z', 'Z');
+}
+
 function buildBlogPost(entry: BlogEntry): BlogPost {
   const sanitizedBody = sanitizeBody(entry.body);
   const wordCount = countWords(sanitizedBody, entry.data.locale);
   const reviewedDateValue = entry.data.reviewed ?? entry.data.date;
+  let modifiedAt: string | undefined;
 
   return {
     id: entry.id,
@@ -277,6 +307,9 @@ function buildBlogPost(entry: BlogEntry): BlogPost {
     reviewerName: entry.data.reviewer ?? '',
     reviewedAt: toIsoDate(reviewedDateValue),
     reviewedDateValue,
+    get modifiedAt() {
+      return (modifiedAt ??= resolveModifiedAt(entry, reviewedDateValue));
+    },
     noindex: entry.data.noindex === true,
     canonical: entry.data.canonical || undefined,
     featuredOrder: entry.data.featuredOrder,

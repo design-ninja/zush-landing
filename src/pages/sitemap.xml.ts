@@ -4,9 +4,9 @@ import { dirname, join, relative, sep } from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { getAllPosts, getAllTags, getTranslatedPosts, isSitemapEligibleBlogPost, type BlogPost, type BlogTag } from '@/data/blog';
 import { INDEXABLE_STATIC_ROUTES, FEATURE_ROUTES, SEARCH_LANDING_ROUTES, SITE_ORIGIN, THIN_CONTENT_THRESHOLD } from '@/seo/config';
+import { getGitDate } from '@/utils/gitDate';
 import { DEFAULT_LOCALE, LOCALE_META, LOCALIZATION_PAUSED, LOCALIZED_ROUTES, getAlternatePaths, getLocalesForRoute, getLocalizedPath, isSeoExcludedLocalizedRoute } from '@/i18n/config';
 
-const BLOG_CONTENT_DIR = join(process.cwd(), 'src', 'content', 'blog');
 const DOCS_CONTENT_DIR = join(process.cwd(), 'src', 'content', 'docs');
 const PAGES_DIR = join(process.cwd(), 'src', 'pages');
 
@@ -72,7 +72,6 @@ const RESOLVE_INDEX_FILES = ['index.ts', 'index.tsx', 'index.astro'];
 const MAX_IMPORT_DEPTH = 5;
 
 const importCache = new Map<string, string[]>();
-const gitDateCache = new Map<string, string | null>();
 
 function resolveSpecifier(specifier: string, importerFile: string): string | null {
   // Strip Vite query suffixes like `?raw`, and ignore packages and asset URLs.
@@ -159,29 +158,6 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
-function getGitDate(filePath: string): string | null {
-  const cached = gitDateCache.get(filePath);
-  if (cached !== undefined) return cached;
-
-  const date = readGitDate(filePath);
-  gitDateCache.set(filePath, date);
-  return date;
-}
-
-function readGitDate(filePath: string): string | null {
-  try {
-    const output = execSync(`git log -1 --format=%cI -- ${JSON.stringify(filePath)}`, {
-      stdio: ['ignore', 'pipe', 'ignore'],
-    })
-      .toString()
-      .trim();
-
-    return output || null;
-  } catch {
-    return null;
-  }
-}
-
 function getLastModifiedDate(filePath: string, fallbackDate: string): string {
   // Deliberately no filesystem-mtime fallback: on a shallow clone (Vercel)
   // mtime is the checkout time, which drifts every deploy and would re-flag
@@ -230,15 +206,6 @@ function getLatestDate(...dates: (string | null | undefined)[]): string {
   return (validDates[0] ?? new Date('2026-03-01T00:00:00.000Z')).toISOString();
 }
 
-function getBlogPostSourceFile(post: BlogPost): string {
-  // The loader id comes from the frontmatter slug, so translations living in
-  // blog/<locale>/ cannot be rebuilt from it; prefer the loader's own file path.
-  if (post.sourcePath) {
-    return post.sourcePath.startsWith('/') ? post.sourcePath : join(process.cwd(), post.sourcePath);
-  }
-  return join(BLOG_CONTENT_DIR, `${post.id}.mdx`);
-}
-
 function getDocsRoute(entry: CollectionEntry<'docs'>): string {
   const route = `/${entry.id.replace(/\/index$/, '')}`;
   const normalizedRoute = route === '/docs/index' ? '/docs' : route;
@@ -268,15 +235,8 @@ function getDocsLastModifiedDate(entry: CollectionEntry<'docs'>): string {
 }
 
 function getBlogPostLastModifiedDate(post: BlogPost): string {
-  const sourceLastModified = getLastModifiedDate(
-    getBlogPostSourceFile(post),
-    new Date(`${post.date}T00:00:00.000Z`).toISOString(),
-  );
-  const reviewedAt = post.reviewedAt
-    ? new Date(`${post.reviewedAt}T00:00:00.000Z`).toISOString()
-    : null;
-
-  return getLatestDate(sourceLastModified, reviewedAt);
+  // Same value the post's own dateModified and article:modified_time carry.
+  return getLatestDate(post.modifiedAt);
 }
 
 function getTagLastModifiedDate(tag: BlogTag): string {

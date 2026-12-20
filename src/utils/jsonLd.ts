@@ -39,7 +39,7 @@ export function buildBlogPostingJsonLd(
     },
     inLanguage,
     datePublished: toIsoDateTime(post.date),
-    dateModified: toIsoDateTime(post.reviewedAt || post.date),
+    dateModified: post.modifiedAt,
     author: {
       '@type': 'Person',
       '@id': `${PRIMARY_AUTHOR.url}#person`,
