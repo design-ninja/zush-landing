@@ -72,6 +72,22 @@ const workflows: Record<string, LandingWorkflow> = {
     limit: 'AI folder sorting moves files, so test on a copy first and keep it off for folders other apps reference by path. Zush clears exact copies of a file when duplicate detection is on, but it does not compare files that merely look alike, clean up disk space, or replace a document-management system. Undo restores the original name and folder.',
     links: [{ href: '/ai-file-sorter', label: 'AI file sorter with your own folder rules' }, { href: '/docs/folder-sorting', label: 'Folder sorting documentation' }, { href: '/docs/folder-monitoring', label: 'Set up folder monitoring' }],
   },
+  '/mcp': {
+    heading: 'Connect your assistant in one click',
+    answer: 'Zush writes the MCP connection into the assistant\'s settings for you, so you never open a JSON or TOML file. After a restart, the assistant can ask Zush to read files, propose names and folders, and apply or undo the result when you tell it to.',
+    steps: [
+      'Open the assistant once, then open Zush and click MCP in the sidebar. Under AI assistants, click Connect next to Claude Desktop, Claude Code CLI, ChatGPT (Codex), Antigravity or Gemini CLI. Allow access to the settings file or folder if your Mac asks.',
+      'Quit and reopen the assistant and start a new chat. Send “Ask Zush which plan I\'m on and how many files I can rename right now.” A reply with your plan means it is connected, and the check uses no rename credits.',
+      'Put copies of two files in a test folder and ask: “Use Zush to suggest names for the documents in the Zush Test folder in Downloads. Show me the old and new names side by side and wait for my approval.” Then reply “Apply these changes in Zush” or “Undo that change in Zush.”',
+    ],
+    image: {
+      src: '/images/showcase/macos/mcp-light.webp',
+      alt: 'The MCP screen in Zush for Mac with the Zush MCP switch, Connect buttons for Claude Desktop, Claude Code CLI, ChatGPT (Codex), Antigravity and Gemini CLI, and example prompts.',
+      caption: 'The MCP screen in Zush for Mac. A green dot next to MCP shows the server is running.',
+    },
+    limit: 'Zush applies changes as soon as the assistant requests them, so ask for a preview and approve it in chat. Keep Zush open on the same computer as the assistant. On Windows, use the full path of a local folder if Downloads is redirected.',
+    links: [{ href: '/docs/mcp', label: 'MCP setup docs and troubleshooting' }, { href: '/blog/claude-desktop-mcp-file-renamer', label: 'Claude Desktop MCP guide' }, { href: '/blog/codex-mcp-rename-files', label: 'Codex MCP guide' }, { href: '/blog/rename-files-with-ai-assistant-mcp', label: 'Prompts for renaming and sorting from chat' }],
+  },
   '/ai-file-sorter': {
     heading: 'Describe your folders once, then let Zush file everything',
     answer: 'Zush sorts by what a file contains, not by its extension. Write Folder rules the way you would brief an assistant, or leave them empty for Auto. Rules can create nested folders, such as year and then month. Zush analyzes each file, proposes a filename and a folder, and waits for your review before anything moves.',

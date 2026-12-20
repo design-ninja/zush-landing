@@ -123,6 +123,15 @@ const ROUTE_META: Record<string, RouteSeoMeta> = {
     keywords:
       'batch rename files, bulk rename files, AI batch file renamer, batch rename files with AI, bulk file renamer, batch rename files on Mac, batch rename files on Windows, rename multiple files by content, mixed file batch renamer, batch file naming tool',
   },
+  '/mcp': {
+    title: 'Zush MCP: File Renamer for Claude, Codex & Gemini',
+    description:
+      'Connect Claude Desktop, Claude Code, Codex, Antigravity or Gemini CLI to Zush on Mac or Windows. Rename files by content, sort folders and undo from chat.',
+    robots: 'index, follow',
+    ogType: 'website',
+    keywords:
+      'zush mcp, file renamer mcp server, rename files with claude, claude desktop mcp, codex mcp, gemini cli mcp, antigravity mcp, ai assistant rename files, organize files with ai assistant, mcp server for files',
+  },
   '/remove-duplicate-files': {
     title: 'Remove Duplicate Files on Mac & Windows While Renaming',
     description:

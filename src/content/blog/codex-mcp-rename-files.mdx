@@ -1,0 +1,124 @@
+---
+title: "Codex MCP: Rename and Sort Files from the Codex App or CLI"
+description: "Connect Codex to Zush over MCP on Mac or Windows without editing config.toml. Then rename files by content, sort folders and undo changes from Codex."
+date: "2026-12-20"
+slug: "codex-mcp-rename-files"
+platform: "general"
+topic: "ai-renaming"
+tags:
+  - "AI File Renaming"
+  - "Automation"
+tldr: "Install Zush (3.33.0+ on Mac, 3.24.0.0+ on Windows), click MCP in the sidebar and click Connect next to ChatGPT (Codex). Zush adds itself to Codex's MCP settings, and the Codex app and Codex CLI share that one connection. Restart Codex, start a new session, ask which Zush plan you're on, then ask for names or folders with a preview and approve them."
+reviewed: "2026-12-20"
+---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+
+Quick answer: to rename files from Codex, install [Zush](/) on your Mac or PC, click **MCP** in the Zush sidebar and click **Connect** next to **ChatGPT (Codex)**. Restart Codex and start a new session. One connection covers both the Codex app and the Codex CLI, and you don't edit `config.toml` yourself. Codex can then ask Zush to suggest names, sort files into folders and undo a batch.
+
+<BlogProductIntro
+  title="Give Codex a file renamer that reads the files"
+  description="Zush reads PDFs, scans, photos, video and more, and proposes names and folders. Codex shows you the preview and applies it when you agree."
+  links={[
+    { href: '/mcp', label: 'Zush MCP overview' },
+    { href: '/docs/mcp', label: 'MCP setup docs' },
+    { href: '/blog/rename-files-with-ai-assistant-mcp', label: 'What you can ask for' },
+    { href: '/windows', label: 'Zush for Windows' },
+  ]}
+/>
+
+## How does MCP work in Codex?
+
+Codex, OpenAI's coding agent, can use MCP servers: programs that add tools to a Codex session. Codex keeps its MCP servers in one settings file, `config.toml` in the `.codex` folder of your home directory. The Codex app and the Codex CLI both read it, which is why a single connection covers both.
+
+You can add servers with `codex mcp add` or by editing that file. For Zush you don't need either: the Connect button in Zush writes the entry for you.
+
+## What do you need?
+
+| | Mac | Windows |
+|---|---|---|
+| Zush | 3.33.0 or later, on macOS 15 or later | 3.24.0.0 or later, on Windows 10 or 11 |
+| Codex | Codex app or Codex CLI, opened at least once | Codex app or Codex CLI, opened at least once |
+| While you work | Zush and Codex on the same Mac, Zush open | Zush and Codex on the same PC, Zush open |
+
+## How to connect Zush to Codex
+
+1. Open Codex, then open Zush and click **MCP** in the sidebar.
+2. Under **AI assistants**, click **Connect** next to **ChatGPT (Codex)**. Zush switches on **Zush MCP**. If your Mac asks for access to a settings file or folder, allow it.
+3. Quit and reopen the Codex app, or start a new session in the Codex CLI.
+
+<BlogMarkdownImage src="/images/showcase/windows/mcp-light.webp" alt="The MCP screen in Zush for Windows with Connect buttons next to Claude Desktop, Claude Code CLI and ChatGPT (Codex), and example prompts below." caption="The MCP screen in Zush for Windows. Codex appears as ChatGPT (Codex)." />
+
+To confirm in the CLI, type `/mcp` in a Codex session or run `codex mcp list` in a terminal. Zush should be in the list.
+
+## How do you check that Codex is connected?
+
+Send this in a new Codex session:
+
+> Ask Zush which plan I'm on and how many files I can rename right now.
+
+If Codex replies with your plan and the renames left, it's connected. This check uses no rename credits. If Codex asks to allow a Zush tool, allow it.
+
+## Rename your first two files from Codex
+
+1. Put copies of two documents in a folder called **Zush Test** in Downloads.
+2. Send this message:
+
+> Use Zush to suggest names for the documents in the Zush Test folder in Downloads. Show me the old and new names side by side and wait for my approval.
+
+3. Allow folder access if Zush asks for it. On Windows, if Downloads is redirected to OneDrive or a network drive, use a local folder and give its full path, such as `C:\Users\you\Zush Test`.
+4. Review the names. Send "Apply these changes in Zush" to rename the files, or "Undo that change in Zush" to reverse a batch you already applied.
+
+Codex asks Zush to apply the changes, and Zush applies them without a second dialog. Keep "wait for my approval" in your prompts so the preview stays your review step. Every batch also appears in [Activity](/docs/undo-history) in Zush.
+
+<BlogCTA placement='inline' platform='general' />
+
+## Prompts to try in Codex
+
+Codex works well with precise instructions, so name the folder and the fields you want:
+
+- "Use Zush to name the PDFs in ~/Documents/Scans by date, sender and document type. Show me the list first."
+- "Use Zush to show me how you'd sort my Downloads into folders without renaming anything."
+- "Create a Zush template for invoices using the invoice date and vendor."
+- "Create a Zush template called Finance. Name invoices by date, company and total. Sort them by month."
+- "Find exact duplicates in Downloads with Zush. Show me which copies you'd keep and wait for my approval."
+
+Codex sees what Zush sends back, such as the old and new names. Zush analyzes the files with the AI mode you picked in the app. With [Zush Cloud AI or your own key](/docs/ai-modes), the provider may receive file contents during the preview; with Ollama or LM Studio, analysis stays on your computer.
+
+## Why use Zush when Codex can rename files itself?
+
+Codex can run `mv` or PowerShell commands, and it is good at patterns such as adding a date prefix to every file. It names files from what it can see: the filename and any text it opens.
+
+Zush reads the contents of more than 100 formats, including scanned PDFs, RAW photos, design files and video. It names files from Templates and Naming Blocks, and it saves every batch in Activity, so you can undo it later. For a folder of `scan_0042.pdf` and `IMG_2291.HEIC`, that is the difference between a renamed folder and a useful one.
+
+## What if Codex doesn't see Zush?
+
+| What you see | What to do |
+|---|---|
+| ChatGPT (Codex) is not in the Zush list | Open Codex once, then go back to **MCP** in Zush |
+| `/mcp` or `codex mcp list` shows no Zush | Start a new session. If it is still missing, click **Connect** in Zush again |
+| No reply to the plan question | Check for a green dot next to **MCP** in Zush. If Zush already shows **Disconnect**, restart Codex and ask in a new session |
+| You want to pause it | Click **Disconnect** next to Codex, or turn off **Zush MCP** to pause every assistant |
+
+## FAQ
+
+### Do the Codex app and Codex CLI need separate connections?
+
+No. They share one connection. Click Connect next to ChatGPT (Codex) in Zush once, then restart the app or start a new CLI session.
+
+### Can I use Zush from regular ChatGPT chats?
+
+Zush connects to Codex, the agent in the Codex app and CLI. That is the entry Zush lists as ChatGPT (Codex).
+
+### Do I need to edit config.toml?
+
+No. Zush writes the entry when you click Connect. You can see it with `codex mcp list`.
+
+### Can Codex rename files without asking me?
+
+Codex can request the change, and Zush applies it without its own dialog. Ask for a preview and tell Codex to wait for your approval. Anything applied can be undone from Codex or from Activity in Zush.
+
+### Which other assistants work with Zush?
+
+Claude Desktop, Claude Code CLI, Antigravity and Gemini CLI. See the [Claude Desktop MCP guide](/blog/claude-desktop-mcp-file-renamer) and [what you can ask an assistant to do](/blog/rename-files-with-ai-assistant-mcp).

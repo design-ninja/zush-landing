@@ -1,0 +1,150 @@
+---
+title: "Rename and Organize Files from Claude, Codex or Gemini (MCP)"
+description: "Connect Claude Desktop, Claude Code, Codex, Antigravity or Gemini CLI to Zush over MCP, then rename, sort and undo files on Mac or Windows from chat."
+date: "2026-12-20"
+slug: "rename-files-with-ai-assistant-mcp"
+platform: "general"
+topic: "ai-renaming"
+tags:
+  - "AI File Renaming"
+  - "Automation"
+tldr: "Zush MCP connects Claude Desktop, Claude Code CLI, Codex, Antigravity and Gemini CLI to the Zush app on Mac (3.33.0+) or Windows (3.24.0.0+). Click Connect in Zush, restart the assistant, then ask it in chat to suggest names by content, sort files into folders, build a Template or find duplicates. Ask for a preview first: changes apply when the assistant requests them, and you can undo them from the same chat."
+reviewed: "2026-12-20"
+---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+
+Quick answer: an AI assistant can rename and sort files on your computer once something local gives it the right tools. Zush MCP does that. Connect Claude Desktop, Claude Code, Codex, Antigravity or Gemini CLI to [Zush](/) on Mac or Windows, ask for new names or folders in chat, check the preview, then tell the assistant to apply the changes. You can undo them from the same chat.
+
+<BlogProductIntro
+  title="Want to rename files from the assistant you already use?"
+  description="Zush reads each file and proposes a name or folder. Through MCP, your assistant can request that work, show it to you in chat and apply it when you agree."
+  links={[
+    { href: '/mcp', label: 'Zush MCP overview' },
+    { href: '/docs/mcp', label: 'MCP setup docs' },
+    { href: '/blog/claude-desktop-mcp-file-renamer', label: 'Claude Desktop guide' },
+    { href: '/blog/codex-mcp-rename-files', label: 'Codex guide' },
+  ]}
+/>
+
+## What is Zush MCP?
+
+MCP (Model Context Protocol) is an open standard that lets an AI assistant call tools in other programs. Zush MCP is the MCP server built into the Zush app. When it is on, a connected assistant can ask Zush to read files and suggest names, rename them, sort them into folders, create Templates, find exact duplicates and undo a change.
+
+You need Zush 3.33.0 or later on Mac, or 3.24.0.0 or later on Windows. Zush and the assistant run on the same computer, and Zush has to be open while you work.
+
+<BlogMarkdownImage src="/images/showcase/macos/mcp-light.webp" alt="The MCP screen in Zush for Mac: the Zush MCP switch, a Connect button next to Claude Desktop, Claude Code CLI, ChatGPT (Codex), Antigravity and Gemini CLI, and example prompts." caption="The MCP screen in Zush for Mac. Each assistant gets its own Connect button, and the example prompts can be copied straight into a chat." />
+
+## Which AI assistants work with Zush?
+
+Five assistants have a Connect button in Zush. Zush lists the ones it finds on your computer, so open an assistant once if it is missing from the list.
+
+| Assistant | Where you chat | Connection | Setup guide |
+|---|---|---|---|
+| Claude Desktop | Claude app on Mac or Windows, including Cowork tasks that run on your computer | Its own connection | [Claude Desktop MCP guide](/blog/claude-desktop-mcp-file-renamer) |
+| Claude Code CLI | Terminal | Separate from Claude Desktop | [Claude Desktop MCP guide](/blog/claude-desktop-mcp-file-renamer#claude-code-cli-connects-separately) |
+| Codex | Codex app and Codex CLI, listed in Zush as ChatGPT (Codex) | One connection for both | [Codex MCP guide](/blog/codex-mcp-rename-files) |
+| Antigravity | Antigravity app | Its own connection | [MCP setup docs](/docs/mcp) |
+| Gemini CLI | Terminal | Its own connection | [MCP setup docs](/docs/mcp) |
+
+Setup is the same for each: click **MCP** in the Zush sidebar, click **Connect** next to the assistant, then quit and reopen the assistant and start a new chat or session. Zush turns MCP on and writes the connection for you, so you do not edit a config file by hand.
+
+## What can you ask an assistant to do with your files?
+
+Anything you would otherwise do in the Zush window, described in plain words. These are the five jobs people start with, with a prompt you can paste.
+
+### Suggest names for a folder of documents or scans
+
+> Use Zush to suggest names for the documents in the Zush Test folder in Downloads. Show me the old and new names side by side and wait for my approval.
+
+Zush reads each file, including scanned PDFs, photos and video, and sends the proposed names back to the chat. Nothing is renamed yet.
+
+### Sort files into folders without renaming them
+
+> Use Zush to show me how you'd sort my Downloads into folders without renaming anything.
+
+This is a dry run of [folder sorting](/docs/folder-sorting). Read the proposed folders, then ask for changes or tell the assistant to go ahead.
+
+### Create a reusable Template
+
+> Create a Zush template called Finance. Name invoices by date, company and total. Sort them by month.
+
+The Template appears in Zush like one you built by hand. You can use it later from chat, from the app or with [Monitor](/docs/folder-monitoring).
+
+### Find exact duplicates
+
+> Find exact duplicates in Downloads with Zush. Show me which copies you'd keep and wait for my approval.
+
+Zush matches copies by content, not by name, so `report (1).pdf` and `report copy.pdf` are found as copies of `report.pdf`. More on how that works in [duplicate detection](/docs/duplicates).
+
+### Check your plan
+
+> Ask Zush which plan I'm on and how many files I can rename right now.
+
+This is also the quickest way to confirm the connection works. It uses no rename credits.
+
+<BlogCTA placement='inline' platform='general' />
+
+## Does Zush ask before it renames anything?
+
+Not a second time. Your files stay where they are while the assistant shows you a preview. When the assistant asks Zush to apply the changes, Zush applies them without its own confirmation dialog.
+
+So build the approval into your prompt. End requests with "show me the changes first and wait for my approval", read the list in chat, then reply "Apply these changes in Zush." If a result is wrong, send "Undo that change in Zush." Every batch also appears in [Activity](/docs/undo-history), where you can undo it from the app.
+
+Two habits make this safer while you learn how your assistant phrases things:
+
+1. Try new prompts on copies of a few files in a test folder.
+2. Name the folder exactly. On Windows, use the full path of a local folder if Downloads is redirected to OneDrive or a network drive.
+
+## Can't the assistant rename files without Zush?
+
+Coding agents such as Claude Code and Codex can rename files with shell commands, and other MCP servers give assistants general folder access. They work from filenames and whatever text they manage to open.
+
+Zush adds the part that is hard to do from a chat window. It reads the contents of more than 100 formats, including scanned PDFs, RAW photos, design files, and video from its frames, speech and subtitles. It builds names from Templates and Naming Blocks, so a batch follows one pattern. It also saves every batch in Activity so you can undo it, and it spots exact duplicates in the same pass.
+
+The assistant decides what to ask for. Zush does the reading, naming and moving, and keeps the record.
+
+## Where are your files processed?
+
+Zush analyzes files with the AI mode you picked in the app. With [Zush Cloud AI or your own API key](/docs/ai-modes), the provider may receive file contents during the preview. With Ollama or LM Studio, analysis runs on your computer.
+
+The assistant sees what Zush sends back to the chat, such as the old and new names. The connection between the assistant and Zush stays on your computer.
+
+Pricing is the same as for the app: 50 free AI renames to start, then PRO at $10 a month or $48 once, for up to 3 devices across Mac and Windows. See [pricing](/pricing).
+
+## How to set up your assistant
+
+- **Claude Desktop or Claude Code:** [Claude Desktop MCP: rename and sort files from chat](/blog/claude-desktop-mcp-file-renamer)
+- **Codex app or CLI:** [Codex MCP: rename and sort files from the app or CLI](/blog/codex-mcp-rename-files)
+- **Antigravity or Gemini CLI:** follow the [MCP setup docs](/docs/mcp); the steps are the same.
+
+## FAQ
+
+### Can I rename files on my computer from Claude?
+
+Yes. Install Zush 3.33.0 or later on Mac or 3.24.0.0 or later on Windows, open MCP in Zush, click Connect next to Claude Desktop or Claude Code CLI, and restart Claude. Then ask Claude to use Zush to suggest names for a folder, review them in chat and tell it to apply them.
+
+### Does Zush work in Claude Cowork?
+
+Yes, when Cowork runs locally on your computer. Connect Claude Desktop in Zush, restart Claude, and the Zush tools are available in Cowork tasks on that computer as well as in chat.
+
+### Can ChatGPT rename files on my computer?
+
+Through Codex, yes. Zush connects to Codex, OpenAI's agent in the Codex app and Codex CLI, and lists it as ChatGPT (Codex). The app and the CLI share one connection. See the [Codex MCP guide](/blog/codex-mcp-rename-files).
+
+### Does it work on Windows?
+
+Yes. Zush MCP works in Zush 3.24.0.0 or later on Windows 10 and 11. Zush lists the assistants it finds on your PC, so open an assistant once if it does not appear.
+
+### Can I undo a rename made from chat?
+
+Yes. Send "Undo that change in Zush" in the same chat, or open Activity in Zush and undo the batch there.
+
+### Do I need to edit a JSON or TOML config file?
+
+No. Clicking Connect in Zush adds the connection to the assistant's settings. If your Mac asks for access to a settings file or folder, allow it so Zush can write the entry.
+
+### How do I stop an assistant from using Zush?
+
+Click Disconnect next to that assistant in the MCP screen, or turn off the Zush MCP switch to pause every connected assistant at once.

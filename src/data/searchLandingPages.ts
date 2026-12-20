@@ -13,7 +13,8 @@ type SearchLandingSlug =
   | 'rename-scanned-documents'
   | 'for-accountants'
   | 'for-legal'
-  | 'remove-duplicate-files';
+  | 'remove-duplicate-files'
+  | 'mcp';
 
 const invoiceSlides: FeatureLandingPageProps['showcaseSlides'] = [
   {
@@ -551,6 +552,44 @@ const receiptRenameFaq = [
       'You choose the mode: managed Cloud AI, BYOK with your own key, LM Studio or Ollama so supported receipt analysis stays on your device. Receipts are renamed in place on your disk.',
   },
 ];
+
+const mcpFaq = [
+  {
+    question: 'Which AI assistants work with Zush MCP?',
+    answer:
+      'Claude Desktop, Claude Code CLI, Codex, Antigravity and Gemini CLI. The Claude Desktop connection also works in Claude Cowork tasks that run locally on your computer. Claude Desktop and Claude Code CLI connect separately. The Codex app and Codex CLI share one connection, listed in Zush as ChatGPT (Codex).',
+  },
+  {
+    question: 'Which Zush version do I need?',
+    answer:
+      'Zush 3.33.0 or later on Mac, or 3.24.0.0 or later on Windows. Zush and the assistant run on the same computer, and Zush stays open while you work.',
+  },
+  {
+    question: 'Do I have to edit a JSON or TOML config file?',
+    answer:
+      'No. Click MCP in the Zush sidebar, then Connect next to the assistant. Zush turns MCP on and adds itself to that assistant\'s settings. Quit and reopen the assistant, then start a new chat.',
+  },
+  {
+    question: 'Does Zush ask before it renames anything?',
+    answer:
+      'Your files stay in place while the assistant shows you a preview. When the assistant asks Zush to apply the changes, Zush applies them without a second dialog, so end prompts with "wait for my approval" and review the list in chat first.',
+  },
+  {
+    question: 'Can I undo a change made from chat?',
+    answer:
+      'Yes. Send "Undo that change in Zush" in the same chat, or open Activity in Zush and undo the batch there.',
+  },
+  {
+    question: 'Where are my files analyzed?',
+    answer:
+      'With the AI mode you chose in Zush. With Zush Cloud AI or your own API key, the provider may receive file contents during the preview. With Ollama or LM Studio, analysis runs on your computer. The assistant sees what Zush sends back to the chat, such as old and new names.',
+  },
+  {
+    question: 'Does the connection check use rename credits?',
+    answer:
+      'No. Asking Zush which plan you are on uses no rename credits. Renames count the same as in the app: 50 free AI renames, then PRO at $10 a month or $48 once for up to 3 devices.',
+  },
+] as const;
 
 const duplicateSlides: FeatureLandingPageProps['showcaseSlides'] = [
   {
@@ -1456,6 +1495,72 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
           'Every removal previewed before it is applied',
           'Undo restores trashed copies to their original folders from Activity',
           'Works on Mac and Windows, with the Recycle Bin on Windows',
+        ],
+      },
+    }),
+  },
+  mcp: {
+    h1: 'Zush MCP: A File Renamer for Claude, Codex and Gemini',
+    h1Accent: 'Claude, Codex and Gemini',
+    category: 'general',
+    definitionTitle: 'What Is Zush MCP?',
+    definitionText:
+      'Zush MCP is the MCP (Model Context Protocol) server built into the Zush app for Mac and Windows. Connect Claude Desktop, Claude Code CLI, Codex, Antigravity or Gemini CLI with one click, then ask in chat: Zush reads the files, suggests names and folders, creates Templates and finds exact duplicates. The assistant shows you the preview, applies it when you say so, and can undo it from the same chat.',
+    showcaseSlides: sharedSlides,
+    faqItems: mcpFaq,
+    relatedPages: [
+      { title: 'MCP Setup Docs', href: '/docs/mcp' },
+      { title: 'AI File Organizer', href: '/ai-file-organizer' },
+      { title: 'AI File Sorter', href: '/ai-file-sorter' },
+      { title: 'Batch Rename Files', href: '/batch-rename-files' },
+      { title: 'Templates', href: '/docs/templates' },
+      { title: 'Undo History', href: '/docs/undo-history' },
+      { title: 'Remove Duplicate Files', href: '/remove-duplicate-files' },
+    ],
+    relatedBlogPosts: [
+      { title: 'Rename and Organize Files from Claude, Codex or Gemini', href: 'rename-files-with-ai-assistant-mcp' },
+      { title: 'Claude Desktop MCP: Rename and Sort Files from Chat', href: 'claude-desktop-mcp-file-renamer' },
+      { title: 'Codex MCP: Rename and Sort Files from the App or CLI', href: 'codex-mcp-rename-files' },
+    ],
+    contextualGuideLink: {
+      before: 'Using Claude Desktop? Follow',
+      label: 'the Claude Desktop MCP setup guide',
+      href: '/blog/claude-desktop-mcp-file-renamer',
+      after: 'for the connection check, first prompts and fixes.',
+    },
+    jsonLd: buildFeaturePageJsonLd({
+      howTo: {
+        name: 'Connect an AI assistant to Zush with MCP',
+        description:
+          'Connect Claude Desktop, Claude Code CLI, Codex, Antigravity or Gemini CLI to Zush on Mac or Windows, then rename and sort files from chat.',
+        steps: [
+          {
+            name: 'Connect the assistant',
+            text: 'Open the assistant, then open Zush, click MCP in the sidebar and click Connect next to the assistant under AI assistants.',
+          },
+          {
+            name: 'Restart and check',
+            text: 'Quit and reopen the assistant, start a new chat and ask: Ask Zush which plan I\'m on and how many files I can rename right now.',
+          },
+          {
+            name: 'Preview, apply or undo',
+            text: 'Ask the assistant to use Zush to suggest names for a folder and wait for your approval. Reply Apply these changes in Zush to rename, or Undo that change in Zush to reverse the batch.',
+          },
+        ],
+      },
+      faqItems: mcpFaq,
+      page: {
+        pagePath: '/mcp',
+        description:
+          'Zush MCP connects Claude Desktop, Claude Code CLI, Codex, Antigravity and Gemini CLI to the Zush file renamer on Mac and Windows, so you can rename, sort and undo files from chat.',
+        featureList: [
+          'One-click Connect for Claude Desktop, Claude Code CLI, Codex, Antigravity and Gemini CLI',
+          'Suggest filenames from file contents and review them in chat',
+          'Sort files into folders without renaming them',
+          'Create reusable Templates from a chat message',
+          'Find exact duplicate files by content',
+          'Undo a batch from the chat or from Activity',
+          'Works on Mac and Windows with the AI mode chosen in Zush',
         ],
       },
     }),

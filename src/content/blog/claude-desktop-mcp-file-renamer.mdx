@@ -1,0 +1,136 @@
+---
+title: "Claude Desktop MCP Setup: Rename and Sort Files from Chat"
+description: "Add a file renamer to Claude Desktop with MCP and no JSON editing. Connect Zush on Mac or Windows, test the connection, then rename, sort and undo from chat."
+date: "2026-12-20"
+slug: "claude-desktop-mcp-file-renamer"
+platform: "general"
+topic: "ai-renaming"
+tags:
+  - "AI File Renaming"
+  - "Automation"
+tldr: "To rename files from Claude Desktop, install Zush (3.33.0+ on Mac, 3.24.0.0+ on Windows), click MCP in the Zush sidebar, click Connect next to Claude Desktop, then quit and reopen Claude. Zush writes the MCP entry into Claude's config for you. Ask Claude which Zush plan you're on to test the connection, then ask for names with a preview and approve them in chat."
+reviewed: "2026-12-20"
+---
+import BlogMarkdownImage from '@/components/blog/BlogMarkdownImage.astro';
+import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
+import BlogCTA from '@/components/blog/BlogCTA.astro';
+
+Quick answer: to give Claude Desktop a file renamer, install [Zush](/) on your Mac or PC, click **MCP** in the Zush sidebar, then click **Connect** next to Claude Desktop. Quit and reopen Claude and start a new chat. Zush adds itself to Claude's MCP config, so you never open `claude_desktop_config.json`. Claude can then ask Zush to suggest names, sort folders and undo changes.
+
+<BlogProductIntro
+  title="Rename files by content without leaving Claude"
+  description="Zush reads PDFs, scans, photos, video and more, and proposes names and folders. Claude shows you the preview and applies it when you say so."
+  links={[
+    { href: '/mcp', label: 'Zush MCP overview' },
+    { href: '/docs/mcp', label: 'MCP setup docs' },
+    { href: '/blog/rename-files-with-ai-assistant-mcp', label: 'What you can ask for' },
+    { href: '/mac', label: 'Zush for Mac' },
+  ]}
+/>
+
+## What is an MCP server in Claude Desktop?
+
+An MCP server is a program on your computer that gives Claude extra tools. Claude Desktop starts the local servers listed in its config file, `claude_desktop_config.json`, and the tools they offer appear in every new chat.
+
+Zush has an MCP server built in. Once it is connected, Claude can call Zush to read files and suggest names, rename them, sort them into folders, create Templates and find duplicates. Normally you would add a server by editing that config file. Zush's Connect button writes the entry for you.
+
+## What do you need?
+
+| | Mac | Windows |
+|---|---|---|
+| Zush | 3.33.0 or later, on macOS 15 or later | 3.24.0.0 or later, on Windows 10 or 11 |
+| Claude | Claude Desktop installed and opened at least once | Claude Desktop installed and opened at least once |
+| While you work | Zush and Claude both open on the same Mac | Zush and Claude both open on the same PC |
+
+Check your version in **About** in Zush and update if it is older. The [install and update docs](/docs/install-update) cover both platforms.
+
+## How to connect Zush to Claude Desktop
+
+1. Open Claude Desktop, then open Zush and click **MCP** in the sidebar.
+2. Under **AI assistants**, click **Connect** next to **Claude Desktop**. Zush switches on **Zush MCP** for you. If your Mac asks for access to a settings file or folder, allow it. That is where Zush writes the connection.
+3. Quit Claude Desktop completely and open it again. Closing the window is not enough on a Mac: use **Quit** from the menu bar.
+4. Start a new chat in Claude.
+
+<BlogMarkdownImage src="/images/showcase/macos/mcp-light.webp" alt="The MCP screen in Zush for Mac with the Zush MCP switch on and a Connect button next to Claude Desktop, Claude Code CLI, ChatGPT (Codex), Antigravity and Gemini CLI." caption="The MCP screen in Zush for Mac. Click Connect next to Claude Desktop, then restart Claude." />
+
+## How do you check that Claude is connected?
+
+While Zush shows **Waiting for first request…**, send this in the new chat:
+
+> Ask Zush which plan I'm on and how many files I can rename right now.
+
+If Claude answers with your plan and the number of renames left, the connection works. The check uses no rename credits. A green dot next to **MCP** in the Zush sidebar means the server is running.
+
+## Rename your first two files from Claude
+
+Start with copies, not originals.
+
+1. Put copies of two documents in a folder called **Zush Test** in Downloads.
+2. Send this message in the same chat:
+
+> Use Zush to suggest names for the documents in the Zush Test folder in Downloads. Show me the old and new names side by side and wait for my approval.
+
+3. Zush may ask for access to the folder. Allow it.
+4. Read the names in chat. To keep them, send "Apply these changes in Zush." To go back, send "Undo that change in Zush."
+
+The files stay where they are until Claude asks Zush to apply the changes. Zush does not ask for a second confirmation, so the preview in chat is your review step. Each batch also lands in [Activity](/docs/undo-history), where you can undo it from the app.
+
+<BlogCTA placement='inline' platform='general' />
+
+## Prompts that work well in Claude
+
+Name the folder, say what you want in the name, and ask for a preview. These five cover most first uses:
+
+- "Use Zush to name the scans in Documents/Inbox by date, sender and document type. Show me the list first."
+- "Rename my files with the Screenshots template in Zush. Show me the new names first."
+- "Use Zush to show me how you'd sort my Downloads into folders without renaming anything."
+- "Create a Zush template called Finance. Name invoices by date, company and total. Sort them by month."
+- "Find exact duplicates in Downloads with Zush. Show me which copies you'd keep and wait for my approval."
+
+Claude sees what Zush sends back, such as the old and new names. The files themselves are analyzed by the AI mode you chose in Zush. With [Zush Cloud AI or your own key](/docs/ai-modes), the provider may receive file contents during the preview; with Ollama or LM Studio, analysis stays on your computer.
+
+## Using Zush in Claude Cowork
+
+The Claude Desktop connection also works in Cowork when the task runs locally on your computer. Give the task a folder and the result you want, for example: "Use Zush to name the scans in Documents/Inbox by date and sender, sort them by month, and show me the plan before applying it." Zush needs the files on the same computer, so start the Cowork task locally.
+
+## Claude Code CLI connects separately
+
+Claude Code in the terminal keeps its own MCP settings, so connecting Claude Desktop does not connect Claude Code. In Zush, click **Connect** next to **Claude Code CLI** as well, then start a new Claude Code session. Type `/mcp` in Claude Code to see the servers it has loaded.
+
+The prompts are the same. In a terminal, use full folder paths, such as `~/Downloads/Zush Test` on a Mac.
+
+## What if Claude doesn't see Zush?
+
+| What you see | What to do |
+|---|---|
+| Claude Desktop is not in the Zush list | Open Claude once, then go back to **MCP** in Zush |
+| Claude says it has no Zush tools | Quit Claude completely, reopen it and start a new chat |
+| No reply to the plan question | Check for a green dot next to **MCP** in Zush. If Claude already shows **Disconnect**, restart Claude and ask again in a new chat |
+| Windows can't find the folder | Use the full path of a local folder. Redirected Downloads folders can fail |
+| You want to pause it | Click **Disconnect** next to Claude, or turn off **Zush MCP** to pause every assistant |
+
+## FAQ
+
+### Do I need to edit claude_desktop_config.json?
+
+No. Clicking Connect in Zush writes the entry for you. The file lives at `~/Library/Application Support/Claude/claude_desktop_config.json` on a Mac and `%APPDATA%\Claude\claude_desktop_config.json` on Windows, if you want to look at it.
+
+### Can Claude rename files without asking me?
+
+Claude can ask Zush to apply changes, and Zush applies them without its own dialog. Ask for a preview and tell Claude to wait for your approval, then reply "Apply these changes in Zush." Anything applied can be undone from the chat or from Activity.
+
+### Does Zush work in Claude Cowork?
+
+Yes, in Cowork tasks that run locally on your computer. The Claude Desktop connection covers them, so there is nothing extra to set up.
+
+### Does this work with Claude Code too?
+
+Yes, as a separate connection. Click Connect next to Claude Code CLI in Zush, start a new Claude Code session and type `/mcp` to confirm.
+
+### Does connecting use rename credits?
+
+No. The connection check uses no rename credits. Renames count the same way as renames in the app: 50 free AI renames, then PRO at $10 a month or $48 once.
+
+### Which other assistants can I connect?
+
+Codex, Antigravity and Gemini CLI. See the [Codex MCP guide](/blog/codex-mcp-rename-files) and [what you can ask an assistant to do](/blog/rename-files-with-ai-assistant-mcp).

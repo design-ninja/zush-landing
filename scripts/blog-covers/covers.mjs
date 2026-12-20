@@ -108,6 +108,11 @@ export const COVERS = {
   'sort-files-into-folders-with-ai-windows': flow('windows', 'FolderOpen'),
   'zush-templates-file-renaming-workflows': flow('Blocks', 'LayoutTemplate'),
 
+  // AI assistants (MCP)
+  'rename-files-with-ai-assistant-mcp': flow('MessageSquare', 'Sparkles'),
+  'claude-desktop-mcp-file-renamer': flow('MessageSquare', 'TextCursorInput'),
+  'codex-mcp-rename-files': flow('Terminal', 'TextCursorInput'),
+
   // Duplicate files
   'best-duplicate-file-finders-mac': compare('Copy'),
   'deduplicate-before-renaming-files': flow('Copy', 'Sparkles'),
