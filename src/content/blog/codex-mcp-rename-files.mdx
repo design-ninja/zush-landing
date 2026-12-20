@@ -60,6 +60,8 @@ Send this in a new Codex session:
 
 If Codex replies with your plan and the renames left, it's connected. This check uses no rename credits. If Codex asks to allow a Zush tool, allow it.
 
+<BlogMarkdownImage src="/images/blog/mcp/zush-mcp-assistants-connected.webp" width="1840" height="820" alt="The MCP screen in Zush 3.33 for Mac with Zush MCP switched on, a green dot next to MCP in the sidebar, Claude Desktop connected and showing Waiting for first request, ChatGPT (Codex) connected with a Disconnect button, and Antigravity with a Connect button." caption="Zush 3.33 after clicking Connect: Claude Desktop waits for its first request, Codex is connected, and the green dot means the MCP server is running." />
+
 ## Rename your first two files from Codex
 
 1. Put copies of two documents in a folder called **Zush Test** in Downloads.
@@ -68,7 +70,11 @@ If Codex replies with your plan and the renames left, it's connected. This check
 > Use Zush to suggest names for the documents in the Zush Test folder in Downloads. Show me the old and new names side by side and wait for my approval.
 
 3. Allow folder access if Zush asks for it. On Windows, if Downloads is redirected to OneDrive or a network drive, use a local folder and give its full path, such as `C:\Users\you\Zush Test`.
+
+<BlogMarkdownImage src="/images/blog/mcp/codex-zush-rename-preview.webp" width="1640" height="1165" alt="Codex chat on a Mac: the prompt asks Zush to suggest names for the documents in the Zush Test folder, and the reply is a table of five current filenames such as invoice.pdf and scan0001.pdf beside Zush's suggested names such as Northwind Design Studio Invoice NDS-2026-0418.pdf, with the note that no files have been changed yet." caption="A real preview from Codex through Zush MCP: five test documents, old and new names side by side, nothing renamed until you approve." />
 4. Review the names. Send "Apply these changes in Zush" to rename the files, or "Undo that change in Zush" to reverse a batch you already applied.
+
+<BlogMarkdownImage src="/images/blog/mcp/codex-zush-apply-undo.webp" width="1550" height="1287" alt="Codex chat: after the message Apply these changes in Zush, Codex reports that Zush renamed all 5 documents in Downloads/Zush Test; after Undo that change in Zush, a table shows all five files restored to their original filenames." caption="Apply and undo from the same Codex chat. Zush renamed the five files, then restored every original filename." />
 
 Codex asks Zush to apply the changes, and Zush applies them without a second dialog. Keep "wait for my approval" in your prompts so the preview stays your review step. Every batch also appears in [Activity](/docs/undo-history) in Zush.
 
