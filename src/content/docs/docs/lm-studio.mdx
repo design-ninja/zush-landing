@@ -1,13 +1,14 @@
 ---
 title: LM Studio Setup for Local AI
 description: Connect Zush to LM Studio on Mac or Windows, start its local server, pick a vision-capable model, and rename photos, PDFs, and documents 100% offline.
-lastUpdated: 2026-08-31
+lastUpdated: 2026-12-22
 sidebar:
   order: 33
   label: LM Studio
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
+import ThemedScreenshot from '@/components/ThemedScreenshot/ThemedScreenshot.astro';
 
 LM Studio mode connects Zush to the local OpenAI-compatible server managed by LM Studio. Use it when you want to choose your own vision-capable model and control model loading in LM Studio.
 
@@ -41,6 +42,28 @@ LM Studio mode connects Zush to the local OpenAI-compatible server managed by LM
 Zush only lists models that LM Studio reports as vision-capable. A text-only model cannot analyze image previews used by many rename workflows.
 </Aside>
 
+## Connect with an API token
+
+LM Studio 0.4.0 and newer can require an API token for every request. The setting is off by default, so you only need this section if you turned on **Require Authentication** in LM Studio. Zush supports API tokens from version 3.35 on Mac and 3.26 on Windows.
+
+<Steps>
+1. In LM Studio, open **Developer**, then **Server Settings**, and click **Manage Tokens**.
+2. Create a token and copy it right away. LM Studio shows it only once. The token must allow Zush to list models, load them, and send requests to them.
+3. In Zush, open **AI Modes** and select **LM Studio**. When the server asks for a token, an **API token** field appears under **LM Studio host**.
+4. Paste the token and press Return on Mac or Enter on Windows. Zush saves it and checks the connection again.
+</Steps>
+
+<figure>
+  <ThemedScreenshot id="lm-studio-api-token" alt="LM Studio settings in Zush for Mac with a hidden API token entered under the LM Studio host." />
+  <figcaption>The API token field appears under the LM Studio host when the server requires authentication.</figcaption>
+</figure>
+
+Zush stores the token in the Keychain on Mac and encrypted on your PC on Windows, and sends it only to the LM Studio host you entered it for. To remove the token, clear the field.
+
+<Aside type="note">
+If you don't see the field, your LM Studio server is not asking for a token and there is nothing to enter.
+</Aside>
+
 ## Troubleshooting
 
 | Problem | What to check |
@@ -49,6 +72,7 @@ Zush only lists models that LM Studio reports as vision-capable. A text-only mod
 | Server is not running | In LM Studio, open **Developer** and enable **Start Server** |
 | No models appear | Download and load a vision-capable model, then refresh in Zush |
 | Connection test fails | Confirm the host is `http://127.0.0.1:1234` unless you intentionally changed it |
+| Zush says LM Studio requires a valid API token | Create a new token in LM Studio and paste it into the **API token** field. See [Connect with an API token](#connect-with-an-api-token) |
 | Model is too slow | Load a smaller vision model or compare the [Ollama setup](/docs/offline-ai) |
 
 ## Privacy
