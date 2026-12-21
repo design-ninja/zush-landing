@@ -95,7 +95,7 @@ export const SECURITY_DOWNLOAD_SOURCES: SecurityDownloadSource[] = [
 export const SECURITY_ACCOUNT_DATA = [
   'An anonymous device identifier, used for rate limits and license checks. It contains no personal information.',
   'Your email address and license status, only if you buy PRO.',
-  'A count of AI-processed files, to apply the free limit.',
+  'A count of AI-processed files, to apply the free limit (once per PC on Windows).',
   'Anonymous crash reports (Sentry) and privacy-focused product analytics (TelemetryDeck).',
   'No card details: payments are handled by Paddle, Apple, or Microsoft.',
 ];

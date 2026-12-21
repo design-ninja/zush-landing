@@ -17,6 +17,8 @@ If you use the AI prompt editor, reusable templates, Naming Blocks, or other pro
 **1.3 Device Identifier**
 An anonymous device identifier (machine UUID) is sent with each analysis request for usage tracking, rate limiting, and license enforcement. This identifier does not contain personal information.
 
+On Windows, the free version may also send a hashed PC identifier. It lets us apply the free allowance once per PC, including after a reinstall, and prevent misuse. The original identifier is not sent, and the hash is not used for advertising. We keep it for as long as the free allowance applies.
+
 **1.4 Licensing and Usage Data**
 We collect information necessary to manage your license and enforce usage limits:
 

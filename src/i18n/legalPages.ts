@@ -26,6 +26,8 @@ Wenn du den KI-Prompt-Editor oder andere Anpassungsfunktionen verwendest, werden
 **1.3 Gerätekennung**
 Eine anonyme Gerätekennung (Machine UUID) wird mit jeder Analyseanfrage für Nutzungsverfolgung, Rate Limiting und Lizenzdurchsetzung gesendet. Diese Kennung enthält keine personenbezogenen Informationen.
 
+Unter Windows kann die kostenlose Version zusätzlich eine gehashte PC-Kennung senden. Damit wenden wir das kostenlose Kontingent einmal pro PC an, auch nach einer Neuinstallation, und beugen Missbrauch vor. Die ursprüngliche Kennung wird nicht gesendet, und der Hash wird nicht für Werbung verwendet. Wir bewahren ihn auf, solange das kostenlose Kontingent gilt.
+
 **1.4 Lizenz- und Nutzungsdaten**
 Wir erfassen Informationen, die für die Verwaltung deiner Lizenz und die Durchsetzung von Nutzungslimits erforderlich sind:
 
@@ -213,6 +215,8 @@ Si vous utilisez l’éditeur de prompt IA ou d’autres fonctions de personnali
 
 **1.3 Identifiant de l’appareil**
 Un identifiant anonyme de l’appareil (UUID machine) est envoyé avec chaque requête d’analyse pour le suivi d’usage, la limitation de débit et l’application de la licence. Cet identifiant ne contient pas d’informations personnelles.
+
+Sous Windows, la version gratuite peut aussi envoyer un identifiant du PC sous forme hachée. Il nous permet d’appliquer le quota gratuit une fois par PC, y compris après une réinstallation, et d’éviter les abus. L’identifiant d’origine n’est pas envoyé et le hachage n’est pas utilisé à des fins publicitaires. Nous le conservons tant que le quota gratuit s’applique.
 
 **1.4 Données de licence et d’usage**
 Nous collectons les informations nécessaires pour gérer votre licence et appliquer les limites d’usage :
@@ -402,6 +406,8 @@ Se você usar o editor de prompts de IA ou outros recursos de personalização, 
 **1.3 Identificador do dispositivo**
 Um identificador anônimo do dispositivo (UUID da máquina) é enviado com cada solicitação de análise para controle de uso, limitação de taxa e aplicação da licença. Esse identificador não contém informações pessoais.
 
+No Windows, a versão gratuita também pode enviar um identificador do PC em formato de hash. Ele nos permite aplicar a cota gratuita uma vez por PC, inclusive após uma reinstalação, e evitar uso indevido. O identificador original não é enviado, e o hash não é usado para publicidade. Nós o mantemos enquanto a cota gratuita estiver em vigor.
+
 **1.4 Dados de licença e uso**
 Coletamos as informações necessárias para gerenciar sua licença e aplicar limites de uso:
 
@@ -589,6 +595,8 @@ Si usas el editor de prompts de IA u otras funciones de personalización, el tex
 
 **1.3 Identificador del dispositivo**
 Se envía un identificador anónimo del dispositivo (UUID de máquina) con cada solicitud de análisis para seguimiento de uso, limitación de tasa y aplicación de licencia. Este identificador no contiene información personal.
+
+En Windows, la versión gratuita también puede enviar un identificador del PC en forma de hash. Nos permite aplicar la cuota gratuita una vez por PC, también después de una reinstalación, y evitar usos indebidos. El identificador original no se envía y el hash no se usa para publicidad. Lo conservamos mientras se aplique la cuota gratuita.
 
 **1.4 Datos de licencia y uso**
 Recopilamos información necesaria para gestionar tu licencia y aplicar límites de uso:
@@ -778,6 +786,8 @@ Als je de AI-prompteditor of andere promptaanpassingen gebruikt, worden de aange
 **1.3 Apparaat-ID**
 Een anonieme apparaat-ID (machine UUID) wordt met elk analyseverzoek verzonden voor gebruiksregistratie, rate limiting en licentiehandhaving. Deze ID bevat geen persoonlijke informatie.
 
+Op Windows kan de gratis versie ook een gehashte pc-ID verzenden. Daarmee passen we het gratis tegoed één keer per pc toe, ook na een herinstallatie, en voorkomen we misbruik. De oorspronkelijke ID wordt niet verzonden en de hash wordt niet gebruikt voor advertenties. We bewaren de hash zolang het gratis tegoed geldt.
+
 **1.4 Licentie- en gebruiksgegevens**
 We verzamelen informatie die nodig is om je licentie te beheren en gebruikslimieten te handhaven:
 
@@ -965,6 +975,8 @@ Se usi l’editor di prompt IA o altre funzioni di personalizzazione, il testo d
 
 **1.3 Identificatore del dispositivo**
 Un identificatore anonimo del dispositivo (UUID macchina) viene inviato con ogni richiesta di analisi per tracciamento dell’uso, rate limiting e applicazione della licenza. Questo identificatore non contiene informazioni personali.
+
+Su Windows, la versione gratuita può inviare anche un identificatore del PC in forma di hash. Ci permette di applicare la quota gratuita una volta per PC, anche dopo una reinstallazione, e di prevenire abusi. L’identificatore originale non viene inviato e l’hash non viene usato per la pubblicità. Lo conserviamo finché si applica la quota gratuita.
 
 **1.4 Dati di licenza e uso**
 Raccogliamo le informazioni necessarie per gestire la licenza e applicare i limiti d’uso:
@@ -1154,6 +1166,8 @@ AI プロンプトエディタやその他のプロンプトカスタマイズ�
 **1.3 デバイス識別子**
 匿名のデバイス識別子（machine UUID）が、利用状況の追跡、レート制限、ライセンス適用のために各分析リクエストとともに送信されます。この識別子には個人情報は含まれません。
 
+Windows の無料版では、ハッシュ化された PC 識別子も送信される場合があります。これは、再インストール後も含めて無料枠を PC ごとに 1 回適用し、不正利用を防ぐために使用します。元の識別子は送信されず、ハッシュが広告に使用されることもありません。無料枠が適用される間、保管します。
+
 **1.4 ライセンスおよび利用データ**
 ライセンス管理と利用制限の適用に必要な情報を収集します。
 
@@ -1341,6 +1355,8 @@ AI 프롬프트 편집기 또는 기타 프롬프트 사용자 지정 기능을 
 
 **1.3 기기 식별자**
 익명 기기 식별자(machine UUID)가 사용 추적, 속도 제한, 라이선스 적용을 위해 각 분석 요청과 함께 전송됩니다. 이 식별자에는 개인 정보가 포함되지 않습니다.
+
+Windows의 무료 버전은 해시 처리된 PC 식별자도 전송할 수 있습니다. 재설치 후에도 무료 사용량을 PC당 한 번 적용하고 오용을 방지하는 데 사용합니다. 원래 식별자는 전송되지 않으며, 해시는 광고에 사용되지 않습니다. 무료 사용량이 적용되는 동안 보관합니다.
 
 **1.4 라이선스 및 사용 데이터**
 라이선스를 관리하고 사용 제한을 적용하는 데 필요한 정보를 수집합니다.
@@ -1530,6 +1546,8 @@ Zush PRO는 월간 플랜 또는 일회성 구매로 제공됩니다. 구매일�
 
 **1.3 设备标识符**
 每次分析请求都会发送匿名设备标识符（machine UUID），用于使用量跟踪、速率限制和许可证执行。该标识符不包含个人信息。
+
+在 Windows 上，免费版还可能发送经过哈希处理的电脑标识符。我们用它来按每台电脑一次的方式提供免费额度（包括重新安装之后），并防止滥用。原始标识符不会被发送，该哈希值也不会用于广告。我们会在免费额度适用期间保留它。
 
 **1.4 许可证和使用数据**
 我们会收集管理许可证和执行使用限制所需的信息：
