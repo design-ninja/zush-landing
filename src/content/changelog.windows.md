@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.26.0.0] - 2026-12-22
+
+### Added
+- Zush now works with LM Studio servers that have "Require Authentication" turned on. When LM Studio asks for an API token, an API token field appears under the LM Studio host in the AI Modes tab. The token is stored encrypted on your PC.
+
+### Improved
+- When LM Studio needs a valid API token, Zush says so in the settings and on the file, and Monitor pauses instead of failing every file.
+- Every error in the Batch Rename list is now shown in orange, so files that need attention are easier to spot.
+- Batches with videos that Windows cannot decode in time, such as some AVI files, finish much sooner. After two such videos of the same kind, Zush waits up to 30 seconds instead of two minutes for the next ones and then uses their Explorer thumbnail.
+
+
 ## [3.25.1.0] - 2026-12-20
 
 ### Improved
