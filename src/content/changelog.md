@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.35.0] - 2026-12-21
+### New
+- Zush can now connect to an LM Studio server that requires an API token. The API token field appears in the LM Studio settings when the server asks for one. The token is stored in your Mac's Keychain.
+### Improved
+- Similar photos get names that tell them apart, and stray text in the background no longer ends up in photo names.
+- Book names use the clean title instead of copying site names, list numbers or years from the file's metadata.
+### Fixed
+- EPUB and FB2 books without a known author no longer get "Unknown" in their names.
+
 ## [3.34.0] - 2026-12-20
 ### New
 - Both date format lists now offer every layout: the template's Date format list adds DD.MM.YYYY, and a date block's own menu adds DD-MM-YYYY and MM-DD-YYYY. A date block's Default option shows the layout it writes.
