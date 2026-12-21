@@ -1297,7 +1297,7 @@ const EN_COPY: LocaleCopy = {
         'AI file renamer for Windows 10 and 11. Batch rename files by content, preview every change, undo any batch, and choose cloud, BYOK, LM Studio or Ollama.',
       heroTitle: 'AI File Renamer for Windows',
       heroSubtitle:
-        `Zush is an AI file renamer for Windows 10 and 11 that reads each file and suggests a descriptive name. Preview every name, undo any batch, and run cloud or offline AI. 50 renames are free, then PRO is ${PRO_PRICING_SUMMARY}.`,
+        `Rename and sort files by content on Windows 10 and 11. Start with 50 free renames. PRO includes unlimited renaming and sorting in every AI mode for ${PRO_PRICING_SUMMARY}. Zush Cloud AI is included, with no separate token fees.`,
       ctaTitle: 'Try Zush free on Windows',
       ctaSubtitle: 'Preview every proposed filename, apply only when you are ready, and undo any batch. Install the Windows 10/11 app from Microsoft Store.',
       faqDescription: 'Everything you need to know about using Zush as an AI file renamer and bulk rename tool for Windows.',

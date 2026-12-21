@@ -4,6 +4,7 @@ import Hero from '@/components/Hero';
 import DemoVideo from '@/components/DemoVideo/DemoVideo.astro';
 import { mediaUrl } from '@/utils/mediaUrl';
 import Features from '@/components/Features/Features.astro';
+import WindowsModes from './WindowsModes.astro';
 import WaysToRun from '@/components/Features/WaysToRun.astro';
 import BenchmarkResults from '@/components/BenchmarkResults/BenchmarkResults.astro';
 import { WINDOWS_RENAMER_RESULTS } from '@/data/benchmarkResults';
@@ -340,6 +341,7 @@ const jsonLdItems = [
     label={copy.home.showcase.title}
     media={platform === 'windows' ? WINDOWS_DEMO_VIDEO : MAC_DEMO_VIDEO}
   />
+  {platform === 'windows' && <WindowsModes locale={locale} />}
   <Features
     title={platformSections.featuresTitle}
     description={platformSections.featuresDescription}
@@ -347,7 +349,7 @@ const jsonLdItems = [
     locale={locale}
     platform={platform}
   />
-  <WaysToRun copy={platformSections.featureCards} />
+  {platform === 'mac' && <WaysToRun copy={platformSections.featureCards} />}
   <EvidenceSignals locale={locale} variant="control" />
   <Tour forceOS={platform} copy={copy.home.showcase} />
   {locale === DEFAULT_LOCALE && (

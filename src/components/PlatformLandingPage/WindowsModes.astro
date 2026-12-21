@@ -1,0 +1,83 @@
+---
+import SectionHeader from '@/components/SectionHeader';
+import b from '@/components/Blocks/Blocks.module.scss';
+import type { Locale } from '@/i18n/config';
+import { WINDOWS_MODES } from '@/i18n/windowsModes';
+
+interface Props {
+  locale: Locale;
+}
+
+const copy = WINDOWS_MODES[Astro.props.locale];
+const modes = [
+  ['Zush Cloud AI', copy.cloud],
+  ['BYOK', copy.key, 'Gemini · OpenRouter · OpenAI · Claude'],
+  ['Ollama / LM Studio', copy.local],
+];
+---
+
+<section class={b.Section} id="ways-to-run" aria-labelledby="windows-modes">
+  <SectionHeader id="windows-modes" title={copy.title} description={copy.free} />
+  <table>
+    <caption>PRO · {copy.pro}</caption>
+    <tbody>
+      {modes.map(([name, detail, providers]) => (
+        <tr>
+          <th scope="row">{name}</th>
+          <td>{detail}{providers && <span class={b.RowText}>{providers}</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <a href="/mcp" class={b.RowLink}>
+    <div>
+      <h3 class={b.RowTitle}>{copy.mcp} (MCP)</h3>
+      <span class={b.RowText}>{copy.chat}</span>
+      <span class={b.RowText}>Claude Desktop · Claude Code · Codex · Gemini CLI</span>
+    </div>
+  </a>
+</section>
+
+<style lang="scss">
+  @use '../../styles/mixins' as *;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+  }
+
+  caption {
+    text-align: start;
+    color: var(--primary);
+    font-weight: 600;
+    padding-bottom: 1rem;
+  }
+
+  th, td {
+    padding: 1.125rem 0;
+    border-top: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.55;
+    text-align: start;
+  }
+
+  th {
+    width: 30%;
+    padding-right: 1rem;
+  }
+
+  td {
+    color: var(--muted-foreground);
+  }
+
+  @include mobile {
+    th, td {
+      display: block;
+      width: auto;
+    }
+
+    th { padding-bottom: 0.25rem; }
+    td { padding-top: 0; border: 0; }
+  }
+</style>
