@@ -1,5 +1,24 @@
 # Changelog
 
+## [3.35.1] - 2026-12-24
+### Improved
+- Large PDFs, big CSV files and long AI Rename lists take far less time and memory.
+- PDF pages are read at full resolution, so scans and small print get more precise names.
+- Checking watched folders on a slow server no longer holds up the app.
+- When a file is declined by the AI provider's content policy, Zush says so instead of retrying it.
+- If Zush can't open its data at launch, it now explains why and offers to try again.
+### Fixed
+- Words in Word and PowerPoint files are no longer split, values in large Excel workbooks are read correctly, and encoded email subjects and senders are decoded.
+- Damaged MKV files and unusual XLS workbooks no longer stop the analysis.
+- Monitoring no longer misses files when many arrive at once, and leaves a folder's files alone once you stop watching it.
+- A sorted file no longer gets a number in its name because of a file in the folder it came from.
+- If your own API key is missing or can't be saved, Zush keeps your choice of AI instead of switching to Zush Cloud AI.
+- A name you already have stays in place when regenerating it fails.
+- A quick rename and Rename All no longer work on the same file.
+- Rename rules about length, style or date position no longer add words from the old file name.
+- Names in Hindi, Persian, Bengali and other scripts with joined letters keep all their letters.
+- PRO status is more reliable after a purchase and after a renewal.
+
 ## [3.35.0] - 2026-12-21
 ### New
 - Zush can now connect to an LM Studio server that requires an API token. The API token field appears in the LM Studio settings when the server asks for one. The token is stored in your Mac's Keychain.
