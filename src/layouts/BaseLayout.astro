@@ -12,6 +12,7 @@ import interLatinFontUrl from '@fontsource-variable/inter/files/inter-latin-opsz
 import manropeLatinFontUrl from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import '@/styles/main.scss';
 import Header from '@/components/Header/Header.astro';
+import Snowfall from '@/components/Snowfall/Snowfall.astro';
 import PromoBar from '@/components/PromoBar/PromoBar.astro';
 import type { HeaderWidth } from '@/components/Header/types';
 import Footer from '@/components/Footer/Footer.astro';
@@ -453,6 +454,7 @@ const appRelease = (globalThis as { process?: { env?: Record<string, string | un
         <Footer locale={locale} hidePlatform={footerHidePlatform} />
       )}
       {includeChrome && <ScrollToTopButton />}
+      <Snowfall />
       <script>
         import { bindEmailAccessPolicy } from '@/utils/emailAccessPolicy';
         bindEmailAccessPolicy();

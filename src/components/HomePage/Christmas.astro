@@ -1,0 +1,274 @@
+---
+import { PRO_ONE_TIME_PROMOTION } from '@/constants/promotion';
+
+interface Props {
+  pricingLabel: string;
+}
+---
+
+<div class="christmas" data-lastmod-ignore>
+  <div class="lights" style="opacity: 0">
+    <svg aria-hidden="true" width="100%" height="100%">
+      <defs>
+        <linearGradient id="socket">
+          <stop stop-color="#152835" />
+          <stop offset=".4" stop-color="#577074" />
+          <stop offset="1" stop-color="#10262d" />
+        </linearGradient>
+        <radialGradient id="glass" cx=".34" cy=".35" r=".7">
+          <stop stop-color="white" stop-opacity=".9" />
+          <stop offset=".45" stop-color="white" stop-opacity=".2" />
+          <stop offset=".74" stop-color="white" stop-opacity="0" />
+          <stop offset="1" stop-color="#390947" stop-opacity=".32" />
+        </radialGradient>
+        <radialGradient id="star-gold" cx=".38" cy=".32" r=".68">
+          <stop stop-color="#fff9cb" />
+          <stop offset=".45" stop-color="#ffda59" />
+          <stop offset="1" stop-color="#ffac16" />
+        </radialGradient>
+        <path id="bulb" d="M-3 5C-9 9-4.5 21 0 21S9 9 3 5Z" />
+        <path id="star" d="M0 5 3 12 11 13 5 18 7 26 0 22 -7 26 -5 18 -11 13 -3 12Z" />
+        <pattern id="cord" patternUnits="userSpaceOnUse" x="50%" patternTransform="translate(-180)" width="360" height="80">
+          <path d="M0 0 Q180 48 360 0" fill="none" stroke="var(--wire)" stroke-width="2" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#cord)" />
+    </svg>
+    <div class="strand"></div>
+    {['bulb', 'star'].map(shape => (
+      <template data-shape={shape}>
+        <div class:list={['mount', { 'mount-star': shape === 'star' }]}>
+          {shape === 'star' && (
+            <button class="star-button" type="button" aria-controls="pricing"
+              aria-label={`${Astro.props.pricingLabel} · PRO −${PRO_ONE_TIME_PROMOTION.discountPercent}%`}></button>
+          )}
+          <div class="pendant" aria-hidden="true">
+            <svg class="glass" viewBox="-16 0 32 32" width="32" height="32">
+              <use href={`#${shape}`} fill={shape === 'star' ? 'url(#star-gold)' : 'currentColor'} />
+              {shape === 'bulb' && <use href="#bulb" fill="url(#glass)" />}
+            </svg>
+            <span class="glow"></span>
+            <svg class="socket" viewBox="-4 -1 8 8" width="8" height="8">
+              <rect x="-3.6" y="-.5" width="7.2" height="6.5" rx="1.6" fill="url(#socket)" />
+              <path d="M-3.5 4h7" stroke="#d8ac65" stroke-width="1.3" />
+            </svg>
+          </div>
+        </div>
+      </template>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { bindGarland } from './garland';
+
+  const scene = document.querySelector<HTMLElement>('.christmas');
+  const header = document.querySelector<HTMLElement>('[data-header-root]');
+  if (scene && header) {
+    // The fixed header slides back to its usual position as the cord scrolls away.
+    const alignHeader = () => {
+      const offset = Math.max(0, window.scrollY);
+      header.style.setProperty('--lights-scroll', `${offset}px`);
+    };
+    const lights = scene.querySelector<HTMLElement>('.lights')!;
+    const setActive = bindGarland(lights);
+    const sync = () => {
+      const visible = !document.hidden && lights.getBoundingClientRect().bottom > 0;
+      scene.classList.toggle('playing', visible);
+      setActive(visible);
+      alignHeader();
+      if (visible) {
+        window.addEventListener('scroll', alignHeader, { passive: true });
+      } else {
+        window.removeEventListener('scroll', alignHeader);
+      }
+    };
+    const observer = new IntersectionObserver(sync);
+    observer.observe(lights);
+    document.addEventListener('visibilitychange', sync);
+    sync();
+  }
+</script>
+
+<style>
+  :global(body:has(.christmas) [data-header-root]) {
+    /* 40px to the star's centre + 30px for its halo, clear of the frosted header. */
+    translate: 0 max(0px, 58px - var(--lights-scroll, 0px));
+  }
+
+  .christmas {
+    --wire: #304951;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background: radial-gradient(ellipse 80% 85% at 50% 0%, transparent 32%, #e6e6e699 70%, transparent 100%);
+  }
+
+  :global(html[data-theme='dark']) .christmas {
+    --wire: #51616d;
+    background: radial-gradient(ellipse 80% 85% at 50% 0%, transparent 32%, #26367250 70%, transparent 100%);
+  }
+
+  .lights, .lights > svg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .lights {
+    height: 80px;
+    z-index: 2;
+    transition: opacity .5s ease-out;
+  }
+
+  .mount {
+    position: absolute;
+    width: 32px;
+    margin-left: -16px;
+  }
+
+  .pendant {
+    position: relative;
+    transform-origin: 50% 0;
+  }
+
+  .socket {
+    position: absolute;
+    left: 12px;
+    top: -1px;
+  }
+
+  .glass {
+    display: block;
+    transform-origin: 50% 5px;
+    transition: scale .48s cubic-bezier(.22, .8, .32, 1), filter .42s ease;
+  }
+
+  .star-button {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    translate: -50% -50%;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+
+  :global(html[data-star-offer='off']) .star-button {
+    display: none;
+  }
+
+  .star-button:is(:hover, :focus-visible) + .pendant .glass {
+    scale: 1.48;
+    filter: drop-shadow(0 1px 4px #ffbe31ba);
+  }
+
+  .glow {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    left: -14px;
+    top: -18px;
+    background:
+      radial-gradient(ellipse var(--shine-width, 5px) 9px, white, #fffedcdd 45%, transparent),
+      radial-gradient(closest-side, currentColor,
+        color-mix(in srgb, currentColor 56%, transparent) 24%,
+        color-mix(in srgb, currentColor 16%, transparent) 53%, transparent);
+    animation: twinkle 3.6s ease-in-out var(--delay) infinite;
+  }
+
+  .mount-star .glow {
+    --shine-width: 9px;
+    top: -14px;
+    transition: translate .48s cubic-bezier(.22, .8, .32, 1);
+  }
+
+  .star-button:is(:hover, :focus-visible) + .pendant .glow {
+    translate: 0 5px;
+  }
+
+  .glass.in-flight, .glass.in-flight + .glow {
+    visibility: hidden;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    37%, 52% { opacity: .09; }
+    78% { opacity: .94; }
+  }
+
+  .christmas:not(.playing) .glow {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lights, .glass, .mount-star .glow { transition: none; }
+    .christmas .glow {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    :global(body:has(.christmas) [data-header-root]) {
+      translate: 0 max(0px, 46px - var(--lights-scroll, 0px));
+    }
+
+    .lights {
+      width: 133.333%;
+      transform-origin: left top;
+      transform: scale(.75);
+    }
+  }
+</style>
+
+<style is:global>
+  .star-flight, .star-ring {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1002;
+  }
+
+  .star-flight {
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .star-flight > * {
+    position: absolute;
+    left: 0;
+    top: 0;
+    translate: -50% -50%;
+  }
+
+  .star-flight svg {
+    width: 128px;
+    height: 128px;
+    z-index: 1;
+    filter: drop-shadow(0 0 10px #ffc135) drop-shadow(0 0 30px #ffb82999);
+  }
+
+  .star-dust {
+    width: 54px;
+    height: 54px;
+    background: radial-gradient(closest-side, #fff7ba, #ffbd3380 45%, transparent);
+  }
+
+  .star-glint {
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(120deg, #fff2a4, #ffaf08);
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  }
+
+  .star-ring {
+    width: 100px;
+    height: 100px;
+    translate: -50% -50%;
+    border: 2px solid #ffcb48;
+    border-radius: 50%;
+    box-shadow: 0 0 22px #ffbe3166, inset 0 0 22px #ffbe3166;
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import Hero from '@/components/Hero';
 import HeroWave from '@/components/HeroWave/HeroWave.astro';
+import Christmas from './Christmas.astro';
 import HomeRenameWorkflow from './HomeRenameWorkflow.astro';
 import DemoVideo from '@/components/DemoVideo/DemoVideo.astro';
 import Tour from '@/components/Tour';
@@ -42,6 +43,7 @@ const windowsVersion = parseLatestVersion(windowsChangelogSource) ?? undefined;
 ---
 
 <HeroWave>
+<Christmas slot="decoration" pricingLabel={copy.header.pricing} />
 <Hero
   client:idle
   title={copy.home.heroTitle}

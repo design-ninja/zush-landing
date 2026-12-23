@@ -1,0 +1,29 @@
+<canvas data-snow aria-hidden="true"></canvas>
+
+<script>
+  import '@/scripts/snow';
+</script>
+
+<style is:global>
+  [data-snow] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999999;
+    width: 100%;
+    /* The large viewport: a collapsing address bar does not resize the snow. */
+    height: 100vh;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  [data-snow][data-ready] {
+    visibility: visible;
+  }
+
+  @media print {
+    [data-snow] {
+      display: none;
+    }
+  }
+</style>

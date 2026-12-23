@@ -12,8 +12,7 @@
         padding: $section-gap-mobile 0 0;
     }
 
-    // utils/landingPromo switches data-landing-promo from the backend
-    // `landing_promo_enabled` flag; the promo stays hidden until it says "on".
+    // The campaign and the star reveal use the same price and code.
     &[data-landing-promo='off'] [data-promo-only],
     &[data-landing-promo='on'] [data-promo-hide] {
         display: none;
@@ -264,6 +263,7 @@
     }
 
     &__PromotionSlot {
+        container-type: inline-size;
         display: flex;
         align-items: center;
         align-self: stretch;
@@ -273,9 +273,7 @@
     &__Promotion {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        // "BLACK FRIDAY 25% off with code [ZUSH25]" on one lime line.
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
         justify-content: flex-start;
         gap: 0.5rem;
         width: max-content;
@@ -286,6 +284,10 @@
         border-radius: 0.5rem;
         background: #e0fe52;
         color: #000;
+
+        [data-star-promo] & {
+            background: linear-gradient(110deg, #ffce55, #ffedb1);
+        }
     }
 
     &__PromotionSaving {
@@ -299,6 +301,10 @@
         line-height: 1.4;
         text-transform: uppercase;
         white-space: nowrap;
+
+        @container (max-width: 20.5rem) {
+            flex-basis: 100%;
+        }
     }
 
     &__PromotionMessage {
