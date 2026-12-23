@@ -26,8 +26,8 @@ const {
 //
 // The light poster ships in the HTML so the frame paints before any script runs;
 // the recording itself is attached only once the page has loaded and the video is
-// near the viewport. Phones and data-saver connections get the poster with
-// click-to-play instead of a multi-megabyte autoplay.
+// near the viewport. Phones autoplay a 720p copy under 1 MB instead of the
+// desktop recording; data-saver connections get the poster with click-to-play.
 //
 // Neither file has an audio track, which is also why the native controls show
 // no volume slider: browsers omit it when there is nothing to mute.
@@ -94,8 +94,13 @@ const frameStyle = { '--demo-video-aspect-ratio': `${media.width} / ${media.heig
       : { src: dataset.lightSrc, poster: dataset.lightPoster };
   };
 
+  // Phones in either orientation. `pnpm media:encode` writes the 720p copies.
+  const isPhone = () =>
+    window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px)').matches;
+
   const applyDemoVideoTheme = (video: HTMLVideoElement) => {
-    const { src: nextSrc, poster: nextPoster } = pickMedia(video);
+    const { src, poster: nextPoster } = pickMedia(video);
+    const nextSrc = isPhone() ? src?.replace('/videos/', '/videos/mobile/') : src;
 
     if (!nextSrc || video.getAttribute('src') === nextSrc) return;
 
@@ -117,15 +122,15 @@ const frameStyle = { '--demo-video-aspect-ratio': `${media.width} / ${media.heig
     }
   };
 
-  const prefersLightweightMedia = () => {
+  const prefersReducedData = () => {
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    return Boolean(connection?.saveData) || window.matchMedia('(max-width: 767px)').matches;
+    return Boolean(connection?.saveData);
   };
 
   const activateDemoVideo = (video: HTMLVideoElement) => {
     if (video.dataset.demoActive === 'true') return;
     video.dataset.demoActive = 'true';
-    if (prefersLightweightMedia()) {
+    if (prefersReducedData()) {
       video.autoplay = false;
       video.preload = 'none';
     }

@@ -448,6 +448,15 @@ for (const loc of locs) {
     }
   }
 
+  // DemoVideo swaps in the media/videos/mobile copy on phones.
+  for (const [tag] of html.matchAll(/<video\b[^>]*\sdata-demo-video[^>]*>/g)) {
+    for (const [, file] of tag.matchAll(/-src="[^"]*\/videos\/([^"]+\.mp4)"/g)) {
+      if (!existsSync(join(ROOT, 'media/videos/mobile', file))) {
+        fail(`Demo video ${file} on ${pathname} has no phone copy; run pnpm media:encode`);
+      }
+    }
+  }
+
   if (NON_WATCH_VIDEO_ROUTES.has(pathname) || pathname.startsWith('/blog/')) {
     if (html.includes('<video')) {
       if (pathname === '/') {

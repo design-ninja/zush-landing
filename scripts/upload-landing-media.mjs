@@ -11,6 +11,7 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { h264Level, MAX_H264_LEVEL } from './lib/h264-level.mjs';
 
 const PROJECT_URL = 'https://sjzrgmvinyxjzvshfvjy.supabase.co';
 const BUCKET = 'landing-media';
@@ -65,6 +66,13 @@ async function remoteSize(objectPath) {
 }
 
 const files = await listFiles(mediaRoot);
+for (const file of files.filter((name) => name.endsWith('.mp4'))) {
+  const level = h264Level(await readFile(file));
+  if (level > MAX_H264_LEVEL) {
+    console.error(`${path.relative(repoRoot, file)} is H.264 level ${level / 10}, which iOS cannot play. Run pnpm media:encode.`);
+    process.exit(1);
+  }
+}
 if (!dryRun) await ensureBucket();
 
 let uploaded = 0;
