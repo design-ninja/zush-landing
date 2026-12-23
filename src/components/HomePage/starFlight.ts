@@ -3,12 +3,40 @@ const steps = 120;
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const ease = (t: number) => t * t * (3 - 2 * t);
 
+// The scroll settles before the star lands.
+const scrollDuration = 2000;
+
+// Where the page has to be scrolled for the price to sit at viewport height y.
+function scrollFor(price: HTMLElement, y: number) {
+  // Scroll reveal removes this translation as pricing enters the viewport.
+  const revealOffset = new DOMMatrixReadOnly(getComputedStyle(price.closest('section')!).transform).m42;
+  const rect = price.getBoundingClientRect();
+  return scrollY + rect.top + rect.height / 2 - y - revealOffset;
+}
+
+// Native smooth scrolling covers the whole page in about 0.3s in Safari, so the
+// flight drives the scroll itself, at the same pace in every browser.
+function scrollToPrice(price: HTMLElement, y: number) {
+  const from = scrollY;
+  const start = performance.now();
+  let to = from;
+  let frame = 0;
+  const step = (now: number) => {
+    const t = clamp((now - start) / scrollDuration);
+    // Aim again on every frame: images above the price may still be loading. A
+    // promo config that arrives mid-flight hides this price; keep the last aim then.
+    if (price.getClientRects().length) to = scrollFor(price, y);
+    window.scrollTo({ top: from + (to - from) * ease(t), behavior: 'instant' });
+    if (t < 1) frame = requestAnimationFrame(step);
+  };
+  frame = requestAnimationFrame(step);
+  return () => cancelAnimationFrame(frame);
+}
+
 function landingPoint(price: HTMLElement) {
   const card = price.closest('article')!;
   const section = card.closest('section')!;
   const heading = section.querySelector('h2')!;
-  // Scroll reveal removes this translation as pricing enters the viewport.
-  const revealOffset = new DOMMatrixReadOnly(getComputedStyle(section).transform).m42;
   const cardRect = card.getBoundingClientRect();
   const headingTop = heading.getBoundingClientRect().top;
   // Keep the heading when both plans fit, otherwise put the one-time card first.
@@ -16,7 +44,7 @@ function landingPoint(price: HTMLElement) {
     ? headingTop - 100
     : cardRect.top - Math.max(90, Math.min(130, (innerHeight - cardRect.height) / 2));
   const rect = price.getBoundingClientRect();
-  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 - top, scroll: scrollY + top - revealOffset };
+  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 - top };
 }
 
 function flightPath(icon: SVGSVGElement, target: ReturnType<typeof landingPoint>) {
@@ -73,7 +101,13 @@ function trail(layer: HTMLElement, path: ReturnType<typeof flightPath>) {
   }
 }
 
-export function flyToPrice(button: HTMLButtonElement, price: HTMLElement, land: (x: number, y: number) => void) {
+// Calls land when the star hits the price, or skip when the visitor takes over first.
+export function flyToPrice(
+  button: HTMLButtonElement,
+  price: HTMLElement,
+  land: (x: number, y: number) => void,
+  skip: () => void,
+) {
   const icon = button.parentElement!.querySelector<SVGSVGElement>('.glass')!;
   const target = landingPoint(price);
   const path = flightPath(icon, target);
@@ -90,15 +124,17 @@ export function flyToPrice(button: HTMLButtonElement, price: HTMLElement, land: 
   })), { duration, fill: 'both' });
 
   const controller = new AbortController();
+  const stopScroll = scrollToPrice(price, target.y);
   const clear = () => {
     controller.abort();
+    stopScroll();
     layer.remove();
     icon.classList.remove('in-flight');
   };
   const interrupt = () => {
     flight.cancel();
-    window.scrollTo({ top: scrollY, behavior: 'instant' });
     clear();
+    skip();
   };
   for (const event of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
     window.addEventListener(event, interrupt, { signal: controller.signal, passive: true });
@@ -109,7 +145,6 @@ export function flyToPrice(button: HTMLButtonElement, price: HTMLElement, land: 
   }, { signal: controller.signal });
 
   icon.classList.add('in-flight');
-  window.scrollTo({ top: target.scroll, behavior: 'smooth' });
   flight.onfinish = () => {
     clear();
     land(target.x, target.y);

@@ -157,6 +157,10 @@ interface Props {
     touch-action: manipulation;
   }
 
+  :global(html[data-star-offer='off']) .star-button {
+    display: none;
+  }
+
   .star-button:is(:hover, :focus-visible) + .pendant .glass {
     scale: 1.48;
     filter: drop-shadow(0 1px 4px #ffbe31ba);

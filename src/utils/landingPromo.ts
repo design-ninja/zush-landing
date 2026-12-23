@@ -4,19 +4,22 @@ import { SUPABASE_URL } from '@/utils/supabase';
 // promo headline `landing_promo_title` from app_config. They are separate from
 // `pro_promo_enabled`, which drives the app's own PRO modal, so the landing
 // promo can be switched and renamed without touching the app.
+//
+// The Christmas star (HomePage/starOffer) has its own offer, which works with the
+// site-wide promo off. `landing_star_promo_enabled: false` withdraws it.
 const CACHE_KEY = 'zush_landing_promo';
 const CACHE_TTL_MS = 10 * 60 * 1000;
 
-type LandingPromo = { enabled: false } | { enabled: true; title: string };
+type LandingPromo = { enabled: boolean; title: string; star: boolean };
 
-const PROMO_OFF: LandingPromo = { enabled: false };
+const PROMO_OFF: LandingPromo = { enabled: false, title: '', star: true };
 
 let promoRequest: Promise<LandingPromo> | null = null;
 
-function toLandingPromo(enabled: unknown, title: unknown): LandingPromo | null {
-  if (enabled === false) return PROMO_OFF;
-  if (enabled === true && typeof title === 'string' && title.trim()) {
-    return { enabled: true, title: title.trim() };
+function toLandingPromo(enabled: unknown, title: unknown, star: unknown): LandingPromo | null {
+  const headline = typeof title === 'string' ? title.trim() : '';
+  if (enabled === false || (enabled === true && headline)) {
+    return { enabled, title: headline, star: star !== false };
   }
   return null;
 }
@@ -24,11 +27,11 @@ function toLandingPromo(enabled: unknown, title: unknown): LandingPromo | null {
 function readCachedPromo(): LandingPromo | null {
   try {
     const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) ?? 'null') as
-      { enabled?: unknown; title?: unknown; at?: unknown } | null;
+      { enabled?: unknown; title?: unknown; star?: unknown; at?: unknown } | null;
     if (typeof cached?.at !== 'number' || Date.now() - cached.at > CACHE_TTL_MS) {
       return null;
     }
-    return toLandingPromo(cached.enabled, cached.title);
+    return toLandingPromo(cached.enabled, cached.title, cached.star);
   } catch {
     return null;
   }
@@ -49,9 +52,12 @@ async function fetchLandingPromo(): Promise<LandingPromo> {
     const config = (await response.json()) as {
       landing_promo_enabled?: unknown;
       landing_promo_title?: unknown;
+      landing_star_promo_enabled?: unknown;
     };
+    const star = config.landing_star_promo_enabled !== false;
     // A flag that is on without a headline is not a promo we can show.
-    const promo = toLandingPromo(config.landing_promo_enabled === true, config.landing_promo_title) ?? PROMO_OFF;
+    const promo = toLandingPromo(config.landing_promo_enabled === true, config.landing_promo_title, star)
+      ?? { ...PROMO_OFF, star };
     writeCachedPromo(promo);
     return promo;
   } catch {
@@ -83,11 +89,13 @@ function applySectionPromo(section: HTMLElement, promo: LandingPromo): void {
 
 export function revealStarPromo(pricing: HTMLElement): void {
   pricing.dataset.starPromo = '';
-  applySectionPromo(pricing, { enabled: true, title: 'Christmas' });
+  applySectionPromo(pricing, { enabled: true, title: 'Christmas', star: true });
 }
 
 function applyLandingPromo(promo: LandingPromo): void {
   document.documentElement.dataset.landingPromo = promo.enabled ? 'on' : 'off';
+  // Stars can be clicked only while there is an offer behind them.
+  document.documentElement.dataset.starOffer = promo.star || promo.enabled ? 'on' : 'off';
   if (promo.enabled) bindPromoBarScroll();
   else document.documentElement.style.removeProperty('--promo-bar-offset');
   // An in-flight config response must not undo a star that was already clicked.

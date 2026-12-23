@@ -76,7 +76,7 @@ export function bindStarOffer(strand: Element) {
         revealStarPromo(pricing);
         celebrate(price, badge, x, y);
         badge.querySelector('button')?.focus({ preventScroll: true });
-      });
+      }, () => revealStarPromo(pricing));
     }
   });
 }
