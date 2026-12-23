@@ -70,8 +70,7 @@ const plans = PRICING_PLANS.map((plan) => {
     description: planCopy?.description ?? plan.description,
     buttonText: planCopy?.buttonText ?? plan.buttonText,
     billing: planCopy?.billing ?? plan.billing,
-    // Rendered for every visitor and revealed only when the backend
-    // `landing_promo_enabled` flag is on (see utils/landingPromo).
+    // The site campaign and the Christmas star both use this one-time offer.
     promotion: featured ? promotion : undefined,
   };
 });
@@ -171,7 +170,7 @@ const plans = PRICING_PLANS.map((plan) => {
                 {plan.price}
               </span>
               {plan.promotion && (
-                <span class={styles.PricingCard__PriceValue} data-promo-only data-promo-text={plan.promotion.discountedPrice.label}></span>
+                <span class={styles.PricingCard__PriceValue} data-promo-price data-promo-only data-promo-text={plan.promotion.discountedPrice.label}></span>
               )}
               {plan.billing && (
                 <span class={styles.PricingCard__PricePeriod}>{plan.billing}</span>
@@ -185,7 +184,7 @@ const plans = PRICING_PLANS.map((plan) => {
 
           <div class={styles.PricingCard__PromotionSlot}>
             {plan.promotion && (
-              <div class={styles.PricingCard__Promotion} data-promo-only aria-label={`${plan.promotion.discountPercent}% discount with promo code ${plan.promotion.code}`}>
+              <div class={styles.PricingCard__Promotion} data-promo-only data-promo-badge aria-label={`${plan.promotion.discountPercent}% discount with promo code ${plan.promotion.code}`}>
                 <span class={styles.PricingCard__PromotionSaving}>
                   <span aria-hidden="true">✦</span>
                   <span data-promo-title></span>

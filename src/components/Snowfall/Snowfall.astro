@@ -1,0 +1,37 @@
+<script>
+  // The npm 1.0.1 renderer matches the WordPress 1.0.2 bundle (cc4a969e02505d0bca7c).
+  // Serve it unchanged, with third-party notices in /licenses/christmas-snow-3d.txt.
+  import snowUrl from 'christmas-snow-3d/build/snow3d.js?url';
+
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const host = window as Window & { SNOW3D?: { start(): void; stop(): void } };
+
+  function loadSnow() {
+    if (motion.matches) return;
+    motion.removeEventListener('change', loadSnow);
+
+    const script = document.createElement('script');
+    script.src = snowUrl;
+    script.fetchPriority = 'low';
+    script.onload = () => {
+      const snow = host.SNOW3D;
+      if (!snow || !document.querySelector('canvas[data-engine="three.js r146"]')) return;
+
+      const sync = () => motion.matches ? snow.stop() : snow.start();
+      motion.addEventListener('change', sync);
+      if (motion.matches) snow.stop();
+    };
+    document.head.append(script);
+  }
+
+  if (motion.matches) motion.addEventListener('change', loadSnow);
+  else loadSnow();
+</script>
+
+<style is:global>
+  @media print, (prefers-reduced-motion: reduce) {
+    canvas[data-engine='three.js r146'] {
+      display: none !important;
+    }
+  }
+</style>

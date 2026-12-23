@@ -61,40 +61,38 @@ async function fetchLandingPromo(): Promise<LandingPromo> {
   }
 }
 
-function applyPromoTitle(title: string): void {
-  document.querySelectorAll<HTMLElement>('[data-promo-title]').forEach((element) => {
-    element.textContent = title;
-  });
-  document.querySelectorAll<HTMLElement>('[data-promo-summary]').forEach((element) => {
-    element.setAttribute('aria-label', `${title}: ${element.dataset.promoSummary}`);
+function applySectionPromo(section: HTMLElement, promo: LandingPromo): void {
+  if (promo.enabled) {
+    // Keep sale copy out of the rendered text until this section offers it.
+    section.querySelectorAll<HTMLElement>('[data-promo-text]').forEach((element) => {
+      if (!element.textContent) element.textContent = element.dataset.promoText ?? '';
+    });
+    section.querySelectorAll<HTMLElement>('[data-promo-title]').forEach((element) => {
+      element.textContent = promo.title;
+    });
+    if (section.dataset.promoSummary) {
+      section.setAttribute('aria-label', `${promo.title}: ${section.dataset.promoSummary}`);
+    }
+  }
+  section.dataset.landingPromo = promo.enabled ? 'on' : 'off';
+  section.querySelectorAll<HTMLElement>('[data-pro-plan-price]').forEach((button) => {
+    const price = promo.enabled ? button.dataset.promoPlanPrice : button.dataset.regularPlanPrice;
+    if (price) button.dataset.proPlanPrice = price;
   });
 }
 
-// Discount wording ships as data attributes, not text, so crawlers, AI
-// answer engines and text extractors never read a sale price or promo code
-// as the current offer while the promo is off. Text appears only once the
-// backend flag turns the promo on.
-function applyPromoText(): void {
-  document.querySelectorAll<HTMLElement>('[data-promo-text]').forEach((element) => {
-    if (!element.textContent) element.textContent = element.dataset.promoText ?? '';
-  });
+export function revealStarPromo(pricing: HTMLElement): void {
+  pricing.dataset.starPromo = '';
+  applySectionPromo(pricing, { enabled: true, title: 'Christmas' });
 }
 
 function applyLandingPromo(promo: LandingPromo): void {
-  const { enabled } = promo;
-  if (promo.enabled) {
-    applyPromoText();
-    applyPromoTitle(promo.title);
-  }
-  document.documentElement.dataset.landingPromo = enabled ? 'on' : 'off';
-  if (enabled) bindPromoBarScroll();
+  document.documentElement.dataset.landingPromo = promo.enabled ? 'on' : 'off';
+  if (promo.enabled) bindPromoBarScroll();
   else document.documentElement.style.removeProperty('--promo-bar-offset');
-  document.querySelectorAll<HTMLElement>('[data-landing-promo]').forEach((section) => {
-    section.dataset.landingPromo = enabled ? 'on' : 'off';
-    section.querySelectorAll<HTMLElement>('[data-pro-plan-price]').forEach((button) => {
-      const price = enabled ? button.dataset.promoPlanPrice : button.dataset.regularPlanPrice;
-      if (price) button.dataset.proPlanPrice = price;
-    });
+  // An in-flight config response must not undo a star that was already clicked.
+  document.body.querySelectorAll<HTMLElement>('[data-landing-promo]:not([data-star-promo])').forEach((section) => {
+    applySectionPromo(section, promo);
   });
 }
 
