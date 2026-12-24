@@ -1,7 +1,7 @@
 ---
 title: Set Up Ollama for Local AI
 description: Set up Ollama with the Download and Start buttons in Zush, download your first local model, and test file renaming. Terminal commands also work.
-lastUpdated: 2026-10-25
+lastUpdated: 2026-12-24
 sidebar:
   order: 32
   label: Ollama
@@ -30,7 +30,7 @@ Ollama and a model are installed during the steps below. If you already have the
 6. Open **AI Rename** and test a few representative files before using the setup on a large batch or monitored folder.
 </Steps>
 
-The Download button shows the model currently suggested by Zush.
+The Download button shows the model Zush suggests for this computer, or two models when a second one sorts files into folders. See [Recommended models](#recommended-models).
 
 ### If Ollama is already set up
 
@@ -86,7 +86,18 @@ You do not need to run `ollama serve` when the Ollama app is already serving the
 
 ## Recommended models
 
-Start with the model offered by Zush's Download button. For a different setup, these vision-capable models are alternatives you can install yourself:
+Start with what Zush's Download button offers. It depends on the computer:
+
+| Computer | Reads and names files | Sorts files into folders |
+| --- | --- | --- |
+| Mac with Apple Silicon and at least 16 GB of memory | [`gemma4:e4b`](https://ollama.com/library/gemma4) | [`gemma4:12b`](https://ollama.com/library/gemma4) |
+| Windows PC with an NVIDIA or AMD graphics card with at least 12 GB of video memory | `gemma4:e4b` | `gemma4:12b` |
+| Windows PC with an NVIDIA or AMD graphics card with at least 8 GB of video memory, or with at least 16 GB of memory | `gemma4:e4b` | `gemma4:e4b` |
+| Other computers, including Intel Macs | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5) | `qwen3.5:4b` |
+
+Local analysis is slow on computers in the last row and on Windows PCs without such a graphics card; Cloud AI is faster there. When Ollama runs on another host, Zush suggests `qwen3.5:4b`, because it cannot see that computer's memory.
+
+For a different setup, these vision-capable models are alternatives you can install yourself:
 
 | Model | Intended use | Terminal command |
 | --- | --- | --- |

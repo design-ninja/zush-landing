@@ -337,7 +337,7 @@ export const HOW_TO_SCHEMAS: Record<string, HowToData> = {
       },
       {
         name: 'Pull a vision model',
-        text: 'Open Terminal and pull the current recommended model with ollama pull qwen3.5:4b.',
+        text: 'Open Terminal and pull the recommended model: ollama pull gemma4:e4b on an Apple Silicon Mac with at least 16 GB of memory, or ollama pull qwen3.5:4b on any other Mac.',
       },
       {
         name: 'Confirm Ollama is running',
@@ -345,7 +345,7 @@ export const HOW_TO_SCHEMAS: Record<string, HowToData> = {
       },
       {
         name: 'Select Ollama in Zush',
-        text: 'Open Zush Settings, choose AI Modes, select Ollama, refresh the model list, then select and test qwen3.5:4b.',
+        text: 'Open Zush Settings, choose AI Modes, select Ollama, refresh the model list, then select and test the model you pulled.',
       },
       {
         name: 'Test with a small batch',

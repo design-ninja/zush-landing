@@ -26,12 +26,12 @@ ollama rm llama3.2
 
 Die Kopie verwendet dieselben Modellschichten auf der Festplatte, es wird also nichts heruntergeladen und die Gewichte werden nicht doppelt gespeichert. Der Rest dieser Anleitung behandelt die andere Bedeutung: Ihre Dateien mit einem Ollama-Modell umbenennen.
 
-Kurze Antwort: Um Dateien am Mac lokal mit Ollama umzubenennen, installieren Sie Ollama, laden das derzeit empfohlene Modell `qwen3.5:4b` herunter und öffnen dann **Settings → AI Modes → Ollama** in [Zush](/mac). Unterstützte Analyseinhalte bleiben auf Ihrem Gerät, und es fallen keine API-Kosten bei einem Anbieter an.
+Kurze Antwort: Um Dateien am Mac lokal mit Ollama umzubenennen, installieren Sie Ollama, laden das für Ihren Mac empfohlene Modell herunter (`gemma4:e4b` auf Apple Silicon mit mindestens 16 GB Arbeitsspeicher, `qwen3.5:4b` auf anderen Macs) und öffnen dann **Settings → AI Modes → Ollama** in [Zush](/mac). Unterstützte Analyseinhalte bleiben auf Ihrem Gerät, und es fallen keine API-Kosten bei einem Anbieter an.
 
 ## Dateien am Mac mit Ollama umbenennen: Schnelleinrichtung
 
 1. Installieren und öffnen Sie [Ollama für macOS](https://ollama.com/download).
-2. Laden Sie das empfohlene Modell herunter: `ollama pull qwen3.5:4b`.
+2. Laden Sie das empfohlene Modell herunter: `ollama pull gemma4:e4b` auf einem Mac mit Apple Silicon und mindestens 16 GB Arbeitsspeicher, `ollama pull qwen3.5:4b` auf jedem anderen Mac.
 3. Prüfen Sie mit `ollama list`, ob es verfügbar ist.
 4. Öffnen Sie in Zush **Settings → AI Modes → Ollama**, aktualisieren Sie die Modellliste, wählen Sie das Modell aus und führen Sie den Verbindungstest aus.
 5. Sehen Sie sich einen kleinen Stapel in der Vorschau an, bevor Sie Namen in einem wichtigen Ordner übernehmen.
@@ -71,13 +71,19 @@ Wenn Sie das Terminal bevorzugen: Ollama beschreibt auf seiner Download-Seite au
 
 ## Schritt 2: ein Bildmodell herunterladen
 
-Öffnen Sie das Terminal und laden Sie ein Modell herunter. Für die meisten Nutzer ist dies der beste Einstieg:
+Öffnen Sie das Terminal und laden Sie ein Modell herunter. Auf einem Mac mit Apple Silicon und mindestens 16 GB Arbeitsspeicher beginnen Sie mit:
+
+```bash
+ollama pull gemma4:e4b
+```
+
+Auf einem Mac mit weniger Arbeitsspeicher oder Intel-Prozessor beginnen Sie mit dem kleineren Modell:
 
 ```bash
 ollama pull qwen3.5:4b
 ```
 
-Die Bibliotheksseite von [qwen3.5](https://ollama.com/library/qwen3.5) listet multimodale Varianten auf; `qwen3.5:4b` ist derzeit die Voreinstellung in der Ollama-Einrichtung von Zush. Beginnen Sie mit diesem Modell, damit Anleitung und App übereinstimmen, und vergleichen Sie ein anderes kompatibles Bildmodell nur dann, wenn Ihre Hardware oder die Namensergebnisse es erfordern.
+Diese Modelle schlägt die Ollama-Einrichtung von Zush vor, und beide können Bilder lesen: siehe die Bibliotheksseiten von [gemma4](https://ollama.com/library/gemma4) und [qwen3.5](https://ollama.com/library/qwen3.5). Auf Macs, die `gemma4:e4b` erhalten, lädt die Download-Schaltfläche in Zush zusätzlich `gemma4:12b` herunter, das Dateien in Ordner sortiert; zusammen belegen beide etwa 17 GB Speicherplatz. Beginnen Sie mit dem vorgeschlagenen Modell, damit Anleitung und App übereinstimmen, und vergleichen Sie ein anderes kompatibles Bildmodell nur dann, wenn Ihre Hardware oder die Namensergebnisse es erfordern.
 
 Beginnen Sie mit einem Modell, nicht mit fünf. Sobald das erste funktioniert, können Sie Geschwindigkeit und Namensqualität vergleichen.
 
@@ -101,7 +107,7 @@ Der Standard-Host, den die Einrichtungsanleitung verwendet, ist `http://127.0.0.
 
 ## Schritt 4: Ollama in Zush auswählen
 
-Öffnen Sie Zush und gehen Sie zu **Settings → AI Modes → Ollama**. Aktualisieren Sie die Modellliste, wählen Sie `qwen3.5:4b` und führen Sie den Verbindungstest aus.
+Öffnen Sie Zush und gehen Sie zu **Settings → AI Modes → Ollama**. Aktualisieren Sie die Modellliste, wählen Sie das heruntergeladene Modell und führen Sie den Verbindungstest aus.
 
 Ollama ist einer der auswählbaren KI-Wege in Zush:
 
