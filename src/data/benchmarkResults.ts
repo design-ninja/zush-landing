@@ -18,7 +18,17 @@ export interface BenchmarkTable {
   image?: { src: string; alt: string; caption: string; width: number; height: number };
   links: Array<{ label: string; href: string }>;
   /** Independent editorial quote shown under our own test. */
-  quote?: { text: string; author: string; publication: string; verdict: string; href: string };
+  quote?: {
+    text: string;
+    author: string;
+    publication: string;
+    verdict: string;
+    href: string;
+    /** Set on translated pages; the English page uses the defaults. */
+    verdictLabel?: string;
+    marks?: [string, string];
+    note?: string;
+  };
 }
 
 const neatNetTricksQuote = (text: string) => ({

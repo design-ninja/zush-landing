@@ -1,4 +1,4 @@
-import { DOCUMENT_RENAMER_RESULTS, PDF_RENAMER_RESULTS, type BenchmarkTable } from '@/data/benchmarkResults';
+import { DOCUMENT_RENAMER_RESULTS, PDF_RENAMER_RESULTS, SCAN_RENAMER_RESULTS, type BenchmarkTable } from '@/data/benchmarkResults';
 import { PDF_TEST_ARCHIVE } from '@/data/datasetArchives';
 import type { Locale } from '@/i18n/config';
 import de from './renamerTests/de.json';
@@ -26,6 +26,17 @@ interface RenamerTestsCopy {
   pdf: TestCopy & { scan: string; text: string; guide: string; method: string; csv: string; archive: string };
   /** `types` follows the row order of DOCUMENT_RENAMER_RESULTS. */
   doc: TestCopy & { types: string[]; all: string };
+  /** Only for locales with a scan page; `types` follows the row order of SCAN_RENAMER_RESULTS. */
+  scan?: TestCopy & {
+    types: string[];
+    imageAlt: string;
+    imageCaption: string;
+    all: string;
+    quote: string;
+    quoteVerdictLabel: string;
+    quoteVerdict: string;
+    quoteNote: string;
+  };
 }
 
 const RENAMER_TESTS: Record<NonDefaultLocale, RenamerTestsCopy> = {
@@ -41,7 +52,7 @@ export function getLocalizedRenamerTest(
   locale: NonDefaultLocale,
   guideHref = `/blog/${RENAMER_TEST_GUIDE}`,
 ): BenchmarkTable | undefined {
-  const { pdf, doc } = RENAMER_TESTS[locale];
+  const { pdf, doc, scan: scanTest } = RENAMER_TESTS[locale];
   const methodHref = '/benchmarks/pdf-ai-renamers-2026-12-17/README.md';
 
   if (route === '/rename-pdf-with-ai') {
@@ -72,6 +83,31 @@ export function getLocalizedRenamerTest(
         { label: pdf.method, href: methodHref },
         { label: pdf.archive, href: PDF_TEST_ARCHIVE.doiUrl },
       ],
+    };
+  }
+
+  if (route === '/rename-scanned-documents' && scanTest) {
+    const { types, imageAlt, imageCaption, all, quote, quoteVerdictLabel, quoteVerdict, quoteNote, ...copy } = scanTest;
+    const { id, rows, image, quote: source } = SCAN_RENAMER_RESULTS;
+    return {
+      id,
+      ...copy,
+      rows: rows.map(([file, , name], index) => [file, types[index], name]),
+      fileRows: true,
+      image: image && { ...image, alt: imageAlt, caption: imageCaption },
+      links: [
+        { label: all, href: `/${locale}/rename-pdf-with-ai#${PDF_RENAMER_RESULTS.id}` },
+        { label: pdf.method, href: methodHref },
+        { label: pdf.archive, href: PDF_TEST_ARCHIVE.doiUrl },
+      ],
+      quote: source && {
+        ...source,
+        text: quote,
+        verdict: quoteVerdict,
+        verdictLabel: quoteVerdictLabel,
+        marks: ['„', '“'],
+        note: quoteNote,
+      },
     };
   }
 

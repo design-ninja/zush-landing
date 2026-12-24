@@ -45,9 +45,9 @@ const { id, eyebrow, title, intro, columns, rows, note, links, quote, fileRows, 
 
     {quote && (
       <figure class={own.Quote}>
-        <blockquote cite={quote.href}>“{quote.text}”</blockquote>
+        <blockquote cite={quote.href}>{quote.marks?.[0] ?? '“'}{quote.text}{quote.marks?.[1] ?? '”'}</blockquote>
         <figcaption>
-          {quote.author}, <a href={quote.href} target='_blank' rel='noopener noreferrer external'>{quote.publication}</a>. Verdict: {quote.verdict}
+          {quote.author}, <a href={quote.href} target='_blank' rel='noopener noreferrer external'>{quote.publication}</a>. {quote.verdictLabel ?? 'Verdict'}: {quote.verdict}{quote.note && `. ${quote.note}`}
         </figcaption>
       </figure>
     )}
