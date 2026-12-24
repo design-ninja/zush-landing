@@ -3884,8 +3884,8 @@ const COPY: Record<Locale, LocaleCopy> = {
         description: 'Benenne viele Dateien auf Mac und Windows mit KI stapelweise nach Inhalt um. Prüfe jeden Vorschlag vorab und mache ganze Stapel rückgängig.',
       },
       '/rename-scanned-documents': {
-        title: 'Gescannte Dokumente automatisch umbenennen · Zush',
-        description: 'Aus Scan0001.pdf wird 2026-09-01_Finanzamt_Steuerbescheid.pdf: Zush liest Scans per KI, auch ohne OCR-Textebene, auf Mac und Windows. Mit Vorschau und Rückgängig.',
+        title: 'Gescannte Dokumente und PDFs automatisch umbenennen · Zush',
+        description: 'Zush liest jedes gescannte PDF und benennt es nach Datum, Absender und Dokumentart. Für Mac und Windows, 50 KI-Umbenennungen gratis.',
       },
     },
     featurePages: {
@@ -3931,9 +3931,9 @@ const COPY: Record<Locale, LocaleCopy> = {
         ],
       },
       '/rename-scanned-documents': {
-        h1: 'Gescannte Dokumente automatisch umbenennen',
-        accent: 'Gescannte Dokumente',
-        definitionText: 'Dein Scanner speichert Scan0001.pdf, Scan0002.pdf und so weiter. Zush liest jede gescannte Seite per KI-Bilderkennung und schlägt einen Namen aus Datum, Absender und Dokumentart vor, zum Beispiel 2026-09-01_Finanzamt_Steuerbescheid.pdf. Eine OCR-Textebene brauchen die PDFs dafür nicht.',
+        h1: 'Gescannte Dokumente und PDFs automatisch umbenennen',
+        accent: 'Gescannte Dokumente und PDFs',
+        definitionText: 'Zush benennt gescannte Dokumente und PDFs auf Mac und Windows automatisch nach ihrem Inhalt. Es liest jede Seite, erkennt Datum, Absender und Dokumentart und macht aus Scan0001.pdf zum Beispiel 2026-09-01_Finanzamt_Steuerbescheid.pdf. Du prüfst die Namen, bevor sie übernommen werden. 50 KI-Umbenennungen sind kostenlos; PRO kostet 10 $ im Monat oder einmalig 48 $.',
         faqTitle: 'Häufig gestellte Fragen',
         relatedToolsTitle: 'Verwandte Tools',
         relatedGuidesTitle: 'Verwandte Anleitungen',
@@ -3969,6 +3969,10 @@ const COPY: Record<Locale, LocaleCopy> = {
           {
             question: 'Wie gehe ich mit Arztbriefen, Steuerunterlagen und anderen sensiblen Scans um?',
             answer: 'Wähle einen privaten Modus. Mit BYOK läuft die Analyse über dein eigenes Konto bei einem KI-Anbieter. Mit LM Studio oder Ollama bleibt die unterstützte Analyse auf deinem Rechner und funktioniert nach der Einrichtung offline. Dateinamen und Ordnerstruktur bleiben immer lokal.',
+          },
+          {
+            question: 'Kann Zush umbenannte Scans auch in Ordner sortieren?',
+            answer: 'Ja. Schalte die Ordnersortierung ein, dann gruppiert Zush die Scans nach Inhalt oder nach einer Regel, die du in einfacher Sprache schreibst, zum Beispiel ein Ordner pro Absender. Du prüfst neue Namen und Ordner zusammen, bevor etwas verschoben wird, und Rückgängig stellt beides wieder her.',
           },
           {
             question: 'Wie benenne ich ein gescanntes PDF unter Windows um?',
