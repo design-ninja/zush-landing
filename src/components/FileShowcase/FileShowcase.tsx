@@ -12,6 +12,8 @@ export interface FileItem {
 }
 
 export interface Slide {
+  /** Shows each page image above its full, untruncated name. Every file needs an img. */
+  documents?: boolean;
   files: FileItem[];
 }
 
@@ -195,6 +197,7 @@ const FileShowcase = ({ slides: customSlides }: FileShowcaseProps = {}) => {
               key={`${currentSlide}-${i}`}
               className={[
                 styles.FileItem,
+                slides[currentSlide].documents ? styles.FileItem_document : "",
                 shouldAnimateItems ? styles.FileItem_animated : "",
                 prefersReducedMotion ? styles.FileItem_static : "",
               ]
@@ -213,8 +216,8 @@ const FileShowcase = ({ slides: customSlides }: FileShowcaseProps = {}) => {
                     alt={file.after}
                     aria-hidden="true"
                     className={styles.FileItem__Image}
-                    width={64}
-                    height={64}
+                    width={slides[currentSlide].documents ? 720 : 64}
+                    height={slides[currentSlide].documents ? 389 : 64}
                     loading="eager"
                     decoding="async"
                   />

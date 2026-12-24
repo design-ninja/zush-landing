@@ -7,6 +7,7 @@ import { RENAME_VIDEOS_LOCALIZED } from '@/i18n/renameVideosLocalized';
 import { HOME_FAQ_DATA } from '@/data/homeFaq';
 import { VIDEO_PREVIEW_IMAGES } from '@/data/videoPreviewImages';
 import type { Slide } from '@/components/FileShowcase';
+import { SCAN_SHOWCASE_SLIDES } from '@/data/scanShowcase';
 import { PRO_PRICING, PRO_PRICING_SUMMARY } from '@/constants/pricing';
 
 export interface FAQCopyItem {
@@ -3937,18 +3938,7 @@ const COPY: Record<Locale, LocaleCopy> = {
         faqTitle: 'Häufig gestellte Fragen',
         relatedToolsTitle: 'Verwandte Tools',
         relatedGuidesTitle: 'Verwandte Anleitungen',
-        showcaseSlides: [
-          {
-            files: [
-              { before: 'Scan0001.pdf', after: '2026-09-01_Finanzamt_Steuerbescheid-2025.pdf', type: 'pdf' },
-              { before: 'Scan0002.pdf', after: '2026-08-14_TK_Beitragsbescheinigung.pdf', type: 'pdf' },
-              { before: 'Scan0003.pdf', after: '2026-07-30_Hausverwaltung-Meyer_Nebenkostenabrechnung.pdf', type: 'pdf' },
-              { before: 'doc04512320261113.pdf', after: '2026-11-13_Stadtwerke_Stromrechnung.pdf', type: 'pdf' },
-              { before: 'IMG_3381.jpg', after: '2026-10-02_Zahnarztpraxis-Kern_Rechnung.jpg', type: 'image' },
-              { before: 'Scan_20260915.pdf', after: '2026-09-15_Deutsche-Rentenversicherung_Renteninformation.pdf', type: 'pdf' },
-            ],
-          },
-        ],
+        showcaseSlides: SCAN_SHOWCASE_SLIDES,
         faqItems: [
           {
             question: 'Wie benenne ich gescannte Dokumente automatisch um?',

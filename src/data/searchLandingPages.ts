@@ -1,4 +1,5 @@
 import type { FeatureLandingPageProps } from '@/components/FeatureLandingPage';
+import { SCAN_SHOWCASE_SLIDES } from './scanShowcase';
 import { APP_CONFIG, SUPPORTED_FORMAT_COUNT } from '@/constants';
 import { buildFeaturePageJsonLd } from '@/utils/jsonLd';
 
@@ -58,29 +59,6 @@ const receiptSlides: FeatureLandingPageProps['showcaseSlides'] = [
       { before: 'scan.pdf', after: '2026-06-06 – Meals – 64 USD.pdf', type: 'pdf' },
       { before: 'receipt (2).jpg', after: '2026-06-07 – Parking – 18 USD.jpg', type: 'image' },
       { before: 'IMG_3033.jpg', after: '2026-06-08 – Hardware – 240 USD.jpg', type: 'image' },
-    ],
-  },
-];
-
-const scannedDocumentSlides: FeatureLandingPageProps['showcaseSlides'] = [
-  {
-    files: [
-      { before: 'Scan0001.pdf', after: 'Acme Supply – 2026-06 – Invoice.pdf', type: 'pdf' },
-      { before: 'Scan0002.pdf', after: 'Lease Agreement – 12 Main St – 2026.pdf', type: 'pdf' },
-      { before: 'img20260612_10331290.pdf', after: 'Blue Cross – EOB – 2026-06-12.pdf', type: 'pdf' },
-      { before: 'Scanned Document 4.pdf', after: 'W-9 – Rivera Consulting – 2026.pdf', type: 'pdf' },
-      { before: 'CCF_000135.pdf', after: 'Insurance Policy – Auto – 2026-2027.pdf', type: 'pdf' },
-      { before: 'doc00421720260612103455.pdf', after: 'Utility Bill – Electric – 2026-06.pdf', type: 'pdf' },
-    ],
-  },
-  {
-    files: [
-      { before: 'Scan_0042.pdf', after: '2026-06-10 – Receipt – Office Depot.pdf', type: 'pdf' },
-      { before: 'Scan_0043.pdf', after: '2026-06-11 – Contract – NDA – Vertex.pdf', type: 'pdf' },
-      { before: 'Scan_0044.pdf', after: '2026-06-11 – Bank Statement – May.pdf', type: 'pdf' },
-      { before: 'Scan_0045.pdf', after: '2026-06-12 – Tax – 1099-NEC – 2025.pdf', type: 'pdf' },
-      { before: 'Scan_0046.pdf', after: '2026-06-12 – Referral Letter – Dr Chen.pdf', type: 'pdf' },
-      { before: 'Scan_0047.pdf', after: '2026-06-13 – Warranty – Dishwasher.pdf', type: 'pdf' },
     ],
   },
 ];
@@ -1275,7 +1253,7 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
     definitionTitle: 'What Is Automatic Scan Renaming?',
     definitionText:
       'Zush names scanned documents and PDFs automatically on Mac and Windows. It reads each page, finds the document type, party, and date, and turns "doc04512320261113.pdf" into "City Of Riverton Parking Citation 0773415 2026-11-13.pdf". You review the names before they apply. 50 AI renames are free; PRO is $10/month or $48 once.',
-    showcaseSlides: scannedDocumentSlides,
+    showcaseSlides: SCAN_SHOWCASE_SLIDES,
     faqItems: scannedDocumentFaq,
     relatedPages: [
       { title: 'Rename PDFs with AI', href: '/rename-pdf-with-ai' },

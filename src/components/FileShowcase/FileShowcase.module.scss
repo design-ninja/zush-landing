@@ -156,6 +156,38 @@
         overflow-wrap: anywhere;
     }
 
+    // A readable page crop on top, then the scanner name and the whole new name.
+    &_document {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0;
+        overflow: hidden;
+
+        .FileItem__Image {
+            width: 100%;
+            height: auto;
+            border-radius: 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .FileItem__Content {
+            padding: 0.75rem 0.875rem 0.875rem;
+        }
+
+        .FileItem__Before {
+            font-size: 0.75rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .FileItem__After {
+            display: block;
+            font-size: 0.875rem;
+            line-height: 1.35;
+            overflow: visible;
+        }
+    }
+
     &_static {
         animation: none;
         opacity: 1;
