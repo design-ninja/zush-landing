@@ -4,7 +4,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import AppLink from '@/components/AppLink';
 import Heading from '@/components/Heading';
 import Text from '@/components/Text';
+import { BRETT_TERPSTRA_REVIEW } from '@/data/brettTerpstraReview';
 import { NEAT_NET_TRICKS_REVIEW } from '@/data/neatNetTricksReview';
+import { SIX_COLORS_REVIEW } from '@/data/sixColorsReview';
 import { SOFTPEDIA_REVIEW } from '@/data/accountantsLanding';
 import {
   APP_CONFIG,
@@ -84,6 +86,14 @@ const demoVideos = [
 ];
 
 const coverage = [
+  {
+    label: `${SIX_COLORS_REVIEW.publication}: Zush in the App Report column by ${SIX_COLORS_REVIEW.author} (December 2026)`,
+    href: SIX_COLORS_REVIEW.href,
+  },
+  {
+    label: `${BRETT_TERPSTRA_REVIEW.publication}: Zush in Web Excursions (December 2026)`,
+    href: BRETT_TERPSTRA_REVIEW.href,
+  },
   {
     label: `${NEAT_NET_TRICKS_REVIEW.publication}: Zush review, verdict “${NEAT_NET_TRICKS_REVIEW.verdict}” (November 2026)`,
     href: NEAT_NET_TRICKS_REVIEW.href,

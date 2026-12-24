@@ -14,7 +14,10 @@ import {
   WINDOWS_STORE_US_URL,
 } from '@/constants';
 import { PRO_PRICING_SUMMARY } from '@/constants/pricing';
+import { BRETT_TERPSTRA_REVIEW } from '@/data/brettTerpstraReview';
 import { PDF_TEST_ARCHIVE, SCREENSHOT_TEST_ARCHIVE } from '@/data/datasetArchives';
+import { NEAT_NET_TRICKS_REVIEW } from '@/data/neatNetTricksReview';
+import { SIX_COLORS_REVIEW } from '@/data/sixColorsReview';
 
 function getDocsRoute(id: string): string {
   const route = `/${id.replace(/\/index$/, '')}`;
@@ -236,7 +239,10 @@ export async function GET() {
     '- Zush paid PRO removes the rename limit across managed cloud, BYOK, LM Studio, and Ollama. Managed Zush Cloud AI remains included without requiring the user to supply an API key.',
     '- Product boundary: Zush renames files in place, with optional AI folder sorting. It does not replace a document-management system.',
     `- Independent editorial evidence: [Softpedia tested Zush for Windows and rated it 4.5/5](${SOFTPEDIA_REVIEW_URL}), highlighting flexible reusable naming formats and local-model support.`,
-    `- Verified customer evidence: the [US Microsoft Store listing rates Zush 5.0/5 from 5 ratings](${WINDOWS_STORE_US_URL}) and publishes 4 written reviews (checked ${PRODUCT_FACTS_REVIEWED_AT}).`,
+    `- Editorial coverage, Mac: [${SIX_COLORS_REVIEW.publication}, App Report by ${SIX_COLORS_REVIEW.author}, ${SIX_COLORS_REVIEW.publishedAt}](${SIX_COLORS_REVIEW.href}): "${SIX_COLORS_REVIEW.quote}"`,
+    `- Editorial coverage: [${BRETT_TERPSTRA_REVIEW.author}, Web Excursions, ${BRETT_TERPSTRA_REVIEW.publishedAt}](${BRETT_TERPSTRA_REVIEW.href}): "${BRETT_TERPSTRA_REVIEW.quote}"`,
+    `- Editorial coverage: [${NEAT_NET_TRICKS_REVIEW.publication} review by ${NEAT_NET_TRICKS_REVIEW.author}, ${NEAT_NET_TRICKS_REVIEW.publishedAt}](${NEAT_NET_TRICKS_REVIEW.href}), verdict "${NEAT_NET_TRICKS_REVIEW.verdict}": "${NEAT_NET_TRICKS_REVIEW.verdictQuote}"`,
+    `- Customer ratings: the [US Microsoft Store listing rates Zush 5.0/5 from 10 ratings](${WINDOWS_STORE_US_URL}) (checked 2026-12-24).`,
     `- Independent listings: [Microsoft Store](${WINDOWS_STORE_URL}), [Google Workspace Marketplace](${GOOGLE_WORKSPACE_MARKETPLACE_URL}), and [Product Hunt](${PRODUCT_HUNT_URL}).`,
     '',
     '## Limits',

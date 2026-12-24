@@ -8,6 +8,7 @@ import { MICROSOFT_STORE_IRELAND_REVIEW, MICROSOFT_STORE_REVIEWS } from '@/data/
 import { SOFTPEDIA_REVIEW } from '@/data/accountantsLanding';
 import { BRETT_TERPSTRA_REVIEW } from '@/data/brettTerpstraReview';
 import { NEAT_NET_TRICKS_REVIEW } from '@/data/neatNetTricksReview';
+import { SIX_COLORS_REVIEW } from '@/data/sixColorsReview';
 import type { DownloadOS } from '@/utils/download';
 import sectionHeaderStyles from '@/components/SectionHeader/SectionHeader.module.scss';
 import styles from './Testimonials.module.scss';
@@ -49,6 +50,15 @@ const brettTerpstraTestimonial: Testimonial = {
   sourceLabel: BRETT_TERPSTRA_REVIEW.publication,
 };
 
+const sixColorsTestimonial: Testimonial = {
+  name: SIX_COLORS_REVIEW.author,
+  title: 'Featured in App Report',
+  quote: SIX_COLORS_REVIEW.quote,
+  publishedAt: SIX_COLORS_REVIEW.publishedAt,
+  source: SIX_COLORS_REVIEW.href,
+  sourceLabel: SIX_COLORS_REVIEW.publication,
+};
+
 const microsoftStoreTestimonials: Testimonial[] = [
   MICROSOFT_STORE_IRELAND_REVIEW,
   ...MICROSOFT_STORE_REVIEWS.map((review) => ({
@@ -76,8 +86,9 @@ const testimonials: Testimonial[] = topic === 'sorting'
       ...microsoftStoreTestimonials.filter(({ name }) => ['Deanna', 'Arthur', 'Lennox', 'Lori Jean'].includes(name)),
     ]
   : [
-      ...(platform === 'windows' ? [neatNetTricksTestimonial, softpediaTestimonial] : [brettTerpstraTestimonial]),
-      ...microsoftStoreTestimonials,
+      ...(platform === 'windows' ? [neatNetTricksTestimonial, softpediaTestimonial] : [sixColorsTestimonial, brettTerpstraTestimonial]),
+      // Nine cards fill the three-column grid; Mac and the homepage have one more editorial quote.
+      ...microsoftStoreTestimonials.filter(({ name }) => platform === 'windows' || name !== 'Lori Jean'),
       ...(platform === 'windows' ? [] : [softpediaTestimonial]),
     ];
 

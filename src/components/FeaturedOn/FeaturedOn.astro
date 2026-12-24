@@ -2,6 +2,7 @@
 import { DEFAULT_LOCALE, type Locale } from '@/i18n/config';
 import { BRETT_TERPSTRA_REVIEW } from '@/data/brettTerpstraReview';
 import { NEAT_NET_TRICKS_REVIEW } from '@/data/neatNetTricksReview';
+import { SIX_COLORS_REVIEW } from '@/data/sixColorsReview';
 import styles from './FeaturedOn.module.scss';
 
 interface Props {
@@ -55,6 +56,11 @@ const catalogs = [
     name: 'Homebrew',
     href: 'https://formulae.brew.sh/cask/zush',
     icon: '/images/featured-on/homebrew.png',
+  },
+  {
+    name: SIX_COLORS_REVIEW.publication,
+    href: SIX_COLORS_REVIEW.href,
+    icon: '/images/featured-on/sixcolors.png',
   },
   {
     name: BRETT_TERPSTRA_REVIEW.publication,
@@ -257,6 +263,7 @@ const catalogs = [
 // Non-English homepages display only major software review and distribution
 // platforms; reciprocal directory verification bots check the root `/` URL.
 const LOCALIZED_TRUSTED_CATALOGS = new Set([
+  SIX_COLORS_REVIEW.publication,
   BRETT_TERPSTRA_REVIEW.publication,
   NEAT_NET_TRICKS_REVIEW.publication,
   'G2',
