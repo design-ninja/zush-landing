@@ -1,4 +1,3 @@
-import type { Slide } from '@/components/FileShowcase';
 import type { Locale } from '@/i18n/config';
 import type { FAQCopyItem } from '@/i18n/copy';
 
@@ -16,27 +15,7 @@ export interface AiFileSorterLocaleCopy {
   directAnswerSection: { heading: string; answer: string; steps: string[] };
   howTo: { name: string; description: string; steps: Array<[name: string, text: string]> };
   featureList: string[];
-  /** Folder names, then the six file titles shown in the hero, in the order of `buildSlides`. */
-  showcase: { folders: [string, string, string, string, string, string]; files: [string, string, string, string, string, string] };
   relatedPages: Array<{ title: string; href: string }>;
-}
-
-// Same files as the English hero: a mixed Downloads batch sorted into one level of
-// folders inside the destination. Only the folder and title words are translated.
-export function buildAiFileSorterSlides({ folders, files }: AiFileSorterLocaleCopy['showcase']): Slide[] {
-  const [invoices, receipts, screenshots, contracts, videos, meetings] = folders;
-  return [
-    {
-      files: [
-        { before: 'download (7).pdf', after: `${invoices}/Cloudflare – 2026-06 – ${files[0]}.pdf`, type: 'pdf' },
-        { before: 'IMG_2041.HEIC', after: `${receipts}/Whole Foods – ${files[1]}.heic`, type: 'image' },
-        { before: 'Screenshot 2026-06-12.png', after: `${screenshots}/Stripe – ${files[2]}.png`, img: '/images/examples/workspace.jpg', type: 'image' },
-        { before: 'Scan0001.pdf', after: `${contracts}/${files[3]} – 12 Main St.pdf`, type: 'pdf' },
-        { before: 'IMG_5501.MOV', after: `${videos}/${files[4]}.mov`, type: 'video' },
-        { before: 'New Recording 14.m4a', after: `${meetings}/${files[5]}.m4a`, type: 'audio' },
-      ],
-    },
-  ];
 }
 
 export const AI_FILE_SORTER_LOCALIZED: Record<NonDefaultLocale, AiFileSorterLocaleCopy> = {
@@ -80,7 +59,6 @@ export const AI_FILE_SORTER_LOCALIZED: Record<NonDefaultLocale, AiFileSorterLoca
       ],
     },
     featureList: ['Dateien auf Mac und Windows nach Inhalt in Ordner sortieren', 'Ordnerregeln in Alltagssprache oder Auto', 'Umbenennen und sortieren in einem geprüften Stapel', 'Zielordner wählen und vorhandene Ordner wiederverwenden', 'Neue Dateien automatisch mit Monitor sortieren', 'Lokale KI mit LM Studio oder Ollama'],
-    showcase: { folders: ['Rechnungen', 'Belege', 'Screenshots', 'Verträge', 'Videos', 'Meetings'], files: ['Rechnung', '2026-06-03', 'Umsatz-Dashboard', 'Mietvertrag', 'Sonnenuntergang am Strand', 'Team-Meeting Q3-Roadmap'] },
     relatedPages: [
       { title: 'Dateien stapelweise umbenennen', href: '/batch-rename-files' },
       { title: 'Zush für Mac', href: '/mac' },
@@ -130,7 +108,6 @@ export const AI_FILE_SORTER_LOCALIZED: Record<NonDefaultLocale, AiFileSorterLoca
       ],
     },
     featureList: ['Classer les fichiers par contenu sur Mac et Windows', 'Règles de dossiers en langage naturel ou mode Auto', 'Renommer et classer dans un même lot vérifié', 'Choisir une destination et réutiliser les dossiers existants', 'Classement automatique des nouveaux fichiers avec Monitor', 'IA locale avec LM Studio ou Ollama'],
-    showcase: { folders: ['Factures', 'Reçus', 'Captures', 'Contrats', 'Vidéos', 'Réunions'], files: ['Facture', '2026-06-03', 'Tableau de revenus', 'Contrat de bail', 'Coucher de soleil plage', 'Réunion équipe feuille de route T3'] },
     relatedPages: [
       { title: 'Zush pour Mac', href: '/mac' },
       { title: 'Zush pour Windows', href: '/windows' },
@@ -180,7 +157,6 @@ export const AI_FILE_SORTER_LOCALIZED: Record<NonDefaultLocale, AiFileSorterLoca
       ],
     },
     featureList: ['Ordenar archivos por contenido en Mac y Windows', 'Reglas de carpetas en lenguaje natural o modo Auto', 'Renombrar y ordenar en un mismo lote revisado', 'Elegir destino y reutilizar carpetas existentes', 'Ordenación automática de archivos nuevos con Monitor', 'IA local con LM Studio u Ollama'],
-    showcase: { folders: ['Facturas', 'Recibos', 'Capturas', 'Contratos', 'Vídeos', 'Reuniones'], files: ['Factura', '2026-06-03', 'Panel de ingresos', 'Contrato de alquiler', 'Atardecer en la playa', 'Reunión de equipo hoja de ruta T3'] },
     relatedPages: [
       { title: 'Zush para Mac', href: '/mac' },
       { title: 'Zush para Windows', href: '/windows' },
@@ -230,7 +206,6 @@ export const AI_FILE_SORTER_LOCALIZED: Record<NonDefaultLocale, AiFileSorterLoca
       ],
     },
     featureList: ['Organizar arquivos pelo conteúdo no Mac e no Windows', 'Regras de pastas em linguagem natural ou modo Auto', 'Renomear e organizar no mesmo lote revisado', 'Escolher destino e reutilizar pastas existentes', 'Organização automática de novos arquivos com o Monitor', 'IA local com LM Studio ou Ollama'],
-    showcase: { folders: ['Faturas', 'Recibos', 'Capturas', 'Contratos', 'Vídeos', 'Reuniões'], files: ['Fatura', '2026-06-03', 'Painel de receita', 'Contrato de aluguel', 'Pôr do sol na praia', 'Reunião de equipe roadmap T3'] },
     relatedPages: [
       { title: 'Zush para Mac', href: '/mac' },
       { title: 'Zush para Windows', href: '/windows' },
@@ -280,7 +255,6 @@ export const AI_FILE_SORTER_LOCALIZED: Record<NonDefaultLocale, AiFileSorterLoca
       ],
     },
     featureList: ['Ordinare i file per contenuto su Mac e Windows', 'Regole delle cartelle in linguaggio naturale o modalità Auto', 'Rinominare e ordinare nello stesso lotto controllato', 'Scegliere la destinazione e riutilizzare cartelle esistenti', 'Ordinamento automatico dei nuovi file con Monitor', 'IA locale con LM Studio o Ollama'],
-    showcase: { folders: ['Fatture', 'Ricevute', 'Screenshot', 'Contratti', 'Video', 'Riunioni'], files: ['Fattura', '2026-06-03', 'Dashboard ricavi', 'Contratto di locazione', 'Tramonto sulla spiaggia', 'Riunione team roadmap Q3'] },
     relatedPages: [
       { title: 'Zush per Mac', href: '/mac' },
       { title: 'Zush per Windows', href: '/windows' },
@@ -330,7 +304,6 @@ export const AI_FILE_SORTER_LOCALIZED: Record<NonDefaultLocale, AiFileSorterLoca
       ],
     },
     featureList: ['Bestanden op inhoud sorteren op Mac en Windows', 'Mapregels in gewone taal of Auto', 'Hernoemen en sorteren in één gecontroleerde batch', 'Bestemming kiezen en bestaande mappen hergebruiken', 'Nieuwe bestanden automatisch sorteren met Monitor', 'Lokale AI met LM Studio of Ollama'],
-    showcase: { folders: ['Facturen', 'Bonnen', 'Screenshots', 'Contracten', "Video's", 'Vergaderingen'], files: ['Factuur', '2026-06-03', 'Omzetdashboard', 'Huurovereenkomst', 'Zonsondergang op het strand', 'Teamoverleg roadmap Q3'] },
     relatedPages: [
       { title: 'Zush voor Mac', href: '/mac' },
       { title: 'Zush voor Windows', href: '/windows' },
@@ -380,7 +353,6 @@ export const AI_FILE_SORTER_LOCALIZED: Record<NonDefaultLocale, AiFileSorterLoca
       ],
     },
     featureList: ['Mac ve Windows’ta dosyaları içeriğe göre klasörlere ayırma', 'Günlük dilde klasör kuralları veya Auto', 'Tek bir incelenen grupta yeniden adlandırma ve sıralama', 'Hedef seçme ve mevcut klasörleri yeniden kullanma', 'Monitor ile yeni dosyaları otomatik sıralama', 'LM Studio veya Ollama ile yerel yapay zekâ'],
-    showcase: { folders: ['Faturalar', 'Fişler', 'Ekran Görüntüleri', 'Sözleşmeler', 'Videolar', 'Toplantılar'], files: ['Fatura', '2026-06-03', 'Gelir Panosu', 'Kira Sözleşmesi', 'Sahilde Gün Batımı', 'Ekip Toplantısı Q3 Yol Haritası'] },
     relatedPages: [
       { title: 'Mac için Zush', href: '/mac' },
       { title: 'Windows için Zush', href: '/windows' },
@@ -430,7 +402,6 @@ export const AI_FILE_SORTER_LOCALIZED: Record<NonDefaultLocale, AiFileSorterLoca
       ],
     },
     featureList: ['MacとWindowsでファイルを内容ごとにフォルダへ仕分け', '普段の言葉で書くフォルダルールまたはAuto', '名前の変更と仕分けを1回の確認済みバッチで実行', '保存先の指定と既存フォルダの再利用', 'Monitorで新しいファイルを自動仕分け', 'LM StudioまたはOllamaによるローカルAI'],
-    showcase: { folders: ['請求書', '領収書', 'スクリーンショット', '契約書', '動画', '会議'], files: ['請求書', '2026-06-03', '売上ダッシュボード', '賃貸契約書', '海辺の夕日', 'チーム会議 Q3ロードマップ'] },
     relatedPages: [
       { title: 'Mac版Zush', href: '/mac' },
       { title: 'Windows版Zush', href: '/windows' },
@@ -480,7 +451,6 @@ export const AI_FILE_SORTER_LOCALIZED: Record<NonDefaultLocale, AiFileSorterLoca
       ],
     },
     featureList: ['Mac과 Windows에서 파일을 내용별로 폴더에 분류', '평소 말투의 폴더 규칙 또는 Auto', '이름 변경과 분류를 한 번의 검토 배치로', '대상 위치 지정과 기존 폴더 재사용', 'Monitor로 새 파일 자동 분류', 'LM Studio 또는 Ollama로 로컬 AI'],
-    showcase: { folders: ['청구서', '영수증', '스크린샷', '계약서', '동영상', '회의'], files: ['청구서', '2026-06-03', '매출 대시보드', '임대 계약서', '해변 일몰', '팀 회의 Q3 로드맵'] },
     relatedPages: [
       { title: 'Mac용 Zush', href: '/mac' },
       { title: 'Windows용 Zush', href: '/windows' },
@@ -530,7 +500,6 @@ export const AI_FILE_SORTER_LOCALIZED: Record<NonDefaultLocale, AiFileSorterLoca
       ],
     },
     featureList: ['在 Mac 和 Windows 上按内容把文件分类到文件夹', '日常语言文件夹规则或 Auto', '在同一个已确认批次中重命名并分类', '选择目标位置并复用已有文件夹', '通过 Monitor 自动分类新文件', '使用 LM Studio 或 Ollama 的本地 AI'],
-    showcase: { folders: ['发票', '收据', '截图', '合同', '视频', '会议'], files: ['发票', '2026-06-03', '收入仪表板', '租赁合同', '海滩日落', '团队会议 Q3 路线图'] },
     relatedPages: [
       { title: 'Mac 版 Zush', href: '/mac' },
       { title: 'Windows 版 Zush', href: '/windows' },

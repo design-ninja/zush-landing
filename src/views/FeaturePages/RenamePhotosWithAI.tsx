@@ -73,38 +73,6 @@ const RenamePhotosWithAI = () => (
     category="photo"
     definitionTitle="What Is AI Photo Renaming?"
     definitionText="Rename photos with AI using Zush to replace IMG_, HEIC, and RAW camera filenames with searchable descriptions of the actual photo."
-    showcaseSlides={[
-      {
-        files: [
-          { before: 'IMG_2847.HEIC', after: 'Spiced Steak Dinner.heic', img: '/images/examples/food.jpg', type: 'image' },
-          { before: '_DSC3921.ARW', after: 'Mountain Sunrise Fog.arw', img: '/images/examples/mountain.jpg', type: 'image' },
-          { before: 'DSCF0445.RAF', after: 'Tokyo Night Skyline.raf', img: '/images/examples/city.jpg', type: 'image' },
-          { before: 'P1080127.JPG', after: 'Yellow Wildflowers Field.jpg', img: '/images/examples/flowers.jpg', type: 'image' },
-          { before: 'IMG_0023.CR3', after: 'Golden Retriever Autumn.cr3', img: '/images/examples/dog.jpg', type: 'image' },
-          { before: 'DSC_7102.NEF', after: 'Sunset Over Harbor.nef', img: '/images/examples/sunset.jpg', type: 'image' },
-        ],
-      },
-      {
-        files: [
-          { before: 'IMG_4201.HEIC', after: 'Sagrada Familia Evening.heic', img: '/images/examples/sagrada.jpg', type: 'image' },
-          { before: 'DSC_0488.jpg', after: 'Spanish Tapas Plate.jpg', img: '/images/examples/tapas.jpg', type: 'image' },
-          { before: 'CAM00847.jpg', after: 'Black Ford Mustang.jpg', img: '/images/examples/car.jpg', type: 'image' },
-          { before: 'IMG_5523.HEIC', after: 'Pug Puppy Portrait.heic', img: '/images/examples/pug.jpg', type: 'image' },
-          { before: '_DSC0192.NEF', after: 'Coffee Mug On Linen.nef', img: '/images/examples/coffee.jpg', type: 'image' },
-          { before: 'P1080992.JPG', after: 'Forest Waterfall Scene.jpg', img: '/images/examples/nature.jpg', type: 'image' },
-        ],
-      },
-      {
-        files: [
-          { before: 'IMG_0842.jpg', after: 'Tuxedo Cat Portrait.jpg', img: '/images/examples/cat.jpg', type: 'image' },
-          { before: 'DCIM_0104.jpg', after: 'Park Guell Terrace.jpg', img: '/images/examples/parkguell.jpg', type: 'image' },
-          { before: 'IMG_3039.HEIC', after: 'Modern Building Facade.heic', img: '/images/examples/building.jpg', type: 'image' },
-          { before: '_DSC7721.ARW', after: 'Modern Office Corridor.arw', img: '/images/examples/office.jpg', type: 'image' },
-          { before: 'CAM00233.HEIC', after: 'Spiced Steak Plate.heic', img: '/images/examples/food.jpg', type: 'image' },
-          { before: 'DSCF2210.RAF', after: 'Designer Workspace Setup.raf', img: '/images/examples/workspace.jpg', type: 'image' },
-        ],
-      },
-    ]}
     directAnswerSection={{
       heading: 'How do you rename photos by what they show?',
       answer:

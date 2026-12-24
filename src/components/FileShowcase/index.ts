@@ -1,2 +1,2 @@
 export { default } from './FileShowcase';
-export type { Slide } from './FileShowcase';
+export type { ShowcaseFile, Slide } from './FileShowcase';

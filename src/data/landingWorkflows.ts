@@ -77,14 +77,9 @@ const workflows: Record<string, LandingWorkflow> = {
     answer: 'Zush writes the MCP connection into the assistant\'s settings for you, so you never open a JSON or TOML file. After a restart, the assistant can ask Zush to read files, propose names and folders, and apply or undo the result when you tell it to.',
     steps: [
       'Open the assistant once, then open Zush and click MCP in the sidebar. Under AI assistants, click Connect next to Claude Desktop, Claude Code CLI, ChatGPT (Codex), Antigravity or Gemini CLI. Allow access to the settings file or folder if your Mac asks.',
-      'Quit and reopen the assistant and start a new chat. Send “Ask Zush which plan I\'m on and how many files I can rename right now.” A reply with your plan means it is connected, and the check uses no rename credits.',
+      'Check for the green dot next to MCP, which shows the server is running. Quit and reopen the assistant and start a new chat. Send “Ask Zush which plan I\'m on and how many files I can rename right now.” A reply with your plan means it is connected, and the check uses no rename credits.',
       'Put copies of two files in a test folder and ask: “Use Zush to suggest names for the documents in the Zush Test folder in Downloads. Show me the old and new names side by side and wait for my approval.” Then reply “Apply these changes in Zush” or “Undo that change in Zush.”',
     ],
-    image: {
-      src: '/images/showcase/macos/mcp-light.webp',
-      alt: 'The MCP screen in Zush for Mac with the Zush MCP switch, Connect buttons for Claude Desktop, Claude Code CLI, ChatGPT (Codex), Antigravity and Gemini CLI, and example prompts.',
-      caption: 'The MCP screen in Zush for Mac. A green dot next to MCP shows the server is running.',
-    },
     limit: 'Zush applies changes as soon as the assistant requests them, so ask for a preview and approve it in chat. Keep Zush open on the same computer as the assistant. On Windows, use the full path of a local folder if Downloads is redirected.',
     links: [{ href: '/docs/mcp', label: 'MCP setup docs and troubleshooting' }, { href: '/blog/claude-desktop-mcp-file-renamer', label: 'Claude Desktop MCP guide' }, { href: '/blog/codex-mcp-rename-files', label: 'Codex MCP guide' }, { href: '/blog/rename-files-with-ai-assistant-mcp', label: 'Prompts for renaming and sorting from chat' }],
   },
@@ -117,11 +112,6 @@ const workflows: Record<string, LandingWorkflow> = {
       { title: 'Zush with LM Studio', instructions: 'Download and load a vision-capable model. In LM Studio, open Developer and start the local server. In Zush AI Modes, select LM Studio, confirm http://127.0.0.1:1234, refresh the model list, select the model, and run Test.', href: '/docs/lm-studio', label: 'Follow the LM Studio setup' },
       { title: 'Zush with Ollama', instructions: 'Install Ollama and download a vision-capable model. Start Ollama, then select it in Zush AI Modes. Confirm http://127.0.0.1:11434, refresh the installed models, select your model, and run Test.', href: '/docs/offline-ai', label: 'Follow the Ollama setup' },
     ],
-    image: {
-      src: '/images/showcase/macos/lm-studio-light.webp',
-      alt: 'Zush AI Modes on Mac with LM Studio selected, the local host 127.0.0.1:1234, a selected model, and a successful connection test.',
-      caption: 'Existing Mac product screenshot: LM Studio is selected and the connection test reports success. The model shown is an example configuration, not a required model or an offline performance benchmark.',
-    },
     example: { before: 'scan_0042.pdf', after: 'Northstar_Invoice-1042.pdf', caption: 'Illustrative naming pattern: supplier + invoice number. Check every identifier against the scan. This example is not a measured local-model result.' },
     limit: 'FREE includes 50 renames shared across all four AI modes; PRO removes the app limit. Model downloads and app updates require internet. Speed and supported analysis depend on the model, file type, and hardware. BYOK uses a cloud provider, and a remote model-server URL is not on-device processing. Zush does not silently switch to cloud analysis while a local mode is selected.',
     links: [{ href: '/docs/undo-history', label: 'Review and undo an applied batch' }, { href: '/blog/rename-files-with-ai-free', label: 'Try your first 50 renames free' }, { href: '/docs/privacy-security', label: 'Understand processing and privacy' }],

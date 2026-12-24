@@ -2,208 +2,72 @@
 @use "../../styles/mixins" as *;
 
 .FileShowcase {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
     width: 100%;
+    margin: 0;
     padding: 1rem 0.75rem;
-    overflow: visible;
+    list-style: none;
 
     @include mobile {
+        max-width: 30rem;
+        margin: 1rem auto 0;
         padding: 0.25rem;
-        margin-top: 1rem;
-    }
-
-    &__Grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.75rem;
-        width: 100%;
-
-        @include mobile {
-            grid-template-columns: 1fr;
-            max-width: 25rem;
-            margin: 0 auto;
-        }
     }
 }
 
-.FileItem {
+// A readable crop of the file on top, then the old name and the whole new name.
+.FileCard {
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem;
-    background-color: var(--muted);
-    border-radius: $radius-md;
-    border: 1px solid var(--border);
-    @include shadow("sm");
+    flex-direction: column;
     min-width: 0;
-    opacity: 1;
-    transform: none;
-
-    &_animated {
-        opacity: 0;
-        transform: translate3d(0, 0.5rem, 0) scale(0.98);
-        animation: file-item-enter 0.2s ease-out forwards;
-        animation-delay: var(--item-delay, 0ms);
-        will-change: opacity, transform;
-    }
-
-    @include mobile {
-        &:nth-child(n + 5) {
-            display: none;
-        }
-    }
+    overflow: hidden;
+    background-color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: $radius-md;
+    @include shadow("sm");
 
     &__Image {
-        width: 4rem;
-        height: 4rem;
-        border-radius: $radius-sm;
-        object-fit: cover;
-        flex-shrink: 0;
-        background-color: var(--muted);
+        display: block;
+        width: 100%;
+        height: auto;
+        border-bottom: 1px solid var(--border);
     }
 
-    &__Preview {
-        --file-preview-ink: color-mix(in srgb, var(--file-preview-color) 32%, var(--foreground));
-
-        width: 4rem;
-        height: 4rem;
-        border-radius: $radius-sm;
-        flex-shrink: 0;
+    &__Excerpt {
         display: flex;
-        flex-direction: column;
         align-items: center;
-        justify-content: center;
-        gap: 0.2rem;
-        color: var(--file-preview-ink);
-        background: color-mix(in srgb, var(--file-preview-color) 14%, white);
-        position: relative;
-        overflow: hidden;
-        border: 1px solid color-mix(in srgb, var(--file-preview-color) 22%, white);
-
-        :global(html[data-theme='dark']) & {
-            --file-preview-ink: color-mix(in srgb, var(--file-preview-color) 45%, var(--foreground));
-
-            background: color-mix(in srgb, var(--file-preview-color) 18%, var(--card));
-            border-color: color-mix(in srgb, var(--file-preview-color) 32%, var(--card));
-        }
-
-        &_image {
-            --file-preview-color: var(--tone-purple-fg);
-        }
-
-        &_doc {
-            --file-preview-color: var(--tone-blue-fg);
-        }
-
-        &_design {
-            --file-preview-color: var(--tone-magenta-fg);
-        }
-
-        &_sheet {
-            --file-preview-color: var(--tone-green-fg);
-        }
-
-        &_slides {
-            --file-preview-color: var(--tone-orange-fg);
-        }
-
-        &_pdf {
-            --file-preview-color: var(--tone-red-fg);
-        }
-
-        &_video {
-            --file-preview-color: var(--tone-cyan-fg);
-        }
-
-        &_audio {
-            --file-preview-color: var(--tone-coffee-fg);
-        }
-    }
-
-    &__Badge {
-        font-size: 0.52rem;
-        line-height: 1;
-        letter-spacing: 0.08em;
-        font-weight: 800;
+        flex: 1;
+        min-height: 7.5rem;
+        margin: 0;
+        padding: 0.875rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        text-align: left;
+        white-space: pre-line;
+        color: var(--foreground);
+        background-color: var(--card);
+        border-bottom: 1px solid var(--border);
     }
 
     &__Content {
-        flex: 1;
-        min-width: 0;
-        overflow: hidden;
+        padding: 0.75rem 0.875rem 0.875rem;
         text-align: left;
-    }
-
-    &__Before {
-        font-size: 0.65rem;
-        color: var(--muted-foreground);
-        @include text-ellipsis;
-        text-decoration: line-through;
-        margin-bottom: 0.125rem;
-    }
-
-    &__After {
-        font-size: 0.9rem;
-        line-height: 1.25;
-        font-weight: 600;
-        color: var(--foreground);
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-        overflow: hidden;
         overflow-wrap: anywhere;
     }
 
-    // A readable page crop on top, then the scanner name and the whole new name.
-    &_document {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 0;
-        overflow: hidden;
-
-        .FileItem__Image {
-            width: 100%;
-            height: auto;
-            border-radius: 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .FileItem__Content {
-            padding: 0.75rem 0.875rem 0.875rem;
-        }
-
-        .FileItem__Before {
-            font-size: 0.75rem;
-            margin-bottom: 0.25rem;
-        }
-
-        .FileItem__After {
-            display: block;
-            font-size: 0.875rem;
-            line-height: 1.35;
-            overflow: visible;
-        }
+    &__Before {
+        margin-bottom: 0.25rem;
+        font-size: 0.75rem;
+        color: var(--muted-foreground);
+        text-decoration: line-through;
     }
 
-    &_static {
-        animation: none;
-        opacity: 1;
-        transform: none;
-        will-change: auto;
-    }
-}
-
-@keyframes file-item-enter {
-    from {
-        opacity: 0;
-        transform: translate3d(0, 0.5rem, 0) scale(0.98);
-    }
-
-    to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
+    &__After {
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.35;
+        color: var(--foreground);
     }
 }

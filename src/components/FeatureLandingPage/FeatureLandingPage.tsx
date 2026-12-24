@@ -1,5 +1,4 @@
 import type { ComparisonTableProps } from '@/components/ComparisonTable/types';
-import type { Slide } from '@/components/FileShowcase';
 import type { FeatureCategory } from '@/data/featureContent';
 import type { DownloadOS } from '@/utils/download';
 
@@ -31,7 +30,6 @@ export interface FeatureLandingPageProps {
   h1Accent?: string;
   definitionTitle?: string;
   definitionText: string;
-  showcaseSlides: Slide[];
   faqItems: FAQItem[];
   relatedBlogPosts: RelatedLink[];
   relatedPages: RelatedLink[];

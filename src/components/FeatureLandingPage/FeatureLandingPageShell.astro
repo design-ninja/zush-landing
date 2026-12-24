@@ -21,6 +21,7 @@ import {
 import Pricing from '@/components/Pricing/Pricing.astro';
 import SupportedFormats from '@/components/SupportedFormats';
 import Tour from '@/components/Tour';
+import ThemedScreenshot from '@/components/ThemedScreenshot/ThemedScreenshot.astro';
 import DownloadCTA from '@/components/DownloadCTA/DownloadCTA.astro';
 import CrossPlatformBanner from '@/components/CrossPlatformBanner/CrossPlatformBanner.astro';
 import TrustSignals from '@/components/TrustSignals';
@@ -35,6 +36,7 @@ import DuplicateModes from './DuplicateModes.astro';
 import BenchmarkResults from '@/components/BenchmarkResults/BenchmarkResults.astro';
 import Testimonials from '@/components/Testimonials/Testimonials.astro';
 import { DOCUMENT_RENAMER_RESULTS, MAC_SORTER_RESULTS, PDF_RENAMER_RESULTS, SCAN_RENAMER_RESULTS, WINDOWS_SORTER_RESULTS, type BenchmarkTable } from '@/data/benchmarkResults';
+import { getHeroFiles, HERO_SCREENSHOTS } from '@/data/heroShowcase';
 import { getLandingWorkflow } from '@/data/landingWorkflows';
 import { getLocalizedRenamerTest } from '@/i18n/renamerTestsLocalized';
 import { getVideoDemoResults } from '@/i18n/renameVideosLocalized';
@@ -71,7 +73,6 @@ const {
   h1,
   h1Accent,
   definitionText,
-  showcaseSlides,
   faqItems,
   relatedBlogPosts,
   relatedPages,
@@ -95,13 +96,14 @@ const resolvedContextualGuideLink = localizedProps.localizedContextualGuideLink
 // English-only answers stay off localized pages unless a translation is provided.
 const resolvedDirectAnswerSection = pageCopy?.directAnswerSection
   ?? (currentLocale === DEFAULT_LOCALE ? directAnswerSection : undefined);
-const heroSlides = pageCopy?.showcaseSlides ?? (currentLocale === DEFAULT_LOCALE ? showcaseSlides : currentCopy.home.showcaseSlides);
 const breadcrumbItems = [
   { label: currentLocale === DEFAULT_LOCALE ? 'Home' : 'Zush', href: getLocalizedPath('/', currentLocale) },
   { label: pageCopy?.h1 ?? h1 },
 ];
 const pdfDeepDive = getPdfDeepDiveCopy(currentLocale);
 const { route: currentRoute } = stripLocaleFromPath(Astro.url.pathname);
+const heroFiles = getHeroFiles(currentRoute, currentLocale);
+const heroScreenshot = HERO_SCREENSHOTS[currentRoute];
 // The German scan landing has its own text; the shared PDF block would repeat /de/rename-pdf-with-ai.
 const shouldRenderPdfDeepDive = category === 'pdf'
   && !(currentLocale !== DEFAULT_LOCALE && currentRoute === '/rename-scanned-documents');
@@ -202,7 +204,7 @@ const relatedPageTitle = (href: string, fallback: string) =>
       title={pageCopy?.h1 ?? h1}
       titleAccent={pageCopy?.accent ?? h1Accent}
       subtitle={pageCopy?.definitionText ?? definitionText}
-      slides={heroSlides}
+      files={heroFiles}
       compactTopSpacing
       buyLabel={currentCopy.home.buyPro}
       downloadLabel={taskExample ? 'Try free — 50 renames' : currentCopy.header.download}
@@ -215,7 +217,9 @@ const relatedPageTitle = (href: string, fallback: string) =>
       microsoftStoreRatedOnLabel={MICROSOFT_STORE_RATED_ON_LABELS[currentLocale]}
       microsoftStoreRatingAriaLabel={MICROSOFT_STORE_RATING_ARIA_LABELS[currentLocale]}
       client:visible
-    />
+    >
+      {heroScreenshot && <ThemedScreenshot id={heroScreenshot.id} alt={heroScreenshot.alt} zoom sizes='(max-width: 768px) calc(135vw - 54px), 780px' />}
+    </Hero>
   )}
 
   {taskExample && !(currentLocale === DEFAULT_LOCALE && ['/rename-pdf-with-ai', '/rename-audio-with-ai'].includes(currentRoute)) && <RenameTaskExample example={taskExample} />}

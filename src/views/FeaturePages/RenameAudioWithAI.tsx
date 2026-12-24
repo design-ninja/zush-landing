@@ -78,28 +78,6 @@ const RenameAudioWithAI = () => (
     category="audio"
     definitionTitle="What Is AI Audio Renaming?"
     definitionText="Rename audio with AI using Zush to replace generic track, memo, interview, podcast, and meeting filenames with searchable names based on metadata, recognition, and transcript context. Zush renames files in place, with optional AI folder sorting."
-    showcaseSlides={[
-      {
-        files: [
-          { before: 'track_01_final.mp3', after: 'Lo-Fi Piano Loop 92BPM.mp3', type: 'audio' },
-          { before: 'voice_memo_042.m4a', after: 'Client Discovery Call.m4a', type: 'audio' },
-          { before: 'podcast_cut_003.wav', after: 'Product Roadmap Interview.wav', type: 'audio' },
-          { before: 'field_rec_18.flac', after: 'Rainy Street Ambience.flac', type: 'audio' },
-          { before: 'jingle_v2.ogg', after: 'Brand Launch Jingle.ogg', type: 'audio' },
-          { before: 'webinar_audio.webm', after: 'Onboarding Webinar Q&A.webm', type: 'audio' },
-        ],
-      },
-      {
-        files: [
-          { before: 'meeting_audio_2026-04-09.mpga', after: 'Acme Contract Review Call.mpga', type: 'audio' },
-          { before: 'demo_bounce_07.mp3', after: 'Synth Bass Demo 124BPM.mp3', type: 'audio' },
-          { before: 'interview_take2.m4a', after: 'Founder Interview AI Workflow.m4a', type: 'audio' },
-          { before: 'session_export.wav', after: 'Guitar Chorus Stem.wav', type: 'audio' },
-          { before: 'lecture_clip.flac', after: 'Design Systems Lecture Clip.flac', type: 'audio' },
-          { before: 'support_call.ogg', after: 'Billing Support Escalation.ogg', type: 'audio' },
-        ],
-      },
-    ]}
     faqItems={faqItems}
     relatedPages={[
       { title: 'Rename Videos with AI', href: '/rename-videos-with-ai' },

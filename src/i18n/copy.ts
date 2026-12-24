@@ -1,13 +1,12 @@
 import { ORGANIZATION_FEATURES } from './organizationFeatures';
 import { LOCALIZED_TOUR_EXTRAS } from './tourItems';
 import type { Locale, LocalizedRoute } from '@/i18n/config';
-import { AI_FILE_SORTER_LOCALIZED, buildAiFileSorterSlides } from '@/i18n/aiFileSorterLocalized';
+import { AI_FILE_SORTER_LOCALIZED } from '@/i18n/aiFileSorterLocalized';
 import { AI_FILE_ORGANIZER_LOCALIZED } from '@/i18n/aiFileOrganizerLocalized';
 import { RENAME_VIDEOS_LOCALIZED } from '@/i18n/renameVideosLocalized';
 import { HOME_FAQ_DATA } from '@/data/homeFaq';
 import { VIDEO_PREVIEW_IMAGES } from '@/data/videoPreviewImages';
 import type { Slide } from '@/components/FileShowcase';
-import { SCAN_SHOWCASE_SLIDES } from '@/data/scanShowcase';
 import { PRO_PRICING, PRO_PRICING_SUMMARY } from '@/constants/pricing';
 
 export interface FAQCopyItem {
@@ -402,7 +401,6 @@ export interface FeatureCopy {
   relatedToolsTitle: string;
   relatedGuidesTitle: string;
   faqTitle: string;
-  showcaseSlides?: Slide[];
   directAnswerSection?: {
     heading: string;
     answer: string;
@@ -3938,7 +3936,6 @@ const COPY: Record<Locale, LocaleCopy> = {
         faqTitle: 'Häufig gestellte Fragen',
         relatedToolsTitle: 'Verwandte Tools',
         relatedGuidesTitle: 'Verwandte Anleitungen',
-        showcaseSlides: SCAN_SHOWCASE_SLIDES,
         faqItems: [
           {
             question: 'Wie benenne ich gescannte Dokumente automatisch um?',
@@ -4895,7 +4892,6 @@ export function getCopy(locale: Locale): LocaleCopy {
           relatedToolsTitle: sorter.relatedToolsTitle,
           relatedGuidesTitle: sorter.relatedGuidesTitle,
           directAnswerSection: sorter.directAnswerSection,
-          showcaseSlides: buildAiFileSorterSlides(sorter.showcase),
         },
       },
       seo: { ...copy.seo, '/ai-file-sorter': sorter.seo, ...(organizer && { '/ai-file-organizer': organizer.seo }) },

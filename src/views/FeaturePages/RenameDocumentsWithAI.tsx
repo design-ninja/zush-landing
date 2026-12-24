@@ -128,38 +128,6 @@ const RenameDocumentsWithAI = () => (
         },
       ],
     }}
-    showcaseSlides={[
-      {
-        files: [
-          { before: 'book_download.fb2.zip', after: 'The Master and Margarita – Mikhail Bulgakov.fb2.zip', type: 'doc', label: 'FB2.ZIP' },
-          { before: 'Document1.docx', after: 'Project Proposal Acme.docx', type: 'doc' },
-          { before: 'Untitled spreadsheet.xlsx', after: 'Employee Payroll Feb.xlsx', type: 'sheet' },
-          { before: 'presentation_final_v3.key', after: 'Marketing Strategy Q2.key', type: 'slides', label: 'KEY' },
-          { before: 'note.txt', after: 'Meeting Notes Roadmap.txt', type: 'doc' },
-          { before: 'exports.csv', after: 'March Sales Pipeline.csv', type: 'sheet' },
-        ],
-      },
-      {
-        files: [
-          { before: 'unknown_title.epub', after: 'Pride and Prejudice – Jane Austen.epub', type: 'doc', label: 'EPUB' },
-          { before: 'meeting_notes.docx', after: 'Q1 Board Meeting Notes.docx', type: 'doc' },
-          { before: 'budget_v2.xlsx', after: 'Q2 Marketing Budget.xlsx', type: 'sheet' },
-          { before: 'deck_v12_final.key', after: 'Series A Pitch Deck.key', type: 'slides', label: 'KEY' },
-          { before: 'readme.md', after: 'API Integration Guide.md', type: 'doc' },
-          { before: 'data_export.csv', after: 'Customer Signup Log.csv', type: 'sheet' },
-        ],
-      },
-      {
-        files: [
-          { before: 'policy_draft.docx', after: 'HR Policy Update.docx', type: 'doc' },
-          { before: 'forecast_export.numbers', after: 'Revenue Forecast 2026.numbers', type: 'sheet', label: 'NUM' },
-          { before: 'board_review.pptx', after: 'Q1 Board Deck.pptx', type: 'slides' },
-          { before: 'transcript.txt', after: 'Interview Transcript Raw.txt', type: 'doc' },
-          { before: 'metrics.json', after: 'User Analytics Export.json', type: 'doc' },
-          { before: 'sales-kickoff.pptx', after: 'Sales Kickoff Slides.pptx', type: 'slides' },
-        ],
-      },
-    ]}
     faqItems={faqItems}
     relatedPages={[
       { title: 'Rename PDFs with AI', href: '/rename-pdf-with-ai' },

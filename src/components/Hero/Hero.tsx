@@ -2,7 +2,7 @@ import { useMicrosoftStoreCampaign } from "@/hooks/useMicrosoftStoreCampaign";
 import { withMicrosoftStoreCampaign } from "@/utils/microsoftStoreCampaign";
 import { Fragment, useState, type ReactNode } from "react";
 import FileShowcase from "../FileShowcase";
-import type { Slide } from "../FileShowcase";
+import type { ShowcaseFile } from "../FileShowcase";
 import DownloadButton from "../DownloadButton";
 import Heading from "../Heading";
 import StarRating from "../StarRating";
@@ -20,7 +20,10 @@ interface HeroProps {
   titleHighlight?: string;
   subtitle?: string;
   subtitleHighlights?: string[];
-  slides?: Slide[];
+  /** File cards beside the intro. */
+  files?: ShowcaseFile[];
+  /** Media shown beside the intro instead of file cards, such as an app screenshot. */
+  children?: ReactNode;
   as?: "section" | "header";
   /**
    * Drops the showcase column and centers the intro. Pages using this render
@@ -108,7 +111,8 @@ const Hero = ({
   titleHighlight,
   subtitle,
   subtitleHighlights = [],
-  slides,
+  files,
+  children,
   as: Tag = "section",
   centered = false,
   natureBackground = false,
@@ -310,11 +314,11 @@ const Hero = ({
           </div>
         </div>
 
-        {!centered && (
+        {!centered && (files || children) && (
           <div
             className={`${styles.Hero__ShowcaseWrapper} ${styles.Hero__ShowcaseMotion}`}
           >
-            <FileShowcase slides={slides} />
+            {files ? <FileShowcase files={files} /> : children}
           </div>
         )}
       </div>

@@ -1,12 +1,11 @@
 import FeatureLandingPage from '@/components/FeatureLandingPage';
-import { SCREENSHOT_PREVIEW_IMAGES } from '@/data/screenshotPreviewImages';
 import { buildFeaturePageJsonLd } from '@/utils/jsonLd';
 
 const faqItems = [
   {
     question: 'How do I automatically rename screenshots on Mac and Windows with AI?',
     answer:
-      'Use Zush on macOS 15+ or Windows 10/11 and enable folder monitoring on your Screenshots folder (macOS Desktop/Screenshots or Windows Pictures\\Screenshots). Zush uses AI vision to read the visible app, UI, error message, or page and replaces timestamp names like Screenshot 2026-09-01.png in about 2 seconds per file, with full Rename History undo. You get 50 free renames with no account required, plus optional offline AI via Ollama or LM Studio.',
+      'Use Zush on macOS 15+ or Windows 10/11 and enable folder monitoring on your Screenshots folder (macOS Desktop/Screenshots or Windows Pictures\Screenshots). Zush uses AI vision to read the visible app, UI, error message, or page and replaces timestamp names like Screenshot 2026-09-01.png in about 2 seconds per file, with full Rename History undo. You get 50 free renames with no account required, plus optional offline AI via Ollama or LM Studio.',
   },
   {
     question: 'What does an AI screenshot renamer do?',
@@ -16,7 +15,7 @@ const faqItems = [
   {
     question: 'Can Zush automatically rename Snipping Tool and macOS screenshots?',
     answer:
-      'Yes. Point folder monitoring at Pictures\\Screenshots on Windows, the macOS Screenshots folder, Downloads, or another capture folder. Zush names each new screenshot from what it shows and keeps the change in rename history.',
+      'Yes. Point folder monitoring at Pictures\Screenshots on Windows, the macOS Screenshots folder, Downloads, or another capture folder. Zush names each new screenshot from what it shows and keeps the change in rename history.',
   },
   {
     question: 'Can Zush automatically rename screenshots as I take them?',
@@ -87,46 +86,14 @@ const RenameScreenshotsWithAI = () => (
     h1Accent="Rename Screenshots"
     category="screenshot"
     definitionTitle="What Is AI Screenshot Renaming?"
-    definitionText="Zush is an AI screenshot renamer for Mac and Windows that replaces generic timestamp names with searchable titles based on the visible app, page, error, chart, or conversation. Batch rename an existing screenshot archive or monitor macOS Screenshots and Windows Pictures\\Screenshots automatically—50 free renames, preview and undo, cloud or offline AI."
-    showcaseSlides={[
-      {
-        files: [
-          { before: 'Screenshot 2026-03-15.png', after: 'Slack Design Feedback Thread.png', img: SCREENSHOT_PREVIEW_IMAGES.slackDesignFeedbackThread, type: 'image' },
-          { before: 'Screenshot 2026-03-18.png', after: 'Figma Checkout Mobile Wireframe.png', img: SCREENSHOT_PREVIEW_IMAGES.figmaCheckoutMobileWireframe, type: 'image' },
-          { before: 'Screenshot 2026-03-20.png', after: 'VS Code TypeScript Build Error.png', img: SCREENSHOT_PREVIEW_IMAGES.vsCodeTypescriptBuildError, type: 'image' },
-          { before: 'Screenshot 2026-03-21.png', after: 'Stripe Monthly Revenue Dashboard.png', img: SCREENSHOT_PREVIEW_IMAGES.stripeMonthlyRevenueDashboard, type: 'image' },
-          { before: 'Screenshot 2026-03-22.png', after: 'Linear Sprint Backlog Board.png', img: SCREENSHOT_PREVIEW_IMAGES.linearSprintBacklogBoard, type: 'image' },
-          { before: 'Screenshot 2026-03-23.png', after: 'Safari Competitor Pricing Page.png', img: SCREENSHOT_PREVIEW_IMAGES.safariCompetitorPricingPage, type: 'image' },
-        ],
-      },
-      {
-        files: [
-          { before: 'Screenshot 2026-02-10.png', after: 'Notion Product Roadmap Table.png', img: SCREENSHOT_PREVIEW_IMAGES.notionProductRoadmapTable, type: 'image' },
-          { before: 'Screenshot 2026-02-12.png', after: 'GitHub Pull Request Review Comments.png', img: SCREENSHOT_PREVIEW_IMAGES.githubPullRequestReviewComments, type: 'image' },
-          { before: 'Screenshot 2026-02-15.png', after: 'Google Analytics Traffic Sources.png', img: SCREENSHOT_PREVIEW_IMAGES.googleAnalyticsTrafficSources, type: 'image' },
-          { before: 'Screenshot 2026-02-18.png', after: 'Xcode Simulator Layout Bug.png', img: SCREENSHOT_PREVIEW_IMAGES.xcodeSimulatorLayoutBug, type: 'image' },
-          { before: 'Screenshot 2026-02-20.png', after: 'Zoom Meeting Shared Roadmap.png', img: SCREENSHOT_PREVIEW_IMAGES.zoomMeetingSharedRoadmap, type: 'image' },
-          { before: 'Screenshot 2026-02-25.png', after: 'Apple Notes Research Checklist.png', img: SCREENSHOT_PREVIEW_IMAGES.appleNotesResearchChecklist, type: 'image' },
-        ],
-      },
-      {
-        files: [
-          { before: 'Screenshot 2026-01-04.png', after: 'Maps Restaurant Directions.png', img: SCREENSHOT_PREVIEW_IMAGES.mapsRestaurantDirections, type: 'image' },
-          { before: 'Screenshot 2026-01-07.png', after: 'System Settings Display Options.png', img: SCREENSHOT_PREVIEW_IMAGES.systemSettingsDisplayOptions, type: 'image' },
-          { before: 'Screenshot 2026-01-10.png', after: 'Gmail Invoice Search Results.png', img: SCREENSHOT_PREVIEW_IMAGES.gmailInvoiceSearchResults, type: 'image' },
-          { before: 'Screenshot 2026-01-14.png', after: 'Calendar Launch Timeline Week.png', img: SCREENSHOT_PREVIEW_IMAGES.calendarLaunchTimelineWeek, type: 'image' },
-          { before: 'Screenshot 2026-01-18.png', after: 'Docs Proposal Comment Thread.png', img: SCREENSHOT_PREVIEW_IMAGES.docsProposalCommentThread, type: 'image' },
-          { before: 'Screenshot 2026-01-22.png', after: 'Terminal Deploy Error Log.png', img: SCREENSHOT_PREVIEW_IMAGES.terminalDeployErrorLog, type: 'image' },
-        ],
-      },
-    ]}
+    definitionText="Zush is an AI screenshot renamer for Mac and Windows that replaces generic timestamp names with searchable titles based on the visible app, page, error, chart, or conversation. Batch rename an existing screenshot archive or monitor macOS Screenshots and Windows Pictures\Screenshots automatically—50 free renames, preview and undo, cloud or offline AI."
     faqItems={faqItems}
     directAnswerSection={{
       heading: 'How does automatic screenshot renaming work?',
       answer:
         'Zush watches the folder where screenshots arrive, reads the visible content of each image, and proposes a descriptive filename. You can review names before applying a batch and undo any rename from history.',
       steps: [
-        'Add Pictures\\Screenshots, the macOS Screenshots folder, Downloads, or an existing screenshot archive.',
+        'Add Pictures\Screenshots, the macOS Screenshots folder, Downloads, or an existing screenshot archive.',
         'Choose a template and let Zush identify the app, page, error, chart, or conversation shown.',
         'Review the proposed names, apply the batch, and keep folder monitoring on for new captures.',
       ],

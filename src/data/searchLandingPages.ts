@@ -1,5 +1,4 @@
 import type { FeatureLandingPageProps } from '@/components/FeatureLandingPage';
-import { SCAN_SHOWCASE_SLIDES } from './scanShowcase';
 import { APP_CONFIG, SUPPORTED_FORMAT_COUNT } from '@/constants';
 import { buildFeaturePageJsonLd } from '@/utils/jsonLd';
 
@@ -16,52 +15,6 @@ type SearchLandingSlug =
   | 'for-legal'
   | 'remove-duplicate-files'
   | 'mcp';
-
-const invoiceSlides: FeatureLandingPageProps['showcaseSlides'] = [
-  {
-    files: [
-      { before: 'download (7).pdf', after: 'Cloudflare – 2026-06 – Invoice.pdf', type: 'pdf' },
-      { before: 'INV-00921.pdf', after: 'Figma – 2026-06 – Invoice.pdf', type: 'pdf' },
-      { before: 'scan_0042.pdf', after: 'AWS – 2026-05 – Invoice.pdf', type: 'pdf' },
-      { before: 'statement_final.pdf', after: 'Adobe – 2026-06 – Invoice.pdf', type: 'pdf' },
-      { before: 'document (3).pdf', after: 'Notion – 2026-06 – Invoice.pdf', type: 'pdf' },
-      { before: 'inv.pdf', after: 'Vercel – 2026-06 – Invoice.pdf', type: 'pdf' },
-    ],
-  },
-  {
-    files: [
-      { before: 'download (2).pdf', after: '2026-06 – Linear – 96 USD.pdf', type: 'pdf' },
-      { before: 'bill.pdf', after: '2026-06 – GitHub – 21 USD.pdf', type: 'pdf' },
-      { before: 'scan_0110.pdf', after: '2026-05 – Rippling – 1,204 USD.pdf', type: 'pdf' },
-      { before: 'receipt.pdf', after: '2026-06 – Slack – 187 USD.pdf', type: 'pdf' },
-      { before: 'invoice_copy.pdf', after: '2026-06 – Datadog – 340 USD.pdf', type: 'pdf' },
-      { before: 'doc.pdf', after: '2026-06 – Zoom – 45 USD.pdf', type: 'pdf' },
-    ],
-  },
-];
-
-const receiptSlides: FeatureLandingPageProps['showcaseSlides'] = [
-  {
-    files: [
-      { before: 'IMG_2041.jpg', after: 'Whole Foods – 2026-06-03 Receipt.jpg', type: 'image' },
-      { before: 'IMG_2042.HEIC', after: 'Shell Gas – 2026-06-04 Receipt.heic', type: 'image' },
-      { before: 'scan_receipt.pdf', after: 'Amazon – 2026-06-01 Receipt.pdf', type: 'pdf' },
-      { before: 'photo.jpg', after: 'Home Depot – 2026-06-05 Receipt.jpg', type: 'image' },
-      { before: 'receipt_email.pdf', after: 'Uber – 2026-06-02 Receipt.pdf', type: 'pdf' },
-      { before: 'IMG_2050.jpg', after: 'Starbucks – 2026-06-06 Receipt.jpg', type: 'image' },
-    ],
-  },
-  {
-    files: [
-      { before: 'IMG_3011.jpg', after: '2026-06-03 – Office Supplies – 42 USD.jpg', type: 'image' },
-      { before: 'doc.pdf', after: '2026-06-04 – Software – 120 USD.pdf', type: 'pdf' },
-      { before: 'IMG_3020.HEIC', after: '2026-06-05 – Travel – 380 USD.heic', type: 'image' },
-      { before: 'scan.pdf', after: '2026-06-06 – Meals – 64 USD.pdf', type: 'pdf' },
-      { before: 'receipt (2).jpg', after: '2026-06-07 – Parking – 18 USD.jpg', type: 'image' },
-      { before: 'IMG_3033.jpg', after: '2026-06-08 – Hardware – 240 USD.jpg', type: 'image' },
-    ],
-  },
-];
 
 const scannedDocumentFaq = [
   {
@@ -101,29 +54,6 @@ const scannedDocumentFaq = [
   },
 ];
 
-const accountantSlides: FeatureLandingPageProps['showcaseSlides'] = [
-  {
-    files: [
-      { before: 'download (7).pdf', after: '2026-06-12 – Acme Supply – INV-10234 – 1,204 USD.pdf', type: 'pdf' },
-      { before: 'Scan0001.pdf', after: '2026-06-03 – Cloudflare – CF-88112 – 96 USD.pdf', type: 'pdf' },
-      { before: 'IMG_2041.jpg', after: '2026-06-03 – Whole Foods – 84 USD – Meals.jpg', type: 'image' },
-      { before: 'statement_final.pdf', after: '2026-05-31 – Bank Statement – First National.pdf', type: 'pdf' },
-      { before: 'attachment (3).pdf', after: '2026-06-05 – Payroll Report – May.pdf', type: 'pdf' },
-      { before: 'doc.pdf', after: '2026-06-08 – W-9 – Rivera Consulting.pdf', type: 'pdf' },
-    ],
-  },
-  {
-    files: [
-      { before: 'Scan_0042.pdf', after: 'Vertex GmbH – 2026-06 – INV-0088 – PAID.pdf', type: 'pdf' },
-      { before: 'Scan_0043.pdf', after: 'Meridian LLC – 2026-06 – INV-0089 – SENT.pdf', type: 'pdf' },
-      { before: 'receipt_email.pdf', after: '2026-06-02 – Uber – 34 USD – Travel.pdf', type: 'pdf' },
-      { before: 'export (1).xlsx', after: '2026-Q2 – Expense Summary – Vertex.xlsx', type: 'sheet' },
-      { before: 'scan.pdf', after: '2026-06-10 – 1099-NEC – Rivera Consulting.pdf', type: 'pdf' },
-      { before: 'bill.pdf', after: '2026-06-04 – Utility – Electric – 210 USD.pdf', type: 'pdf' },
-    ],
-  },
-];
-
 const accountantFaq = [
   {
     question: 'How does Zush help accountants and bookkeepers?',
@@ -152,29 +82,6 @@ const accountantFaq = [
   },
 ];
 
-const legalSlides: FeatureLandingPageProps['showcaseSlides'] = [
-  {
-    files: [
-      { before: 'Document(1).pdf', after: '2026-0142 – 2026-05-29 – Answer – Meridian LLC.pdf', type: 'pdf' },
-      { before: 'Scan_0042.pdf', after: '2026-0142 – 2026-03-02 – Engagement Letter – Vertex.pdf', type: 'pdf' },
-      { before: 'download (3).pdf', after: '2026-0142 – 2026-05-06 – Complaint – SDNY.pdf', type: 'pdf' },
-      { before: 'Agreement (clean).docx', after: '2026-0142 – 2026-06-11 – Settlement – Meridian.docx', type: 'doc' },
-      { before: 'scan.pdf', after: '2026-0158 – 2026-06-01 – NDA – Executed – Northwind.pdf', type: 'pdf' },
-      { before: 'attachment.pdf', after: '2026-0158 – 2026-06-04 – Motion – Continuance.pdf', type: 'pdf' },
-    ],
-  },
-  {
-    files: [
-      { before: 'efiling_conf_88213.pdf', after: '2026-0158 – 2026-06-09 – Filing Receipt – SDNY.pdf', type: 'pdf' },
-      { before: 'ltr_draft_final2.docx', after: '2026-0142 – 2026-06-10 – Demand Letter – v03.docx', type: 'doc' },
-      { before: 'Scan_0044.pdf', after: '2026-0158 – 2026-06-11 – Exhibit B – Invoice Set.pdf', type: 'pdf' },
-      { before: 'doc (7).pdf', after: '2026-0142 – 2026-06-12 – Order – Discovery.pdf', type: 'pdf' },
-      { before: 'notes_meeting.docx', after: '2026-0142 – 2026-06-12 – Memo – Deposition Prep.docx', type: 'doc' },
-      { before: 'Scan_0048.pdf', after: '2026-0158 – 2026-06-13 – Correspondence – Counsel.pdf', type: 'pdf' },
-    ],
-  },
-];
-
 const legalFaq = [
   {
     question: 'How does Zush name legal documents?',
@@ -200,29 +107,6 @@ const legalFaq = [
     question: 'Does Zush handle Word documents and drafts, not just PDFs?',
     answer:
       'Yes. Zush reads DOCX and other Office and iWork formats as well as PDFs and scans, so counterparty drafts like "Agreement (clean).docx" get proper matter-date-type names alongside filed PDFs.',
-  },
-];
-
-const sharedSlides: FeatureLandingPageProps['showcaseSlides'] = [
-  {
-    files: [
-      { before: 'IMG_4382.HEIC', after: 'Golden Retriever Park.heic', img: '/images/examples/dog.jpg', type: 'image' },
-      { before: 'Screenshot 2026-03-23.png', after: 'Figma Checkout Flow.png', img: '/images/examples/workspace.jpg', type: 'image' },
-      { before: 'scan_0042.pdf', after: 'Apartment Lease 2026.pdf', type: 'pdf' },
-      { before: 'meeting_notes_FINAL.docx', after: 'Client Discovery Notes.docx', type: 'doc' },
-      { before: 'demo_take_02.mov', after: 'Settings Sidebar Walkthrough.mov', type: 'video' },
-      { before: 'track_01_final.mp3', after: 'Lo-Fi Piano Loop 92BPM.mp3', type: 'audio' },
-    ],
-  },
-  {
-    files: [
-      { before: 'download (7).pdf', after: 'Cloudflare Invoice December.pdf', type: 'pdf' },
-      { before: 'DSC_0093.NEF', after: 'Mountain Sunrise Fog.nef', img: '/images/examples/mountain.jpg', type: 'image' },
-      { before: 'checkout-flow.fig', after: 'Mobile Checkout Flow.fig', type: 'design', label: 'FIG' },
-      { before: 'Untitled.xlsx', after: 'Employee Onboarding Checklist.xlsx', type: 'sheet' },
-      { before: 'voice_memo_042.m4a', after: 'Client Discovery Call.m4a', type: 'audio' },
-      { before: 'Screen Recording.mov', after: 'Dashboard Error Recording.mov', type: 'video' },
-    ],
   },
 ];
 
@@ -357,29 +241,6 @@ const fileOrganizerFaq = [
 
 // Folder paths in `after` show where the file lands inside the chosen destination.
 // Nested folders (for example year/month) come from explicit Folder rules.
-const fileSorterSlides: FeatureLandingPageProps['showcaseSlides'] = [
-  {
-    files: [
-      { before: 'download (7).pdf', after: 'Invoices/Cloudflare – 2026-06 – Invoice.pdf', type: 'pdf' },
-      { before: 'IMG_2041.HEIC', after: 'Receipts/Whole Foods – 2026-06-03.heic', type: 'image' },
-      { before: 'Screenshot 2026-06-12.png', after: 'Screenshots/Stripe Revenue Dashboard.png', img: '/images/examples/workspace.jpg', type: 'image' },
-      { before: 'Scan0001.pdf', after: 'Contracts/Lease Agreement – 12 Main St.pdf', type: 'pdf' },
-      { before: 'IMG_5501.MOV', after: 'Videos/Beach Sunset Drone Shot.mov', type: 'video' },
-      { before: 'New Recording 14.m4a', after: 'Meetings/Weekly Standup – Q3 Roadmap.m4a', type: 'audio' },
-    ],
-  },
-  {
-    files: [
-      { before: 'INV-00921.pdf', after: 'Figma/2026-06 – Invoice 00921.pdf', type: 'pdf' },
-      { before: 'bill.pdf', after: 'GitHub/2026-06 – Invoice.pdf', type: 'pdf' },
-      { before: 'scan_0110.pdf', after: 'Rippling/2026-05 – Payroll Invoice.pdf', type: 'pdf' },
-      { before: 'receipt.jpg', after: '2026-06/Uber – Airport Ride.jpg', type: 'image' },
-      { before: 'IMG_3020.HEIC', after: '2026-06/Hilton – Lisbon Stay.heic', type: 'image' },
-      { before: 'doc.pdf', after: '2026-05/Zoom – Annual Plan.pdf', type: 'pdf' },
-    ],
-  },
-];
-
 const fileSorterFaq = [
   {
     question: 'What is an AI file sorter?',
@@ -575,29 +436,6 @@ const mcpFaq = [
   },
 ];
 
-const duplicateSlides: FeatureLandingPageProps['showcaseSlides'] = [
-  {
-    files: [
-      { before: 'scan_0041 (1).pdf', after: 'Invoice 2026-1047.pdf', type: 'pdf' },
-      { before: 'scan_0041.pdf', after: 'Invoice 2026-1047 DUPLICATE.pdf', type: 'pdf' },
-      { before: 'notes.txt', after: 'Product Sync Meeting Notes.txt', type: 'doc' },
-      { before: 'notes (1).txt', after: 'Product Sync Meeting Notes DUPLICATE.txt', type: 'doc' },
-      { before: 'IMG_2291.png', after: 'Lufthansa Boarding Pass.png', type: 'image' },
-      { before: 'IMG_2291 copy.png', after: 'Lufthansa Boarding Pass DUPLICATE.png', type: 'image' },
-    ],
-  },
-  {
-    files: [
-      { before: 'document(3).pdf', after: 'Residential Rental Agreement.pdf', type: 'pdf' },
-      { before: 'IMG_2886.jpg', after: 'Blue Bottle Coffee Receipt.jpg', type: 'image' },
-      { before: 'download (2).pdf', after: 'Figma 2026-06 Invoice.pdf', type: 'pdf' },
-      { before: 'download (3).pdf', after: 'Figma 2026-06 Invoice DUPLICATE.pdf', type: 'pdf' },
-      { before: 'Scan_0042.pdf', after: 'Acme Supply 2026-06 Invoice.pdf', type: 'pdf' },
-      { before: 'Scan_0042 copy.pdf', after: 'Acme Supply 2026-06 Invoice DUPLICATE.pdf', type: 'pdf' },
-    ],
-  },
-];
-
 const duplicateFaq = [
   {
     question: 'How does Zush decide that two files are duplicates?',
@@ -644,7 +482,6 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
     definitionTitle: 'What Is an AI Batch Rename Tool?',
     definitionText:
       'An AI batch rename tool renames many files in one workflow while giving each file a content-aware name. Zush reads screenshots, photos, PDFs, documents, videos, audio, and design files in mixed folders, then lets you review every name before applying changes.',
-    showcaseSlides: sharedSlides,
     faqItems: batchRenameFaq,
     comparison: {
       eyebrow: 'Batch rename methods compared',
@@ -728,7 +565,6 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
     definitionTitle: 'What Is an Offline AI File Renamer?',
     definitionText:
       'Rename files offline on Mac or Windows with Zush and a local LM Studio or Ollama model. Download and test a vision-capable model first, then preview content-based filenames, apply the batch, and use Rename History to undo changes. Start with 50 free renames shared across all four AI modes.',
-    showcaseSlides: sharedSlides,
     faqItems: offlineRenameFaq,
     relatedPages: [
       { title: 'Offline AI Docs', href: '/docs/offline-ai' },
@@ -779,7 +615,6 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
     definitionTitle: 'What Is an AI File Organizer?',
     definitionText:
       `Zush is an AI file organizer for Mac (macOS 15+) and Windows (10 & 11). It reads each file (PDFs, scans, photos, screenshots, video, and audio: ${SUPPORTED_FORMAT_COUNT} formats), sorts it into folders by content or plain-language rules, and gives it a searchable name in about 2 seconds per file. In our 30-file renamer tests, Zush scored 94.8/100 on Windows (November 2026) and 94.1/100 on Mac (December 2026), and it sorted mixed folders while flagging exact duplicates. You review every name and folder before anything moves, and undo restores both. Start with 50 free AI renames (no account or card); PRO is $10/month or $48 once for up to 3 devices across Zush Cloud AI, BYOK, Ollama, and LM Studio.`,
-    showcaseSlides: sharedSlides,
     faqItems: fileOrganizerFaq,
     comparison: {
       eyebrow: 'AI file organizers compared',
@@ -888,7 +723,6 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
     definitionTitle: 'What Is an AI File Sorter?',
     definitionText:
       'Zush is an AI file sorter for Mac and Windows that automatically organizes messy Downloads, Desktop, and project folders. Describe the folders you want in plain language (up to 5,000 characters), such as “Group invoices by company and receipts by month,” or let Auto group files by content. Zush reads each file, renames it, and moves it into the right folder after you review the plan—with Monitor for newly arriving files, 50 free renames, and full batch undo.',
-    showcaseSlides: fileSorterSlides,
     faqItems: fileSorterFaq,
     comparison: {
       eyebrow: 'File sorters compared',
@@ -994,7 +828,6 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
     definitionTitle: 'Zush vs Hazel: File Details Plus Content',
     definitionText:
       'Hazel is a rule engine for macOS: it watches folders and acts on files by conditions you write, such as name patterns, dates, or kind. Zush works with the same file details. Naming Blocks such as Created Date, Modified Date, Year, Month, Extension, and Original Name build a name from them, Monitor can watch only certain file types (and on Mac, only names that start with a given prefix), and folder rules can sort files by year and month. On top of that, Zush reads what each file contains, so the vendor on an invoice or the subject of a photo can decide the name or folder. You describe folders in plain language, such as “Group invoices by company and receipts by month,” instead of building conditions. Every batch stays in undo history, and Zush runs on Mac and Windows, while Hazel is macOS-only.',
-    showcaseSlides: sharedSlides,
     faqItems: hazelAlternativeFaq,
     directAnswerSection: {
       heading: 'What is the best Hazel alternative?',
@@ -1091,7 +924,6 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
     definitionTitle: 'What Is AI Invoice Renaming?',
     definitionText:
       'Zush reads text and scanned invoice PDFs, extracts fields such as vendor, date, invoice number, and amount, then applies your naming template. For example, "download (7).pdf" can become "2026-07-18 – Cloudflare – INV-1042 – 249 USD.pdf".',
-    showcaseSlides: invoiceSlides,
     faqItems: invoiceRenameFaq,
     relatedPages: [
       { title: 'Zush for Accountants and Bookkeepers', href: '/for-accountants' },
@@ -1159,7 +991,6 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
     definitionTitle: 'What Is AI Receipt Renaming?',
     definitionText:
       'AI receipt renaming turns IMG_2041.jpg into "Whole Foods – 2026-06-03 Receipt", pulling the store, date, and amount from receipt photos and PDFs.',
-    showcaseSlides: receiptSlides,
     faqItems: receiptRenameFaq,
     directAnswerSection: {
       heading: 'How do I rename receipts so they are easy to find at tax time?',
@@ -1253,7 +1084,6 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
     definitionTitle: 'What Is Automatic Scan Renaming?',
     definitionText:
       'Zush names scanned documents and PDFs automatically on Mac and Windows. It reads each page, finds the document type, party, and date, and turns "doc04512320261113.pdf" into "City Of Riverton Parking Citation 0773415 2026-11-13.pdf". You review the names before they apply. 50 AI renames are free; PRO is $10/month or $48 once.',
-    showcaseSlides: SCAN_SHOWCASE_SLIDES,
     faqItems: scannedDocumentFaq,
     relatedPages: [
       { title: 'Rename PDFs with AI', href: '/rename-pdf-with-ai' },
@@ -1310,7 +1140,6 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
     definitionTitle: 'What Does Zush Do for Accounting Work?',
     definitionText:
       'Zush reads every invoice, receipt, statement, and scan in a client folder and renames it to your convention — "download (7).pdf" becomes "2026-06-12 – Acme Supply – INV-10234 – 1,204 USD" — so reconciliation and close start from folders that are already inventories.',
-    showcaseSlides: accountantSlides,
     faqItems: accountantFaq,
     relatedPages: [
       { title: 'Rename & Organize Invoices with AI', href: '/rename-invoices-with-ai' },
@@ -1367,7 +1196,6 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
     definitionTitle: 'What Does Zush Do for Legal Files?',
     definitionText:
       'Zush reads every filing, contract, draft, and scan, extracts the matter number, date, document type, and party, and names the batch to your convention — so a sorted matter folder reads as the case chronology.',
-    showcaseSlides: legalSlides,
     faqItems: legalFaq,
     relatedPages: [
       { title: 'Rename PDFs with AI', href: '/rename-pdf-with-ai' },
@@ -1423,7 +1251,6 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
     definitionTitle: 'What Is Content-Based Duplicate Detection?',
     definitionText:
       'Zush compares the contents of the files in a batch, so copies are found whatever they are called: "notes (1).txt" and "IMG_2291 copy.png" are matched with their originals by their data, not by the (1) or the word copy. Copies never reach the AI, so they cost nothing, and you decide whether they stay, get marked in the filename, or move to the Trash.',
-    showcaseSlides: duplicateSlides,
     faqItems: duplicateFaq,
     relatedPages: [
       { title: 'Duplicate File Handling Docs', href: '/docs/duplicates' },
@@ -1490,7 +1317,6 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
     definitionTitle: 'What Is Zush MCP?',
     definitionText:
       'Zush MCP is the MCP (Model Context Protocol) server built into the Zush app for Mac and Windows. Connect Claude Desktop, Claude Code CLI, Codex, Antigravity or Gemini CLI with one click, then ask in chat: Zush reads the files, suggests names and folders, creates Templates and finds exact duplicates. The assistant shows you the preview, applies it when you say so, and can undo it from the same chat.',
-    showcaseSlides: sharedSlides,
     faqItems: mcpFaq,
     relatedPages: [
       { title: 'MCP Setup Docs', href: '/docs/mcp' },

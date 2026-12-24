@@ -1,5 +1,4 @@
 import FeatureLandingPage from '@/components/FeatureLandingPage';
-import { VIDEO_PREVIEW_IMAGES } from '@/data/videoPreviewImages';
 import { buildFeaturePageJsonLd } from '@/utils/jsonLd';
 
 const faqItems = [
@@ -88,28 +87,6 @@ const RenameVideosWithAI = () => (
     category="video"
     definitionTitle="What Is AI Video Renaming?"
     definitionText="Rename videos with AI using Zush to replace generic screen recording, camera, and export filenames with searchable names based on sampled frames, visible context, subtitles including tracks inside MKV files, a speech excerpt, and video metadata. Zush renames files in place, with optional AI folder sorting."
-    showcaseSlides={[
-      {
-        files: [
-          { before: 'VID_20260507_184233.mp4', after: 'Dog Training Park Session.mp4', img: VIDEO_PREVIEW_IMAGES.dogTrainingParkSession, type: 'video' },
-          { before: 'gallery_walk_042.mov', after: 'Museum Exhibit Walkthrough.mov', img: VIDEO_PREVIEW_IMAGES.museumExhibitWalkthrough, type: 'video' },
-          { before: 'warmup_final_export.mp4', after: 'Fitness Class Warmup Clip.mp4', img: VIDEO_PREVIEW_IMAGES.fitnessClassWarmupClip, type: 'video' },
-          { before: 'ceremony_cam_b.m4v', after: 'Wedding Ceremony Entrance.m4v', img: VIDEO_PREVIEW_IMAGES.weddingCeremonyEntrance, type: 'video' },
-          { before: 'podcast_cut_001.ts', after: 'Podcast Studio Multicam Cut.ts', img: VIDEO_PREVIEW_IMAGES.podcastStudioMulticamCut, type: 'video' },
-          { before: 'cafe_bts_07.mp4', after: 'Cafe Product Shoot Behind Scenes.mp4', img: VIDEO_PREVIEW_IMAGES.cafeProductShootBehindScenes, type: 'video' },
-        ],
-      },
-      {
-        files: [
-          { before: 'unbox_take_03.mp4', after: 'Product Unboxing Tabletop Shot.mp4', img: VIDEO_PREVIEW_IMAGES.productUnboxingTabletopShot, type: 'video' },
-          { before: 'lecture_recording_12.mov', after: 'Classroom Whiteboard Lecture.mov', img: VIDEO_PREVIEW_IMAGES.classroomWhiteboardLecture, type: 'video' },
-          { before: 'beach_timelapse_v2.mpg', after: 'Travel Beach Sunset Timelapse.mpg', img: VIDEO_PREVIEW_IMAGES.travelBeachSunsetTimelapse, type: 'video' },
-          { before: 'stream_highlight_009.mp4', after: 'Gaming Stream Boss Fight Clip.mp4', img: VIDEO_PREVIEW_IMAGES.gamingStreamBossFightClip, type: 'video' },
-          { before: 'lighting_test_final.mov', after: 'Music Video Lighting Test.mov', img: VIDEO_PREVIEW_IMAGES.musicVideoLightingTest, type: 'video' },
-          { before: 'factory_import_091.m2ts', after: 'Factory Assembly Line Tour.m2ts', img: VIDEO_PREVIEW_IMAGES.factoryTourAssembly, type: 'video' },
-        ],
-      },
-    ]}
     faqItems={faqItems}
     relatedPages={[
       { title: 'Rename Photos with AI', href: '/rename-photos-with-ai' },

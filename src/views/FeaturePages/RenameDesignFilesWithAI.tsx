@@ -72,28 +72,6 @@ const RenameDesignFilesWithAI = () => (
     category="design"
     definitionTitle="What Is AI Design File Renaming?"
     definitionText="Rename design files with AI using Zush to turn generic Sketch, Figma .fig, Adobe Illustrator .ai, and PSD filenames into searchable names based on visual previews and project context."
-    showcaseSlides={[
-      {
-        files: [
-          { before: 'checkout-flow.fig', after: 'Mobile Checkout Flow.fig', type: 'design', label: 'FIG' },
-          { before: 'mockup-v7.sketch', after: 'SaaS Dashboard Mockup.sketch', type: 'design', label: 'SKETCH' },
-          { before: 'logo.ai', after: 'Acme Logo Concepts.ai', type: 'design', label: 'AI' },
-          { before: 'hero-final.psd', after: 'Landing Hero Composition.psd', type: 'design', label: 'PSD' },
-          { before: 'settings-artboards.fig', after: 'Settings Flow Artboards.fig', type: 'design', label: 'FIG' },
-          { before: 'campaign-template.psd', after: 'Spring Campaign Social Template.psd', type: 'design', label: 'PSD' },
-        ],
-      },
-      {
-        files: [
-          { before: 'wireframe_copy.sketch', after: 'Onboarding Wireframe Set.sketch', type: 'design', label: 'SKETCH' },
-          { before: 'brand-assets.ai', after: 'Brand Icon Asset Sheet.ai', type: 'design', label: 'AI' },
-          { before: 'design-system.fig', after: 'Design System Components.fig', type: 'design', label: 'FIG' },
-          { before: 'ad-creative-final.psd', after: 'Product Launch Ad Creative.psd', type: 'design', label: 'PSD' },
-          { before: 'profile-redesign.fig', after: 'User Profile Redesign.fig', type: 'design', label: 'FIG' },
-          { before: 'presentation-cover.ai', after: 'Investor Deck Cover Art.ai', type: 'design', label: 'AI' },
-        ],
-      },
-    ]}
     directAnswerSection={{
       heading: 'How do I rename design files without breaking linked assets?',
       answer:
