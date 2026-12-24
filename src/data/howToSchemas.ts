@@ -294,7 +294,7 @@ export const HOW_TO_SCHEMAS: Record<string, HowToData> = {
     ],
   },
   'rename-scanned-documents-automatically': {
-    name: 'How to Rename Scanned Documents Automatically',
+    name: 'How to Set Up a Scanner Folder with Readable Filenames',
     description:
       'Use Zush on Mac or Windows to read scans with AI vision, apply a document-type naming convention, review the batch, and monitor the scanner folder.',
     totalTime: 'PT10M',

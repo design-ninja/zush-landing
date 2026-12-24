@@ -247,9 +247,9 @@ const ROUTE_META: Record<string, RouteSeoMeta> = {
       'AI file renamer for real estate, real estate file organization, rename real estate documents, property transaction file naming, organize closing documents, rename DocuSign files, real estate document renamer, property file naming software',
   },
   '/rename-scanned-documents': {
-    title: 'How to Rename Scanned Documents Automatically | Zush',
+    title: 'How to Rename Scanned Documents and PDFs by Content | Zush',
     description:
-      'Turn Scan0001.pdf into a searchable filename. Zush reads each scan with AI vision — no OCR pass — and names it by document type, party, and date. Mac & Windows.',
+      'Turn Scan0001.pdf into a searchable filename. Zush reads each scanned PDF and names it by document type, party, and date. Mac & Windows, 50 free renames.',
     robots: 'index, follow',
     ogType: 'website',
     keywords:

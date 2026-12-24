@@ -105,7 +105,13 @@ const scannedDocumentFaq = [
     question: 'What about sensitive scans like medical or financial documents?',
     answer:
       'Zush supports private modes: BYOK sends analysis through your own provider account, while LM Studio and Ollama keep supported analysis on your device and work offline after setup. Filenames and folder structures always stay local.',
-  },  {
+  },
+  {
+    question: 'Can Zush sort renamed scans into folders?',
+    answer:
+      'Yes. Turn on folder sorting and Zush groups the scans by content, or follows a rule you write in plain language, such as one folder per company. You review the new names and folders together before anything moves, and undo restores both.',
+  },
+  {
     question: 'How do I rename a scanned PDF on Windows?',
     answer:
       'File Explorer only renames one file at a time by hand. In Zush for Windows 10 and 11, add the scanned PDFs or assign a Template to the folder your scanner saves into. Zush reads each page image, proposes a name from the document type, party, and date, and applies it after you review the batch.',
@@ -1263,12 +1269,12 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
     }),
   },
   'rename-scanned-documents': {
-    h1: 'Rename Scanned Documents Automatically',
-    h1Accent: 'Scanned Documents',
+    h1: 'Rename Scanned Documents and PDFs by Content',
+    h1Accent: 'Scanned Documents and PDFs',
     category: 'pdf',
     definitionTitle: 'What Is Automatic Scan Renaming?',
     definitionText:
-      'Automatic scan renaming reads each scanned page with AI vision and turns "Scan0001.pdf" into "Acme Supply – 2026-06 – Invoice", using the document type, party, and date it finds on the page — no separate OCR pass required.',
+      'Zush names scanned documents and PDFs automatically on Mac and Windows. It reads each page, finds the document type, party, and date, and turns "doc04512320261113.pdf" into "City Of Riverton Parking Citation 0773415 2026-11-13.pdf". You review the names before they apply. 50 AI renames are free; PRO is $10/month or $48 once.',
     showcaseSlides: scannedDocumentSlides,
     faqItems: scannedDocumentFaq,
     relatedPages: [
@@ -1281,7 +1287,7 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
       { title: 'Naming Blocks Guide', href: '/docs/naming-blocks' },
     ],
     relatedBlogPosts: [
-      { title: 'Rename Scanned Documents Automatically', href: 'rename-scanned-documents-automatically' },
+      { title: 'How to Rename Scans: Scanner Settings, OCR & AI', href: 'rename-scanned-documents-automatically' },
       { title: 'Rename PDF Files Automatically', href: 'rename-pdf-files-automatically' },
       { title: 'How to Automatically Rename Invoices with AI', href: 'automatically-rename-invoices-ai' },
       { title: 'Folder Monitoring for Automatic Renaming', href: 'folder-monitoring-automatic-file-renaming' },
@@ -1306,7 +1312,7 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
       page: {
         pagePath: '/rename-scanned-documents',
         description:
-          'AI scan renamer for Mac and Windows. Zush reads scanned PDFs with AI vision — no OCR pass needed — and names them by document type, party, and date, with folder monitoring and undo.',
+          'AI scan renamer for Mac and Windows. Zush reads scanned PDFs and names them by content: document type, party, and date, with folder monitoring and undo.',
         featureList: [
           'Rename Scan0001.pdf files by what each page actually says',
           'AI vision reads image-only scans without an OCR text layer',
@@ -1395,7 +1401,7 @@ export const SEARCH_LANDING_PAGES: Record<SearchLandingSlug, FeatureLandingPageP
     ],
     relatedBlogPosts: [
       { title: 'Legal File Naming Conventions', href: 'legal-file-naming-conventions' },
-      { title: 'Rename Scanned Documents Automatically', href: 'rename-scanned-documents-automatically' },
+      { title: 'How to Rename Scans: Scanner Settings, OCR & AI', href: 'rename-scanned-documents-automatically' },
       { title: 'Rename PDF Files Automatically', href: 'rename-pdf-files-automatically' },
       { title: 'Cloud AI vs Local AI File Renaming', href: 'cloud-vs-local-ai-file-renaming' },
     ],

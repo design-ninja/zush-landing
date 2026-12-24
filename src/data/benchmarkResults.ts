@@ -157,6 +157,7 @@ export const SCAN_RENAMER_RESULTS: BenchmarkTable = {
     { label: 'How we tested and the block we used', href: '/benchmarks/pdf-ai-renamers-2026-12-17/README.md' },
     { label: 'Test data and PDFs on Zenodo (DOI)', href: PDF_TEST_ARCHIVE.doiUrl },
   ],
+  quote: neatNetTricksQuote(NEAT_NET_TRICKS_REVIEW.scanQuote),
 };
 
 export const DOCUMENT_RENAMER_RESULTS: BenchmarkTable = {
