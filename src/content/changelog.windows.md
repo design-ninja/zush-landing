@@ -1,5 +1,43 @@
 # Changelog
 
+## [3.27.0.0] - 2026-12-26
+
+### Added
+- Ollama setup now suggests models that suit your PC. With an NVIDIA or AMD graphics card that has 12 GB of memory or more, one model names files and another sorts them into folders. Each model has its own download, and you can pick them separately.
+- Work through folders with more than 1,000 files. When a batch is renamed, PRO users can click Add Next to load the following files.
+- Problems that used to go unnoticed, such as settings that weren't saved or a shortcut that is already in use, now show in a small card at the bottom of the window.
+- Screen readers now read the name of every button, list row and setting, and announce status changes.
+
+### Improved
+- Renaming videos is much faster: each file is read once instead of twice, and that happens while you review the names.
+- Numbers you gave your files stay in the new names with offline AI, for example 375a, #5 or the B. in front of a title. Offline AI also gives documents more precise names.
+- Zush names music after a recognized song only when the match is confirmed. The song also fills the Artist, Track Title and Genre blocks when the file has no tags.
+- Text files in older Windows encodings, RTF documents, emails in other character sets and more e-books are now read correctly. Dates in Excel sheets are read as dates, and only real invoices are named as invoices.
+- Pausing Monitor no longer loses files: the ones that were waiting and the ones that arrive meanwhile are processed when you resume.
+- Large batches of big images and videos are sent in parts, and slow uploads are no longer cut off.
+- Ollama models that run in the cloud are marked, and Zush never selects one for you.
+- Adding a folder again skips the files Zush already renamed.
+- Monitor now explains that folder sorting skips files in subfolders.
+- If Claude's settings file is missing, the MCP tab tells you how to create it.
+- Large batches, long Activity lists and numbered files take less work, and slow watched folders no longer delay startup.
+- Crash reports no longer include environment variables or the text Zush was working on.
+
+### Fixed
+- Files on some mounted cloud drives, such as those connected with ExpanDrive, can be renamed again after analysis.
+- Renaming a subfolder of a watched folder no longer makes Monitor process its old files again.
+- If a template's output folder is unavailable, Zush now names the problem, your files keep their suggested names and can be renamed once the folder is back.
+- Files you uncheck in AI Rename stay unchecked, and a failed Regenerate keeps the earlier name.
+- Undo works when the original folder no longer exists.
+- Rename All no longer fails files that Rename with Zush was already renaming.
+- Writing tags into a JPEG keeps the video of a motion photo and the HDR data.
+- Choosing your own API key without adding one no longer sends files to Zush Cloud AI. Zush asks for the key instead.
+- Changes you make while Zush is starting no longer replace your saved settings.
+- A damaged image inside a document no longer stops its offline analysis, and a damaged PDF no longer holds up the files after it.
+- Offline speech recognition works when your Windows user name has letters such as é or ü.
+- Zush no longer closes when another program's File Explorer extension fails in the file dialog, or when you edit a name in the list.
+- If Windows can no longer open your saved PRO access on this PC, Zush now lets you restore it by email.
+
+
 ## [3.26.0.0] - 2026-12-22
 
 ### Added
