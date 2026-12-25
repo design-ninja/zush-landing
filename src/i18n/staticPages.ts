@@ -44,7 +44,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     '/terms-of-service': {
       title: 'Nutzungsbedingungen',
       description: 'Bedingungen für die Nutzung von Zush auf macOS und Windows.',
-      updated: 'Zuletzt aktualisiert: 26. April 2026',
+      updated: 'Zuletzt aktualisiert: 25. Dezember 2026',
       sections: [
         { eyebrow: 'Service', title: 'Beschreibung', body: 'Zush ist ein Desktop-Werkzeug zum Organisieren, Umbenennen und Verwalten von Dateimetadaten mit KI. Dazu gehören Audio-Unterstützung, Templates, Naming Blocks, Stapel-Umbenennung, Ordnerüberwachung, eigene Prompts, BYOK und Offline-KI.' },
         { eyebrow: 'Lizenz', title: 'Nutzung und Zahlungen', body: 'Du erhältst eine persönliche, nicht übertragbare Lizenz. BYOK und Offline-KI sind in FREE mit einem gemeinsamen Limit von 50 Umbenennungen verfügbar. Zush PRO entfernt dieses Limit als Monatsplan oder Einmalkauf. Zahlungen werden über Paddle oder Store-Plattformen abgewickelt.' },
@@ -76,7 +76,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     '/terms-of-service': {
       title: 'Conditions d’utilisation',
       description: 'Conditions d’utilisation de Zush sur macOS et Windows.',
-      updated: 'Dernière mise à jour: 26 avril 2026',
+      updated: 'Dernière mise à jour: 25 décembre 2026',
       sections: [
         { eyebrow: 'Service', title: 'Description', body: 'Zush est un utilitaire desktop pour organiser, renommer et gérer les métadonnées de fichiers avec l’IA: audio, modèles, blocs de nommage, lots, surveillance, prompts personnalisés, BYOK et IA hors ligne.' },
         { eyebrow: 'Licence', title: 'Utilisation et paiements', body: 'Vous recevez une licence personnelle non transférable. BYOK et l’IA hors ligne sont disponibles avec FREE dans la limite partagée de 50 renommages. Zush PRO supprime cette limite en abonnement mensuel ou achat unique. Les paiements sont traités par Paddle ou les stores.' },
@@ -108,7 +108,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     '/terms-of-service': {
       title: 'Termos de serviço',
       description: 'Termos de uso do Zush no macOS e Windows.',
-      updated: 'Última atualização: 26 de abril de 2026',
+      updated: 'Última atualização: 25 de dezembro de 2026',
       sections: [
         { eyebrow: 'Serviço', title: 'Descrição', body: 'Zush é um utilitário desktop para organizar, renomear e gerenciar metadados de arquivos com IA: áudio, modelos, blocos de nomes, lotes, monitoramento, prompts personalizados, BYOK e IA offline.' },
         { eyebrow: 'Licença', title: 'Uso e pagamentos', body: 'Você recebe uma licença pessoal e intransferível. BYOK e IA offline estão disponíveis no FREE com um limite compartilhado de 50 renomeações. O Zush PRO remove esse limite no plano mensal ou na compra única. Pagamentos são processados por Paddle ou lojas.' },
@@ -140,7 +140,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     '/terms-of-service': {
       title: 'Términos de servicio',
       description: 'Términos para usar Zush en macOS y Windows.',
-      updated: 'Última actualización: 26 de abril de 2026',
+      updated: 'Última actualización: 25 de diciembre de 2026',
       sections: [
         { eyebrow: 'Servicio', title: 'Descripción', body: 'Zush es una utilidad de escritorio para organizar, renombrar y gestionar metadatos con IA: audio, plantillas, bloques de nombres, lotes, monitoreo, prompts personalizados, BYOK e IA offline.' },
         { eyebrow: 'Licencia', title: 'Uso y pagos', body: 'Recibes una licencia personal e intransferible. BYOK e IA offline están disponibles en FREE con un límite compartido de 50 renombrados. Zush PRO elimina ese límite con el plan mensual o la compra única. Los pagos se procesan mediante Paddle o tiendas.' },
@@ -172,7 +172,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     '/terms-of-service': {
       title: 'Servicevoorwaarden',
       description: 'Voorwaarden voor het gebruik van Zush op macOS en Windows.',
-      updated: 'Laatst bijgewerkt: 26 april 2026',
+      updated: 'Laatst bijgewerkt: 25 december 2026',
       sections: [
         { eyebrow: 'Service', title: 'Beschrijving', body: 'Zush is een desktoptool om bestanden met AI te organiseren, hernoemen en van metadata te voorzien: audio, templates, Naming Blocks, batches, mapbewaking, eigen prompts, BYOK en offline AI.' },
         { eyebrow: 'Licentie', title: 'Gebruik en betalingen', body: 'Je krijgt een persoonlijke, niet-overdraagbare licentie. BYOK en Offline AI zijn beschikbaar in FREE met een gedeelde limiet van 50 hernoemingen. Zush PRO verwijdert die limiet via een maandplan of eenmalige aankoop. Betalingen lopen via Paddle of stores.' },
@@ -204,7 +204,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     '/terms-of-service': {
       title: 'Termini di servizio',
       description: 'Condizioni per usare Zush su macOS e Windows.',
-      updated: 'Ultimo aggiornamento: 26 aprile 2026',
+      updated: 'Ultimo aggiornamento: 25 dicembre 2026',
       sections: [
         { eyebrow: 'Servizio', title: 'Descrizione', body: 'Zush è un utility desktop per organizzare, rinominare e gestire metadati con IA: audio, modelli, blocchi di nomi, batch, monitoraggio cartelle, prompt personalizzati, BYOK e IA offline.' },
         { eyebrow: 'Licenza', title: 'Uso e pagamenti', body: 'Ricevi una licenza personale non trasferibile. BYOK e IA offline sono disponibili in FREE con un limite condiviso di 50 rinomine. Zush PRO rimuove il limite con un piano mensile o un acquisto unico. I pagamenti sono gestiti da Paddle o dagli store.' },
@@ -236,7 +236,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     '/terms-of-service': {
       title: '利用規約',
       description: 'macOS と Windows で Zush を利用するための条件。',
-      updated: '最終更新: 2026年4月26日',
+      updated: '最終更新: 2026年12月25日',
       sections: [
         { eyebrow: 'サービス', title: '説明', body: 'Zush は AI でファイル名とメタデータを整理するデスクトップツールです。音声、テンプレート、命名ブロック、一括リネーム、フォルダ監視、カスタムプロンプト、BYOK、Offline AI を含みます。' },
         { eyebrow: 'ライセンス', title: '利用と支払い', body: '個人用で譲渡不可のライセンスが付与されます。FREE では BYOK と Offline AI を共通 50 回まで利用できます。月額または買い切りの Zush PRO はこの上限を解除します。支払いは Paddle またはストア経由です。' },
@@ -268,7 +268,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     '/terms-of-service': {
       title: '이용 약관',
       description: 'macOS 및 Windows에서 Zush를 사용하기 위한 조건.',
-      updated: '마지막 업데이트: 2026년 4월 26일',
+      updated: '마지막 업데이트: 2026년 12월 25일',
       sections: [
         { eyebrow: '서비스', title: '설명', body: 'Zush는 AI로 파일 이름과 메타데이터를 정리하는 데스크톱 도구입니다. 오디오, 템플릿, Naming Blocks, 일괄 이름 변경, 폴더 모니터링, 사용자 프롬프트, BYOK, 오프라인 AI를 포함합니다.' },
         { eyebrow: '라이선스', title: '사용 및 결제', body: '개인적이고 양도할 수 없는 라이선스가 제공됩니다. FREE는 BYOK와 오프라인 AI를 공통 50회까지 제공합니다. 월간 또는 일회성 Zush PRO는 이 제한을 제거합니다. 결제는 Paddle 또는 스토어에서 처리됩니다.' },
@@ -300,7 +300,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     '/terms-of-service': {
       title: '服务条款',
       description: '在 macOS 和 Windows 上使用 Zush 的条款。',
-      updated: '最后更新：2026 年 4 月 26 日',
+      updated: '最后更新：2026 年 12 月 25 日',
       sections: [
         { eyebrow: '服务', title: '说明', body: 'Zush 是用 AI 整理、重命名并管理文件元数据的桌面工具，支持音频、模板、命名块、批量重命名、文件夹监控、自定义提示词、BYOK 和离线 AI。' },
         { eyebrow: '许可', title: '使用与付款', body: '你获得个人、不可转让的使用许可。FREE 可在 BYOK 和离线 AI 之间共享 50 次重命名；月付或一次性购买的 Zush PRO 会移除此限制。付款由 Paddle 或应用商店处理。' },

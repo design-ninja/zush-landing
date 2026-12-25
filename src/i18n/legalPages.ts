@@ -101,7 +101,7 @@ Wir können diese Datenschutzerklärung von Zeit zu Zeit aktualisieren. Das Datu
 ### 8. Kontakt
 
 Wenn du Fragen zu dieser Datenschutzerklärung hast, kontaktiere uns bitte unter: [support@zushapp.com](mailto:support@zushapp.com)`,
-    '/terms-of-service': `Willkommen bei Zush. Diese Nutzungsbedingungen ("Bedingungen") regeln deine Nutzung der Zush-Anwendung für macOS und Windows ("Dienst"), bereitgestellt von Kirill Isachenko ("wir", "uns" oder "unser"). Durch Herunterladen, Installieren oder Verwenden von Zush stimmst du diesen Bedingungen zu.
+    '/terms-of-service': `Willkommen bei Zush. Diese Nutzungsbedingungen ("Bedingungen") regeln deine Nutzung der Zush-Anwendungen für macOS und Windows, der Website zushapp.com, der Zush-Backend-Dienste und des Zush-MCP-Servers (zusammen der "Dienst"), bereitgestellt von Kirill Isachenko ("wir", "uns" oder "unser"). Durch Herunterladen, Installieren oder Verwenden von Zush stimmst du diesen Bedingungen zu.
 
 ### 1. Beschreibung des Dienstes
 
@@ -109,7 +109,7 @@ Zush ist ein Desktop-Dienstprogramm für macOS und Windows, das Nutzern hilft, D
 
 ### 2. Softwarelizenz
 
-Wir gewähren dir eine persönliche, nicht ausschließliche, nicht übertragbare, eingeschränkte Lizenz zur Nutzung von Zush auf macOS- oder Windows-Geräten, die dir gehören oder von dir kontrolliert werden, vorbehaltlich dieser Bedingungen.
+Wir gewähren dir eine nicht ausschließliche, nicht übertragbare, widerrufliche, eingeschränkte Lizenz zur Nutzung von Zush für persönliche oder interne geschäftliche Zwecke auf macOS- oder Windows-Geräten, die dir gehören oder von dir kontrolliert werden, vorbehaltlich dieser Bedingungen.
 
 ### 3. Käufe und Zahlungen
 
@@ -159,24 +159,32 @@ Du verpflichtest dich, Folgendes nicht zu tun:
 - die Anwendung rückzuentwickeln, zu dekompilieren oder zu disassemblieren.
 - den Dienst für rechtswidrige Zwecke zu verwenden.
 - unbefugten Zugriff auf unsere Backend-Dienste oder Lizenzsysteme zu versuchen.
+- auf das Zush-Backend anders als über die offiziellen Zush-Anwendungen oder den Zush-MCP-Server zuzugreifen.
+- Prompts, Modellanweisungen oder andere nicht öffentliche Teile des Dienstes zu extrahieren oder dies zu versuchen.
+- den Dienst zu nutzen, um Datensätze für das Training oder die Verbesserung eines konkurrierenden KI-Modells oder Dienstes zu erstellen.
+- Lizenzschlüssel oder Konten an Dritte zu verkaufen, weiterzugeben oder zu übertragen.
 
-### 8. Haftungsbeschränkung
+### 8. Beendigung
+
+Wir können deine Lizenz aussetzen oder beenden, wenn du gegen diese Bedingungen verstößt. Die Abschnitte zu geistigem Eigentum, Haftungsbeschränkung und anwendbarem Recht gelten auch nach der Beendigung weiter.
+
+### 9. Haftungsbeschränkung
 
 SOWEIT GESETZLICH ZULÄSSIG, HAFTET KIRILL ISACHENKO NICHT FÜR INDIREKTE, ZUFÄLLIGE, BESONDERE, FOLGE- ODER STRAFSCHÄDEN, GEWINN- ODER UMSATZVERLUSTE ODER DATENVERLUSTE (EINSCHLIESSLICH DATEIVERLUST ODER -BESCHÄDIGUNG), DIE AUS DEINER NUTZUNG DES DIENSTES ENTSTEHEN.
 
-### 9. Gewährleistungsausschluss
+### 10. Gewährleistungsausschluss
 
 DER DIENST WIRD "WIE BESEHEN" UND "WIE VERFÜGBAR" OHNE GEWÄHRLEISTUNGEN JEGLICHER ART, WEDER AUSDRÜCKLICH NOCH STILLSCHWEIGEND, BEREITGESTELLT.
 
-### 10. Anwendbares Recht
+### 11. Anwendbares Recht
 
 Diese Bedingungen unterliegen den Gesetzen von Thailand, Phuket, ohne Berücksichtigung kollisionsrechtlicher Grundsätze.
 
-### 11. Änderungen der Bedingungen
+### 12. Änderungen der Bedingungen
 
 Wir können diese Bedingungen von Zeit zu Zeit aktualisieren. Wir informieren dich über Änderungen, indem wir das Datum "Zuletzt aktualisiert" oben in diesem Dokument ändern oder eine In-App-Mitteilung anzeigen.
 
-### 12. Kontaktinformationen
+### 13. Kontaktinformationen
 
 Wenn du Fragen zu diesen Bedingungen hast, kontaktiere uns bitte unter: [support@zushapp.com](mailto:support@zushapp.com)`,
     '/refund-policy': `Wir möchten, dass du mit Zush zufrieden bist. Wenn du nicht zufrieden bist, helfen wir dir gern weiter.
@@ -291,7 +299,7 @@ Nous pouvons mettre à jour cette Politique de confidentialité de temps à autr
 ### 8. Nous contacter
 
 Pour toute question concernant cette Politique de confidentialité, contactez-nous à : [support@zushapp.com](mailto:support@zushapp.com)`,
-    '/terms-of-service': `Bienvenue sur Zush. Ces Conditions de service ("Conditions") régissent votre utilisation de l’application Zush pour macOS et Windows ("Service"), fournie par Kirill Isachenko ("nous", "notre" ou "nos"). En téléchargeant, installant ou utilisant Zush, vous acceptez d’être lié par ces Conditions.
+    '/terms-of-service': `Bienvenue sur Zush. Ces Conditions de service ("Conditions") régissent votre utilisation des applications Zush pour macOS et Windows, du site zushapp.com, des services backend de Zush et du serveur MCP de Zush (ensemble, le "Service"), fournis par Kirill Isachenko ("nous", "notre" ou "nos"). En téléchargeant, installant ou utilisant Zush, vous acceptez d’être lié par ces Conditions.
 
 ### 1. Description du Service
 
@@ -299,7 +307,7 @@ Zush est un utilitaire desktop pour macOS et Windows conçu pour aider les utili
 
 ### 2. Licence logicielle
 
-Nous vous accordons une licence personnelle, non exclusive, non transférable et limitée pour utiliser Zush sur des appareils macOS ou Windows que vous possédez ou contrôlez, sous réserve de ces Conditions.
+Nous vous accordons une licence non exclusive, non transférable, révocable et limitée pour utiliser Zush à des fins personnelles ou professionnelles internes sur des appareils macOS ou Windows que vous possédez ou contrôlez, sous réserve de ces Conditions.
 
 ### 3. Achats et paiements
 
@@ -349,24 +357,32 @@ Vous acceptez de ne pas :
 - faire de l’ingénierie inverse, décompiler ou désassembler l’application.
 - utiliser le Service à des fins illégales.
 - tenter d’obtenir un accès non autorisé à nos services backend ou systèmes de licence.
+- accéder au backend de Zush autrement que par les applications Zush officielles ou le serveur MCP de Zush.
+- extraire ou tenter d’extraire des prompts, des instructions de modèle ou d’autres éléments non publics du Service.
+- utiliser le Service pour constituer des jeux de données destinés à entraîner ou à améliorer un modèle d’IA ou un service concurrent.
+- vendre, partager ou transférer des clés de licence ou des comptes à des tiers.
 
-### 8. Limitation de responsabilité
+### 8. Résiliation
+
+Nous pouvons suspendre ou résilier votre licence si vous enfreignez ces Conditions. Les sections relatives à la propriété intellectuelle, à la limitation de responsabilité et au droit applicable restent en vigueur après la résiliation.
+
+### 9. Limitation de responsabilité
 
 DANS LA MESURE MAXIMALE AUTORISÉE PAR LA LOI, KIRILL ISACHENKO NE SERA PAS RESPONSABLE DES DOMMAGES INDIRECTS, ACCESSOIRES, SPÉCIAUX, CONSÉCUTIFS OU PUNITIFS, NI DES PERTES DE PROFITS OU DE REVENUS, NI DES PERTES DE DONNÉES (Y COMPRIS PERTE OU CORRUPTION DE FICHIERS), RÉSULTANT DE VOTRE UTILISATION DU SERVICE.
 
-### 9. Exclusion de garanties
+### 10. Exclusion de garanties
 
 LE SERVICE EST FOURNI "TEL QUEL" ET "SELON DISPONIBILITÉ", SANS GARANTIE D’AUCUNE SORTE, EXPRESSE OU IMPLICITE.
 
-### 10. Droit applicable
+### 11. Droit applicable
 
 Ces Conditions sont régies et interprétées conformément aux lois de Thaïlande, Phuket, sans égard aux principes de conflit de lois.
 
-### 11. Modifications des Conditions
+### 12. Modifications des Conditions
 
 Nous pouvons mettre à jour ces Conditions de temps à autre. Nous vous informerons des changements en mettant à jour la date "Dernière mise à jour" en haut de ce document ou via une notification dans l’application.
 
-### 12. Coordonnées
+### 13. Coordonnées
 
 Pour toute question concernant ces Conditions, contactez-nous à : [support@zushapp.com](mailto:support@zushapp.com)`,
     '/refund-policy': `Nous voulons que vous soyez satisfait de Zush. Si ce n’est pas le cas, nous sommes là pour vous aider.
@@ -481,7 +497,7 @@ Podemos atualizar esta Política de Privacidade de tempos em tempos. A data "Úl
 ### 8. Fale conosco
 
 Se você tiver dúvidas sobre esta Política de Privacidade, entre em contato: [support@zushapp.com](mailto:support@zushapp.com)`,
-    '/terms-of-service': `Bem-vindo ao Zush. Estes Termos de Serviço ("Termos") regem o uso do aplicativo Zush para macOS e Windows ("Serviço"), fornecido por Kirill Isachenko ("nós", "nos" ou "nosso"). Ao baixar, instalar ou usar o Zush, você concorda com estes Termos.
+    '/terms-of-service': `Bem-vindo ao Zush. Estes Termos de Serviço ("Termos") regem o uso dos aplicativos Zush para macOS e Windows, do site zushapp.com, dos serviços de backend do Zush e do servidor MCP do Zush (em conjunto, o "Serviço"), fornecidos por Kirill Isachenko ("nós", "nos" ou "nosso"). Ao baixar, instalar ou usar o Zush, você concorda com estes Termos.
 
 ### 1. Descrição do Serviço
 
@@ -489,7 +505,7 @@ Zush é um utilitário desktop para macOS e Windows criado para ajudar usuários
 
 ### 2. Licença de software
 
-Concedemos a você uma licença pessoal, não exclusiva, intransferível e limitada para usar o Zush em dispositivos macOS ou Windows que você possua ou controle, sujeita a estes Termos.
+Concedemos a você uma licença não exclusiva, intransferível, revogável e limitada para usar o Zush para fins pessoais ou comerciais internos em dispositivos macOS ou Windows que você possua ou controle, sujeita a estes Termos.
 
 ### 3. Compras e pagamentos
 
@@ -539,24 +555,32 @@ Você concorda em não:
 - fazer engenharia reversa, descompilar ou desmontar o aplicativo.
 - usar o Serviço para qualquer finalidade ilegal.
 - tentar obter acesso não autorizado aos nossos serviços backend ou sistemas de licenciamento.
+- acessar o backend do Zush por outros meios que não os aplicativos oficiais do Zush ou o servidor MCP do Zush.
+- extrair ou tentar extrair prompts, instruções de modelo ou outras partes não públicas do Serviço.
+- usar o Serviço para criar conjuntos de dados destinados a treinar ou melhorar um modelo de IA ou serviço concorrente.
+- vender, compartilhar ou transferir chaves de licença ou contas a terceiros.
 
-### 8. Limitação de responsabilidade
+### 8. Rescisão
+
+Podemos suspender ou encerrar sua licença se você violar estes Termos. As seções sobre propriedade intelectual, limitação de responsabilidade e lei aplicável continuam em vigor após o encerramento.
+
+### 9. Limitação de responsabilidade
 
 NA EXTENSÃO MÁXIMA PERMITIDA POR LEI, KIRILL ISACHENKO NÃO SERÁ RESPONSÁVEL POR DANOS INDIRETOS, INCIDENTAIS, ESPECIAIS, CONSEQUENCIAIS OU PUNITIVOS, OU POR PERDA DE LUCROS OU RECEITAS, OU PERDA DE DADOS (INCLUINDO PERDA OU CORRUPÇÃO DE ARQUIVOS), DECORRENTES DO USO DO SERVIÇO.
 
-### 9. Isenção de garantias
+### 10. Isenção de garantias
 
 O SERVIÇO É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA" E "CONFORME DISPONÍVEL", SEM GARANTIAS DE QUALQUER TIPO, EXPRESSAS OU IMPLÍCITAS.
 
-### 10. Lei aplicável
+### 11. Lei aplicável
 
 Estes Termos serão regidos e interpretados de acordo com as leis da Tailândia, Phuket, sem considerar seus princípios de conflito de leis.
 
-### 11. Alterações nos Termos
+### 12. Alterações nos Termos
 
 Podemos atualizar estes Termos de tempos em tempos. Notificaremos você sobre mudanças atualizando a data "Última atualização" no topo deste documento ou por uma notificação no aplicativo.
 
-### 12. Informações de contato
+### 13. Informações de contato
 
 Se você tiver dúvidas sobre estes Termos, entre em contato: [support@zushapp.com](mailto:support@zushapp.com)`,
     '/refund-policy': `Queremos que você fique satisfeito com o Zush. Se não estiver satisfeito, estamos aqui para ajudar.
@@ -671,7 +695,7 @@ Podemos actualizar esta Política de privacidad de vez en cuando. La fecha "Últ
 ### 8. Contacto
 
 Si tienes preguntas sobre esta Política de privacidad, contáctanos en: [support@zushapp.com](mailto:support@zushapp.com)`,
-    '/terms-of-service': `Bienvenido a Zush. Estos Términos de servicio ("Términos") rigen tu uso de la aplicación Zush para macOS y Windows ("Servicio"), proporcionada por Kirill Isachenko ("nosotros" o "nuestro"). Al descargar, instalar o usar Zush, aceptas estos Términos.
+    '/terms-of-service': `Bienvenido a Zush. Estos Términos de servicio ("Términos") rigen tu uso de las aplicaciones Zush para macOS y Windows, el sitio web zushapp.com, los servicios backend de Zush y el servidor MCP de Zush (en conjunto, el "Servicio"), proporcionados por Kirill Isachenko ("nosotros" o "nuestro"). Al descargar, instalar o usar Zush, aceptas estos Términos.
 
 ### 1. Descripción del Servicio
 
@@ -679,7 +703,7 @@ Zush es una utilidad de escritorio para macOS y Windows diseñada para ayudar a 
 
 ### 2. Licencia de software
 
-Te otorgamos una licencia personal, no exclusiva, intransferible y limitada para usar Zush en dispositivos macOS o Windows que poseas o controles, sujeta a estos Términos.
+Te otorgamos una licencia no exclusiva, intransferible, revocable y limitada para usar Zush con fines personales o comerciales internos en dispositivos macOS o Windows que poseas o controles, sujeta a estos Términos.
 
 ### 3. Compras y pagos
 
@@ -729,24 +753,32 @@ Aceptas no:
 - aplicar ingeniería inversa, descompilar o desensamblar la aplicación.
 - usar el Servicio para cualquier propósito ilegal.
 - intentar obtener acceso no autorizado a nuestros servicios backend o sistemas de licencias.
+- acceder al backend de Zush por medios distintos de las aplicaciones oficiales de Zush o el servidor MCP de Zush.
+- extraer o intentar extraer prompts, instrucciones del modelo u otras partes no públicas del Servicio.
+- usar el Servicio para crear conjuntos de datos destinados a entrenar o mejorar un modelo de IA o servicio competidor.
+- vender, compartir o transferir claves de licencia o cuentas a terceros.
 
-### 8. Limitación de responsabilidad
+### 8. Terminación
+
+Podemos suspender o cancelar tu licencia si incumples estos Términos. Las secciones sobre propiedad intelectual, limitación de responsabilidad y ley aplicable seguirán vigentes después de la terminación.
+
+### 9. Limitación de responsabilidad
 
 EN LA MÁXIMA MEDIDA PERMITIDA POR LA LEY, KIRILL ISACHENKO NO SERÁ RESPONSABLE DE DAÑOS INDIRECTOS, INCIDENTALES, ESPECIALES, CONSECUENTES O PUNITIVOS, NI DE PÉRDIDAS DE BENEFICIOS O INGRESOS, NI DE PÉRDIDA DE DATOS (INCLUIDA PÉRDIDA O CORRUPCIÓN DE ARCHIVOS), DERIVADOS DE TU USO DEL SERVICIO.
 
-### 9. Exclusión de garantías
+### 10. Exclusión de garantías
 
 EL SERVICIO SE PROPORCIONA "TAL CUAL" Y "SEGÚN DISPONIBILIDAD", SIN GARANTÍAS DE NINGÚN TIPO, EXPRESAS O IMPLÍCITAS.
 
-### 10. Ley aplicable
+### 11. Ley aplicable
 
 Estos Términos se regirán e interpretarán de acuerdo con las leyes de Tailandia, Phuket, sin tener en cuenta sus principios de conflicto de leyes.
 
-### 11. Cambios en los Términos
+### 12. Cambios en los Términos
 
 Podemos actualizar estos Términos de vez en cuando. Te notificaremos cualquier cambio actualizando la fecha "Última actualización" en la parte superior de este documento o mediante una notificación dentro de la app.
 
-### 12. Información de contacto
+### 13. Información de contacto
 
 Si tienes preguntas sobre estos Términos, contáctanos en: [support@zushapp.com](mailto:support@zushapp.com)`,
     '/refund-policy': `Queremos que estés satisfecho con Zush. Si no lo estás, estamos aquí para ayudar.
@@ -861,7 +893,7 @@ We kunnen dit privacybeleid van tijd tot tijd bijwerken. De datum "Laatst bijgew
 ### 8. Contact
 
 Als je vragen hebt over dit privacybeleid, neem contact op via: [support@zushapp.com](mailto:support@zushapp.com)`,
-    '/terms-of-service': `Welkom bij Zush. Deze Servicevoorwaarden ("Voorwaarden") regelen je gebruik van de Zush-applicatie voor macOS en Windows ("Dienst"), geleverd door Kirill Isachenko ("wij", "ons" of "onze"). Door Zush te downloaden, installeren of gebruiken, ga je akkoord met deze Voorwaarden.
+    '/terms-of-service': `Welkom bij Zush. Deze Servicevoorwaarden ("Voorwaarden") regelen je gebruik van de Zush-applicaties voor macOS en Windows, de website zushapp.com, de backenddiensten van Zush en de Zush MCP-server (samen de "Dienst"), geleverd door Kirill Isachenko ("wij", "ons" of "onze"). Door Zush te downloaden, installeren of gebruiken, ga je akkoord met deze Voorwaarden.
 
 ### 1. Beschrijving van de Dienst
 
@@ -869,7 +901,7 @@ Zush is een desktoptool voor macOS en Windows die gebruikers helpt bestanden te 
 
 ### 2. Softwarelicentie
 
-We verlenen je een persoonlijke, niet-exclusieve, niet-overdraagbare, beperkte licentie om Zush te gebruiken op macOS- of Windows-apparaten die je bezit of beheert, onder deze Voorwaarden.
+We verlenen je een niet-exclusieve, niet-overdraagbare, herroepbare, beperkte licentie om Zush voor persoonlijke of interne zakelijke doeleinden te gebruiken op macOS- of Windows-apparaten die je bezit of beheert, onder deze Voorwaarden.
 
 ### 3. Aankopen en betalingen
 
@@ -919,24 +951,32 @@ Je stemt ermee in om niet:
 - de applicatie te reverse engineeren, decompileren of disassembleren.
 - de Dienst voor illegale doeleinden te gebruiken.
 - ongeautoriseerde toegang te proberen tot onze backenddiensten of licentiesystemen.
+- de backend van Zush te benaderen op een andere manier dan via de officiële Zush-applicaties of de Zush MCP-server.
+- prompts, modelinstructies of andere niet-openbare onderdelen van de Dienst te extraheren of dat te proberen.
+- de Dienst te gebruiken om datasets samen te stellen voor het trainen of verbeteren van een concurrerend AI-model of concurrerende dienst.
+- licentiesleutels of accounts aan derden te verkopen, met hen te delen of aan hen over te dragen.
 
-### 8. Beperking van aansprakelijkheid
+### 8. Beëindiging
+
+We kunnen je licentie opschorten of beëindigen als je deze Voorwaarden schendt. De secties over intellectueel eigendom, beperking van aansprakelijkheid en toepasselijk recht blijven na beëindiging van kracht.
+
+### 9. Beperking van aansprakelijkheid
 
 VOOR ZOVER WETTELIJK TOEGESTAAN IS KIRILL ISACHENKO NIET AANSPRAKELIJK VOOR INDIRECTE, INCIDENTELE, SPECIALE, GEVOLG- OF PUNITIEVE SCHADE, WINST- OF OMZETVERLIES, OF GEGEVENSVERLIES (INCLUSIEF BESTANDSVERLIES OF -CORRUPTIE) ALS GEVOLG VAN JE GEBRUIK VAN DE DIENST.
 
-### 9. Afwijzing van garanties
+### 10. Afwijzing van garanties
 
 DE DIENST WORDT GELEVERD "AS IS" EN "AS AVAILABLE" ZONDER GARANTIES VAN WELKE AARD DAN OOK, UITDRUKKELIJK OF IMPLICIET.
 
-### 10. Toepasselijk recht
+### 11. Toepasselijk recht
 
 Deze Voorwaarden worden beheerst door en geïnterpreteerd volgens de wetten van Thailand, Phuket, zonder rekening te houden met conflictenrechtelijke beginselen.
 
-### 11. Wijzigingen in de Voorwaarden
+### 12. Wijzigingen in de Voorwaarden
 
 We kunnen deze Voorwaarden van tijd tot tijd bijwerken. We informeren je over wijzigingen door de datum "Laatst bijgewerkt" bovenaan dit document te wijzigen of via een melding in de app.
 
-### 12. Contactgegevens
+### 13. Contactgegevens
 
 Als je vragen hebt over deze Voorwaarden, neem contact op via: [support@zushapp.com](mailto:support@zushapp.com)`,
     '/refund-policy': `We willen dat je tevreden bent met Zush. Als je niet tevreden bent, helpen we je graag.
@@ -1051,7 +1091,7 @@ Possiamo aggiornare questa Informativa sulla privacy di tanto in tanto. La data 
 ### 8. Contattaci
 
 Se hai domande su questa Informativa sulla privacy, contattaci a: [support@zushapp.com](mailto:support@zushapp.com)`,
-    '/terms-of-service': `Benvenuto in Zush. Questi Termini di servizio ("Termini") regolano l’uso dell’applicazione Zush per macOS e Windows ("Servizio"), fornita da Kirill Isachenko ("noi" o "nostro"). Scaricando, installando o usando Zush, accetti questi Termini.
+    '/terms-of-service': `Benvenuto in Zush. Questi Termini di servizio ("Termini") regolano l’uso delle applicazioni Zush per macOS e Windows, del sito web zushapp.com, dei servizi backend di Zush e del server MCP di Zush (insieme, il "Servizio"), forniti da Kirill Isachenko ("noi" o "nostro"). Scaricando, installando o usando Zush, accetti questi Termini.
 
 ### 1. Descrizione del Servizio
 
@@ -1059,7 +1099,7 @@ Zush è un’utilità desktop per macOS e Windows progettata per aiutare gli ute
 
 ### 2. Licenza software
 
-Ti concediamo una licenza personale, non esclusiva, non trasferibile e limitata per usare Zush su dispositivi macOS o Windows che possiedi o controlli, soggetta a questi Termini.
+Ti concediamo una licenza non esclusiva, non trasferibile, revocabile e limitata per usare Zush per scopi personali o aziendali interni su dispositivi macOS o Windows che possiedi o controlli, soggetta a questi Termini.
 
 ### 3. Acquisti e pagamenti
 
@@ -1109,24 +1149,32 @@ Accetti di non:
 - effettuare reverse engineering, decompilare o disassemblare l’applicazione.
 - usare il Servizio per scopi illegali.
 - tentare di ottenere accesso non autorizzato ai nostri servizi backend o sistemi di licenza.
+- accedere al backend di Zush con mezzi diversi dalle applicazioni ufficiali Zush o dal server MCP di Zush.
+- estrarre o tentare di estrarre prompt, istruzioni del modello o altre parti non pubbliche del Servizio.
+- usare il Servizio per creare dataset destinati ad addestrare o migliorare un modello di IA o un servizio concorrente.
+- vendere, condividere o trasferire a terzi chiavi di licenza o account.
 
-### 8. Limitazione di responsabilità
+### 8. Risoluzione
+
+Possiamo sospendere o revocare la tua licenza se violi questi Termini. Le sezioni su proprietà intellettuale, limitazione di responsabilità e legge applicabile restano valide anche dopo la risoluzione.
+
+### 9. Limitazione di responsabilità
 
 NELLA MASSIMA MISURA CONSENTITA DALLA LEGGE, KIRILL ISACHENKO NON SARÀ RESPONSABILE PER DANNI INDIRETTI, INCIDENTALI, SPECIALI, CONSEQUENZIALI O PUNITIVI, O PER PERDITA DI PROFITTI O RICAVI, O PER PERDITA DI DATI (INCLUSA PERDITA O CORRUZIONE DI FILE), DERIVANTI DALL’USO DEL SERVIZIO.
 
-### 9. Esclusione di garanzie
+### 10. Esclusione di garanzie
 
 IL SERVIZIO È FORNITO "COSÌ COM’È" E "COME DISPONIBILE" SENZA GARANZIE DI ALCUN TIPO, ESPRESSE O IMPLICITE.
 
-### 10. Legge applicabile
+### 11. Legge applicabile
 
 Questi Termini saranno regolati e interpretati secondo le leggi della Thailandia, Phuket, senza riguardo ai principi di conflitto di leggi.
 
-### 11. Modifiche ai Termini
+### 12. Modifiche ai Termini
 
 Possiamo aggiornare questi Termini di tanto in tanto. Ti informeremo di eventuali modifiche aggiornando la data "Ultimo aggiornamento" in cima a questo documento o tramite notifica in-app.
 
-### 12. Informazioni di contatto
+### 13. Informazioni di contatto
 
 Se hai domande su questi Termini, contattaci a: [support@zushapp.com](mailto:support@zushapp.com)`,
     '/refund-policy': `Vogliamo che tu sia soddisfatto di Zush. Se non lo sei, siamo qui per aiutarti.
@@ -1241,7 +1289,7 @@ Microsoft Store 内の広告から Zush をインストールした場合、Stor
 ### 8. お問い合わせ
 
 このプライバシーポリシーに関する質問は、[support@zushapp.com](mailto:support@zushapp.com) までご連絡ください。`,
-    '/terms-of-service': `Zush へようこそ。本利用規約（"規約"）は、Kirill Isachenko（"当社"、"私たち"）が提供する macOS および Windows 向け Zush アプリケーション（"サービス"）の利用を規定します。Zush をダウンロード、インストール、または使用することで、本規約に同意したものとみなされます。
+    '/terms-of-service': `Zush へようこそ。本利用規約（"規約"）は、Kirill Isachenko（"当社"、"私たち"）が提供する macOS および Windows 向け Zush アプリケーション、zushapp.com ウェブサイト、Zush のバックエンドサービス、Zush MCP サーバー（総称して"サービス"）の利用を規定します。Zush をダウンロード、インストール、または使用することで、本規約に同意したものとみなされます。
 
 ### 1. サービスの説明
 
@@ -1249,7 +1297,7 @@ Zush は、人工知能（AI）を使ってファイルの整理、リネーム�
 
 ### 2. ソフトウェアライセンス
 
-当社は、本規約に従い、ユーザーが所有または管理する macOS または Windows デバイス上で Zush を使用するための、個人的、非独占的、譲渡不可、限定的なライセンスを付与します。
+当社は、本規約に従い、ユーザーが所有または管理する macOS または Windows デバイス上で、個人利用または社内業務の目的で Zush を使用するための、非独占的、譲渡不可、取消可能、限定的なライセンスを付与します。
 
 ### 3. 購入と支払い
 
@@ -1299,24 +1347,32 @@ Zush に関するすべての権利、権原、利益（ユーザー提供コン
 - アプリケーションのリバースエンジニアリング、逆コンパイル、逆アセンブル。
 - 違法な目的でサービスを使用すること。
 - バックエンドサービスまたはライセンスシステムへ不正アクセスを試みること。
+- 公式の Zush アプリケーションまたは Zush MCP サーバー以外の方法で Zush のバックエンドにアクセスすること。
+- プロンプト、モデルへの指示、その他サービスの非公開部分を抽出すること、または抽出を試みること。
+- 競合する AI モデルまたはサービスの学習や改善のためのデータセットを作成する目的でサービスを使用すること。
+- ライセンスキーまたはアカウントを第三者に販売、共有、譲渡すること。
 
-### 8. 責任の制限
+### 8. ライセンスの終了
+
+ユーザーが本規約に違反した場合、当社はライセンスを停止または終了することがあります。知的財産、責任の制限、準拠法に関する条項は、終了後も引き続き適用されます。
+
+### 9. 責任の制限
 
 法律で認められる最大限の範囲において、KIRILL ISACHENKO は、サービス利用に起因する間接的、偶発的、特別、結果的、懲罰的損害、利益または収益の損失、データ損失（ファイルの喪失または破損を含む）について責任を負いません。
 
-### 9. 保証の否認
+### 10. 保証の否認
 
 サービスは、明示または黙示を問わず、いかなる保証もなく、"現状有姿" および "提供可能な範囲" で提供されます。
 
-### 10. 準拠法
+### 11. 準拠法
 
 本規約は、抵触法の原則にかかわらず、タイ王国プーケットの法律に準拠し、解釈されます。
 
-### 11. 規約の変更
+### 12. 規約の変更
 
 当社は本規約を随時更新する場合があります。変更は、この文書上部の "最終更新日" を更新するか、アプリ内通知によって知らせます。
 
-### 12. 連絡先
+### 13. 連絡先
 
 本規約に関する質問は、[support@zushapp.com](mailto:support@zushapp.com) までご連絡ください。`,
     '/refund-policy': `Zush に満足していただきたいと考えています。満足いただけない場合はサポートします。
@@ -1431,7 +1487,7 @@ Microsoft Store의 광고를 통해 Zush를 설치한 경우 Store는 해당 광
 ### 8. 문의
 
 이 개인정보 처리방침에 대한 질문은 [support@zushapp.com](mailto:support@zushapp.com) 으로 문의하세요.`,
-    '/terms-of-service': `Zush에 오신 것을 환영합니다. 본 서비스 약관("약관")은 Kirill Isachenko("당사", "우리")가 제공하는 macOS 및 Windows용 Zush 애플리케이션("서비스") 사용에 적용됩니다. Zush를 다운로드, 설치 또는 사용하면 본 약관에 동의하는 것입니다.
+    '/terms-of-service': `Zush에 오신 것을 환영합니다. 본 서비스 약관("약관")은 Kirill Isachenko("당사", "우리")가 제공하는 macOS 및 Windows용 Zush 애플리케이션, zushapp.com 웹사이트, Zush 백엔드 서비스 및 Zush MCP 서버(통칭하여 "서비스") 사용에 적용됩니다. Zush를 다운로드, 설치 또는 사용하면 본 약관에 동의하는 것입니다.
 
 ### 1. 서비스 설명
 
@@ -1439,7 +1495,7 @@ Zush는 인공지능(AI)을 사용해 사용자가 파일을 정리, 이름 변�
 
 ### 2. 소프트웨어 라이선스
 
-당사는 본 약관에 따라 사용자가 소유하거나 제어하는 macOS 또는 Windows 기기에서 Zush를 사용할 수 있는 개인적, 비독점적, 양도 불가능한 제한 라이선스를 부여합니다.
+당사는 본 약관에 따라 사용자가 소유하거나 제어하는 macOS 또는 Windows 기기에서 개인적 용도 또는 내부 업무 용도로 Zush를 사용할 수 있는 비독점적이고 양도 불가능하며 취소 가능한 제한 라이선스를 부여합니다.
 
 ### 3. 구매 및 결제
 
@@ -1489,24 +1545,32 @@ Zush에 대한 모든 권리, 소유권 및 이익(사용자 제공 콘텐츠 �
 - 애플리케이션을 리버스 엔지니어링, 디컴파일 또는 디스어셈블하지 않습니다.
 - 불법적인 목적으로 서비스를 사용하지 않습니다.
 - 당사의 백엔드 서비스 또는 라이선스 시스템에 무단 접근을 시도하지 않습니다.
+- 공식 Zush 애플리케이션 또는 Zush MCP 서버 이외의 방법으로 Zush 백엔드에 접근하지 않습니다.
+- 프롬프트, 모델 지침 또는 서비스의 기타 비공개 부분을 추출하거나 추출하려고 시도하지 않습니다.
+- 경쟁 AI 모델 또는 서비스를 학습시키거나 개선하기 위한 데이터 세트를 만드는 데 서비스를 사용하지 않습니다.
+- 라이선스 키 또는 계정을 제3자에게 판매, 공유 또는 양도하지 않습니다.
 
-### 8. 책임 제한
+### 8. 라이선스 종료
+
+사용자가 본 약관을 위반하는 경우 당사는 라이선스를 정지하거나 종료할 수 있습니다. 지적 재산권, 책임 제한 및 준거법에 관한 조항은 종료 후에도 계속 적용됩니다.
+
+### 9. 책임 제한
 
 법률이 허용하는 최대 범위 내에서, KIRILL ISACHENKO는 서비스 사용으로 인해 발생하는 간접적, 우발적, 특별, 결과적 또는 징벌적 손해, 이익 또는 수익 손실, 데이터 손실(파일 손실 또는 손상 포함)에 대해 책임지지 않습니다.
 
-### 9. 보증 부인
+### 10. 보증 부인
 
 서비스는 명시적 또는 묵시적 보증 없이 "있는 그대로" 및 "사용 가능한 상태"로 제공됩니다.
 
-### 10. 준거법
+### 11. 준거법
 
 본 약관은 법률 충돌 원칙과 관계없이 태국 푸켓의 법률에 따라 규율되고 해석됩니다.
 
-### 11. 약관 변경
+### 12. 약관 변경
 
 당사는 본 약관을 수시로 업데이트할 수 있습니다. 변경 사항은 문서 상단의 "최종 업데이트" 날짜를 갱신하거나 앱 내 알림을 통해 고지합니다.
 
-### 12. 연락처
+### 13. 연락처
 
 본 약관에 대한 질문은 [support@zushapp.com](mailto:support@zushapp.com) 으로 문의하세요.`,
     '/refund-policy': `Zush에 만족하시기를 바랍니다. 만족스럽지 않은 경우 도움을 드리겠습니다.
@@ -1622,7 +1686,7 @@ Zush 会将文件分析 payload 发送给第三方 AI 服务进行分析：
 ### 8. 联系我们
 
 如果你对本隐私政策有任何问题，请通过以下方式联系我们：[support@zushapp.com](mailto:support@zushapp.com)`,
-    '/terms-of-service': `欢迎使用 Zush。本服务条款（"条款"）约束你对 Kirill Isachenko（"我们"或"我们的"）提供的 macOS 和 Windows 版 Zush 应用（"服务"）的使用。下载、安装或使用 Zush 即表示你同意受本条款约束。
+    '/terms-of-service': `欢迎使用 Zush。本服务条款（"条款"）约束你对 Kirill Isachenko（"我们"或"我们的"）提供的 macOS 和 Windows 版 Zush 应用、zushapp.com 网站、Zush 后端服务和 Zush MCP 服务器（统称"服务"）的使用。下载、安装或使用 Zush 即表示你同意受本条款约束。
 
 ### 1. 服务说明
 
@@ -1630,7 +1694,7 @@ Zush 是一款适用于 macOS 和 Windows 的桌面工具，旨在帮助用户�
 
 ### 2. 软件许可
 
-在遵守本条款的前提下，我们授予你个人、非独占、不可转让、有限的许可，允许你在你拥有或控制的 macOS 或 Windows 设备上使用 Zush。
+在遵守本条款的前提下，我们授予你非独占、不可转让、可撤销、有限的许可，允许你出于个人或内部业务目的，在你拥有或控制的 macOS 或 Windows 设备上使用 Zush。
 
 ### 3. 购买和付款
 
@@ -1680,24 +1744,32 @@ Zush 的所有权利、所有权和权益（不包括用户提供的内容）均
 - 对应用进行逆向工程、反编译或反汇编。
 - 将服务用于任何非法目的。
 - 试图未经授权访问我们的后端服务或许可证系统。
+- 通过官方 Zush 应用或 Zush MCP 服务器以外的方式访问 Zush 后端。
+- 提取或试图提取提示词、模型指令或服务的其他非公开部分。
+- 使用服务构建数据集，用于训练或改进与之竞争的 AI 模型或服务。
+- 向第三方出售、共享或转让许可证密钥或账户。
 
-### 8. 责任限制
+### 8. 许可终止
+
+如果你违反本条款，我们可以暂停或终止你的许可。有关知识产权、责任限制和适用法律的条款在终止后继续适用。
+
+### 9. 责任限制
 
 在法律允许的最大范围内，KIRILL ISACHENKO 不对因你使用服务而产生的任何间接、偶然、特殊、后果性或惩罚性损害，或任何利润或收入损失，或任何数据损失（包括文件丢失或损坏）承担责任。
 
-### 9. 保证免责声明
+### 10. 保证免责声明
 
 服务按"现状"和"可用状态"提供，不提供任何明示或默示的保证。
 
-### 10. 适用法律
+### 11. 适用法律
 
 本条款应受泰国普吉府法律管辖并据其解释，不考虑其法律冲突原则。
 
-### 11. 条款变更
+### 12. 条款变更
 
 我们可能会不时更新本条款。我们会通过更新本文档顶部的"最后更新"日期或通过应用内通知告知你任何变更。
 
-### 12. 联系信息
+### 13. 联系信息
 
 如果你对本条款有任何问题，请通过以下方式联系我们：[support@zushapp.com](mailto:support@zushapp.com)`,
     '/refund-policy': `我们希望你喜欢 Zush。如果你不满意，我们会帮助你。

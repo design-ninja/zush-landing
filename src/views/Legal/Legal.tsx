@@ -48,7 +48,7 @@ const titles: Record<string, string> = {
 };
 
 const updatedDates: Record<LegalProps['type'], string> = {
-  tos: 'Last updated: May 17, 2026',
+  tos: 'Last updated: December 25, 2026',
   privacy: 'Last updated: December 21, 2026',
   refund: 'Last updated: March 19, 2026',
 };

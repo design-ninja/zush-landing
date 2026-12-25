@@ -1,4 +1,4 @@
-Welcome to Zush. These Terms of Service ("Terms") govern your use of the Zush application for macOS and Windows ("Service"), provided by Kirill Isachenko ("we," "us," or "our"). By downloading, installing, or using Zush, you agree to be bound by these Terms.
+Welcome to Zush. These Terms of Service ("Terms") govern your use of the Zush applications for macOS and Windows, the zushapp.com website, the Zush backend services and the Zush MCP server (together, the "Service"), provided by Kirill Isachenko ("we," "us," or "our"). By downloading, installing, or using Zush, you agree to be bound by these Terms.
 
 ### 1. Description of Service
 
@@ -6,7 +6,7 @@ Zush is a desktop utility for macOS and Windows designed to help users organize,
 
 ### 2. Software License
 
-We grant you a personal, non-exclusive, non-transferable, limited license to use Zush on macOS or Windows devices that you own or control, subject to these Terms.
+We grant you a non-exclusive, non-transferable, revocable, limited license to use Zush for personal or internal business purposes on macOS or Windows devices that you own or control, subject to these Terms.
 
 ### 3. Purchases and Payments
 
@@ -55,23 +55,31 @@ You agree not to:
 - Reverse engineer, decompile, or disassemble the application.
 - Use the Service for any illegal purpose.
 - Attempt to gain unauthorized access to our backend services or licensing systems.
+- Access the Zush backend other than through the official Zush applications or the Zush MCP server.
+- Extract or attempt to extract prompts, model instructions or other non-public parts of the Service.
+- Use the Service to build datasets for training or improving a competing AI model or service.
+- Sell, share or transfer license keys or accounts to third parties.
 
-### 8. Limitation of Liability
+### 8. Termination
+
+We may suspend or terminate your license if you breach these Terms. Sections on intellectual property, limitation of liability and governing law continue to apply after termination.
+
+### 9. Limitation of Liability
 
 TO THE MAXIMUM EXTENT PERMITTED BY LAW, KIRILL ISACHENKO SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS OR REVENUES, OR ANY LOSS OF DATA (INCLUDING FILE LOSS OR CORRUPTION), ARISING OUT OF YOUR USE OF THE SERVICE.
 
-### 9. Disclaimer of Warranties
+### 10. Disclaimer of Warranties
 
 THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED.
 
-### 10. Governing Law
+### 11. Governing Law
 
 These Terms shall be governed by and construed in accordance with the laws of Thailand, Phuket, without regard to its conflict of law principles.
 
-### 11. Changes to Terms
+### 12. Changes to Terms
 
 We may update these Terms from time to time. We will notify you of any changes by updating the "Last updated" date at the top of this document or through an in-app notification.
 
-### 12. Contact Information
+### 13. Contact Information
 
 If you have any questions about these Terms, please contact us at: [support@zushapp.com](mailto:support@zushapp.com)
