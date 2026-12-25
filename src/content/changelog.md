@@ -1,5 +1,22 @@
 # Changelog
 
+## [3.36.0] - 2026-12-26
+### New
+- Ollama setup now suggests models that suit your Mac. On Apple silicon with 16 GB of memory or more, one model names files and another sorts them into folders. Each model has its own download, and you can pick them separately.
+- Work through folders with more than 1,000 files. When a batch is done, PRO users can click Add Next to load the following files.
+- Problems that used to go unnoticed, such as settings that weren't saved or a shortcut that macOS refused, now show in a small card at the bottom of the window.
+### Improved
+- Numbers you gave your files stay in the new names, for example 375a, #5 or the B. in front of a title. This also works with offline AI.
+- Zush names music after a recognized song only when the match is confirmed. The song also fills the Artist, Track Title and Genre blocks when the file has no tags.
+- Offline AI gives documents more precise names on Macs with less memory.
+- Adding a folder again skips the files Zush already renamed.
+- Monitor now explains that folder sorting skips files in subfolders.
+- If Claude's settings file is missing, the MCP tab tells you how to create it.
+### Fixed
+- Files on some mounted cloud drives, such as those connected with ExpanDrive, can be renamed again after analysis.
+- Closing the folder access window during folder sorting no longer marks the whole batch as failed.
+- If a template's output folder is unavailable, your files keep their suggested names and can be renamed once the folder is back.
+
 ## [3.35.1] - 2026-12-24
 ### Improved
 - Large PDFs, big CSV files and long AI Rename lists take far less time and memory.
