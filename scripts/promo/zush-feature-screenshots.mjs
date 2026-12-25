@@ -81,6 +81,7 @@ const features = [
   { id: 'custom-prompts', fixture: 'custom-prompts', captureZushExtras: true, landingOnly: true },
   { id: 'zush-cloud-ai', fixture: 'zush-cloud-ai' },
   { id: 'byok', fixture: 'byok' },
+  { id: 'ollama', fixture: 'ollama', landingOnly: true },
   { id: 'lm-studio', fixture: 'lm-studio' },
   // Duplicate files: AI Rename after a real analysis of a folder with byte-identical
   // copies, once per copy handling and once with the Remove Duplicates template.
@@ -914,8 +915,8 @@ async function captureFeature({ feature, theme, runId, assetRoot, reuseCurrentFi
     const fixtureDelay =
       feature.fixture === 'custom-prompts'
         ? 1600
-        : feature.fixture === 'lm-studio'
-          ? 3500
+        : ['ollama', 'lm-studio'].includes(feature.fixture)
+          ? 5600
           : feature.fixture === 'statistics'
             ? 1800
             : 1100;
@@ -1031,11 +1032,11 @@ async function main() {
         await wait(2500);
       }
       for (const theme of selectedThemes) {
-        // LM Studio's scroll position does not survive the theme switch, so the
+        // The scroll position of AI Modes does not survive the theme switch, so the
         // dark shot re-applies the fixture to scroll again.
         const reuseCurrentFixture =
           !feature.captureMenu &&
-          feature.fixture !== 'lm-studio' &&
+          !['ollama', 'lm-studio'].includes(feature.fixture) &&
           theme === 'dark' &&
           previousCapture?.featureId === feature.id &&
           previousCapture?.theme === 'light';

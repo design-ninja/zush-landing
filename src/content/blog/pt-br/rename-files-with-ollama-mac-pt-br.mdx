@@ -26,12 +26,12 @@ ollama rm llama3.2
 
 A cópia reaproveita as mesmas camadas do modelo no disco, então ela não baixa nem duplica os pesos. O restante deste guia trata do outro sentido: usar um modelo do Ollama para renomear seus arquivos.
 
-Resposta rápida: para renomear arquivos localmente no Mac com Ollama, instale o Ollama, baixe o modelo recomendado atual `qwen3.5:4b` e abra **Settings → AI Modes → Ollama** no [Zush](/mac). O conteúdo compatível analisado fica no seu dispositivo e não há custos de API de nenhum provedor.
+Resposta rápida: para renomear arquivos localmente no Mac com Ollama, instale o Ollama, baixe o modelo recomendado para o seu Mac (`gemma4:e4b` em Apple Silicon com pelo menos 16 GB de memória, `qwen3.5:4b` nos demais Macs) e abra **Settings → AI Modes → Ollama** no [Zush](/mac). O conteúdo compatível analisado fica no seu dispositivo e não há custos de API de nenhum provedor.
 
 ## Renomear arquivos com Ollama no Mac: configuração rápida
 
 1. Instale e abra o [Ollama para macOS](https://ollama.com/download).
-2. Baixe o modelo recomendado: `ollama pull qwen3.5:4b`.
+2. Baixe o modelo recomendado: `ollama pull gemma4:e4b` em um Mac com Apple Silicon e pelo menos 16 GB de memória, ou `ollama pull qwen3.5:4b` em qualquer outro Mac.
 3. Confirme que ele está disponível com `ollama list`.
 4. No Zush, abra **Settings → AI Modes → Ollama**, atualize a lista de modelos, selecione o modelo e execute o teste de conexão.
 5. Confira a pré-visualização de um lote pequeno antes de aplicar nomes em uma pasta importante.
@@ -71,13 +71,19 @@ Se preferir o Terminal, o Ollama também documenta a instalação por linha de c
 
 ## Passo 2: baixe um modelo de visão
 
-Abra o Terminal e baixe um modelo. Para a maioria das pessoas, comece com:
+Abra o Terminal e baixe um modelo. Em um Mac com Apple Silicon e pelo menos 16 GB de memória, comece com:
+
+```bash
+ollama pull gemma4:e4b
+```
+
+Em um Mac com menos memória ou processador Intel, comece com o modelo menor:
 
 ```bash
 ollama pull qwen3.5:4b
 ```
 
-A página do [qwen3.5](https://ollama.com/library/qwen3.5) na biblioteca lista variantes multimodais; `qwen3.5:4b` é o padrão atual na configuração do Ollama no Zush. Comece com esse modelo para que o guia e o app fiquem alinhados, e compare outro modelo de visão compatível só se o seu hardware ou os resultados dos nomes pedirem isso.
+Esses são os modelos que a configuração do Ollama no Zush sugere, e ambos conseguem ler imagens: veja as páginas do [gemma4](https://ollama.com/library/gemma4) e do [qwen3.5](https://ollama.com/library/qwen3.5) na biblioteca. Nos Macs que recebem o `gemma4:e4b`, o Zush também sugere o `gemma4:12b` para organizar os arquivos em pastas; juntos, os dois ocupam cerca de 17 GB em disco. Comece com o modelo sugerido para que o guia e o app fiquem alinhados, e compare outro modelo de visão compatível só se o seu hardware ou os resultados dos nomes pedirem isso.
 
 Comece com um modelo, não com cinco. Quando o primeiro funcionar, você pode comparar velocidade e qualidade dos nomes.
 
@@ -101,7 +107,7 @@ O host local padrão usado pelo guia de configuração é `http://127.0.0.1:1143
 
 ## Passo 4: selecione Ollama no Zush
 
-Abra o Zush e vá em **Settings → AI Modes → Ollama**. Atualize a lista de modelos, escolha `qwen3.5:4b` e execute o teste de conexão.
+Abra o Zush e vá em **Settings → AI Modes → Ollama**. Atualize a lista de modelos, escolha o modelo que você baixou e execute o teste de conexão.
 
 O Ollama é uma das rotas de IA que você pode selecionar no Zush:
 

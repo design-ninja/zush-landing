@@ -24,12 +24,12 @@ ollama rm llama3.2
 
 The copy reuses the same model layers on disk, so it does not download or duplicate the weights. The rest of this guide covers the other meaning: using an Ollama model to rename your files.
 
-Quick answer: rename files locally on Mac with Ollama by installing Ollama, pulling the current recommended model `qwen3.5:4b`, then opening **Settings → AI Modes → Ollama** in [Zush](/mac). Supported analysis content stays on your device and there are no provider API costs.
+Quick answer: rename files locally on Mac with Ollama by installing Ollama, pulling the model recommended for your Mac (`gemma4:e4b` on Apple Silicon with at least 16 GB of memory, `qwen3.5:4b` on other Macs), then opening **Settings → AI Modes → Ollama** in [Zush](/mac). Supported analysis content stays on your device and there are no provider API costs.
 
 ## Rename files with Ollama on Mac: quick setup
 
 1. Install and open [Ollama for macOS](https://ollama.com/download).
-2. Pull the recommended model: `ollama pull qwen3.5:4b`.
+2. Pull the recommended model: `ollama pull gemma4:e4b` on an Apple Silicon Mac with at least 16 GB of memory, or `ollama pull qwen3.5:4b` on any other Mac.
 3. Confirm it is available with `ollama list`.
 4. In Zush, open **Settings → AI Modes → Ollama**, refresh the model list, select the model, and run the connection test.
 5. Preview a small batch before applying names to an important folder.
@@ -69,13 +69,19 @@ If you prefer Terminal, Ollama also documents command-line installation on its d
 
 ## Step 2: pull a vision model
 
-Open Terminal and download one model. For most users, start with:
+Open Terminal and download one model. On an Apple Silicon Mac with at least 16 GB of memory, start with:
+
+```bash
+ollama pull gemma4:e4b
+```
+
+On a Mac with less memory or an Intel processor, start with the smaller model:
 
 ```bash
 ollama pull qwen3.5:4b
 ```
 
-The [qwen3.5](https://ollama.com/library/qwen3.5) library page lists multimodal variants; `qwen3.5:4b` is the current default in Zush's Ollama setup. Start with that model so the guide and app agree, then compare another compatible vision model only if your hardware or naming results call for it.
+These are the models Zush's Ollama setup suggests, and both can read images: see the [gemma4](https://ollama.com/library/gemma4) and [qwen3.5](https://ollama.com/library/qwen3.5) library pages. On Macs that get `gemma4:e4b`, Zush also offers `gemma4:12b` for sorting files into folders; the two take about 17 GB of disk space together. Start with the suggested model so the guide and app agree, then compare another compatible vision model only if your hardware or naming results call for it.
 
 Start with one model, not five. Once the first one works, you can compare speed and naming quality.
 
@@ -99,7 +105,7 @@ The default local host used by the setup guide is `http://127.0.0.1:11434`.
 
 ## Step 4: select Ollama in Zush
 
-Open Zush and go to **Settings → AI Modes → Ollama**. Refresh the model list, choose `qwen3.5:4b`, and run the connection test.
+Open Zush and go to **Settings → AI Modes → Ollama**. Refresh the model list, choose the model you pulled, and run the connection test.
 
 Ollama is one of Zush's selectable AI routes:
 

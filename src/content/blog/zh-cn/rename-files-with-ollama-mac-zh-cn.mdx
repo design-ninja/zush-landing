@@ -26,12 +26,12 @@ ollama rm llama3.2
 
 副本复用磁盘上相同的模型层，因此不会重新下载，也不会复制一份权重。本指南其余部分讲的是另一层意思：用 Ollama 模型来重命名你的文件。
 
-快速回答：在 Mac 上用 Ollama 本地重命名文件，只需安装 Ollama，拉取当前推荐的模型 `qwen3.5:4b`，然后在 [Zush](/mac) 中打开 **Settings → AI Modes → Ollama**。受支持的分析内容会留在你的设备上，也不会产生服务商 API 费用。
+快速回答：在 Mac 上用 Ollama 本地重命名文件，只需安装 Ollama，拉取适合你 Mac 的推荐模型（内存不低于 16 GB 的 Apple Silicon Mac 用 `gemma4:e4b`，其他 Mac 用 `qwen3.5:4b`），然后在 [Zush](/mac) 中打开 **Settings → AI Modes → Ollama**。受支持的分析内容会留在你的设备上，也不会产生服务商 API 费用。
 
 ## 在 Mac 上用 Ollama 重命名文件：快速设置
 
 1. 安装并打开 [Ollama macOS 版](https://ollama.com/download)。
-2. 拉取推荐模型：`ollama pull qwen3.5:4b`。
+2. 拉取推荐模型：内存不低于 16 GB 的 Apple Silicon Mac 运行 `ollama pull gemma4:e4b`，其他 Mac 运行 `ollama pull qwen3.5:4b`。
 3. 用 `ollama list` 确认模型可用。
 4. 在 Zush 中打开 **Settings → AI Modes → Ollama**，刷新模型列表，选择该模型，然后运行连接测试。
 5. 在给重要文件夹应用新名称之前，先预览一小批文件。
@@ -71,13 +71,19 @@ Ollama 在其下载页面上列出了自己的 macOS 要求。Zush Mac 版需要
 
 ## 第 2 步：拉取一个视觉模型
 
-打开终端，下载一个模型。大多数用户可以从这个开始：
+打开终端，下载一个模型。内存不低于 16 GB 的 Apple Silicon Mac 可以从这个开始：
+
+```bash
+ollama pull gemma4:e4b
+```
+
+内存较小或使用 Intel 处理器的 Mac，请从较小的模型开始：
 
 ```bash
 ollama pull qwen3.5:4b
 ```
 
-[qwen3.5](https://ollama.com/library/qwen3.5) 模型库页面列出了多模态版本；`qwen3.5:4b` 是 Zush 的 Ollama 设置中当前的默认模型。先用这个模型，让指南和应用保持一致；只有当你的硬件或命名效果有需要时，再去比较其他兼容的视觉模型。
+这些是 Zush 的 Ollama 设置推荐的模型，两者都能识别图片，详见 [gemma4](https://ollama.com/library/gemma4) 和 [qwen3.5](https://ollama.com/library/qwen3.5) 模型库页面。在推荐 `gemma4:e4b` 的 Mac 上，Zush 还会推荐 `gemma4:12b`，用来把文件整理到文件夹；两个模型合计占用约 17 GB 磁盘空间。先用推荐的模型，让指南和应用保持一致；只有当你的硬件或命名效果有需要时，再去比较其他兼容的视觉模型。
 
 先用一个模型，而不是五个。第一个能用之后，再比较速度和命名质量。
 
@@ -101,7 +107,7 @@ ollama serve
 
 ## 第 4 步：在 Zush 中选择 Ollama
 
-打开 Zush，进入 **Settings → AI Modes → Ollama**。刷新模型列表，选择 `qwen3.5:4b`，然后运行连接测试。
+打开 Zush，进入 **Settings → AI Modes → Ollama**。刷新模型列表，选择你下载的模型，然后运行连接测试。
 
 Ollama 是 Zush 可选的 AI 路线之一：
 

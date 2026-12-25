@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -70,9 +71,14 @@ const featureOrder = [
   },
   {
     id: 'offline-ai',
-    fixture: 'lm-studio',
+    fixture: 'ollama',
     title: 'Offline Mode',
     storeName: '10-offline-ai',
+    // Empty stand-ins: the app only checks that both files exist to show speech recognition as installed.
+    appDataFiles: [
+      'OfflineSpeech/whisper-b5454-turbo-q5-v1/model.bin',
+      'OfflineSpeech/whisper-b5454-turbo-q5-v1/Release/whisper-cli.exe',
+    ],
   },
   {
     id: 'folder-sorting',
@@ -270,12 +276,14 @@ const selectedFeatures = only
 const needsCloudByok = selectedFeatures.some((feature) => feature.fixture === 'byok');
 // BYOK also shows the Offline section, so it probes Ollama for a connected status.
 const needsOllama = selectedFeatures.some((feature) => feature.fixture === 'byok');
+const needsOllamaScene = selectedFeatures.some((feature) => feature.fixture === 'ollama');
 const needsLMStudio = selectedFeatures.some((feature) => feature.fixture === 'lm-studio');
 const promoCloudCredentials = resolvePromoCloudCredentials({
   required: needsCloudByok && !captureDir && !args.has('--dry-run'),
 });
 let promoOllamaConfig = null;
 let promoLMStudioConfig = null;
+let promoOllamaStandIn = null;
 let startedOllamaPid = null;
 const outputDirs = {
   landing: path.resolve(
@@ -353,6 +361,9 @@ async function main() {
   if (!captureDir && needsOllama) {
     promoOllamaConfig = await prepareOllamaForPromo();
   }
+  if (!captureDir && needsOllamaScene) {
+    promoOllamaStandIn = await startOllamaStandIn();
+  }
   if (!captureDir && needsLMStudio) {
     promoLMStudioConfig = await assertLMStudioForPromo();
   }
@@ -390,6 +401,7 @@ async function main() {
     }
   } finally {
     cleanupStartedOllama();
+    promoOllamaStandIn?.server.close();
     cleanupTempRoot();
   }
 
@@ -555,6 +567,29 @@ async function prepareOllamaForPromo() {
   return { endpoint, model };
 }
 
+// The Offline Mode scene shows the recommended pair of models, about 15 GB to download. The AI Modes
+// page only reads the list of models and their capabilities, so a stand-in answers those two calls.
+async function startOllamaStandIn() {
+  const models = ['gemma4:e4b', 'gemma4:12b'];
+  const port = 11434;
+  const server = http.createServer((request, response) => {
+    const body = {
+      '/api/tags': { models: models.map((name) => ({ name, model: name })) },
+      '/api/show': { capabilities: ['completion', 'vision'], model_info: {} },
+      '/api/ps': { models: [] },
+    }[request.url];
+    request.resume();
+    response.writeHead(body ? 200 : 404, { 'Content-Type': 'application/json' });
+    response.end(JSON.stringify(body ?? { error: 'not found' }));
+  });
+  await new Promise((resolve, reject) => {
+    server.once('error', (error) =>
+      reject(new Error(`Port ${port} is needed for the Offline Mode scene (${error.message}). Quit Ollama and retry.`)));
+    server.listen(port, '127.0.0.1', resolve);
+  });
+  return { server, endpoint: `http://127.0.0.1:${port}`, model: models[0] };
+}
+
 // The script does not install or start LM Studio: the server must already be
 // running with a vision model loaded, as the app requires for Offline Mode.
 async function assertLMStudioForPromo() {
@@ -674,6 +709,11 @@ function promoEnvironmentForFeature(feature) {
     env.ZUSH_PROMO_SCREENSHOT_LOCAL_AI_MODEL = promoOllamaConfig.model;
   }
 
+  if (feature.fixture === 'ollama' && promoOllamaStandIn) {
+    env.ZUSH_PROMO_SCREENSHOT_LOCAL_AI_ENDPOINT = promoOllamaStandIn.endpoint;
+    env.ZUSH_PROMO_SCREENSHOT_LOCAL_AI_MODEL = promoOllamaStandIn.model;
+  }
+
   if (feature.fixture === 'lm-studio' && promoLMStudioConfig) {
     env.ZUSH_PROMO_SCREENSHOT_LM_STUDIO_ENDPOINT = promoLMStudioConfig.endpoint;
     env.ZUSH_PROMO_SCREENSHOT_LM_STUDIO_MODEL = promoLMStudioConfig.model;
@@ -719,6 +759,11 @@ async function captureFeature({ appExe, feature, theme, runId, assetRoot }) {
     // The app reads view preferences from ui-prefs.json in its (isolated) base directory.
     fs.mkdirSync(baseDir, { recursive: true });
     fs.writeFileSync(path.join(baseDir, 'ui-prefs.json'), JSON.stringify(feature.uiPreferences), 'utf8');
+  }
+  for (const file of feature.appDataFiles ?? []) {
+    const filePath = path.join(baseDir, file);
+    fs.mkdirSync(path.dirname(filePath), { recursive: true });
+    fs.writeFileSync(filePath, '');
   }
   const promoFixtureEnv = promoEnvironmentForFeature(feature);
   const child = spawn(appExe, [], {

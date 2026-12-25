@@ -26,12 +26,12 @@ ollama rm llama3.2
 
 복사본은 디스크에 있는 같은 모델 레이어를 재사용하므로 가중치를 다시 내려받거나 중복 저장하지 않습니다. 이 가이드의 나머지 부분은 다른 의미, 즉 Ollama 모델을 사용해 내 파일의 이름을 바꾸는 방법을 다룹니다.
 
-간단한 답: Mac에서 Ollama로 파일 이름을 로컬에서 바꾸려면 Ollama를 설치하고, 현재 권장 모델인 `qwen3.5:4b`를 내려받은 다음, [Zush](/mac)에서 **Settings → AI Modes → Ollama**를 여세요. 지원되는 분석 콘텐츠는 기기 밖으로 나가지 않으며 제공업체 API 비용도 들지 않습니다.
+간단한 답: Mac에서 Ollama로 파일 이름을 로컬에서 바꾸려면 Ollama를 설치하고, 사용 중인 Mac에 권장되는 모델(메모리 16GB 이상의 Apple Silicon에서는 `gemma4:e4b`, 그 외 Mac에서는 `qwen3.5:4b`)을 내려받은 다음, [Zush](/mac)에서 **Settings → AI Modes → Ollama**를 여세요. 지원되는 분석 콘텐츠는 기기 밖으로 나가지 않으며 제공업체 API 비용도 들지 않습니다.
 
 ## Mac에서 Ollama로 파일 이름 바꾸기: 빠른 설정
 
 1. [macOS용 Ollama](https://ollama.com/download)를 설치하고 실행합니다.
-2. 권장 모델을 내려받습니다: `ollama pull qwen3.5:4b`.
+2. 권장 모델을 내려받습니다: 메모리가 16GB 이상인 Apple Silicon Mac에서는 `ollama pull gemma4:e4b`, 그 외 Mac에서는 `ollama pull qwen3.5:4b`.
 3. `ollama list`로 모델을 사용할 수 있는지 확인합니다.
 4. Zush에서 **Settings → AI Modes → Ollama**를 열고, 모델 목록을 새로 고친 다음 모델을 선택하고 연결 테스트를 실행합니다.
 5. 중요한 폴더에 이름을 적용하기 전에 소수의 파일로 미리보기를 확인합니다.
@@ -71,13 +71,19 @@ Ollama 자체의 macOS 요구 사항은 다운로드 페이지에 나와 있습�
 
 ## 2단계: 이미지 인식 모델 내려받기
 
-터미널을 열고 모델 하나를 내려받으세요. 대부분의 사용자는 다음 모델로 시작하면 됩니다.
+터미널을 열고 모델 하나를 내려받으세요. 메모리가 16GB 이상인 Apple Silicon Mac에서는 다음 모델로 시작하세요.
+
+```bash
+ollama pull gemma4:e4b
+```
+
+메모리가 더 적거나 Intel 프로세서를 쓰는 Mac에서는 더 작은 모델로 시작하세요.
 
 ```bash
 ollama pull qwen3.5:4b
 ```
 
-[qwen3.5](https://ollama.com/library/qwen3.5) 라이브러리 페이지에는 멀티모달 버전이 나와 있습니다. `qwen3.5:4b`는 현재 Zush의 Ollama 설정에서 기본 모델입니다. 가이드와 앱이 일치하도록 이 모델로 시작하고, 하드웨어나 이름 결과에 따라 필요할 때만 다른 호환 이미지 인식 모델과 비교하세요.
+Zush의 Ollama 설정이 제안하는 모델이며 둘 다 이미지를 읽을 수 있습니다. 라이브러리 페이지는 [gemma4](https://ollama.com/library/gemma4)와 [qwen3.5](https://ollama.com/library/qwen3.5)에서 확인하세요. `gemma4:e4b`가 제안되는 Mac에서는 Zush가 파일을 폴더로 정리하는 `gemma4:12b`도 함께 제안하며, 두 모델은 합쳐서 디스크 공간을 약 17GB 차지합니다. 가이드와 앱이 일치하도록 제안된 모델로 시작하고, 하드웨어나 이름 결과에 따라 필요할 때만 다른 호환 이미지 인식 모델과 비교하세요.
 
 모델 다섯 개가 아니라 하나로 시작하세요. 첫 모델이 잘 작동하면 속도와 이름 품질을 비교할 수 있습니다.
 
@@ -101,7 +107,7 @@ ollama serve
 
 ## 4단계: Zush에서 Ollama 선택하기
 
-Zush를 열고 **Settings → AI Modes → Ollama**로 이동하세요. 모델 목록을 새로 고치고 `qwen3.5:4b`를 선택한 다음 연결 테스트를 실행합니다.
+Zush를 열고 **Settings → AI Modes → Ollama**로 이동하세요. 모델 목록을 새로 고치고 내려받은 모델을 선택한 다음 연결 테스트를 실행합니다.
 
 Ollama는 Zush에서 선택할 수 있는 AI 경로 중 하나입니다.
 

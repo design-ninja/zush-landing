@@ -54,18 +54,18 @@ Sources: [Zush install requirements](/docs/install-update), [Ollama Windows docs
 You don't need PowerShell for this route.
 
 1. Open Zush **Settings → AI Modes** and choose **Ollama**.
-2. If you see **Download Ollama**, click it. It opens the official download page. Run the installer (it installs to your user folder and doesn't need administrator rights), then return to Zush.
+2. If you see **Get Ollama**, click it. It opens the official download page. Run the installer (it installs to your user folder and doesn't need administrator rights), then return to Zush.
 3. If you see **Start Ollama**, click it and wait for the local server to come up.
-4. If no model is installed, Zush shows **Download** with the suggested model's name. Click it and watch the progress. **Cancel** stops the download.
+4. If no model is installed, click **Download** next to **File analysis** to get the suggested model. If you sort files into folders and a second model is offered next to **Folder sorting**, download it too. **Cancel** stops a download.
 5. When the download and connection check finish, Zush selects the model and turns on Ollama mode.
-6. If you already had models installed, Zush shows a **Model** picker instead. Pick one that can read images (the picker labels them), then click **Test**.
+6. If you already had models installed, pick one that can read images under **File analysis** (the picker labels them), then click **Test**.
 
 To use a different model, install it yourself in PowerShell with `ollama pull` followed by the model name, then refresh the model list in Zush. See the [Ollama setup docs](/docs/offline-ai) for alternatives and their commands.
 
 <BlogMarkdownImage
   src="/images/showcase/windows/offline-ai-light.webp"
-  alt="Zush for Windows AI Modes page with a Start Ollama button under Ollama and LM Studio selected, showing a model picker, the host http://127.0.0.1:1234, and Connection OK after Test."
-  caption="AI Modes on Windows: Ollama waiting to be started, LM Studio connected and tested."
+  alt="Zush for Windows AI Modes page with Ollama selected: gemma4:e4b for file analysis, gemma4:12b for folder sorting, the host http://127.0.0.1:11434, and Connection OK."
+  caption="AI Modes on Windows: Ollama connected and tested."
 />
 
 ## Set up LM Studio on Windows

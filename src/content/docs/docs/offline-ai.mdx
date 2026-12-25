@@ -1,15 +1,21 @@
 ---
 title: Set Up Ollama for Local AI
 description: Set up Ollama with the Download and Start buttons in Zush, download your first local model, and test file renaming. Terminal commands also work.
-lastUpdated: 2026-10-25
+lastUpdated: 2026-12-25
 sidebar:
   order: 32
   label: Ollama
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
+import ThemedScreenshot from '@/components/ThemedScreenshot/ThemedScreenshot.astro';
 
 Use Ollama when you want supported file analysis to run on your computer. Zush guides you through installing Ollama, starting it, and downloading your first model from **Settings → AI Modes → Ollama**. You do not need Terminal for the default setup.
+
+<figure>
+  <ThemedScreenshot id="ollama" alt="Ollama settings in Zush for Mac: an analysis model, a sorting model, speech recognition, and the connection test." />
+  <figcaption>Ollama in <strong>AI Modes</strong> on a Mac: one model names files, a second one sorts them into folders.</figcaption>
+</figure>
 
 ## What you need
 
@@ -23,34 +29,65 @@ Ollama and a model are installed during the steps below. If you already have the
 
 <Steps>
 1. Open Zush **Settings → AI Modes** and choose **Ollama**.
-2. If Zush shows **Download Ollama**, click it to open the official download page. Install the Ollama app, then return to Zush.
+2. If Ollama is not installed, click **Get Ollama**. It opens the official download page. Install the Ollama app, then return to Zush.
 3. If Zush shows **Start Ollama**, click it and wait for the local server to become available.
-4. If no model is installed, click **Download** followed by the model name. Zush downloads its suggested model and shows the progress. You can use **Cancel** to stop the download.
-5. Wait for the download and connection check to finish. Zush selects the downloaded model and enables Ollama mode when setup succeeds.
+4. Click **Download** next to **File analysis** to get the model Zush suggests. If you sort files into folders, also click it next to **Folder sorting** when a second model is offered there. Zush shows the progress, and **Cancel** stops the download.
+5. Wait for the download and connection check to finish. Zush selects the downloaded model and turns on Ollama mode when setup succeeds.
 6. Open **AI Rename** and test a few representative files before using the setup on a large batch or monitored folder.
 </Steps>
 
-The Download button shows the model currently suggested by Zush.
+The suggestion depends on your computer. See [Recommended models](#recommended-models).
 
 ### If Ollama is already set up
 
-When Ollama is running and models are installed, Zush shows the **Model** picker instead of the first-model download. Choose an installed vision-capable model, refresh the list if needed, and use **Test** to check the connection. Confirm that **Ollama** is the selected AI mode.
+When Ollama is running and models are installed, choose among them:
 
-<figure>
-  <img src="/images/showcase/macos/lm-studio-light.webp" alt="Local AI options in Zush AI Modes, including Ollama and LM Studio." width="2560" height="1440" loading="lazy" decoding="async" />
-  <figcaption>Once Ollama is ready, the Model picker and Test control are available in AI Modes.</figcaption>
-</figure>
+- **File analysis** sets the model that reads and names files.
+- **Folder sorting** sets the model that sorts them into folders.
+
+When a recommended model is missing, Zush offers to download it under the row.
+
+The model that reads files must be able to read images. Refresh the list if a model is missing, and use **Test** to check the connection. Confirm that **Ollama** is the selected AI mode.
 
 The default **Ollama host** is `http://127.0.0.1:11434`. Keep it unless you intentionally configured another server. The Start button is for a local Ollama installation; a custom server address must already be reachable.
+
+## Recommended models
+
+Start with what Zush offers to download. Zush picks it by the hardware of the computer: one model reads and names files, and on stronger computers a second one sorts them into folders.
+
+### Mac
+
+| Your Mac | Reads and names files | Sorts files into folders | Download |
+| --- | --- | --- | --- |
+| Apple Silicon, 16 GB of memory or more | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | [`gemma4:12b`](https://ollama.com/library/gemma4:12b) | 17.2 GB |
+| Apple Silicon, less than 16 GB of memory | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 4.0 GB |
+| Intel | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 3.4 GB |
+
+### Windows
+
+| Your PC | Reads and names files | Sorts files into folders | Download |
+| --- | --- | --- | --- |
+| NVIDIA or AMD graphics card, 12 GB of video memory or more | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | [`gemma4:12b`](https://ollama.com/library/gemma4:12b) | 14.6 GB |
+| NVIDIA or AMD graphics card, 8 GB of video memory or more | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 6.6 GB |
+| No such card, 16 GB of memory or more | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | [`gemma4:e4b`](https://ollama.com/library/gemma4:e4b) | 6.6 GB |
+| Any other PC | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | [`qwen3.5:4b`](https://ollama.com/library/qwen3.5:4b) | 3.4 GB |
+
+The same model can have a different size on Mac and Windows, because Ollama downloads a separate build for Apple Silicon.
+
+Local analysis is slow on Macs that get `qwen3.5:4b` and on Windows PCs without such a graphics card; [Cloud AI](/docs/zush-cloud-ai) is faster there. When Ollama runs on another computer, Zush cannot see its hardware and suggests `qwen3.5:4b`.
+
+### Other models
+
+Zush works with any vision-capable model from the [Ollama catalog](https://ollama.com/search?c=vision). Test it with your own files before automating a large workflow.
 
 ## Troubleshooting
 
 | What you see | What to do |
 | --- | --- |
-| Download Ollama | Install Ollama from the page opened by the button, then return to Zush. |
+| Get Ollama | Install Ollama from the page opened by the button, then return to Zush. |
 | Start Ollama | Click the button, or open the Ollama app yourself, then return to Zush. |
-| Download followed by a model name | Ollama is running but has no installed models. Use the button to download the suggested model. |
-| Model download fails | Check the connection and free disk space, then try the download again. On Mac, use **Try again** when shown. |
+| Download next to a model name | The suggested model is not installed. Use the button to download it. |
+| Model download fails | Check the connection and free disk space, then click **Try again**. |
 | An installed model is missing from the picker | Refresh the model list and check the host address. The optional Terminal checks below can also help. |
 | Test fails | Make sure Ollama is running and that the host and selected model are correct. |
 | Analysis is slow or inaccurate | Test a smaller or different vision model and check its memory requirements. |
@@ -61,10 +98,17 @@ Use this route if you prefer to manage Ollama yourself or want a model other tha
 
 <Steps>
 1. Install Ollama from the [official download page](https://ollama.com/download) and open it.
-2. In Terminal, download a vision-capable model. For example:
+2. In Terminal, download the models for your computer from [Recommended models](#recommended-models). On a Mac with Apple Silicon and 16 GB of memory or more, for example:
 
    ```bash
-   ollama pull qwen2.5vl:3b
+   ollama pull gemma4:e4b
+   ollama pull gemma4:12b
+   ```
+
+   On a computer that gets one model, a single command is enough:
+
+   ```bash
+   ollama pull qwen3.5:4b
    ```
 
 3. If the Ollama server is not already running, start it:
@@ -73,28 +117,16 @@ Use this route if you prefer to manage Ollama yourself or want a model other tha
    ollama serve
    ```
 
-4. Confirm that the model is installed:
+4. Confirm that the models are installed:
 
    ```bash
    ollama list
    ```
 
-5. Return to **Zush Settings → AI Modes → Ollama**, refresh the model list, select the model, and click **Test**. Select Ollama mode, then try a small batch.
+5. Return to **Zush Settings → AI Modes → Ollama**, refresh the model list, select the models, and click **Test**. Select Ollama mode, then try a small batch.
 </Steps>
 
 You do not need to run `ollama serve` when the Ollama app is already serving the same local endpoint.
-
-## Recommended models
-
-Start with the model offered by Zush's Download button. For a different setup, these vision-capable models are alternatives you can install yourself:
-
-| Model | Intended use | Terminal command |
-| --- | --- | --- |
-| [`qwen2.5vl:3b`](https://ollama.com/library/qwen2.5vl:3b) | Images and screenshots | `ollama pull qwen2.5vl:3b` |
-| [`gemma3:4b`](https://ollama.com/library/gemma3:4b) | Visual and multilingual content | `ollama pull gemma3:4b` |
-| [`granite3.2-vision:2b`](https://ollama.com/library/granite3.2-vision:2b) | Documents, tables, and charts | `ollama pull granite3.2-vision:2b` |
-
-You can browse other vision-capable models in the [Ollama catalog](https://ollama.com/search?c=vision). Test any model with your own files before automating a large workflow.
 
 ## Privacy and limits
 

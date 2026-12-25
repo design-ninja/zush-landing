@@ -19,9 +19,11 @@ fixture, so a fixture cannot reset the capture back to the local backend.
 The `app-store` target writes ten light-theme, lossless PNG screenshots at
 2880×1800 pixels to `../zush-assets/App Store` by default.
 
-Offline Mode is shown with LM Studio. When `lm-studio` is selected, the script
-starts the LM Studio server with `lms` and loads the screenshot model when
-necessary, then stops whatever it started. Override the defaults with
+Offline Mode is shown with Ollama on the landing (`ollama`) and with LM Studio in
+the App Store set (`lm-studio`). The `ollama` scene needs no running Ollama: the
+Debug app shows the recommended pair of models as installed. When `lm-studio` is
+selected, the script starts the LM Studio server with `lms` and loads the
+screenshot model when necessary, then stops whatever it started. Override the defaults with
 `ZUSH_PROMO_LM_STUDIO_ENDPOINT`, `ZUSH_PROMO_LM_STUDIO_CLI`, and
 `ZUSH_PROMO_LM_STUDIO_MODEL` (default `google/gemma-4-e4b`).
 
@@ -69,7 +71,9 @@ $env:ZUSH_WINDOWS_PROMO_AI_PROVIDER = "openai" # or "gemini"
 $env:ZUSH_WINDOWS_PROMO_OPENAI_API_KEY = "..."
 ```
 
-For Offline AI, the script checks `http://127.0.0.1:11434` and starts `ollama serve` if Ollama is installed but not already running. It uses `ZUSH_WINDOWS_PROMO_OLLAMA_MODEL` when set, otherwise `gemma3` if installed, otherwise the first installed local model.
+The Offline Mode scene shows Ollama with the recommended pair of models. The script answers the model list on port 11434 itself, so quit Ollama first; the app reports a failure instead of a capture without the whole Ollama card.
+
+For the Offline section of the BYOK scene, the script checks `http://127.0.0.1:11434` and starts `ollama serve` if Ollama is installed but not already running. It uses `ZUSH_WINDOWS_PROMO_OLLAMA_MODEL` when set, otherwise `gemma3` if installed, otherwise the first installed local model.
 
 By default it writes:
 

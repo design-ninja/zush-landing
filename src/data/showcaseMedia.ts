@@ -348,10 +348,10 @@ export const MACOS_SHOWCASE_SCREENSHOTS: ShowcaseScreenshotAsset[] = [
     title: 'Offline Mode',
     description: 'Run supported analysis on your Mac with LM Studio or Ollama',
     images: {
-      light: '/images/showcase/macos/lm-studio-light.webp',
-      dark: '/images/showcase/macos/lm-studio-dark.webp',
+      light: '/images/showcase/macos/ollama-light.webp',
+      dark: '/images/showcase/macos/ollama-dark.webp',
     },
-    alt: 'Local AI configuration with LM Studio in Zush for Mac',
+    alt: 'Ollama in Zush for Mac with one model for file analysis and one for folder sorting',
   },
   {
     id: 'byok',
@@ -491,7 +491,7 @@ export const WINDOWS_SHOWCASE_SCREENSHOTS: ShowcaseScreenshotAsset[] = [
       light: '/images/showcase/windows/offline-ai-light.webp',
       dark: '/images/showcase/windows/offline-ai-dark.webp',
     },
-    alt: 'LM Studio selected in Zush for Windows AI Modes',
+    alt: 'Ollama in Zush for Windows with one model for file analysis and one for folder sorting',
   },
   {
     id: 'template-transfer',

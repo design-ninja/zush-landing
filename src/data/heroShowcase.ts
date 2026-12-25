@@ -94,8 +94,8 @@ export const HERO_SCREENSHOTS: Record<string, { id: string; alt: string }> = {
     alt: 'The MCP screen in Zush for Mac with the Zush MCP switch, Connect buttons for Claude Desktop, Claude Code CLI, ChatGPT (Codex), Antigravity and Gemini CLI, and example prompts.',
   },
   '/offline-ai-file-renamer': {
-    id: 'lm-studio',
-    alt: 'Zush AI Modes on Mac with LM Studio selected, the local host 127.0.0.1:1234, a selected model, and a successful connection test.',
+    id: 'ollama',
+    alt: 'Zush AI Modes on Mac with Ollama selected, one model for file analysis, one for folder sorting, and the local host 127.0.0.1:11434.',
   },
 };
 
