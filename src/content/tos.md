@@ -49,7 +49,13 @@ The free version of Zush includes usage limits (e.g., a limited number of AI-pro
 
 All rights, title, and interest in and to Zush (excluding user-provided content) are and will remain the exclusive property of Kirill Isachenko. "Zush" and its associated logos are trademarks of Kirill Isachenko.
 
-### 7. User Conduct
+### 7. Your Files and Content
+
+You are responsible for the files you process with Zush and must have the right to process them. Do not use Zush to process content that is illegal to possess or distribute.
+
+Zush processes files automatically. We do not review their contents or check whether they are lawful. Cloud AI providers apply their own usage policies and may refuse or block requests. We may suspend access if we learn of a violation, and we may respond to lawful requests from authorities.
+
+### 8. User Conduct
 
 You agree not to:
 
@@ -64,26 +70,26 @@ You agree not to:
 - Use scripts, bots or AI agents to obtain repeated free usage.
 - Let or instruct an AI agent or any other third party to do anything these Terms prohibit.
 
-### 8. Termination
+### 9. Termination
 
 We may suspend or terminate your license if you breach these Terms. Sections on intellectual property, limitation of liability and governing law continue to apply after termination.
 
-### 9. Limitation of Liability
+### 10. Limitation of Liability
 
 TO THE MAXIMUM EXTENT PERMITTED BY LAW, KIRILL ISACHENKO SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS OR REVENUES, OR ANY LOSS OF DATA (INCLUDING FILE LOSS OR CORRUPTION), ARISING OUT OF YOUR USE OF THE SERVICE.
 
-### 10. Disclaimer of Warranties
+### 11. Disclaimer of Warranties
 
 THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED.
 
-### 11. Governing Law
+### 12. Governing Law
 
 These Terms shall be governed by and construed in accordance with the laws of Thailand, Phuket, without regard to its conflict of law principles.
 
-### 12. Changes to Terms
+### 13. Changes to Terms
 
 We may update these Terms from time to time. We will notify you of any changes by updating the "Last updated" date at the top of this document or through an in-app notification.
 
-### 13. Contact Information
+### 14. Contact Information
 
 If you have any questions about these Terms, please contact us at: [support@zushapp.com](mailto:support@zushapp.com)

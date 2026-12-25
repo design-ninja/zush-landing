@@ -66,6 +66,8 @@ Zush sends file analysis payloads to third-party AI services for analysis:
 
 **AI assistants connected through MCP:** If you connect an AI assistant to Zush, Zush shares with it the information needed to answer your requests, such as file names, folder locations, suggested names and tags, and your plan and usage status. The assistant and its provider process this information under their own privacy terms. This also applies when Zush uses a local AI model: the file analysis stays on your device, but the results shared with the assistant may be sent to its provider. You can disconnect an assistant or turn off Zush MCP at any time.
 
+**Safety checks and legal requests:** We do not review the contents of the files you process. Cloud AI providers may automatically screen requests for content that breaks their usage policies and handle such requests under their own terms. We may disclose information we hold, such as license, device, and usage records, when the law requires it.
+
 ### 4. Third-Party Services
 
 We share data with the following service providers:

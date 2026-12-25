@@ -67,6 +67,8 @@ Zush sendet Datei-Analyse-Payloads zur Analyse an Drittanbieter-KI-Dienste:
 
 **Über MCP verbundene KI-Assistenten:** Wenn du einen KI-Assistenten mit Zush verbindest, teilt Zush mit ihm die Informationen, die zur Beantwortung deiner Anfragen nötig sind, etwa Dateinamen, Ordnerpfade, vorgeschlagene Namen und Tags sowie deinen Plan und Nutzungsstand. Der Assistent und sein Anbieter verarbeiten diese Informationen nach ihren eigenen Datenschutzbestimmungen. Das gilt auch, wenn Zush ein lokales KI-Modell verwendet: Die Dateianalyse bleibt auf deinem Gerät, aber die mit dem Assistenten geteilten Ergebnisse können an dessen Anbieter gesendet werden. Du kannst einen Assistenten jederzeit trennen oder Zush MCP ausschalten.
 
+**Sicherheitsprüfungen und behördliche Anfragen:** Wir sehen die Inhalte der von dir verarbeiteten Dateien nicht durch. Cloud-KI-Anbieter können Anfragen automatisch auf Inhalte prüfen, die gegen ihre Nutzungsrichtlinien verstoßen, und behandeln solche Anfragen nach ihren eigenen Bedingungen. Wir können bei uns vorhandene Informationen wie Lizenz-, Geräte- und Nutzungsdaten offenlegen, wenn das Gesetz es verlangt.
+
 ### 4. Drittanbieter-Dienste
 
 Wir teilen Daten mit folgenden Dienstleistern:
@@ -155,7 +157,13 @@ Die kostenlose Version von Zush enthält Nutzungslimits (z. B. eine begrenzte An
 
 Alle Rechte, Titel und Interessen an Zush (ausgenommen nutzerbereitgestellte Inhalte) bleiben ausschließliches Eigentum von Kirill Isachenko. "Zush" und zugehörige Logos sind Marken von Kirill Isachenko.
 
-### 7. Nutzerverhalten
+### 7. Deine Dateien und Inhalte
+
+Du bist für die Dateien verantwortlich, die du mit Zush verarbeitest, und musst zu ihrer Verarbeitung berechtigt sein. Verwende Zush nicht für Inhalte, deren Besitz oder Verbreitung rechtswidrig ist.
+
+Zush verarbeitet Dateien automatisch. Wir sehen ihre Inhalte nicht durch und prüfen nicht, ob sie rechtmäßig sind. Cloud-KI-Anbieter wenden eigene Nutzungsrichtlinien an und können Anfragen ablehnen oder blockieren. Wir können den Zugang sperren, wenn wir von einem Verstoß erfahren, und rechtmäßigen Anfragen von Behörden nachkommen.
+
+### 8. Nutzerverhalten
 
 Du verpflichtest dich, Folgendes nicht zu tun:
 
@@ -170,27 +178,27 @@ Du verpflichtest dich, Folgendes nicht zu tun:
 - Skripte, Bots oder KI-Agenten einzusetzen, um wiederholt kostenlose Nutzung zu erhalten.
 - einem KI-Agenten oder anderen Dritten etwas zu gestatten oder aufzutragen, was diese Bedingungen verbieten.
 
-### 8. Beendigung
+### 9. Beendigung
 
 Wir können deine Lizenz aussetzen oder beenden, wenn du gegen diese Bedingungen verstößt. Die Abschnitte zu geistigem Eigentum, Haftungsbeschränkung und anwendbarem Recht gelten auch nach der Beendigung weiter.
 
-### 9. Haftungsbeschränkung
+### 10. Haftungsbeschränkung
 
 SOWEIT GESETZLICH ZULÄSSIG, HAFTET KIRILL ISACHENKO NICHT FÜR INDIREKTE, ZUFÄLLIGE, BESONDERE, FOLGE- ODER STRAFSCHÄDEN, GEWINN- ODER UMSATZVERLUSTE ODER DATENVERLUSTE (EINSCHLIESSLICH DATEIVERLUST ODER -BESCHÄDIGUNG), DIE AUS DEINER NUTZUNG DES DIENSTES ENTSTEHEN.
 
-### 10. Gewährleistungsausschluss
+### 11. Gewährleistungsausschluss
 
 DER DIENST WIRD "WIE BESEHEN" UND "WIE VERFÜGBAR" OHNE GEWÄHRLEISTUNGEN JEGLICHER ART, WEDER AUSDRÜCKLICH NOCH STILLSCHWEIGEND, BEREITGESTELLT.
 
-### 11. Anwendbares Recht
+### 12. Anwendbares Recht
 
 Diese Bedingungen unterliegen den Gesetzen von Thailand, Phuket, ohne Berücksichtigung kollisionsrechtlicher Grundsätze.
 
-### 12. Änderungen der Bedingungen
+### 13. Änderungen der Bedingungen
 
 Wir können diese Bedingungen von Zeit zu Zeit aktualisieren. Wir informieren dich über Änderungen, indem wir das Datum "Zuletzt aktualisiert" oben in diesem Dokument ändern oder eine In-App-Mitteilung anzeigen.
 
-### 13. Kontaktinformationen
+### 14. Kontaktinformationen
 
 Wenn du Fragen zu diesen Bedingungen hast, kontaktiere uns bitte unter: [support@zushapp.com](mailto:support@zushapp.com)`,
     '/refund-policy': `Wir möchten, dass du mit Zush zufrieden bist. Rückerstattungen bearbeitet das Unternehmen, das deine Zahlung abgewickelt hat, nach seinen eigenen Richtlinien. Welches das ist, steht auf deinem Beleg.
@@ -285,6 +293,8 @@ Zush envoie des charges utiles d’analyse de fichiers à des services IA tiers 
 
 **Assistants IA connectés via MCP :** si vous connectez un assistant IA à Zush, Zush lui communique les informations nécessaires pour répondre à vos demandes, comme les noms de fichiers, les emplacements de dossiers, les noms et tags suggérés, ainsi que votre offre et votre utilisation. L’assistant et son fournisseur traitent ces informations selon leurs propres règles de confidentialité. Cela vaut aussi lorsque Zush utilise un modèle d’IA local : l’analyse des fichiers reste sur votre appareil, mais les résultats communiqués à l’assistant peuvent être envoyés à son fournisseur. Vous pouvez déconnecter un assistant ou désactiver Zush MCP à tout moment.
 
+**Contrôles de sécurité et demandes légales :** nous n’examinons pas le contenu des fichiers que vous traitez. Les fournisseurs d’IA cloud peuvent analyser automatiquement les requêtes pour détecter des contenus contraires à leurs règles d’utilisation et les traitent selon leurs propres conditions. Nous pouvons divulguer les informations que nous détenons, comme les données de licence, d’appareil et d’utilisation, lorsque la loi l’exige.
+
 ### 4. Services tiers
 
 Nous partageons des données avec les prestataires suivants :
@@ -373,7 +383,13 @@ La version gratuite de Zush inclut des limites d’usage (par exemple un nombre 
 
 Tous les droits, titres et intérêts relatifs à Zush (hors contenu fourni par l’utilisateur) restent la propriété exclusive de Kirill Isachenko. "Zush" et ses logos associés sont des marques de Kirill Isachenko.
 
-### 7. Conduite de l’utilisateur
+### 7. Vos fichiers et contenus
+
+Vous êtes responsable des fichiers que vous traitez avec Zush et devez avoir le droit de les traiter. N’utilisez pas Zush pour traiter des contenus dont la détention ou la diffusion est illégale.
+
+Zush traite les fichiers automatiquement. Nous n’examinons pas leur contenu et ne vérifions pas s’il est licite. Les fournisseurs d’IA cloud appliquent leurs propres règles d’utilisation et peuvent refuser ou bloquer des requêtes. Nous pouvons suspendre l’accès si nous apprenons l’existence d’une violation, et répondre aux demandes légales des autorités.
+
+### 8. Conduite de l’utilisateur
 
 Vous acceptez de ne pas :
 
@@ -388,27 +404,27 @@ Vous acceptez de ne pas :
 - utiliser des scripts, des bots ou des agents IA pour obtenir une utilisation gratuite répétée.
 - permettre ou demander à un agent IA ou à tout autre tiers de faire ce que ces Conditions interdisent.
 
-### 8. Résiliation
+### 9. Résiliation
 
 Nous pouvons suspendre ou résilier votre licence si vous enfreignez ces Conditions. Les sections relatives à la propriété intellectuelle, à la limitation de responsabilité et au droit applicable restent en vigueur après la résiliation.
 
-### 9. Limitation de responsabilité
+### 10. Limitation de responsabilité
 
 DANS LA MESURE MAXIMALE AUTORISÉE PAR LA LOI, KIRILL ISACHENKO NE SERA PAS RESPONSABLE DES DOMMAGES INDIRECTS, ACCESSOIRES, SPÉCIAUX, CONSÉCUTIFS OU PUNITIFS, NI DES PERTES DE PROFITS OU DE REVENUS, NI DES PERTES DE DONNÉES (Y COMPRIS PERTE OU CORRUPTION DE FICHIERS), RÉSULTANT DE VOTRE UTILISATION DU SERVICE.
 
-### 10. Exclusion de garanties
+### 11. Exclusion de garanties
 
 LE SERVICE EST FOURNI "TEL QUEL" ET "SELON DISPONIBILITÉ", SANS GARANTIE D’AUCUNE SORTE, EXPRESSE OU IMPLICITE.
 
-### 11. Droit applicable
+### 12. Droit applicable
 
 Ces Conditions sont régies et interprétées conformément aux lois de Thaïlande, Phuket, sans égard aux principes de conflit de lois.
 
-### 12. Modifications des Conditions
+### 13. Modifications des Conditions
 
 Nous pouvons mettre à jour ces Conditions de temps à autre. Nous vous informerons des changements en mettant à jour la date "Dernière mise à jour" en haut de ce document ou via une notification dans l’application.
 
-### 13. Coordonnées
+### 14. Coordonnées
 
 Pour toute question concernant ces Conditions, contactez-nous à : [support@zushapp.com](mailto:support@zushapp.com)`,
     '/refund-policy': `Nous voulons que vous soyez satisfait de Zush. Les remboursements sont gérés par l’entreprise qui a traité votre paiement, selon sa propre politique. Son nom figure sur votre reçu.
@@ -503,6 +519,8 @@ O Zush envia cargas de análise de arquivos a serviços de IA de terceiros:
 
 **Assistentes de IA conectados por MCP:** se você conectar um assistente de IA ao Zush, o Zush compartilha com ele as informações necessárias para responder aos seus pedidos, como nomes de arquivos, locais de pastas, nomes e tags sugeridos, além do seu plano e uso. O assistente e o provedor dele processam essas informações de acordo com os próprios termos de privacidade. Isso também vale quando o Zush usa um modelo de IA local: a análise dos arquivos fica no seu dispositivo, mas os resultados compartilhados com o assistente podem ser enviados ao provedor dele. Você pode desconectar um assistente ou desativar o Zush MCP a qualquer momento.
 
+**Verificações de segurança e solicitações legais:** não analisamos o conteúdo dos arquivos que você processa. Os provedores de IA na nuvem podem verificar automaticamente se as solicitações contêm conteúdo que viole as políticas de uso deles e tratam essas solicitações conforme os próprios termos. Podemos divulgar informações que mantemos, como registros de licença, dispositivo e uso, quando a lei exigir.
+
 ### 4. Serviços de terceiros
 
 Compartilhamos dados com os seguintes provedores:
@@ -591,7 +609,13 @@ A versão gratuita do Zush inclui limites de uso (por exemplo, um número limita
 
 Todos os direitos, títulos e interesses sobre o Zush (excluindo conteúdo fornecido pelo usuário) permanecerão propriedade exclusiva de Kirill Isachenko. "Zush" e seus logotipos associados são marcas de Kirill Isachenko.
 
-### 7. Conduta do usuário
+### 7. Seus arquivos e conteúdos
+
+Você é responsável pelos arquivos que processa com o Zush e deve ter o direito de processá-los. Não use o Zush para processar conteúdo cuja posse ou distribuição seja ilegal.
+
+O Zush processa os arquivos automaticamente. Não analisamos o conteúdo deles nem verificamos se é lícito. Os provedores de IA na nuvem aplicam as próprias políticas de uso e podem recusar ou bloquear solicitações. Podemos suspender o acesso se soubermos de uma violação e atender a solicitações legais das autoridades.
+
+### 8. Conduta do usuário
 
 Você concorda em não:
 
@@ -606,27 +630,27 @@ Você concorda em não:
 - usar scripts, bots ou agentes de IA para obter uso gratuito repetido.
 - permitir ou instruir um agente de IA ou qualquer outro terceiro a fazer algo que estes Termos proíbem.
 
-### 8. Rescisão
+### 9. Rescisão
 
 Podemos suspender ou encerrar sua licença se você violar estes Termos. As seções sobre propriedade intelectual, limitação de responsabilidade e lei aplicável continuam em vigor após o encerramento.
 
-### 9. Limitação de responsabilidade
+### 10. Limitação de responsabilidade
 
 NA EXTENSÃO MÁXIMA PERMITIDA POR LEI, KIRILL ISACHENKO NÃO SERÁ RESPONSÁVEL POR DANOS INDIRETOS, INCIDENTAIS, ESPECIAIS, CONSEQUENCIAIS OU PUNITIVOS, OU POR PERDA DE LUCROS OU RECEITAS, OU PERDA DE DADOS (INCLUINDO PERDA OU CORRUPÇÃO DE ARQUIVOS), DECORRENTES DO USO DO SERVIÇO.
 
-### 10. Isenção de garantias
+### 11. Isenção de garantias
 
 O SERVIÇO É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA" E "CONFORME DISPONÍVEL", SEM GARANTIAS DE QUALQUER TIPO, EXPRESSAS OU IMPLÍCITAS.
 
-### 11. Lei aplicável
+### 12. Lei aplicável
 
 Estes Termos serão regidos e interpretados de acordo com as leis da Tailândia, Phuket, sem considerar seus princípios de conflito de leis.
 
-### 12. Alterações nos Termos
+### 13. Alterações nos Termos
 
 Podemos atualizar estes Termos de tempos em tempos. Notificaremos você sobre mudanças atualizando a data "Última atualização" no topo deste documento ou por uma notificação no aplicativo.
 
-### 13. Informações de contato
+### 14. Informações de contato
 
 Se você tiver dúvidas sobre estes Termos, entre em contato: [support@zushapp.com](mailto:support@zushapp.com)`,
     '/refund-policy': `Queremos que você fique satisfeito com o Zush. Os reembolsos são tratados pela empresa que processou seu pagamento, de acordo com a política dela. O recibo mostra qual é.
@@ -721,6 +745,8 @@ Zush envía payloads de análisis de archivos a servicios de IA de terceros:
 
 **Asistentes de IA conectados mediante MCP:** si conectas un asistente de IA a Zush, Zush comparte con él la información necesaria para responder a tus solicitudes, como nombres de archivos, ubicaciones de carpetas, nombres y etiquetas sugeridos, y tu plan y uso. El asistente y su proveedor procesan esta información según sus propios términos de privacidad. Esto también se aplica cuando Zush usa un modelo de IA local: el análisis de archivos permanece en tu dispositivo, pero los resultados compartidos con el asistente pueden enviarse a su proveedor. Puedes desconectar un asistente o desactivar Zush MCP en cualquier momento.
 
+**Controles de seguridad y solicitudes legales:** no revisamos el contenido de los archivos que procesas. Los proveedores de IA en la nube pueden analizar automáticamente las solicitudes para detectar contenido que infrinja sus políticas de uso y las gestionan según sus propios términos. Podemos divulgar la información que tenemos, como registros de licencia, dispositivo y uso, cuando la ley lo exija.
+
 ### 4. Servicios de terceros
 
 Compartimos datos con los siguientes proveedores:
@@ -809,7 +835,13 @@ La versión gratuita de Zush incluye límites de uso (por ejemplo, un número li
 
 Todos los derechos, títulos e intereses sobre Zush (excluido el contenido proporcionado por usuarios) seguirán siendo propiedad exclusiva de Kirill Isachenko. "Zush" y sus logotipos asociados son marcas comerciales de Kirill Isachenko.
 
-### 7. Conducta del usuario
+### 7. Tus archivos y contenidos
+
+Eres responsable de los archivos que procesas con Zush y debes tener derecho a procesarlos. No uses Zush para procesar contenido cuya posesión o distribución sea ilegal.
+
+Zush procesa los archivos automáticamente. No revisamos su contenido ni comprobamos si es lícito. Los proveedores de IA en la nube aplican sus propias políticas de uso y pueden rechazar o bloquear solicitudes. Podemos suspender el acceso si tenemos conocimiento de una infracción y atender solicitudes legales de las autoridades.
+
+### 8. Conducta del usuario
 
 Aceptas no:
 
@@ -824,27 +856,27 @@ Aceptas no:
 - usar scripts, bots o agentes de IA para obtener uso gratuito de forma repetida.
 - permitir o indicar a un agente de IA o a cualquier otro tercero que haga algo que estos Términos prohíben.
 
-### 8. Terminación
+### 9. Terminación
 
 Podemos suspender o cancelar tu licencia si incumples estos Términos. Las secciones sobre propiedad intelectual, limitación de responsabilidad y ley aplicable seguirán vigentes después de la terminación.
 
-### 9. Limitación de responsabilidad
+### 10. Limitación de responsabilidad
 
 EN LA MÁXIMA MEDIDA PERMITIDA POR LA LEY, KIRILL ISACHENKO NO SERÁ RESPONSABLE DE DAÑOS INDIRECTOS, INCIDENTALES, ESPECIALES, CONSECUENTES O PUNITIVOS, NI DE PÉRDIDAS DE BENEFICIOS O INGRESOS, NI DE PÉRDIDA DE DATOS (INCLUIDA PÉRDIDA O CORRUPCIÓN DE ARCHIVOS), DERIVADOS DE TU USO DEL SERVICIO.
 
-### 10. Exclusión de garantías
+### 11. Exclusión de garantías
 
 EL SERVICIO SE PROPORCIONA "TAL CUAL" Y "SEGÚN DISPONIBILIDAD", SIN GARANTÍAS DE NINGÚN TIPO, EXPRESAS O IMPLÍCITAS.
 
-### 11. Ley aplicable
+### 12. Ley aplicable
 
 Estos Términos se regirán e interpretarán de acuerdo con las leyes de Tailandia, Phuket, sin tener en cuenta sus principios de conflicto de leyes.
 
-### 12. Cambios en los Términos
+### 13. Cambios en los Términos
 
 Podemos actualizar estos Términos de vez en cuando. Te notificaremos cualquier cambio actualizando la fecha "Última actualización" en la parte superior de este documento o mediante una notificación dentro de la app.
 
-### 13. Información de contacto
+### 14. Información de contacto
 
 Si tienes preguntas sobre estos Términos, contáctanos en: [support@zushapp.com](mailto:support@zushapp.com)`,
     '/refund-policy': `Queremos que estés satisfecho con Zush. Los reembolsos los gestiona la empresa que procesó tu pago, según su propia política. En tu recibo verás cuál es.
@@ -939,6 +971,8 @@ Zush stuurt bestandsanalyse-payloads naar externe AI-diensten voor analyse:
 
 **AI-assistenten die via MCP zijn verbonden:** als je een AI-assistent met Zush verbindt, deelt Zush de informatie die nodig is om je verzoeken te beantwoorden, zoals bestandsnamen, maplocaties, voorgestelde namen en tags, en je abonnement en gebruik. De assistent en de aanbieder ervan verwerken deze informatie volgens hun eigen privacyvoorwaarden. Dit geldt ook wanneer Zush een lokaal AI-model gebruikt: de bestandsanalyse blijft op je apparaat, maar de resultaten die met de assistent worden gedeeld, kunnen naar de aanbieder worden gestuurd. Je kunt een assistent op elk moment loskoppelen of Zush MCP uitschakelen.
 
+**Veiligheidscontroles en juridische verzoeken:** we bekijken de inhoud van de bestanden die je verwerkt niet. Cloud-AI-aanbieders kunnen verzoeken automatisch controleren op inhoud die hun gebruiksbeleid schendt en behandelen zulke verzoeken volgens hun eigen voorwaarden. We kunnen informatie die we bewaren, zoals licentie-, apparaat- en gebruiksgegevens, verstrekken wanneer de wet dat vereist.
+
 ### 4. Derde partijen
 
 We delen gegevens met de volgende dienstverleners:
@@ -1027,7 +1061,13 @@ De gratis versie van Zush bevat gebruikslimieten (bijv. een beperkt aantal AI-ve
 
 Alle rechten, titels en belangen in Zush (met uitzondering van door gebruikers verstrekte inhoud) blijven exclusief eigendom van Kirill Isachenko. "Zush" en bijbehorende logo's zijn handelsmerken van Kirill Isachenko.
 
-### 7. Gebruikersgedrag
+### 7. Je bestanden en inhoud
+
+Je bent verantwoordelijk voor de bestanden die je met Zush verwerkt en moet het recht hebben om ze te verwerken. Gebruik Zush niet voor inhoud waarvan het bezit of de verspreiding illegaal is.
+
+Zush verwerkt bestanden automatisch. We bekijken de inhoud niet en controleren niet of die rechtmatig is. Cloud-AI-aanbieders hanteren hun eigen gebruiksbeleid en kunnen verzoeken weigeren of blokkeren. We kunnen de toegang opschorten als we van een overtreding horen en gehoor geven aan rechtmatige verzoeken van autoriteiten.
+
+### 8. Gebruikersgedrag
 
 Je stemt ermee in om niet:
 
@@ -1042,27 +1082,27 @@ Je stemt ermee in om niet:
 - scripts, bots of AI-agents te gebruiken om herhaaldelijk gratis gebruik te krijgen.
 - een AI-agent of een andere derde iets te laten doen of op te dragen wat deze Voorwaarden verbieden.
 
-### 8. Beëindiging
+### 9. Beëindiging
 
 We kunnen je licentie opschorten of beëindigen als je deze Voorwaarden schendt. De secties over intellectueel eigendom, beperking van aansprakelijkheid en toepasselijk recht blijven na beëindiging van kracht.
 
-### 9. Beperking van aansprakelijkheid
+### 10. Beperking van aansprakelijkheid
 
 VOOR ZOVER WETTELIJK TOEGESTAAN IS KIRILL ISACHENKO NIET AANSPRAKELIJK VOOR INDIRECTE, INCIDENTELE, SPECIALE, GEVOLG- OF PUNITIEVE SCHADE, WINST- OF OMZETVERLIES, OF GEGEVENSVERLIES (INCLUSIEF BESTANDSVERLIES OF -CORRUPTIE) ALS GEVOLG VAN JE GEBRUIK VAN DE DIENST.
 
-### 10. Afwijzing van garanties
+### 11. Afwijzing van garanties
 
 DE DIENST WORDT GELEVERD "AS IS" EN "AS AVAILABLE" ZONDER GARANTIES VAN WELKE AARD DAN OOK, UITDRUKKELIJK OF IMPLICIET.
 
-### 11. Toepasselijk recht
+### 12. Toepasselijk recht
 
 Deze Voorwaarden worden beheerst door en geïnterpreteerd volgens de wetten van Thailand, Phuket, zonder rekening te houden met conflictenrechtelijke beginselen.
 
-### 12. Wijzigingen in de Voorwaarden
+### 13. Wijzigingen in de Voorwaarden
 
 We kunnen deze Voorwaarden van tijd tot tijd bijwerken. We informeren je over wijzigingen door de datum "Laatst bijgewerkt" bovenaan dit document te wijzigen of via een melding in de app.
 
-### 13. Contactgegevens
+### 14. Contactgegevens
 
 Als je vragen hebt over deze Voorwaarden, neem contact op via: [support@zushapp.com](mailto:support@zushapp.com)`,
     '/refund-policy': `We willen dat je tevreden bent met Zush. Terugbetalingen worden afgehandeld door het bedrijf dat je betaling heeft verwerkt, volgens het eigen beleid. Op je bon staat welk bedrijf dat is.
@@ -1157,6 +1197,8 @@ Zush invia payload di analisi dei file a servizi IA di terze parti:
 
 **Assistenti IA collegati tramite MCP:** se colleghi un assistente IA a Zush, Zush condivide con esso le informazioni necessarie per rispondere alle tue richieste, come nomi dei file, posizioni delle cartelle, nomi e tag suggeriti, il tuo piano e il tuo utilizzo. L’assistente e il suo fornitore trattano queste informazioni secondo i propri termini sulla privacy. Questo vale anche quando Zush usa un modello IA locale: l’analisi dei file resta sul tuo dispositivo, ma i risultati condivisi con l’assistente possono essere inviati al suo fornitore. Puoi scollegare un assistente o disattivare Zush MCP in qualsiasi momento.
 
+**Controlli di sicurezza e richieste legali:** non esaminiamo il contenuto dei file che elabori. I fornitori di IA cloud possono controllare automaticamente le richieste per individuare contenuti che violano le loro politiche di utilizzo e le gestiscono secondo i propri termini. Possiamo divulgare le informazioni in nostro possesso, come i dati di licenza, dispositivo e utilizzo, quando la legge lo richiede.
+
 ### 4. Servizi di terze parti
 
 Condividiamo dati con i seguenti fornitori:
@@ -1245,7 +1287,13 @@ La versione gratuita di Zush include limiti d’uso (ad esempio un numero limita
 
 Tutti i diritti, titoli e interessi su Zush (esclusi i contenuti forniti dagli utenti) rimarranno proprietà esclusiva di Kirill Isachenko. "Zush" e i loghi associati sono marchi di Kirill Isachenko.
 
-### 7. Condotta dell’utente
+### 7. I tuoi file e contenuti
+
+Sei responsabile dei file che elabori con Zush e devi avere il diritto di elaborarli. Non usare Zush per elaborare contenuti la cui detenzione o distribuzione è illegale.
+
+Zush elabora i file automaticamente. Non ne esaminiamo il contenuto e non verifichiamo se sia lecito. I fornitori di IA cloud applicano le proprie politiche di utilizzo e possono rifiutare o bloccare le richieste. Possiamo sospendere l’accesso se veniamo a conoscenza di una violazione e rispondere a richieste legittime delle autorità.
+
+### 8. Condotta dell’utente
 
 Accetti di non:
 
@@ -1260,27 +1308,27 @@ Accetti di non:
 - usare script, bot o agenti IA per ottenere ripetutamente un utilizzo gratuito.
 - consentire o chiedere a un agente IA o a qualsiasi altro terzo di fare ciò che questi Termini vietano.
 
-### 8. Risoluzione
+### 9. Risoluzione
 
 Possiamo sospendere o revocare la tua licenza se violi questi Termini. Le sezioni su proprietà intellettuale, limitazione di responsabilità e legge applicabile restano valide anche dopo la risoluzione.
 
-### 9. Limitazione di responsabilità
+### 10. Limitazione di responsabilità
 
 NELLA MASSIMA MISURA CONSENTITA DALLA LEGGE, KIRILL ISACHENKO NON SARÀ RESPONSABILE PER DANNI INDIRETTI, INCIDENTALI, SPECIALI, CONSEQUENZIALI O PUNITIVI, O PER PERDITA DI PROFITTI O RICAVI, O PER PERDITA DI DATI (INCLUSA PERDITA O CORRUZIONE DI FILE), DERIVANTI DALL’USO DEL SERVIZIO.
 
-### 10. Esclusione di garanzie
+### 11. Esclusione di garanzie
 
 IL SERVIZIO È FORNITO "COSÌ COM’È" E "COME DISPONIBILE" SENZA GARANZIE DI ALCUN TIPO, ESPRESSE O IMPLICITE.
 
-### 11. Legge applicabile
+### 12. Legge applicabile
 
 Questi Termini saranno regolati e interpretati secondo le leggi della Thailandia, Phuket, senza riguardo ai principi di conflitto di leggi.
 
-### 12. Modifiche ai Termini
+### 13. Modifiche ai Termini
 
 Possiamo aggiornare questi Termini di tanto in tanto. Ti informeremo di eventuali modifiche aggiornando la data "Ultimo aggiornamento" in cima a questo documento o tramite notifica in-app.
 
-### 13. Informazioni di contatto
+### 14. Informazioni di contatto
 
 Se hai domande su questi Termini, contattaci a: [support@zushapp.com](mailto:support@zushapp.com)`,
     '/refund-policy': `Vogliamo che tu sia soddisfatto di Zush. I rimborsi sono gestiti dalla società che ha elaborato il pagamento, secondo la propria politica. La trovi indicata sulla ricevuta.
@@ -1375,6 +1423,8 @@ Zush はファイル分析ペイロードを第三者 AI サービスへ送信�
 
 **MCP で接続した AI アシスタント:** AI アシスタントを Zush に接続すると、Zush はリクエストへの応答に必要な情報（ファイル名、フォルダの場所、提案された名前とタグ、プランと利用状況など）をアシスタントと共有します。アシスタントとその提供元は、それぞれのプライバシー規約に従ってこの情報を処理します。これは Zush がローカル AI モデルを使用する場合にも当てはまります。ファイルの分析はデバイス上で行われますが、アシスタントと共有された結果はその提供元に送信されることがあります。アシスタントの接続解除や Zush MCP の無効化はいつでも行えます。
 
+**安全性チェックと法的要請:** 当社は、ユーザーが処理するファイルの内容を確認しません。クラウド AI プロバイダーは、利用ポリシーに違反するコンテンツがないかリクエストを自動的に検査し、独自の規約に従って対応する場合があります。法律で求められる場合、当社はライセンス、デバイス、利用状況の記録など、保有する情報を開示することがあります。
+
 ### 4. 第三者サービス
 
 当社は以下のサービス提供者とデータを共有します。
@@ -1463,7 +1513,13 @@ Zush の無料版には利用制限（例: AI 処理ファイル数の制限）�
 
 Zush に関するすべての権利、権原、利益（ユーザー提供コンテンツを除く）は Kirill Isachenko の独占的財産として残ります。"Zush" および関連ロゴは Kirill Isachenko の商標です。
 
-### 7. ユーザーの行為
+### 7. ユーザーのファイルとコンテンツ
+
+ユーザーは Zush で処理するファイルについて責任を負い、それらを処理する権利を有している必要があります。所持または配布が違法なコンテンツの処理に Zush を使用しないでください。
+
+Zush はファイルを自動的に処理します。当社はその内容を確認せず、適法かどうかの判定も行いません。クラウド AI プロバイダーは独自の利用ポリシーを適用し、リクエストを拒否またはブロックする場合があります。違反を知った場合、当社はアクセスを停止することがあり、また当局からの適法な要請に応じることがあります。
+
+### 8. ユーザーの行為
 
 ユーザーは以下を行わないことに同意します。
 
@@ -1478,27 +1534,27 @@ Zush に関するすべての権利、権原、利益（ユーザー提供コン
 - スクリプト、ボット、AI エージェントを使用して無料利用を繰り返し得ること。
 - 本規約で禁止されている行為を、AI エージェントその他の第三者に許可または指示すること。
 
-### 8. ライセンスの終了
+### 9. ライセンスの終了
 
 ユーザーが本規約に違反した場合、当社はライセンスを停止または終了することがあります。知的財産、責任の制限、準拠法に関する条項は、終了後も引き続き適用されます。
 
-### 9. 責任の制限
+### 10. 責任の制限
 
 法律で認められる最大限の範囲において、KIRILL ISACHENKO は、サービス利用に起因する間接的、偶発的、特別、結果的、懲罰的損害、利益または収益の損失、データ損失（ファイルの喪失または破損を含む）について責任を負いません。
 
-### 10. 保証の否認
+### 11. 保証の否認
 
 サービスは、明示または黙示を問わず、いかなる保証もなく、"現状有姿" および "提供可能な範囲" で提供されます。
 
-### 11. 準拠法
+### 12. 準拠法
 
 本規約は、抵触法の原則にかかわらず、タイ王国プーケットの法律に準拠し、解釈されます。
 
-### 12. 規約の変更
+### 13. 規約の変更
 
 当社は本規約を随時更新する場合があります。変更は、この文書上部の "最終更新日" を更新するか、アプリ内通知によって知らせます。
 
-### 13. 連絡先
+### 14. 連絡先
 
 本規約に関する質問は、[support@zushapp.com](mailto:support@zushapp.com) までご連絡ください。`,
     '/refund-policy': `Zush に満足していただきたいと考えています。返金は、お支払いを処理した会社がその会社のポリシーに従って対応します。どの会社かは領収書で確認できます。
@@ -1593,6 +1649,8 @@ Zush는 파일 분석 payload를 타사 AI 서비스로 전송합니다.
 
 **MCP로 연결된 AI 어시스턴트:** AI 어시스턴트를 Zush에 연결하면 Zush는 요청에 답하는 데 필요한 정보(파일 이름, 폴더 위치, 제안된 이름과 태그, 플랜 및 사용 현황 등)를 어시스턴트와 공유합니다. 어시스턴트와 그 제공업체는 자체 개인정보 약관에 따라 이 정보를 처리합니다. Zush가 로컬 AI 모델을 사용할 때도 마찬가지입니다. 파일 분석은 기기에서 이루어지지만 어시스턴트와 공유된 결과는 해당 제공업체로 전송될 수 있습니다. 언제든지 어시스턴트 연결을 해제하거나 Zush MCP를 끌 수 있습니다.
 
+**안전 검사 및 법적 요청:** 당사는 사용자가 처리하는 파일의 내용을 검토하지 않습니다. 클라우드 AI 제공업체는 자체 사용 정책을 위반하는 콘텐츠가 있는지 요청을 자동으로 검사하고 자체 약관에 따라 처리할 수 있습니다. 법률에서 요구하는 경우 당사는 라이선스, 기기 및 사용 기록 등 보유한 정보를 공개할 수 있습니다.
+
 ### 4. 타사 서비스
 
 당사는 다음 서비스 제공자와 데이터를 공유합니다.
@@ -1681,7 +1739,13 @@ Zush 무료 버전에는 사용 제한(예: 제한된 AI 처리 파일 수)이 �
 
 Zush에 대한 모든 권리, 소유권 및 이익(사용자 제공 콘텐츠 제외)은 Kirill Isachenko의 독점 재산으로 유지됩니다. "Zush" 및 관련 로고는 Kirill Isachenko의 상표입니다.
 
-### 7. 사용자 행동
+### 7. 사용자의 파일 및 콘텐츠
+
+사용자는 Zush로 처리하는 파일에 대한 책임이 있으며 해당 파일을 처리할 권리가 있어야 합니다. 소지 또는 배포가 불법인 콘텐츠를 처리하는 데 Zush를 사용하지 마세요.
+
+Zush는 파일을 자동으로 처리합니다. 당사는 파일 내용을 검토하거나 적법한지 확인하지 않습니다. 클라우드 AI 제공업체는 자체 사용 정책을 적용하며 요청을 거부하거나 차단할 수 있습니다. 당사는 위반 사실을 알게 되면 접근을 정지할 수 있으며, 당국의 적법한 요청에 응할 수 있습니다.
+
+### 8. 사용자 행동
 
 사용자는 다음을 하지 않기로 동의합니다.
 
@@ -1696,27 +1760,27 @@ Zush에 대한 모든 권리, 소유권 및 이익(사용자 제공 콘텐츠 �
 - 스크립트, 봇 또는 AI 에이전트를 사용하여 무료 이용을 반복해서 얻지 않습니다.
 - 본 약관이 금지하는 행위를 AI 에이전트나 다른 제3자에게 허용하거나 지시하지 않습니다.
 
-### 8. 라이선스 종료
+### 9. 라이선스 종료
 
 사용자가 본 약관을 위반하는 경우 당사는 라이선스를 정지하거나 종료할 수 있습니다. 지적 재산권, 책임 제한 및 준거법에 관한 조항은 종료 후에도 계속 적용됩니다.
 
-### 9. 책임 제한
+### 10. 책임 제한
 
 법률이 허용하는 최대 범위 내에서, KIRILL ISACHENKO는 서비스 사용으로 인해 발생하는 간접적, 우발적, 특별, 결과적 또는 징벌적 손해, 이익 또는 수익 손실, 데이터 손실(파일 손실 또는 손상 포함)에 대해 책임지지 않습니다.
 
-### 10. 보증 부인
+### 11. 보증 부인
 
 서비스는 명시적 또는 묵시적 보증 없이 "있는 그대로" 및 "사용 가능한 상태"로 제공됩니다.
 
-### 11. 준거법
+### 12. 준거법
 
 본 약관은 법률 충돌 원칙과 관계없이 태국 푸켓의 법률에 따라 규율되고 해석됩니다.
 
-### 12. 약관 변경
+### 13. 약관 변경
 
 당사는 본 약관을 수시로 업데이트할 수 있습니다. 변경 사항은 문서 상단의 "최종 업데이트" 날짜를 갱신하거나 앱 내 알림을 통해 고지합니다.
 
-### 13. 연락처
+### 14. 연락처
 
 본 약관에 대한 질문은 [support@zushapp.com](mailto:support@zushapp.com) 으로 문의하세요.`,
     '/refund-policy': `Zush에 만족하시기를 바랍니다. 환불은 결제를 처리한 회사가 자체 정책에 따라 진행합니다. 어느 회사인지는 영수증에서 확인할 수 있습니다.
@@ -1812,6 +1876,8 @@ Zush 会将文件分析 payload 发送给第三方 AI 服务进行分析：
 
 **通过 MCP 连接的 AI 助手：** 如果你将 AI 助手连接到 Zush，Zush 会与其共享响应你的请求所需的信息，例如文件名、文件夹位置、建议的名称和标签，以及你的方案和使用情况。助手及其提供商会按照各自的隐私条款处理这些信息。当 Zush 使用本地 AI 模型时也是如此：文件分析保留在你的设备上，但与助手共享的结果可能会发送给其提供商。你可以随时断开助手连接或关闭 Zush MCP。
 
+**安全检查与法律要求：** 我们不会审阅你处理的文件内容。云端 AI 提供商可能会自动检查请求中是否含有违反其使用政策的内容，并按照其自身条款处理此类请求。在法律要求时，我们可能会披露我们持有的信息，例如许可证、设备和使用记录。
+
 ### 4. 第三方服务
 
 我们会与以下服务提供商共享数据：
@@ -1900,7 +1966,13 @@ Zush 免费版包含使用限制（例如有限数量的 AI 处理文件）。�
 
 Zush 的所有权利、所有权和权益（不包括用户提供的内容）均仍为 Kirill Isachenko 的专有财产。"Zush" 及其相关徽标是 Kirill Isachenko 的商标。
 
-### 7. 用户行为
+### 7. 你的文件和内容
+
+你应对使用 Zush 处理的文件负责，并且必须有权处理这些文件。请勿使用 Zush 处理持有或传播即属违法的内容。
+
+Zush 会自动处理文件。我们不会审阅文件内容，也不会检查其是否合法。云端 AI 提供商适用其自身的使用政策，可能会拒绝或阻止请求。如果我们得知存在违规行为，可以暂停访问权限，也可以回应主管机关的合法要求。
+
+### 8. 用户行为
 
 你同意不：
 
@@ -1915,27 +1987,27 @@ Zush 的所有权利、所有权和权益（不包括用户提供的内容）均
 - 使用脚本、机器人或 AI 代理反复获取免费使用额度。
 - 允许或指示 AI 代理或任何其他第三方从事本条款禁止的行为。
 
-### 8. 许可终止
+### 9. 许可终止
 
 如果你违反本条款，我们可以暂停或终止你的许可。有关知识产权、责任限制和适用法律的条款在终止后继续适用。
 
-### 9. 责任限制
+### 10. 责任限制
 
 在法律允许的最大范围内，KIRILL ISACHENKO 不对因你使用服务而产生的任何间接、偶然、特殊、后果性或惩罚性损害，或任何利润或收入损失，或任何数据损失（包括文件丢失或损坏）承担责任。
 
-### 10. 保证免责声明
+### 11. 保证免责声明
 
 服务按"现状"和"可用状态"提供，不提供任何明示或默示的保证。
 
-### 11. 适用法律
+### 12. 适用法律
 
 本条款应受泰国普吉府法律管辖并据其解释，不考虑其法律冲突原则。
 
-### 12. 条款变更
+### 13. 条款变更
 
 我们可能会不时更新本条款。我们会通过更新本文档顶部的"最后更新"日期或通过应用内通知告知你任何变更。
 
-### 13. 联系信息
+### 14. 联系信息
 
 如果你对本条款有任何问题，请通过以下方式联系我们：[support@zushapp.com](mailto:support@zushapp.com)`,
     '/refund-policy': `我们希望你喜欢 Zush。退款由处理你付款的公司按照其自身政策办理。你可以在收据上查看是哪家公司。
