@@ -27,7 +27,7 @@ We collect information necessary to manage your license and enforce usage limits
 - Usage Counts: We track the number of AI-processed files to manage usage limits.
 
 **1.5 Payment Information**
-We do not store or process your credit card details. All payments are handled securely by our payment processors: [Paddle.com](https://www.paddle.com) (for direct purchases), [Apple](https://www.apple.com/legal/privacy/) (for Mac App Store purchases), and [Microsoft](https://privacy.microsoft.com/privacystatement) (for Microsoft Store purchases). Please refer to their respective privacy policies for details.
+We do not store or process your credit card details. All payments are handled securely by our payment processors: [Paddle.com](https://www.paddle.com) (for purchases on our website and in the Zush apps, including the Microsoft Store version) and [Apple](https://www.apple.com/legal/privacy/) (for Mac App Store purchases). Please refer to their respective privacy policies for details.
 
 For store purchases, Zush sends store product and transaction identifiers to Zush backend to verify PRO entitlement, restore purchases, prevent abuse, and maintain account status.
 
@@ -64,6 +64,8 @@ Zush sends file analysis payloads to third-party AI services for analysis:
 
 **Data retention:** File previews, design previews, extracted text, temporary iWork PDF previews, transcripts, audio payloads, summaries, templates, Naming Blocks, and custom prompt text are processed for real-time analysis. Zush does not store file content after processing as part of normal operation, and does not intentionally store custom prompt text as an application feature. Submitted data may still be processed or retained by third-party AI providers according to their own terms. Your file content and prompt text are not used by Zush to train our own models.
 
+**AI assistants connected through MCP:** If you connect an AI assistant to Zush, Zush shares with it the information needed to answer your requests, such as file names, folder locations, suggested names and tags, and your plan and usage status. The assistant and its provider process this information under their own privacy terms. This also applies when Zush uses a local AI model: the file analysis stays on your device, but the results shared with the assistant may be sent to its provider. You can disconnect an assistant or turn off Zush MCP at any time.
+
 ### 4. Third-Party Services
 
 We share data with the following service providers:
@@ -71,7 +73,7 @@ We share data with the following service providers:
 - **AI Providers:** Google Gemini, [OpenRouter](https://openrouter.ai/privacy) and its upstream model providers, [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice), and Groq (audio transcription). With BYOK: Google Gemini, OpenRouter and its upstream model providers, OpenAI, or Anthropic Claude.
 - **Local AI Runtime:** Ollama or LM Studio, if you install one and select it in Zush. Both run on your device and are managed by your local installation.
 - **Cloud Infrastructure:** Supabase (backend database, licensing, and API relay).
-- **Payment Processors:** [Paddle.com](https://www.paddle.com) (direct purchases), [Apple](https://www.apple.com/legal/privacy/) (Mac App Store purchases), [Microsoft](https://privacy.microsoft.com/privacystatement) (Microsoft Store purchases).
+- **Payment Processors:** [Paddle.com](https://www.paddle.com) (purchases on our website and in the Zush apps, including the Microsoft Store version), [Apple](https://www.apple.com/legal/privacy/) (Mac App Store purchases).
 - **Error Tracking:** Sentry (anonymous crash and error reports).
 - **Usage Analytics:** TelemetryDeck (privacy-focused product analytics) and PostHog (privacy-friendly website analytics).
 

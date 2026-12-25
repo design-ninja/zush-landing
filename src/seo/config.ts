@@ -295,7 +295,7 @@ const ROUTE_META: Record<string, RouteSeoMeta> = {
   '/refund-policy': {
     title: 'Refund Policy — Zush',
     description:
-      'Zush refund policy: the money-back guarantee window, what qualifies, how Mac App Store and Microsoft Store purchases differ, and how to request a refund.',
+      'Zush refund policy: how refunds work for purchases through Paddle and the Mac App Store, the 14-day money-back guarantee, and how to cancel a monthly plan.',
     robots: 'index, follow',
     ogType: 'website',
   },

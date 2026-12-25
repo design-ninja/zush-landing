@@ -34,7 +34,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     '/privacy-policy': {
       title: 'Datenschutz',
       description: 'Wie Zush Dateiinhalt, Lizenzdaten, Zahlungen, Analysen und Drittanbieter verarbeitet.',
-      updated: 'Zuletzt aktualisiert: 21. Dezember 2026',
+      updated: 'Zuletzt aktualisiert: 25. Dezember 2026',
       sections: [
         { eyebrow: 'Daten', title: 'Welche Informationen verarbeitet werden', body: 'Zush verarbeitet ausgewählte oder überwachte Dateien, um KI-gestützte Namen, Tags und Metadaten zu erzeugen. Je nach Dateityp werden Vorschauen, extrahierter Text, kompakte Zusammenfassungen, Audio-Metadaten oder Transkripte verwendet.' },
         { eyebrow: 'KI', title: 'Cloud, BYOK und Offline-Modus', body: 'Im Standardmodus laufen Analysen über Zush-Server zu KI-Anbietern. Mit BYOK verwendest du deinen eigenen Anbieter. Im Offline-KI-Modus werden unterstützte Inhalte lokal über Ollama verarbeitet.' },
@@ -53,8 +53,8 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/refund-policy': {
       title: 'Rückerstattungsrichtlinie',
-      description: 'Informationen zur 14-Tage-Geld-zurück-Garantie für Zush PRO.',
-      updated: 'Zuletzt aktualisiert: 19. März 2026',
+      description: 'So funktionieren Rückerstattungen für Zush PRO bei Käufen über Paddle und den Mac App Store.',
+      updated: 'Zuletzt aktualisiert: 25. Dezember 2026',
       sections: [
         { eyebrow: 'Einmalkauf', title: '14 Tage Geld zurück', body: 'Zush PRO ist als bezahlter Plan erstattungsfähig. Wenn du nicht zufrieden bist, kannst du innerhalb von 14 Tagen ab Kaufdatum eine Rückerstattung anfragen.' },
         { eyebrow: 'Anfrage', title: 'So beantragst du eine Rückerstattung', body: 'Schreibe an refund@zushapp.com mit Bestellnummer und der E-Mail-Adresse, die du beim Kauf verwendet hast.' },
@@ -66,7 +66,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     '/privacy-policy': {
       title: 'Politique de confidentialité',
       description: 'Comment Zush traite les fichiers, licences, paiements, analyses et services tiers.',
-      updated: 'Dernière mise à jour: 21 décembre 2026',
+      updated: 'Dernière mise à jour: 25 décembre 2026',
       sections: [
         { eyebrow: 'Données', title: 'Informations traitées', body: 'Zush traite les fichiers que vous sélectionnez ou surveillez pour générer des noms, tags et métadonnées avec l’IA. Selon le type, cela peut utiliser des aperçus, du texte extrait, des résumés compacts, des métadonnées audio ou des transcriptions.' },
         { eyebrow: 'IA', title: 'Cloud, BYOK et hors ligne', body: 'Par défaut, l’analyse passe par les serveurs Zush vers des fournisseurs IA. Avec BYOK, vous utilisez votre propre fournisseur. En mode hors ligne, les contenus pris en charge sont traités localement via Ollama.' },
@@ -85,8 +85,8 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/refund-policy': {
       title: 'Politique de remboursement',
-      description: 'Détails de la garantie de remboursement de 14 jours pour Zush PRO.',
-      updated: 'Dernière mise à jour: 19 mars 2026',
+      description: 'Comment fonctionnent les remboursements de Zush PRO pour les achats via Paddle et le Mac App Store.',
+      updated: 'Dernière mise à jour: 25 décembre 2026',
       sections: [
         { eyebrow: 'Achat unique', title: '14 jours pour changer d’avis', body: 'Zush PRO est remboursable sur les offres payantes. Si cela ne vous convient pas, vous pouvez demander un remboursement sous 14 jours après l’achat.' },
         { eyebrow: 'Demande', title: 'Comment demander un remboursement', body: 'Écrivez à refund@zushapp.com avec votre numéro de commande et l’adresse email utilisée pour l’achat.' },
@@ -98,7 +98,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     '/privacy-policy': {
       title: 'Política de privacidade',
       description: 'Como o Zush lida com arquivos, licença, pagamentos, análises e serviços terceiros.',
-      updated: 'Última atualização: 21 de dezembro de 2026',
+      updated: 'Última atualização: 25 de dezembro de 2026',
       sections: [
         { eyebrow: 'Dados', title: 'Informações processadas', body: 'O Zush processa arquivos selecionados ou monitorados para gerar nomes, tags e metadados com IA. Dependendo do tipo, usa prévias, texto extraído, resumos compactos, metadados de áudio ou transcrições.' },
         { eyebrow: 'IA', title: 'Cloud, BYOK e offline', body: 'Por padrão, análises passam pelos servidores do Zush para provedores de IA. Com BYOK, você usa seu próprio provedor. No offline, conteúdos compatíveis são processados localmente via Ollama.' },
@@ -117,8 +117,8 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/refund-policy': {
       title: 'Política de reembolso',
-      description: 'Detalhes da garantia de reembolso de 14 dias para Zush PRO.',
-      updated: 'Última atualização: 19 de março de 2026',
+      description: 'Como funcionam os reembolsos do Zush PRO em compras pela Paddle e pela Mac App Store.',
+      updated: 'Última atualização: 25 de dezembro de 2026',
       sections: [
         { eyebrow: 'Compra única', title: '14 dias de garantia', body: 'Zush PRO é reembolsável nos planos pagos. Se não ficar satisfeito, você pode pedir reembolso em até 14 dias após a compra.' },
         { eyebrow: 'Solicitação', title: 'Como pedir reembolso', body: 'Envie email para refund@zushapp.com com o número do pedido e o email usado na compra.' },
@@ -130,7 +130,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     '/privacy-policy': {
       title: 'Política de privacidad',
       description: 'Cómo Zush trata archivos, licencia, pagos, analítica y servicios de terceros.',
-      updated: 'Última actualización: 21 de diciembre de 2026',
+      updated: 'Última actualización: 25 de diciembre de 2026',
       sections: [
         { eyebrow: 'Datos', title: 'Información procesada', body: 'Zush procesa archivos seleccionados o vigilados para generar nombres, etiquetas y metadatos con IA. Según el tipo, usa vistas previas, texto extraído, resúmenes compactos, metadatos de audio o transcripciones.' },
         { eyebrow: 'IA', title: 'Cloud, BYOK y offline', body: 'Por defecto, los análisis pasan por servidores de Zush hacia proveedores de IA. Con BYOK usas tu propio proveedor. En offline, el contenido compatible se procesa localmente con Ollama.' },
@@ -149,8 +149,8 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/refund-policy': {
       title: 'Política de reembolso',
-      description: 'Detalles de la garantía de devolución de 14 días para Zush PRO.',
-      updated: 'Última actualización: 19 de marzo de 2026',
+      description: 'Cómo funcionan los reembolsos de Zush PRO en compras a través de Paddle y Mac App Store.',
+      updated: 'Última actualización: 25 de diciembre de 2026',
       sections: [
         { eyebrow: 'Compra única', title: '14 días de garantía', body: 'Zush PRO es reembolsable en los planes pagos. Si no estás satisfecho, puedes pedir reembolso dentro de los 14 días posteriores a la compra.' },
         { eyebrow: 'Solicitud', title: 'Cómo pedir reembolso', body: 'Escribe a refund@zushapp.com con el número de pedido y el email usado en la compra.' },
@@ -162,7 +162,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     '/privacy-policy': {
       title: 'Privacybeleid',
       description: 'Hoe Zush omgaat met bestanden, licenties, betalingen, analyse en externe services.',
-      updated: 'Laatst bijgewerkt: 21 december 2026',
+      updated: 'Laatst bijgewerkt: 25 december 2026',
       sections: [
         { eyebrow: 'Data', title: 'Welke informatie wordt verwerkt', body: 'Zush verwerkt geselecteerde of bewaakte bestanden om AI-namen, tags en metadata te maken. Afhankelijk van het type gebruikt Zush previews, geëxtraheerde tekst, compacte samenvattingen, audiometadata of transcripties.' },
         { eyebrow: 'AI', title: 'Cloud, BYOK en offline', body: 'Standaard lopen analyses via Zush-servers naar AI-providers. Met BYOK gebruik je je eigen provider. Offline wordt ondersteunde inhoud lokaal via Ollama verwerkt.' },
@@ -181,8 +181,8 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/refund-policy': {
       title: 'Terugbetalingsbeleid',
-      description: 'Details van de 14 dagen geld-terug-garantie voor Zush PRO.',
-      updated: 'Laatst bijgewerkt: 19 maart 2026',
+      description: 'Zo werken terugbetalingen voor Zush PRO bij aankopen via Paddle en de Mac App Store.',
+      updated: 'Laatst bijgewerkt: 25 december 2026',
       sections: [
         { eyebrow: 'Eenmalige aankoop', title: '14 dagen garantie', body: 'Zush PRO is terugbetaalbaar voor betaalde plannen. Ben je niet tevreden, dan kun je binnen 14 dagen na aankoop terugbetaling aanvragen.' },
         { eyebrow: 'Aanvraag', title: 'Terugbetaling aanvragen', body: 'Mail refund@zushapp.com met je bestelnummer en het e-mailadres van de aankoop.' },
@@ -194,7 +194,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     '/privacy-policy': {
       title: 'Informativa sulla privacy',
       description: 'Come Zush gestisce file, licenze, pagamenti, analisi e servizi di terze parti.',
-      updated: 'Ultimo aggiornamento: 21 dicembre 2026',
+      updated: 'Ultimo aggiornamento: 25 dicembre 2026',
       sections: [
         { eyebrow: 'Dati', title: 'Informazioni elaborate', body: 'Zush elabora file selezionati o monitorati per generare nomi, tag e metadati con IA. In base al tipo usa anteprime, testo estratto, riassunti compatti, metadati audio o trascrizioni.' },
         { eyebrow: 'IA', title: 'Cloud, BYOK e offline', body: 'Di default le analisi passano dai server Zush a provider IA. Con BYOK usi il tuo provider. Offline elabora contenuti supportati localmente via Ollama.' },
@@ -213,8 +213,8 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/refund-policy': {
       title: 'Politica di rimborso',
-      description: 'Dettagli della garanzia di rimborso di 14 giorni per Zush PRO.',
-      updated: 'Ultimo aggiornamento: 19 marzo 2026',
+      description: 'Come funzionano i rimborsi di Zush PRO per gli acquisti tramite Paddle e Mac App Store.',
+      updated: 'Ultimo aggiornamento: 25 dicembre 2026',
       sections: [
         { eyebrow: 'Acquisto unico', title: 'Garanzia di 14 giorni', body: 'Zush PRO è un acquisto unico. Se non sei soddisfatto, puoi chiedere il rimborso entro 14 giorni dall’acquisto.' },
         { eyebrow: 'Richiesta', title: 'Come chiedere rimborso', body: 'Scrivi a refund@zushapp.com con numero ordine e indirizzo email usato per l’acquisto.' },
@@ -226,7 +226,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     '/privacy-policy': {
       title: 'プライバシーポリシー',
       description: 'Zush がファイル、ライセンス、支払い、分析、外部サービスを扱う方法。',
-      updated: '最終更新: 2026年12月21日',
+      updated: '最終更新: 2026年12月25日',
       sections: [
         { eyebrow: 'データ', title: '処理される情報', body: 'Zush は選択または監視されたファイルを処理し、AI による名前、タグ、メタデータを生成します。種類によりプレビュー、抽出テキスト、要約、音声メタデータ、文字起こしを利用できます。' },
         { eyebrow: 'AI', title: 'クラウド、BYOK、オフライン', body: '標準では Zush サーバー経由で AI プロバイダーに分析を送ります。BYOK では自分のプロバイダーを使い、オフラインでは Ollama でローカル処理します。' },
@@ -245,8 +245,8 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/refund-policy': {
       title: '返金ポリシー',
-      description: 'Zush PRO の14日間返金保証について。',
-      updated: '最終更新: 2026年3月19日',
+      description: 'Paddle および Mac App Store で購入した Zush PRO の返金について。',
+      updated: '最終更新: 2026年12月25日',
       sections: [
         { eyebrow: '買い切り', title: '14日間保証', body: 'Zush PRO の有料プランは返金対象です。満足できない場合、購入日から14日以内に返金を申請できます。' },
         { eyebrow: '申請', title: '返金の依頼方法', body: '注文番号と購入時のメールアドレスを添えて refund@zushapp.com へ連絡してください。' },
@@ -258,7 +258,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     '/privacy-policy': {
       title: '개인정보 처리방침',
       description: 'Zush가 파일, 라이선스, 결제, 분석, 타사 서비스를 처리하는 방식.',
-      updated: '마지막 업데이트: 2026년 12월 21일',
+      updated: '마지막 업데이트: 2026년 12월 25일',
       sections: [
         { eyebrow: '데이터', title: '처리되는 정보', body: 'Zush는 선택하거나 모니터링하는 파일을 처리해 AI 이름, 태그, 메타데이터를 생성합니다. 파일 유형에 따라 미리보기, 추출 텍스트, 요약, 오디오 메타데이터, 전사를 사용할 수 있습니다.' },
         { eyebrow: 'AI', title: '클라우드, BYOK, 오프라인', body: '기본적으로 분석은 Zush 서버를 거쳐 AI 제공자로 전달됩니다. BYOK는 자신의 제공자를 사용하고, 오프라인은 Ollama로 로컬 처리합니다.' },
@@ -277,8 +277,8 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/refund-policy': {
       title: '환불 정책',
-      description: 'Zush PRO 14일 환불 보장 안내.',
-      updated: '마지막 업데이트: 2026년 3월 19일',
+      description: 'Paddle 및 Mac App Store에서 구매한 Zush PRO의 환불 안내.',
+      updated: '마지막 업데이트: 2026년 12월 25일',
       sections: [
         { eyebrow: '일회성 구매', title: '14일 보장', body: 'Zush PRO 유료 플랜은 환불 대상입니다. 만족하지 않으면 구매일로부터 14일 이내 환불을 요청할 수 있습니다.' },
         { eyebrow: '요청', title: '환불 요청 방법', body: '주문 번호와 구매에 사용한 이메일 주소를 refund@zushapp.com 으로 보내세요.' },
@@ -290,7 +290,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     '/privacy-policy': {
       title: '隐私政策',
       description: 'Zush 如何处理文件、许可证、支付、分析和第三方服务。',
-      updated: '最后更新：2026 年 12 月 21 日',
+      updated: '最后更新：2026 年 12 月 25 日',
       sections: [
         { eyebrow: '数据', title: '处理哪些信息', body: 'Zush 会处理你选择或监控的文件，用 AI 生成名称、标签和元数据。根据文件类型，音频还可使用元数据或转录上下文。' },
         { eyebrow: 'AI', title: '云端、BYOK 与离线', body: '默认情况下，分析会通过 Zush 服务器发送给 AI provider。BYOK 使用你自己的 provider。离线模式会通过 Ollama 在本地处理支持的内容。' },
@@ -309,8 +309,8 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/refund-policy': {
       title: '退款政策',
-      description: 'Zush PRO 14 天退款保证说明。',
-      updated: '最后更新：2026 年 3 月 19 日',
+      description: '通过 Paddle 和 Mac App Store 购买的 Zush PRO 的退款说明。',
+      updated: '最后更新：2026 年 12 月 25 日',
       sections: [
         { eyebrow: '一次性购买', title: '14 天保证', body: 'Zush PRO 付费方案可退款。如果不满意，你可以在购买日起 14 天内申请退款。' },
         { eyebrow: '申请', title: '如何申请退款', body: '请将订单号和购买时使用的邮箱发送到 refund@zushapp.com。' },

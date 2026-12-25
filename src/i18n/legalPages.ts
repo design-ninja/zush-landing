@@ -36,7 +36,7 @@ Wir erfassen Informationen, die für die Verwaltung deiner Lizenz und die Durchs
 - Nutzungszähler: Wir erfassen die Anzahl KI-verarbeiteter Dateien, um Nutzungslimits zu verwalten.
 
 **1.5 Zahlungsinformationen**
-Wir speichern oder verarbeiten deine Kreditkartendaten nicht. Alle Zahlungen werden sicher von unseren Zahlungsdienstleistern abgewickelt: [Paddle.com](https://www.paddle.com) (für Direktkäufe), [Apple](https://www.apple.com/legal/privacy/) (für Mac-App-Store-Käufe) und [Microsoft](https://privacy.microsoft.com/privacystatement) (für Microsoft-Store-Käufe). Bitte lies deren Datenschutzerklärungen für Details.
+Wir speichern oder verarbeiten deine Kreditkartendaten nicht. Alle Zahlungen werden sicher von unseren Zahlungsdienstleistern abgewickelt: [Paddle.com](https://www.paddle.com) (für Käufe auf unserer Website und in den Zush-Apps, einschließlich der Microsoft-Store-Version) und [Apple](https://www.apple.com/legal/privacy/) (für Mac-App-Store-Käufe). Bitte lies deren Datenschutzerklärungen für Details.
 
 Bei Store-Käufen sendet Zush Store-Produkt- und Transaktionskennungen an das Zush-Backend, um PRO-Berechtigungen zu verifizieren, Käufe wiederherzustellen, Missbrauch zu verhindern und den Kontostatus zu pflegen.
 
@@ -65,6 +65,8 @@ Zush sendet Datei-Analyse-Payloads zur Analyse an Drittanbieter-KI-Dienste:
 
 **Datenspeicherung:** Dateivorschauen, extrahierter Text, Zusammenfassungen und benutzerdefinierte Prompt-Texte werden für Echtzeit-Analysen verarbeitet. Zush speichert Datei-Inhalte im normalen Betrieb nach der Verarbeitung nicht und speichert benutzerdefinierte Prompt-Texte nicht absichtlich als App-Funktion. Übermittelte Daten können dennoch von Drittanbieter-KI gemäß deren Bedingungen verarbeitet oder gespeichert werden. Deine Datei-Inhalte und Prompt-Texte werden von Zush nicht zum Trainieren eigener Modelle verwendet.
 
+**Über MCP verbundene KI-Assistenten:** Wenn du einen KI-Assistenten mit Zush verbindest, teilt Zush mit ihm die Informationen, die zur Beantwortung deiner Anfragen nötig sind, etwa Dateinamen, Ordnerpfade, vorgeschlagene Namen und Tags sowie deinen Plan und Nutzungsstand. Der Assistent und sein Anbieter verarbeiten diese Informationen nach ihren eigenen Datenschutzbestimmungen. Das gilt auch, wenn Zush ein lokales KI-Modell verwendet: Die Dateianalyse bleibt auf deinem Gerät, aber die mit dem Assistenten geteilten Ergebnisse können an dessen Anbieter gesendet werden. Du kannst einen Assistenten jederzeit trennen oder Zush MCP ausschalten.
+
 ### 4. Drittanbieter-Dienste
 
 Wir teilen Daten mit folgenden Dienstleistern:
@@ -72,7 +74,7 @@ Wir teilen Daten mit folgenden Dienstleistern:
 - **KI-Anbieter:** Google Gemini, [OpenRouter](https://openrouter.ai/privacy) und dessen Modellanbieter, [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice) sowie Groq (Audio-Transkription). Mit BYOK: Google Gemini, OpenRouter und dessen Modellanbieter, OpenAI oder Anthropic Claude.
 - **Lokale KI-Laufzeit:** Ollama oder LM Studio, wenn du eines davon installierst und in Zush auswählst. Beide laufen auf deinem Gerät und werden von deiner lokalen Installation verwaltet.
 - **Cloud-Infrastruktur:** Supabase (Backend-Datenbank, Lizenzierung und API-Relay).
-- **Zahlungsdienstleister:** [Paddle.com](https://www.paddle.com) (Direktkäufe), [Apple](https://www.apple.com/legal/privacy/) (Mac-App-Store-Käufe), [Microsoft](https://privacy.microsoft.com/privacystatement) (Microsoft-Store-Käufe).
+- **Zahlungsdienstleister:** [Paddle.com](https://www.paddle.com) (Käufe auf unserer Website und in den Zush-Apps, einschließlich der Microsoft-Store-Version), [Apple](https://www.apple.com/legal/privacy/) (Mac-App-Store-Käufe).
 - **Fehlertracking:** Sentry (anonyme Absturz- und Fehlerberichte).
 - **Nutzungsanalyse:** TelemetryDeck (datenschutzorientierte Produktanalyse) und PostHog (datenschutzfreundliche Website-Analyse).
 
@@ -128,12 +130,12 @@ Das FREE-Limit von 50 Umbenennungen gilt gemeinsam für Cloud-KI, BYOK und Offli
 Die kostenlose Version hat Nutzungslimits für KI-gestützte Cloud-Funktionen. Bezahlte PRO-Pläne entfernen das Cloud-Umbenennungslimit, vorbehaltlich fairer technischer Schutzmaßnahmen. Aktuelle Limits werden in der Anwendung angezeigt.
 
 **3.5 Merchant of Record**
-Unser Bestellprozess wird von unserem Online-Reseller [Paddle.com](https://www.paddle.com) durchgeführt. Paddle ist Merchant of Record für alle Bestellungen. Paddle stellt Kundenservice bereit und bearbeitet Rückgaben.
+Käufe auf unserer Website und in den Zush-Apps, einschließlich der Microsoft-Store-Version, werden von unserem Online-Reseller [Paddle.com](https://www.paddle.com) abgewickelt. Paddle ist Merchant of Record für diese Bestellungen und bearbeitet Anfragen zu Zahlungen und Rückerstattungen.
 
-Käufe über den Mac App Store oder Microsoft Store werden von der jeweiligen Store-Plattform gemäß deren Zahlungs-, Rückerstattungs- und Kontobedingungen verarbeitet.
+Käufe über den Mac App Store werden von Apple gemäß dessen Zahlungs-, Rückerstattungs- und Kontobedingungen verarbeitet.
 
 **3.6 Rückerstattungen**
-Rückerstattungsanfragen werden von Paddle gemäß unserer [Rückerstattungsrichtlinie](/refund-policy) bearbeitet.
+Rückerstattungsanfragen bearbeitet das Unternehmen, das deine Zahlung abgewickelt hat, also Paddle oder Apple, nach seinen eigenen Richtlinien. Wie du eine Anfrage stellst, steht in unserer [Rückerstattungsrichtlinie](/refund-policy).
 
 ### 4. KI-gestützte Funktionen und Genauigkeit
 
@@ -143,6 +145,7 @@ Zush verwendet künstliche Intelligenz, um Dateien zu analysieren und Vorschläg
 - Nutzerbereitgestellte Anweisungen: Wenn du benutzerdefinierte Umbenennungs-Prompts, Tagging-Prompts oder andere Prompt-Anpassungstexte eingibst, werden diese Anweisungen mit der Analyseanfrage verarbeitet. In Cloud- oder BYOK-Modi bedeutet dies, dass sie über die Zush-Backend-Infrastruktur an den jeweiligen KI-Anbieter gesendet werden. Im Offline-KI-Modus werden sie von deinem lokalen Modell verarbeitet.
 - Lokale KI: Wenn du den Offline-KI-Modus aktivierst, bist du für Installation, Betrieb, Aktualisierung und Auswahl deiner lokalen Ollama-Modelle verantwortlich. Qualität, Geschwindigkeit, Speicherbedarf und Verfügbarkeit lokaler Modelle hängen von deinem Gerät und deiner Ollama-Installation ab.
 - Keine Garantie: Wir garantieren nicht die absolute Genauigkeit, Vollständigkeit oder Zuverlässigkeit von Informationen, die durch KI-Funktionen erzeugt werden.
+- KI-Assistenten und MCP: Du kannst KI-Assistenten von Drittanbietern über den Zush-MCP-Server mit Zush verbinden. Du wählst und autorisierst diese Assistenten selbst, und für sie gelten deren eigene Bedingungen. Aktionen, die ein Assistent über den Zush-MCP-Server ausführt, gelten als deine Aktionen. Änderungen können ohne weitere Bestätigung in Zush angewendet werden. Prüfe deshalb vorgeschlagene Änderungen und sichere wichtige Dateien.
 
 ### 5. Nutzungslimits und faire Nutzung
 
@@ -156,13 +159,16 @@ Alle Rechte, Titel und Interessen an Zush (ausgenommen nutzerbereitgestellte Inh
 
 Du verpflichtest dich, Folgendes nicht zu tun:
 
-- die Anwendung rückzuentwickeln, zu dekompilieren oder zu disassemblieren.
+- die Anwendung rückzuentwickeln, zu dekompilieren oder zu disassemblieren oder dafür KI-Werkzeuge einzusetzen, es sei denn, geltendes Recht erlaubt dies ausdrücklich.
 - den Dienst für rechtswidrige Zwecke zu verwenden.
 - unbefugten Zugriff auf unsere Backend-Dienste oder Lizenzsysteme zu versuchen.
 - auf das Zush-Backend anders als über die offiziellen Zush-Anwendungen oder den Zush-MCP-Server zuzugreifen.
 - Prompts, Modellanweisungen oder andere nicht öffentliche Teile des Dienstes zu extrahieren oder dies zu versuchen.
 - den Dienst zu nutzen, um Datensätze für das Training oder die Verbesserung eines konkurrierenden KI-Modells oder Dienstes zu erstellen.
 - Lizenzschlüssel oder Konten an Dritte zu verkaufen, weiterzugeben oder zu übertragen.
+- die Limits des kostenlosen Plans zu umgehen oder zurückzusetzen, etwa durch das Ändern von Gerätekennungen, das Anlegen mehrerer Konten, die Neuinstallation von Zush oder indem Vorschauergebnisse genutzt werden, um Dateien außerhalb von Zush umzubenennen und so diese Limits zu vermeiden.
+- Skripte, Bots oder KI-Agenten einzusetzen, um wiederholt kostenlose Nutzung zu erhalten.
+- einem KI-Agenten oder anderen Dritten etwas zu gestatten oder aufzutragen, was diese Bedingungen verbieten.
 
 ### 8. Beendigung
 
@@ -187,19 +193,33 @@ Wir können diese Bedingungen von Zeit zu Zeit aktualisieren. Wir informieren di
 ### 13. Kontaktinformationen
 
 Wenn du Fragen zu diesen Bedingungen hast, kontaktiere uns bitte unter: [support@zushapp.com](mailto:support@zushapp.com)`,
-    '/refund-policy': `Wir möchten, dass du mit Zush zufrieden bist. Wenn du nicht zufrieden bist, helfen wir dir gern weiter.
+    '/refund-policy': `Wir möchten, dass du mit Zush zufrieden bist. Rückerstattungen bearbeitet das Unternehmen, das deine Zahlung abgewickelt hat, nach seinen eigenen Richtlinien. Welches das ist, steht auf deinem Beleg.
 
-### Bezahlte PRO-Pläne
+### Käufe über Paddle
 
-Zush PRO ist als Monatsplan oder Einmalkauf verfügbar. Wir bieten eine 14-tägige Geld-zurück-Garantie ab Kaufdatum.
+Käufe auf unserer Website und in den Zush-Apps, einschließlich der Microsoft-Store-Version, wickelt Paddle als Merchant of Record ab. Wir bieten eine 14-tägige Geld-zurück-Garantie ab Kaufdatum. Außerdem gilt die [Rückerstattungsrichtlinie von Paddle](https://www.paddle.com/legal/refund-policy):
 
-### So beantragst du eine Rückerstattung
+- Um die Garantie zu nutzen, beantrage die Rückerstattung innerhalb von 14 Tagen ab dem Kaufdatum. Paddle wickelt sie ab.
+- Wenn dir das Recht deines Landes ein Widerrufs- oder Kündigungsrecht einräumt, gilt es wie in der Richtlinie von Paddle beschrieben.
+- Nutze für den Antrag den Link in deinem Paddle-Beleg oder gehe zu [paddle.net](https://paddle.net).
+- Genehmigte Rückerstattungen gehen nach Möglichkeit innerhalb von 14 Tagen nach der Genehmigung an deine ursprüngliche Zahlungsmethode. Bis die Gutschrift sichtbar ist, kann deine Bank etwas länger brauchen.
+- Der PRO-Zugang endet, sobald ein Kauf erstattet wurde.
 
-Um eine Rückerstattung zu beantragen, kontaktiere uns bitte unter [refund@zushapp.com](mailto:refund@zushapp.com) mit deiner Bestellnummer und der E-Mail-Adresse, die du beim Kauf verwendet hast.
+### Käufe über den Mac App Store
 
-### Bearbeitung von Rückerstattungen
+Apple wickelt diese Käufe ab und entscheidet nach eigenen Bedingungen über Rückerstattungen. Beantrage die Rückerstattung unter [reportaproblem.apple.com](https://reportaproblem.apple.com). Wir selbst können Käufe aus dem Mac App Store nicht erstatten.
 
-Sobald deine Rückerstattungsanfrage eingegangen und genehmigt ist, bearbeiten wir sie. Eine Gutschrift wird automatisch innerhalb einer bestimmten Anzahl von Tagen auf deine ursprüngliche Zahlungsmethode angewendet, abhängig von den Richtlinien deines Kartenanbieters.
+### Monatsabos
+
+Monatspläne verlängern sich automatisch, bis du kündigst. Paddle-Abos kündigst du über den Link in deiner Bestätigungs-E-Mail oder unter [paddle.net](https://paddle.net), Abos aus dem Mac App Store in den Einstellungen deines Apple Accounts. Nach der Kündigung fallen keine weiteren Zahlungen an, und PRO bleibt bis zum Ende des bezahlten Zeitraums aktiv.
+
+### Brauchst du Hilfe?
+
+Wenn etwas in Zush nicht funktioniert oder du nicht sicher bist, wohin deine Anfrage gehört, schreibe an [refund@zushapp.com](mailto:refund@zushapp.com) und nenne deine Bestellnummer und die beim Kauf verwendete E-Mail-Adresse.
+
+### Deine gesetzlichen Rechte
+
+Diese Richtlinie schränkt die Verbraucherrechte nicht ein, die dir nach dem Recht deines Landes zustehen.
 
 ### Änderungen an dieser Richtlinie
 
@@ -234,7 +254,7 @@ Nous collectons les informations nécessaires pour gérer votre licence et appli
 - Compteurs d’usage : nous suivons le nombre de fichiers traités par IA pour gérer les limites.
 
 **1.5 Informations de paiement**
-Nous ne stockons ni ne traitons vos données de carte bancaire. Tous les paiements sont traités de manière sécurisée par nos prestataires de paiement : [Paddle.com](https://www.paddle.com) (achats directs), [Apple](https://www.apple.com/legal/privacy/) (achats Mac App Store) et [Microsoft](https://privacy.microsoft.com/privacystatement) (achats Microsoft Store). Consultez leurs politiques de confidentialité respectives pour plus de détails.
+Nous ne stockons ni ne traitons vos données de carte bancaire. Tous les paiements sont traités de manière sécurisée par nos prestataires de paiement : [Paddle.com](https://www.paddle.com) (achats sur notre site et dans les applications Zush, y compris la version Microsoft Store) et [Apple](https://www.apple.com/legal/privacy/) (achats Mac App Store). Consultez leurs politiques de confidentialité respectives pour plus de détails.
 
 Pour les achats en store, Zush envoie les identifiants de produit et de transaction du store au backend Zush afin de vérifier l’accès PRO, restaurer les achats, prévenir les abus et maintenir l’état du compte.
 
@@ -263,6 +283,8 @@ Zush envoie des charges utiles d’analyse de fichiers à des services IA tiers 
 
 **Conservation des données :** les aperçus, aperçus design, textes extraits, aperçus PDF temporaires iWork, transcriptions, charges audio, résumés, modèles, blocs de nommage et prompts personnalisés sont traités pour l’analyse en temps réel. Zush ne stocke pas le contenu des fichiers après traitement dans le fonctionnement normal et ne stocke pas intentionnellement les prompts personnalisés comme fonctionnalité de l’application. Les données envoyées peuvent toutefois être traitées ou conservées par les fournisseurs IA tiers selon leurs propres conditions. Vos contenus de fichiers et prompts ne sont pas utilisés par Zush pour entraîner nos propres modèles.
 
+**Assistants IA connectés via MCP :** si vous connectez un assistant IA à Zush, Zush lui communique les informations nécessaires pour répondre à vos demandes, comme les noms de fichiers, les emplacements de dossiers, les noms et tags suggérés, ainsi que votre offre et votre utilisation. L’assistant et son fournisseur traitent ces informations selon leurs propres règles de confidentialité. Cela vaut aussi lorsque Zush utilise un modèle d’IA local : l’analyse des fichiers reste sur votre appareil, mais les résultats communiqués à l’assistant peuvent être envoyés à son fournisseur. Vous pouvez déconnecter un assistant ou désactiver Zush MCP à tout moment.
+
 ### 4. Services tiers
 
 Nous partageons des données avec les prestataires suivants :
@@ -270,7 +292,7 @@ Nous partageons des données avec les prestataires suivants :
 - **Fournisseurs IA :** Google Gemini, [OpenRouter](https://openrouter.ai/privacy) et ses fournisseurs de modèles, [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice) et Groq (transcription audio). Avec BYOK : Google Gemini, OpenRouter et ses fournisseurs de modèles, OpenAI ou Anthropic Claude.
 - **Runtime IA local :** Ollama ou LM Studio, si vous en installez un et le sélectionnez dans Zush. Les deux fonctionnent sur votre appareil et sont gérés par votre installation locale.
 - **Infrastructure cloud :** Supabase (base de données backend, licence et relais API).
-- **Prestataires de paiement :** [Paddle.com](https://www.paddle.com) (achats directs), [Apple](https://www.apple.com/legal/privacy/) (achats Mac App Store), [Microsoft](https://privacy.microsoft.com/privacystatement) (achats Microsoft Store).
+- **Prestataires de paiement :** [Paddle.com](https://www.paddle.com) (achats sur notre site et dans les applications Zush, y compris la version Microsoft Store), [Apple](https://www.apple.com/legal/privacy/) (achats Mac App Store).
 - **Suivi d’erreurs :** Sentry (rapports anonymes de crash et d’erreur).
 - **Analyse d’usage :** TelemetryDeck (analytics produit axés sur la confidentialité) et PostHog (analyse web respectueuse de la confidentialité).
 
@@ -326,12 +348,12 @@ La limite FREE de 50 renommages est partagée entre IA cloud, BYOK et IA hors li
 La version gratuite comporte des limites d’usage pour les fonctions cloud assistées par IA. Les offres PRO payantes suppriment la limite de renommage cloud, sous réserve de protections techniques raisonnables. Les limites actuelles sont affichées dans l’application.
 
 **3.5 Marchand officiel**
-Notre processus de commande est assuré par notre revendeur en ligne [Paddle.com](https://www.paddle.com). Paddle est le marchand officiel de toutes nos commandes. Paddle fournit le service client et gère les retours.
+Les achats effectués sur notre site et dans les applications Zush, y compris la version Microsoft Store, sont traités par notre revendeur en ligne [Paddle.com](https://www.paddle.com). Paddle est le marchand officiel de ces commandes et gère les demandes liées aux paiements et aux remboursements.
 
-Les achats effectués via le Mac App Store ou le Microsoft Store sont traités par la plateforme de store concernée selon ses propres conditions de paiement, de remboursement et de compte.
+Les achats effectués via le Mac App Store sont traités par Apple selon ses propres conditions de paiement, de remboursement et de compte.
 
 **3.6 Remboursements**
-Les demandes de remboursement sont traitées par Paddle conformément à notre [politique de remboursement](/refund-policy).
+Les demandes de remboursement sont traitées par l’entreprise qui a encaissé votre paiement, Paddle ou Apple, selon sa propre politique. Consultez notre [politique de remboursement](/refund-policy) pour savoir comment faire une demande.
 
 ### 4. Fonctions IA et précision
 
@@ -341,6 +363,7 @@ Zush utilise l’intelligence artificielle pour analyser les fichiers et génér
 - Instructions fournies par l’utilisateur : si vous saisissez des prompts de renommage, de tagging ou tout autre texte de personnalisation, ces instructions sont traitées avec la requête d’analyse. En modes Cloud ou BYOK, cela signifie qu’elles sont envoyées via l’infrastructure backend de Zush au fournisseur IA concerné. En mode IA hors ligne, elles sont traitées par votre modèle local.
 - IA locale : si vous activez le mode IA hors ligne, vous êtes responsable de l’installation, de l’exécution, de la mise à jour et du choix de vos modèles Ollama locaux. La qualité, la vitesse, l’espace de stockage utilisé et la disponibilité des modèles locaux dépendent de votre appareil et de votre installation Ollama.
 - Absence de garantie : nous ne garantissons pas l’exactitude, l’exhaustivité ou la fiabilité absolue des informations générées par les fonctions IA.
+- Assistants IA et MCP : vous pouvez connecter des assistants IA tiers à Zush via le serveur MCP de Zush. Vous choisissez et autorisez ces assistants, et leurs propres conditions s’appliquent. Les actions effectuées par un assistant via le serveur MCP de Zush sont considérées comme les vôtres. Les modifications peuvent être appliquées sans autre confirmation dans Zush : vérifiez donc les modifications proposées et conservez des sauvegardes de vos fichiers importants.
 
 ### 5. Limites d’usage et utilisation équitable
 
@@ -354,13 +377,16 @@ Tous les droits, titres et intérêts relatifs à Zush (hors contenu fourni par 
 
 Vous acceptez de ne pas :
 
-- faire de l’ingénierie inverse, décompiler ou désassembler l’application.
+- faire de l’ingénierie inverse, décompiler ou désassembler l’application, ni utiliser des outils d’IA à cette fin, sauf si la loi applicable l’autorise expressément.
 - utiliser le Service à des fins illégales.
 - tenter d’obtenir un accès non autorisé à nos services backend ou systèmes de licence.
 - accéder au backend de Zush autrement que par les applications Zush officielles ou le serveur MCP de Zush.
 - extraire ou tenter d’extraire des prompts, des instructions de modèle ou d’autres éléments non publics du Service.
 - utiliser le Service pour constituer des jeux de données destinés à entraîner ou à améliorer un modèle d’IA ou un service concurrent.
 - vendre, partager ou transférer des clés de licence ou des comptes à des tiers.
+- contourner ou réinitialiser les limites de l’offre gratuite, par exemple en modifiant les identifiants d’appareil, en créant plusieurs comptes, en réinstallant Zush ou en utilisant les résultats d’aperçu pour renommer des fichiers en dehors de Zush afin d’éviter ces limites.
+- utiliser des scripts, des bots ou des agents IA pour obtenir une utilisation gratuite répétée.
+- permettre ou demander à un agent IA ou à tout autre tiers de faire ce que ces Conditions interdisent.
 
 ### 8. Résiliation
 
@@ -385,19 +411,33 @@ Nous pouvons mettre à jour ces Conditions de temps à autre. Nous vous informer
 ### 13. Coordonnées
 
 Pour toute question concernant ces Conditions, contactez-nous à : [support@zushapp.com](mailto:support@zushapp.com)`,
-    '/refund-policy': `Nous voulons que vous soyez satisfait de Zush. Si ce n’est pas le cas, nous sommes là pour vous aider.
+    '/refund-policy': `Nous voulons que vous soyez satisfait de Zush. Les remboursements sont gérés par l’entreprise qui a traité votre paiement, selon sa propre politique. Son nom figure sur votre reçu.
 
-### Achat unique
+### Achats via Paddle
 
-Zush PRO est disponible en abonnement mensuel ou achat unique. Nous offrons une garantie de remboursement de 14 jours à compter de la date d’achat.
+Les achats effectués sur notre site et dans les applications Zush, y compris la version Microsoft Store, sont traités par Paddle, notre marchand officiel. Nous offrons une garantie de remboursement de 14 jours à compter de la date d’achat. La [politique de remboursement de Paddle](https://www.paddle.com/legal/refund-policy) s’applique également :
 
-### Comment demander un remboursement
+- Pour bénéficier de la garantie, demandez votre remboursement dans les 14 jours suivant la date d’achat. Paddle effectue le remboursement.
+- Si la loi de votre pays vous accorde un droit de rétractation ou d’annulation, il s’applique comme décrit dans la politique de Paddle.
+- Pour demander un remboursement, utilisez le lien figurant sur votre reçu Paddle ou rendez-vous sur [paddle.net](https://paddle.net).
+- Les remboursements approuvés sont versés si possible sur votre moyen de paiement initial, dans les 14 jours suivant l’approbation. Votre banque peut avoir besoin d’un délai supplémentaire pour afficher le crédit.
+- L’accès PRO prend fin dès qu’un achat est remboursé.
 
-Pour demander un remboursement, contactez-nous à [refund@zushapp.com](mailto:refund@zushapp.com) avec votre numéro de commande et l’adresse e-mail utilisée pour l’achat.
+### Achats via le Mac App Store
 
-### Traitement des remboursements
+Apple traite ces achats et décide des remboursements selon ses propres conditions. Faites votre demande sur [reportaproblem.apple.com](https://reportaproblem.apple.com). Nous ne pouvons pas rembourser nous-mêmes les achats effectués sur le Mac App Store.
 
-Une fois votre demande reçue et approuvée, nous la traiterons et un crédit sera automatiquement appliqué à votre moyen de paiement initial dans un certain nombre de jours, selon les politiques de l’émetteur de votre carte.
+### Abonnements mensuels
+
+Les abonnements mensuels se renouvellent automatiquement jusqu’à leur résiliation. Résiliez un abonnement Paddle via le lien de votre e-mail de confirmation ou sur [paddle.net](https://paddle.net), et un abonnement Mac App Store dans les réglages de votre compte Apple. La résiliation arrête les paiements futurs, et PRO reste actif jusqu’à la fin de la période payée.
+
+### Besoin d’aide ?
+
+Si quelque chose ne fonctionne pas dans Zush ou si vous ne savez pas où envoyer votre demande, écrivez à [refund@zushapp.com](mailto:refund@zushapp.com) en indiquant votre numéro de commande et l’adresse e-mail utilisée pour l’achat.
+
+### Vos droits légaux
+
+Cette politique ne limite en rien les droits dont vous bénéficiez en tant que consommateur selon la loi de votre pays.
 
 ### Modifications de cette politique
 
@@ -432,7 +472,7 @@ Coletamos as informações necessárias para gerenciar sua licença e aplicar li
 - Contagens de uso: acompanhamos o número de arquivos processados por IA para gerenciar limites de uso.
 
 **1.5 Informações de pagamento**
-Não armazenamos nem processamos os dados do seu cartão de crédito. Todos os pagamentos são processados com segurança pelos nossos processadores: [Paddle.com](https://www.paddle.com) (compras diretas), [Apple](https://www.apple.com/legal/privacy/) (compras na Mac App Store) e [Microsoft](https://privacy.microsoft.com/privacystatement) (compras na Microsoft Store). Consulte as políticas de privacidade deles para mais detalhes.
+Não armazenamos nem processamos os dados do seu cartão de crédito. Todos os pagamentos são processados com segurança pelos nossos processadores: [Paddle.com](https://www.paddle.com) (compras no nosso site e nos aplicativos Zush, incluindo a versão da Microsoft Store) e [Apple](https://www.apple.com/legal/privacy/) (compras na Mac App Store). Consulte as políticas de privacidade deles para mais detalhes.
 
 Para compras em lojas, o Zush envia identificadores de produto e transação da loja ao backend do Zush para verificar o direito ao PRO, restaurar compras, prevenir abuso e manter o status da conta.
 
@@ -461,6 +501,8 @@ O Zush envia cargas de análise de arquivos a serviços de IA de terceiros:
 
 **Retenção de dados:** prévias, textos extraídos, resumos e prompts personalizados são processados para análise em tempo real. O Zush não armazena conteúdo de arquivos após o processamento como parte da operação normal e não armazena intencionalmente prompts personalizados como recurso do aplicativo. Dados enviados ainda podem ser processados ou retidos por provedores de IA de terceiros conforme seus próprios termos. O conteúdo dos seus arquivos e prompts não é usado pelo Zush para treinar nossos próprios modelos.
 
+**Assistentes de IA conectados por MCP:** se você conectar um assistente de IA ao Zush, o Zush compartilha com ele as informações necessárias para responder aos seus pedidos, como nomes de arquivos, locais de pastas, nomes e tags sugeridos, além do seu plano e uso. O assistente e o provedor dele processam essas informações de acordo com os próprios termos de privacidade. Isso também vale quando o Zush usa um modelo de IA local: a análise dos arquivos fica no seu dispositivo, mas os resultados compartilhados com o assistente podem ser enviados ao provedor dele. Você pode desconectar um assistente ou desativar o Zush MCP a qualquer momento.
+
 ### 4. Serviços de terceiros
 
 Compartilhamos dados com os seguintes provedores:
@@ -468,7 +510,7 @@ Compartilhamos dados com os seguintes provedores:
 - **Provedores de IA:** Google Gemini, [OpenRouter](https://openrouter.ai/privacy) e seus provedores de modelos, [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice) e Groq (transcrição de áudio). Com BYOK: Google Gemini, OpenRouter e seus provedores de modelos, OpenAI ou Anthropic Claude.
 - **Runtime local de IA:** Ollama ou LM Studio, se você instalar um deles e selecioná-lo no Zush. Ambos rodam no seu dispositivo e são gerenciados pela sua instalação local.
 - **Infraestrutura em nuvem:** Supabase (banco de dados backend, licenciamento e relay de API).
-- **Processadores de pagamento:** [Paddle.com](https://www.paddle.com) (compras diretas), [Apple](https://www.apple.com/legal/privacy/) (compras na Mac App Store), [Microsoft](https://privacy.microsoft.com/privacystatement) (compras na Microsoft Store).
+- **Processadores de pagamento:** [Paddle.com](https://www.paddle.com) (compras no nosso site e nos aplicativos Zush, incluindo a versão da Microsoft Store), [Apple](https://www.apple.com/legal/privacy/) (compras na Mac App Store).
 - **Rastreamento de erros:** Sentry (relatórios anônimos de falhas e erros).
 - **Análise de uso:** TelemetryDeck (analytics de produto com foco em privacidade) e PostHog (analytics de site com foco em privacidade).
 
@@ -524,12 +566,12 @@ O limite FREE de 50 renomeações é compartilhado entre Cloud AI, BYOK e IA off
 A versão gratuita tem limites de uso para recursos cloud com IA. Planos PRO pagos removem o limite de renomeação cloud, sujeitos a salvaguardas técnicas razoáveis. Os limites atuais são exibidos no aplicativo.
 
 **3.5 Comerciante responsável**
-Nosso processo de pedido é conduzido por nosso revendedor online [Paddle.com](https://www.paddle.com). A Paddle é a Merchant of Record de todos os nossos pedidos. A Paddle fornece atendimento ao cliente e lida com devoluções.
+As compras no nosso site e nos aplicativos Zush, incluindo a versão da Microsoft Store, são processadas pelo nosso revendedor online [Paddle.com](https://www.paddle.com). A Paddle é a Merchant of Record desses pedidos e responde a questões sobre pagamentos e reembolsos.
 
-Compras feitas pela Mac App Store ou Microsoft Store são processadas pela plataforma de loja correspondente conforme seus próprios termos de pagamento, reembolso e conta.
+Compras feitas pela Mac App Store são processadas pela Apple conforme seus próprios termos de pagamento, reembolso e conta.
 
 **3.6 Reembolsos**
-Pedidos de reembolso são tratados pela Paddle de acordo com nossa [política de reembolso](/refund-policy).
+Pedidos de reembolso são tratados pela empresa que processou seu pagamento, Paddle ou Apple, de acordo com a política dela. Veja na nossa [política de reembolso](/refund-policy) como fazer o pedido.
 
 ### 4. Recursos com IA e precisão
 
@@ -539,6 +581,7 @@ O Zush usa inteligência artificial para analisar arquivos e gerar sugestões de
 - Instruções fornecidas pelo usuário: se você inserir prompts personalizados de renomeação, prompts de tags ou outro texto de personalização, essas instruções serão processadas com a solicitação de análise. Nos modos Cloud ou BYOK, isso significa enviá-las pela infraestrutura backend do Zush ao provedor de IA relevante. No modo IA offline, elas são processadas pelo seu modelo local.
 - IA local: se você ativar o modo IA offline, você é responsável por instalar, executar, atualizar e escolher seus modelos locais do Ollama. Qualidade, velocidade, uso de armazenamento e disponibilidade dependem do seu dispositivo e da sua instalação do Ollama.
 - Sem garantia: não garantimos a precisão, integridade ou confiabilidade absoluta de qualquer informação gerada pelos recursos de IA.
+- Assistentes de IA e MCP: você pode conectar assistentes de IA de terceiros ao Zush pelo servidor MCP do Zush. Você escolhe e autoriza esses assistentes, e os termos deles se aplicam. As ações que um assistente realiza pelo servidor MCP do Zush são consideradas suas. As alterações podem ser aplicadas sem outra confirmação no Zush, portanto revise as alterações propostas e mantenha backups dos arquivos importantes.
 
 ### 5. Limites de uso e uso justo
 
@@ -552,13 +595,16 @@ Todos os direitos, títulos e interesses sobre o Zush (excluindo conteúdo forne
 
 Você concorda em não:
 
-- fazer engenharia reversa, descompilar ou desmontar o aplicativo.
+- fazer engenharia reversa, descompilar ou desmontar o aplicativo, nem usar ferramentas de IA para isso, exceto quando a lei aplicável permitir expressamente.
 - usar o Serviço para qualquer finalidade ilegal.
 - tentar obter acesso não autorizado aos nossos serviços backend ou sistemas de licenciamento.
 - acessar o backend do Zush por outros meios que não os aplicativos oficiais do Zush ou o servidor MCP do Zush.
 - extrair ou tentar extrair prompts, instruções de modelo ou outras partes não públicas do Serviço.
 - usar o Serviço para criar conjuntos de dados destinados a treinar ou melhorar um modelo de IA ou serviço concorrente.
 - vender, compartilhar ou transferir chaves de licença ou contas a terceiros.
+- contornar ou redefinir os limites do plano gratuito, por exemplo alterando identificadores de dispositivo, criando várias contas, reinstalando o Zush ou usando os resultados da prévia para renomear arquivos fora do Zush a fim de evitar esses limites.
+- usar scripts, bots ou agentes de IA para obter uso gratuito repetido.
+- permitir ou instruir um agente de IA ou qualquer outro terceiro a fazer algo que estes Termos proíbem.
 
 ### 8. Rescisão
 
@@ -583,19 +629,33 @@ Podemos atualizar estes Termos de tempos em tempos. Notificaremos você sobre mu
 ### 13. Informações de contato
 
 Se você tiver dúvidas sobre estes Termos, entre em contato: [support@zushapp.com](mailto:support@zushapp.com)`,
-    '/refund-policy': `Queremos que você fique satisfeito com o Zush. Se não estiver satisfeito, estamos aqui para ajudar.
+    '/refund-policy': `Queremos que você fique satisfeito com o Zush. Os reembolsos são tratados pela empresa que processou seu pagamento, de acordo com a política dela. O recibo mostra qual é.
 
-### Compra única
+### Compras pela Paddle
 
-Zush PRO está disponível como plano mensal ou compra única. Oferecemos garantia de reembolso de 14 dias a partir da data da compra.
+As compras no nosso site e nos aplicativos Zush, incluindo a versão da Microsoft Store, são processadas pela Paddle, nossa Merchant of Record. Oferecemos garantia de reembolso de 14 dias a partir da data da compra. Também vale a [política de reembolso da Paddle](https://www.paddle.com/legal/refund-policy):
 
-### Como solicitar um reembolso
+- Para usar a garantia, peça o reembolso em até 14 dias a partir da data da compra. A Paddle processa o reembolso.
+- Se a lei do seu país der a você o direito de arrependimento ou cancelamento, ele se aplica conforme descrito na política da Paddle.
+- Para pedir reembolso, use o link no recibo da Paddle ou acesse [paddle.net](https://paddle.net).
+- Os reembolsos aprovados voltam para o método de pagamento original, quando possível, em até 14 dias após a aprovação. Seu banco pode levar mais tempo para mostrar o crédito.
+- O acesso PRO termina quando a compra é reembolsada.
 
-Para solicitar um reembolso, entre em contato em [refund@zushapp.com](mailto:refund@zushapp.com) com o número do pedido e o e-mail usado na compra.
+### Compras pela Mac App Store
 
-### Processamento de reembolsos
+A Apple processa essas compras e decide sobre os reembolsos de acordo com os próprios termos. Faça o pedido em [reportaproblem.apple.com](https://reportaproblem.apple.com). Nós não podemos reembolsar compras feitas na Mac App Store.
 
-Assim que sua solicitação de reembolso for recebida e aprovada, nós a processaremos e um crédito será aplicado automaticamente ao método de pagamento original dentro de alguns dias, dependendo das políticas da emissora do cartão.
+### Assinaturas mensais
+
+Os planos mensais são renovados automaticamente até você cancelar. Cancele assinaturas da Paddle pelo link no e-mail de confirmação ou em [paddle.net](https://paddle.net), e assinaturas da Mac App Store nos ajustes da sua conta Apple. O cancelamento interrompe cobranças futuras, e o PRO continua ativo até o fim do período pago.
+
+### Precisa de ajuda?
+
+Se algo no Zush não funcionar ou se você não souber para onde enviar o pedido, escreva para [refund@zushapp.com](mailto:refund@zushapp.com) com o número do pedido e o e-mail usado na compra.
+
+### Seus direitos legais
+
+Nada nesta política limita os direitos do consumidor garantidos pela lei do seu país.
 
 ### Alterações nesta política
 
@@ -630,7 +690,7 @@ Recopilamos información necesaria para gestionar tu licencia y aplicar límites
 - Conteos de uso: registramos la cantidad de archivos procesados por IA para gestionar límites de uso.
 
 **1.5 Información de pago**
-No almacenamos ni procesamos los datos de tu tarjeta de crédito. Todos los pagos son procesados de forma segura por nuestros procesadores: [Paddle.com](https://www.paddle.com) (compras directas), [Apple](https://www.apple.com/legal/privacy/) (compras en Mac App Store) y [Microsoft](https://privacy.microsoft.com/privacystatement) (compras en Microsoft Store). Consulta sus políticas de privacidad para más detalles.
+No almacenamos ni procesamos los datos de tu tarjeta de crédito. Todos los pagos son procesados de forma segura por nuestros procesadores: [Paddle.com](https://www.paddle.com) (compras en nuestro sitio web y en las aplicaciones Zush, incluida la versión de Microsoft Store) y [Apple](https://www.apple.com/legal/privacy/) (compras en Mac App Store). Consulta sus políticas de privacidad para más detalles.
 
 Para compras en tiendas, Zush envía identificadores de producto y transacción de la tienda al backend de Zush para verificar el derecho PRO, restaurar compras, prevenir abuso y mantener el estado de cuenta.
 
@@ -659,6 +719,8 @@ Zush envía payloads de análisis de archivos a servicios de IA de terceros:
 
 **Retención de datos:** las vistas previas, textos extraídos, resúmenes y prompts personalizados se procesan para análisis en tiempo real. Zush no almacena contenido de archivos después del procesamiento como parte de la operación normal y no almacena intencionalmente prompts personalizados como función de la app. Los datos enviados aún pueden ser procesados o retenidos por proveedores de IA externos según sus propios términos. El contenido de tus archivos y prompts no es usado por Zush para entrenar nuestros propios modelos.
 
+**Asistentes de IA conectados mediante MCP:** si conectas un asistente de IA a Zush, Zush comparte con él la información necesaria para responder a tus solicitudes, como nombres de archivos, ubicaciones de carpetas, nombres y etiquetas sugeridos, y tu plan y uso. El asistente y su proveedor procesan esta información según sus propios términos de privacidad. Esto también se aplica cuando Zush usa un modelo de IA local: el análisis de archivos permanece en tu dispositivo, pero los resultados compartidos con el asistente pueden enviarse a su proveedor. Puedes desconectar un asistente o desactivar Zush MCP en cualquier momento.
+
 ### 4. Servicios de terceros
 
 Compartimos datos con los siguientes proveedores:
@@ -666,7 +728,7 @@ Compartimos datos con los siguientes proveedores:
 - **Proveedores de IA:** Google Gemini, [OpenRouter](https://openrouter.ai/privacy) y sus proveedores de modelos, [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice) y Groq (transcripción de audio). Con BYOK: Google Gemini, OpenRouter y sus proveedores de modelos, OpenAI o Anthropic Claude.
 - **Runtime local de IA:** Ollama o LM Studio, si instalas uno de ellos y lo seleccionas en Zush. Ambos se ejecutan en tu dispositivo y los gestiona tu instalación local.
 - **Infraestructura cloud:** Supabase (base de datos backend, licencias y relay API).
-- **Procesadores de pago:** [Paddle.com](https://www.paddle.com) (compras directas), [Apple](https://www.apple.com/legal/privacy/) (compras en Mac App Store), [Microsoft](https://privacy.microsoft.com/privacystatement) (compras en Microsoft Store).
+- **Procesadores de pago:** [Paddle.com](https://www.paddle.com) (compras en nuestro sitio web y en las aplicaciones Zush, incluida la versión de Microsoft Store), [Apple](https://www.apple.com/legal/privacy/) (compras en Mac App Store).
 - **Seguimiento de errores:** Sentry (informes anónimos de fallos y errores).
 - **Analítica de uso:** TelemetryDeck (analítica de producto centrada en privacidad) y PostHog (analítica web centrada en privacidad).
 
@@ -722,12 +784,12 @@ El límite FREE de 50 renombrados se comparte entre Cloud AI, BYOK e IA offline 
 La versión gratuita tiene límites de uso para funciones cloud con IA. Los planes PRO pagos eliminan el límite de renombrado cloud, sujetos a protecciones técnicas razonables. Los límites actuales se muestran en la aplicación.
 
 **3.5 Comerciante oficial**
-Nuestro proceso de pedido lo realiza nuestro revendedor online [Paddle.com](https://www.paddle.com). Paddle es el Merchant of Record de todos nuestros pedidos. Paddle proporciona atención al cliente y gestiona devoluciones.
+Las compras en nuestro sitio web y en las aplicaciones Zush, incluida la versión de Microsoft Store, las procesa nuestro revendedor online [Paddle.com](https://www.paddle.com). Paddle es el Merchant of Record de estos pedidos y atiende las consultas sobre pagos y reembolsos.
 
-Las compras realizadas mediante Mac App Store o Microsoft Store son procesadas por la plataforma de tienda correspondiente bajo sus propios términos de pago, reembolso y cuenta.
+Las compras realizadas mediante Mac App Store las procesa Apple bajo sus propios términos de pago, reembolso y cuenta.
 
 **3.6 Reembolsos**
-Las solicitudes de reembolso son gestionadas por Paddle de acuerdo con nuestra [política de reembolso](/refund-policy).
+Las solicitudes de reembolso las gestiona la empresa que procesó tu pago, Paddle o Apple, según su propia política. Consulta en nuestra [política de reembolso](/refund-policy) cómo enviar una solicitud.
 
 ### 4. Funciones con IA y precisión
 
@@ -737,6 +799,7 @@ Zush usa inteligencia artificial para analizar archivos y generar sugerencias de
 - Instrucciones proporcionadas por el usuario: si introduces prompts personalizados de renombrado, etiquetado u otro texto de personalización, esas instrucciones se procesan con la solicitud de análisis. En modos Cloud o BYOK, esto significa enviarlas mediante la infraestructura backend de Zush al proveedor de IA correspondiente. En modo IA offline, las procesa tu modelo local.
 - IA local: si activas el modo IA offline, eres responsable de instalar, ejecutar, actualizar y elegir tus modelos locales de Ollama. La calidad, velocidad, uso de almacenamiento y disponibilidad dependen de tu dispositivo y de tu instalación de Ollama.
 - Sin garantía: no garantizamos la precisión, integridad o fiabilidad absoluta de la información generada por las funciones de IA.
+- Asistentes de IA y MCP: puedes conectar asistentes de IA de terceros a Zush mediante el servidor MCP de Zush. Tú eliges y autorizas esos asistentes, y se les aplican sus propios términos. Las acciones que un asistente realiza mediante el servidor MCP de Zush se consideran tuyas. Los cambios pueden aplicarse sin otra confirmación en Zush, así que revisa los cambios propuestos y guarda copias de seguridad de los archivos importantes.
 
 ### 5. Límites de uso y uso justo
 
@@ -750,13 +813,16 @@ Todos los derechos, títulos e intereses sobre Zush (excluido el contenido propo
 
 Aceptas no:
 
-- aplicar ingeniería inversa, descompilar o desensamblar la aplicación.
+- aplicar ingeniería inversa, descompilar o desensamblar la aplicación, ni usar herramientas de IA para hacerlo, salvo que la ley aplicable lo permita expresamente.
 - usar el Servicio para cualquier propósito ilegal.
 - intentar obtener acceso no autorizado a nuestros servicios backend o sistemas de licencias.
 - acceder al backend de Zush por medios distintos de las aplicaciones oficiales de Zush o el servidor MCP de Zush.
 - extraer o intentar extraer prompts, instrucciones del modelo u otras partes no públicas del Servicio.
 - usar el Servicio para crear conjuntos de datos destinados a entrenar o mejorar un modelo de IA o servicio competidor.
 - vender, compartir o transferir claves de licencia o cuentas a terceros.
+- eludir o restablecer los límites del plan gratuito, por ejemplo cambiando identificadores de dispositivo, creando varias cuentas, reinstalando Zush o usando los resultados de la vista previa para renombrar archivos fuera de Zush con el fin de evitar esos límites.
+- usar scripts, bots o agentes de IA para obtener uso gratuito de forma repetida.
+- permitir o indicar a un agente de IA o a cualquier otro tercero que haga algo que estos Términos prohíben.
 
 ### 8. Terminación
 
@@ -781,19 +847,33 @@ Podemos actualizar estos Términos de vez en cuando. Te notificaremos cualquier 
 ### 13. Información de contacto
 
 Si tienes preguntas sobre estos Términos, contáctanos en: [support@zushapp.com](mailto:support@zushapp.com)`,
-    '/refund-policy': `Queremos que estés satisfecho con Zush. Si no lo estás, estamos aquí para ayudar.
+    '/refund-policy': `Queremos que estés satisfecho con Zush. Los reembolsos los gestiona la empresa que procesó tu pago, según su propia política. En tu recibo verás cuál es.
 
-### Compra única
+### Compras a través de Paddle
 
-Zush PRO está disponible como plan mensual o compra única. Ofrecemos una garantía de devolución de dinero de 14 días desde la fecha de compra.
+Las compras en nuestro sitio web y en las aplicaciones Zush, incluida la versión de Microsoft Store, las procesa Paddle, nuestro Merchant of Record. Ofrecemos una garantía de devolución de dinero de 14 días desde la fecha de compra. También se aplica la [política de reembolso de Paddle](https://www.paddle.com/legal/refund-policy):
 
-### Cómo solicitar un reembolso
+- Para usar la garantía, solicita el reembolso dentro de los 14 días posteriores a la fecha de compra. Paddle procesa el reembolso.
+- Si la ley de tu país te concede un derecho de desistimiento o cancelación, se aplica tal como se describe en la política de Paddle.
+- Para solicitar un reembolso, usa el enlace de tu recibo de Paddle o entra en [paddle.net](https://paddle.net).
+- Los reembolsos aprobados se abonan en tu método de pago original, cuando es posible, dentro de los 14 días posteriores a la aprobación. Tu banco puede tardar algo más en mostrar el abono.
+- El acceso PRO termina cuando se reembolsa la compra.
 
-Para solicitar un reembolso, contáctanos en [refund@zushapp.com](mailto:refund@zushapp.com) con tu número de pedido y el correo usado para la compra.
+### Compras a través de Mac App Store
 
-### Procesamiento de reembolsos
+Apple procesa estas compras y decide sobre los reembolsos según sus propios términos. Solicita el reembolso en [reportaproblem.apple.com](https://reportaproblem.apple.com). Nosotros no podemos reembolsar compras de Mac App Store.
 
-Una vez recibida y aprobada tu solicitud, la procesaremos y el crédito se aplicará automáticamente a tu método de pago original dentro de cierta cantidad de días, según las políticas del emisor de tu tarjeta.
+### Suscripciones mensuales
+
+Los planes mensuales se renuevan automáticamente hasta que los canceles. Cancela las suscripciones de Paddle desde el enlace de tu correo de confirmación o en [paddle.net](https://paddle.net), y las de Mac App Store en los ajustes de tu cuenta de Apple. Al cancelar se detienen los pagos futuros, y PRO sigue activo hasta el final del período pagado.
+
+### ¿Necesitas ayuda?
+
+Si algo no funciona en Zush o no sabes adónde enviar tu solicitud, escribe a [refund@zushapp.com](mailto:refund@zushapp.com) con tu número de pedido y el correo usado para la compra.
+
+### Tus derechos legales
+
+Nada en esta política limita los derechos que te corresponden como consumidor según la ley de tu país.
 
 ### Cambios a esta política
 
@@ -828,7 +908,7 @@ We verzamelen informatie die nodig is om je licentie te beheren en gebruikslimie
 - Gebruiksstatistieken: we volgen het aantal AI-verwerkte bestanden om gebruikslimieten te beheren.
 
 **1.5 Betalingsinformatie**
-We slaan je creditcardgegevens niet op en verwerken ze niet. Alle betalingen worden veilig afgehandeld door onze betalingsverwerkers: [Paddle.com](https://www.paddle.com) (directe aankopen), [Apple](https://www.apple.com/legal/privacy/) (Mac App Store-aankopen) en [Microsoft](https://privacy.microsoft.com/privacystatement) (Microsoft Store-aankopen). Raadpleeg hun privacybeleid voor details.
+We slaan je creditcardgegevens niet op en verwerken ze niet. Alle betalingen worden veilig afgehandeld door onze betalingsverwerkers: [Paddle.com](https://www.paddle.com) (aankopen op onze website en in de Zush-apps, ook in de Microsoft Store-versie) en [Apple](https://www.apple.com/legal/privacy/) (Mac App Store-aankopen). Raadpleeg hun privacybeleid voor details.
 
 Voor store-aankopen stuurt Zush store-product- en transactie-ID's naar de Zush-backend om PRO-rechten te verifiëren, aankopen te herstellen, misbruik te voorkomen en accountstatus te onderhouden.
 
@@ -857,6 +937,8 @@ Zush stuurt bestandsanalyse-payloads naar externe AI-diensten voor analyse:
 
 **Gegevensbewaring:** previews, designpreviews, geëxtraheerde tekst, tijdelijke iWork-PDF-previews, transcripties, audiopayloads, samenvattingen, templates, Naming Blocks en aangepaste prompts worden verwerkt voor realtime analyse. Zush slaat bestandsinhoud na verwerking niet op als onderdeel van normale werking en slaat aangepaste prompts niet bewust op als appfunctie. Ingezonden gegevens kunnen nog wel door externe AI-providers worden verwerkt of bewaard volgens hun eigen voorwaarden. Je bestandsinhoud en prompttekst worden niet door Zush gebruikt om onze eigen modellen te trainen.
 
+**AI-assistenten die via MCP zijn verbonden:** als je een AI-assistent met Zush verbindt, deelt Zush de informatie die nodig is om je verzoeken te beantwoorden, zoals bestandsnamen, maplocaties, voorgestelde namen en tags, en je abonnement en gebruik. De assistent en de aanbieder ervan verwerken deze informatie volgens hun eigen privacyvoorwaarden. Dit geldt ook wanneer Zush een lokaal AI-model gebruikt: de bestandsanalyse blijft op je apparaat, maar de resultaten die met de assistent worden gedeeld, kunnen naar de aanbieder worden gestuurd. Je kunt een assistent op elk moment loskoppelen of Zush MCP uitschakelen.
+
 ### 4. Derde partijen
 
 We delen gegevens met de volgende dienstverleners:
@@ -864,7 +946,7 @@ We delen gegevens met de volgende dienstverleners:
 - **AI-providers:** Google Gemini, [OpenRouter](https://openrouter.ai/privacy) en zijn modelproviders, [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice) en Groq (audiotranscriptie). Met BYOK: Google Gemini, OpenRouter en zijn modelproviders, OpenAI of Anthropic Claude.
 - **Lokale AI-runtime:** Ollama of LM Studio, als je een van beide installeert en in Zush kiest. Beide draaien op je apparaat en worden beheerd door je lokale installatie.
 - **Cloudinfrastructuur:** Supabase (backenddatabase, licenties en API-relay).
-- **Betalingsverwerkers:** [Paddle.com](https://www.paddle.com) (directe aankopen), [Apple](https://www.apple.com/legal/privacy/) (Mac App Store-aankopen), [Microsoft](https://privacy.microsoft.com/privacystatement) (Microsoft Store-aankopen).
+- **Betalingsverwerkers:** [Paddle.com](https://www.paddle.com) (aankopen op onze website en in de Zush-apps, ook in de Microsoft Store-versie), [Apple](https://www.apple.com/legal/privacy/) (Mac App Store-aankopen).
 - **Fouttracking:** Sentry (anonieme crash- en foutrapporten).
 - **Gebruiksanalyse:** TelemetryDeck (privacygerichte productanalytics) en PostHog (privacyvriendelijke websiteanalytics).
 
@@ -920,12 +1002,12 @@ De FREE-limiet van 50 hernoemingen wordt gedeeld door Cloud AI, BYOK en Offline 
 De gratis versie heeft gebruikslimieten voor AI-gestuurde cloudfuncties. Betaalde PRO-plannen verwijderen de cloudhernoemlimiet, behoudens redelijke technische waarborgen. Actuele limieten worden in de applicatie getoond.
 
 **3.5 Merchant of Record**
-Ons bestelproces wordt uitgevoerd door onze online reseller [Paddle.com](https://www.paddle.com). Paddle is de Merchant of Record voor al onze bestellingen. Paddle verzorgt klantenservice en retouren.
+Aankopen op onze website en in de Zush-apps, ook in de Microsoft Store-versie, worden verwerkt door onze online reseller [Paddle.com](https://www.paddle.com). Paddle is de Merchant of Record voor deze bestellingen en behandelt vragen over betalingen en terugbetalingen.
 
-Aankopen via de Mac App Store of Microsoft Store worden verwerkt door het betreffende storeplatform volgens de eigen betalings-, terugbetalings- en accountvoorwaarden.
+Aankopen via de Mac App Store worden verwerkt door Apple volgens de eigen betalings-, terugbetalings- en accountvoorwaarden.
 
 **3.6 Terugbetalingen**
-Terugbetalingsverzoeken worden door Paddle behandeld volgens ons [terugbetalingsbeleid](/refund-policy).
+Terugbetalingsverzoeken worden behandeld door het bedrijf dat je betaling heeft verwerkt, Paddle of Apple, volgens het eigen beleid. In ons [terugbetalingsbeleid](/refund-policy) lees je hoe je een verzoek indient.
 
 ### 4. AI-functies en nauwkeurigheid
 
@@ -935,6 +1017,7 @@ Zush gebruikt kunstmatige intelligentie om bestanden te analyseren en suggesties
 - Door gebruiker verstrekte instructies: als je aangepaste hernoemprompts, taggingprompts of andere prompttekst invoert, worden die instructies verwerkt met het analyseverzoek. In Cloud- of BYOK-modi betekent dit dat ze via Zush-backend naar de relevante AI-provider worden gestuurd. In Offline AI worden ze door je lokale model verwerkt.
 - Lokale AI: als je Offline AI inschakelt, ben jij verantwoordelijk voor het installeren, uitvoeren, bijwerken en kiezen van lokale Ollama-modellen. Kwaliteit, snelheid, opslaggebruik en beschikbaarheid hangen af van je apparaat en Ollama-installatie.
 - Geen garantie: we garanderen niet de absolute nauwkeurigheid, volledigheid of betrouwbaarheid van informatie die door AI-functies wordt gegenereerd.
+- AI-assistenten en MCP: je kunt AI-assistenten van derden via de Zush MCP-server met Zush verbinden. Je kiest en autoriseert deze assistenten zelf, en hun eigen voorwaarden zijn erop van toepassing. Acties die een assistent via de Zush MCP-server uitvoert, gelden als jouw acties. Wijzigingen kunnen zonder verdere bevestiging in Zush worden toegepast. Controleer voorgestelde wijzigingen daarom en maak back-ups van belangrijke bestanden.
 
 ### 5. Gebruikslimieten en fair use
 
@@ -948,13 +1031,16 @@ Alle rechten, titels en belangen in Zush (met uitzondering van door gebruikers v
 
 Je stemt ermee in om niet:
 
-- de applicatie te reverse engineeren, decompileren of disassembleren.
+- de applicatie te reverse engineeren, decompileren of disassembleren, of daarvoor AI-tools te gebruiken, tenzij de toepasselijke wet dit uitdrukkelijk toestaat.
 - de Dienst voor illegale doeleinden te gebruiken.
 - ongeautoriseerde toegang te proberen tot onze backenddiensten of licentiesystemen.
 - de backend van Zush te benaderen op een andere manier dan via de officiële Zush-applicaties of de Zush MCP-server.
 - prompts, modelinstructies of andere niet-openbare onderdelen van de Dienst te extraheren of dat te proberen.
 - de Dienst te gebruiken om datasets samen te stellen voor het trainen of verbeteren van een concurrerend AI-model of concurrerende dienst.
 - licentiesleutels of accounts aan derden te verkopen, met hen te delen of aan hen over te dragen.
+- de limieten van het gratis plan te omzeilen of te resetten, bijvoorbeeld door apparaat-ID’s te wijzigen, meerdere accounts aan te maken, Zush opnieuw te installeren of voorbeeldresultaten te gebruiken om bestanden buiten Zush te hernoemen en zo die limieten te ontwijken.
+- scripts, bots of AI-agents te gebruiken om herhaaldelijk gratis gebruik te krijgen.
+- een AI-agent of een andere derde iets te laten doen of op te dragen wat deze Voorwaarden verbieden.
 
 ### 8. Beëindiging
 
@@ -979,19 +1065,33 @@ We kunnen deze Voorwaarden van tijd tot tijd bijwerken. We informeren je over wi
 ### 13. Contactgegevens
 
 Als je vragen hebt over deze Voorwaarden, neem contact op via: [support@zushapp.com](mailto:support@zushapp.com)`,
-    '/refund-policy': `We willen dat je tevreden bent met Zush. Als je niet tevreden bent, helpen we je graag.
+    '/refund-policy': `We willen dat je tevreden bent met Zush. Terugbetalingen worden afgehandeld door het bedrijf dat je betaling heeft verwerkt, volgens het eigen beleid. Op je bon staat welk bedrijf dat is.
 
-### Eenmalige aankoop
+### Aankopen via Paddle
 
-Zush PRO is beschikbaar als maandplan of eenmalige aankoop. We bieden een geld-terug-garantie van 14 dagen vanaf je aankoopdatum.
+Aankopen op onze website en in de Zush-apps, ook in de Microsoft Store-versie, worden verwerkt door Paddle, onze Merchant of Record. We bieden een geld-terug-garantie van 14 dagen vanaf je aankoopdatum. Ook het [terugbetalingsbeleid van Paddle](https://www.paddle.com/legal/refund-policy) is van toepassing:
 
-### Hoe vraag je een terugbetaling aan
+- Vraag je terugbetaling binnen 14 dagen na de aankoopdatum aan om gebruik te maken van de garantie. Paddle verwerkt de terugbetaling.
+- Geeft de wet in jouw land je een herroepings- of annuleringsrecht, dan geldt dat zoals beschreven in het beleid van Paddle.
+- Gebruik voor je aanvraag de link op je Paddle-bon of ga naar [paddle.net](https://paddle.net).
+- Goedgekeurde terugbetalingen gaan waar mogelijk binnen 14 dagen na goedkeuring naar je oorspronkelijke betaalmethode. Het kan bij je bank iets langer duren voordat je het bedrag ziet.
+- Je PRO-toegang stopt zodra een aankoop is terugbetaald.
 
-Vraag een terugbetaling aan via [refund@zushapp.com](mailto:refund@zushapp.com) met je ordernummer en het e-mailadres dat je voor de aankoop hebt gebruikt.
+### Aankopen via de Mac App Store
 
-### Verwerking van terugbetalingen
+Apple verwerkt deze aankopen en beslist volgens de eigen voorwaarden over terugbetalingen. Vraag je terugbetaling aan via [reportaproblem.apple.com](https://reportaproblem.apple.com). Wij kunnen aankopen uit de Mac App Store niet zelf terugbetalen.
 
-Zodra je terugbetalingsverzoek is ontvangen en goedgekeurd, verwerken we het en wordt er automatisch een bedrag teruggestort op je oorspronkelijke betaalmethode binnen een aantal dagen, afhankelijk van het beleid van je kaartuitgever.
+### Maandabonnementen
+
+Maandplannen worden automatisch verlengd totdat je opzegt. Paddle-abonnementen zeg je op via de link in je bevestigingsmail of op [paddle.net](https://paddle.net), abonnementen uit de Mac App Store in de instellingen van je Apple-account. Na opzegging volgen er geen betalingen meer en blijft PRO actief tot het einde van de betaalde periode.
+
+### Hulp nodig?
+
+Werkt er iets niet in Zush of weet je niet waar je verzoek naartoe moet? Mail dan naar [refund@zushapp.com](mailto:refund@zushapp.com) met je ordernummer en het e-mailadres dat je voor de aankoop hebt gebruikt.
+
+### Je wettelijke rechten
+
+Niets in dit beleid beperkt de consumentenrechten die je volgens de wet van je land hebt.
 
 ### Wijzigingen in dit beleid
 
@@ -1026,7 +1126,7 @@ Raccogliamo le informazioni necessarie per gestire la licenza e applicare i limi
 - Conteggi d’uso: tracciamo il numero di file elaborati con IA per gestire i limiti.
 
 **1.5 Informazioni di pagamento**
-Non memorizziamo né elaboriamo i dati della tua carta di credito. Tutti i pagamenti sono gestiti in modo sicuro dai nostri processori: [Paddle.com](https://www.paddle.com) (acquisti diretti), [Apple](https://www.apple.com/legal/privacy/) (acquisti Mac App Store) e [Microsoft](https://privacy.microsoft.com/privacystatement) (acquisti Microsoft Store). Consulta le rispettive informative privacy per dettagli.
+Non memorizziamo né elaboriamo i dati della tua carta di credito. Tutti i pagamenti sono gestiti in modo sicuro dai nostri processori: [Paddle.com](https://www.paddle.com) (acquisti sul nostro sito e nelle app Zush, inclusa la versione Microsoft Store) e [Apple](https://www.apple.com/legal/privacy/) (acquisti Mac App Store). Consulta le rispettive informative privacy per dettagli.
 
 Per gli acquisti negli store, Zush invia identificatori di prodotto e transazione dello store al backend Zush per verificare il diritto PRO, ripristinare acquisti, prevenire abusi e mantenere lo stato dell’account.
 
@@ -1055,6 +1155,8 @@ Zush invia payload di analisi dei file a servizi IA di terze parti:
 
 **Conservazione dati:** anteprime, testi estratti, riepiloghi e prompt personalizzati sono elaborati per analisi in tempo reale. Zush non memorizza il contenuto dei file dopo l’elaborazione nel normale funzionamento e non memorizza intenzionalmente i prompt personalizzati come funzione dell’app. I dati inviati possono comunque essere elaborati o conservati da provider IA di terze parti secondo i loro termini. Il contenuto dei file e dei prompt non viene usato da Zush per addestrare i nostri modelli.
 
+**Assistenti IA collegati tramite MCP:** se colleghi un assistente IA a Zush, Zush condivide con esso le informazioni necessarie per rispondere alle tue richieste, come nomi dei file, posizioni delle cartelle, nomi e tag suggeriti, il tuo piano e il tuo utilizzo. L’assistente e il suo fornitore trattano queste informazioni secondo i propri termini sulla privacy. Questo vale anche quando Zush usa un modello IA locale: l’analisi dei file resta sul tuo dispositivo, ma i risultati condivisi con l’assistente possono essere inviati al suo fornitore. Puoi scollegare un assistente o disattivare Zush MCP in qualsiasi momento.
+
 ### 4. Servizi di terze parti
 
 Condividiamo dati con i seguenti fornitori:
@@ -1062,7 +1164,7 @@ Condividiamo dati con i seguenti fornitori:
 - **Provider IA:** Google Gemini, [OpenRouter](https://openrouter.ai/privacy) e i relativi provider di modelli, [Alibaba Cloud Model Studio (Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice) e Groq (trascrizione audio). Con BYOK: Google Gemini, OpenRouter e i relativi provider di modelli, OpenAI o Anthropic Claude.
 - **Runtime IA locale:** Ollama o LM Studio, se ne installi uno e lo selezioni in Zush. Entrambi girano sul tuo dispositivo e sono gestiti dalla tua installazione locale.
 - **Infrastruttura cloud:** Supabase (database backend, licenze e relay API).
-- **Processori di pagamento:** [Paddle.com](https://www.paddle.com) (acquisti diretti), [Apple](https://www.apple.com/legal/privacy/) (acquisti Mac App Store), [Microsoft](https://privacy.microsoft.com/privacystatement) (acquisti Microsoft Store).
+- **Processori di pagamento:** [Paddle.com](https://www.paddle.com) (acquisti sul nostro sito e nelle app Zush, inclusa la versione Microsoft Store), [Apple](https://www.apple.com/legal/privacy/) (acquisti Mac App Store).
 - **Tracciamento errori:** Sentry (report anonimi di crash ed errori).
 - **Analytics d’uso:** TelemetryDeck (analytics prodotto orientate alla privacy) e PostHog (analytics del sito orientate alla privacy).
 
@@ -1118,12 +1220,12 @@ Il limite FREE di 50 rinomine è condiviso tra Cloud AI, BYOK e IA offline e non
 La versione gratuita ha limiti d’uso per le funzioni cloud con IA. I piani PRO a pagamento rimuovono il limite di rinomina cloud, soggetti a ragionevoli salvaguardie tecniche. I limiti correnti sono mostrati nell’applicazione.
 
 **3.5 Merchant of Record**
-Il processo d’ordine è gestito dal nostro rivenditore online [Paddle.com](https://www.paddle.com). Paddle è il Merchant of Record per tutti gli ordini. Paddle fornisce assistenza clienti e gestisce i resi.
+Gli acquisti sul nostro sito e nelle app Zush, inclusa la versione Microsoft Store, sono elaborati dal nostro rivenditore online [Paddle.com](https://www.paddle.com). Paddle è il Merchant of Record per questi ordini e gestisce le richieste relative a pagamenti e rimborsi.
 
-Gli acquisti effettuati tramite Mac App Store o Microsoft Store sono elaborati dalla piattaforma store applicabile secondo i propri termini di pagamento, rimborso e account.
+Gli acquisti effettuati tramite Mac App Store sono elaborati da Apple secondo i propri termini di pagamento, rimborso e account.
 
 **3.6 Rimborsi**
-Le richieste di rimborso sono gestite da Paddle in conformità alla nostra [politica di rimborso](/refund-policy).
+Le richieste di rimborso sono gestite dalla società che ha elaborato il pagamento, Paddle o Apple, secondo la propria politica. Consulta la nostra [politica di rimborso](/refund-policy) per sapere come inviare una richiesta.
 
 ### 4. Funzioni IA e accuratezza
 
@@ -1133,6 +1235,7 @@ Zush usa intelligenza artificiale per analizzare file e generare suggerimenti pe
 - Istruzioni fornite dall’utente: se inserisci prompt personalizzati di rinomina, tagging o altro testo di personalizzazione, tali istruzioni sono elaborate con la richiesta di analisi. In modalità Cloud o BYOK, ciò significa inviarle tramite l’infrastruttura backend Zush al provider IA rilevante. In modalità IA offline, sono elaborate dal tuo modello locale.
 - IA locale: se abiliti la modalità IA offline, sei responsabile di installare, eseguire, aggiornare e scegliere i tuoi modelli locali Ollama. Qualità, velocità, uso dello spazio e disponibilità dipendono dal tuo dispositivo e dalla tua installazione Ollama.
 - Nessuna garanzia: non garantiamo l’accuratezza, completezza o affidabilità assoluta delle informazioni generate dalle funzioni IA.
+- Assistenti IA e MCP: puoi collegare a Zush assistenti IA di terze parti tramite il server MCP di Zush. Sei tu a scegliere e autorizzare questi assistenti, ai quali si applicano i rispettivi termini. Le azioni che un assistente esegue tramite il server MCP di Zush sono considerate tue. Le modifiche possono essere applicate senza un’ulteriore conferma in Zush, quindi controlla le modifiche proposte e conserva copie di backup dei file importanti.
 
 ### 5. Limiti d’uso e fair use
 
@@ -1146,13 +1249,16 @@ Tutti i diritti, titoli e interessi su Zush (esclusi i contenuti forniti dagli u
 
 Accetti di non:
 
-- effettuare reverse engineering, decompilare o disassemblare l’applicazione.
+- effettuare reverse engineering, decompilare o disassemblare l’applicazione, né usare strumenti di IA per farlo, salvo quando la legge applicabile lo consente espressamente.
 - usare il Servizio per scopi illegali.
 - tentare di ottenere accesso non autorizzato ai nostri servizi backend o sistemi di licenza.
 - accedere al backend di Zush con mezzi diversi dalle applicazioni ufficiali Zush o dal server MCP di Zush.
 - estrarre o tentare di estrarre prompt, istruzioni del modello o altre parti non pubbliche del Servizio.
 - usare il Servizio per creare dataset destinati ad addestrare o migliorare un modello di IA o un servizio concorrente.
 - vendere, condividere o trasferire a terzi chiavi di licenza o account.
+- aggirare o azzerare i limiti del piano gratuito, ad esempio modificando gli identificatori del dispositivo, creando più account, reinstallando Zush o usando i risultati dell’anteprima per rinominare i file fuori da Zush al fine di evitare tali limiti.
+- usare script, bot o agenti IA per ottenere ripetutamente un utilizzo gratuito.
+- consentire o chiedere a un agente IA o a qualsiasi altro terzo di fare ciò che questi Termini vietano.
 
 ### 8. Risoluzione
 
@@ -1177,19 +1283,33 @@ Possiamo aggiornare questi Termini di tanto in tanto. Ti informeremo di eventual
 ### 13. Informazioni di contatto
 
 Se hai domande su questi Termini, contattaci a: [support@zushapp.com](mailto:support@zushapp.com)`,
-    '/refund-policy': `Vogliamo che tu sia soddisfatto di Zush. Se non lo sei, siamo qui per aiutarti.
+    '/refund-policy': `Vogliamo che tu sia soddisfatto di Zush. I rimborsi sono gestiti dalla società che ha elaborato il pagamento, secondo la propria politica. La trovi indicata sulla ricevuta.
 
-### Acquisto una tantum
+### Acquisti tramite Paddle
 
-Zush PRO è disponibile come piano mensile o acquisto una tantum. Offriamo una garanzia di rimborso di 14 giorni dalla data di acquisto.
+Gli acquisti sul nostro sito e nelle app Zush, inclusa la versione Microsoft Store, sono elaborati da Paddle, il nostro Merchant of Record. Offriamo una garanzia di rimborso di 14 giorni dalla data di acquisto. Si applica anche la [politica di rimborso di Paddle](https://www.paddle.com/legal/refund-policy):
 
-### Come richiedere un rimborso
+- Per usufruire della garanzia, richiedi il rimborso entro 14 giorni dalla data di acquisto. Paddle elabora il rimborso.
+- Se la legge del tuo Paese ti riconosce un diritto di recesso o di annullamento, si applica come descritto nella politica di Paddle.
+- Per richiedere un rimborso, usa il link nella ricevuta di Paddle o vai su [paddle.net](https://paddle.net).
+- I rimborsi approvati vengono accreditati, se possibile, sul metodo di pagamento originale entro 14 giorni dall’approvazione. La tua banca potrebbe impiegare più tempo per mostrare l’accredito.
+- L’accesso PRO termina quando l’acquisto viene rimborsato.
 
-Per richiedere un rimborso, contattaci a [refund@zushapp.com](mailto:refund@zushapp.com) con il numero d’ordine e l’indirizzo email usato per l’acquisto.
+### Acquisti tramite Mac App Store
 
-### Elaborazione dei rimborsi
+Apple elabora questi acquisti e decide sui rimborsi secondo i propri termini. Richiedi il rimborso su [reportaproblem.apple.com](https://reportaproblem.apple.com). Noi non possiamo rimborsare gli acquisti effettuati sul Mac App Store.
 
-Una volta ricevuta e approvata la richiesta, la elaboreremo e un credito sarà applicato automaticamente al metodo di pagamento originale entro un certo numero di giorni, in base alle politiche dell’emittente della carta.
+### Abbonamenti mensili
+
+I piani mensili si rinnovano automaticamente finché non li annulli. Annulla gli abbonamenti Paddle dal link nell’email di conferma o su [paddle.net](https://paddle.net), e quelli del Mac App Store nelle impostazioni del tuo account Apple. L’annullamento interrompe i pagamenti futuri e PRO resta attivo fino alla fine del periodo pagato.
+
+### Serve aiuto?
+
+Se qualcosa in Zush non funziona o non sai a chi inviare la richiesta, scrivi a [refund@zushapp.com](mailto:refund@zushapp.com) indicando il numero d’ordine e l’indirizzo email usato per l’acquisto.
+
+### I tuoi diritti di legge
+
+Nulla in questa politica limita i diritti che ti spettano come consumatore secondo la legge del tuo Paese.
 
 ### Modifiche a questa politica
 
@@ -1224,7 +1344,7 @@ Windows の無料版では、ハッシュ化された PC 識別子も送信さ�
 - 利用回数: 利用制限を管理するため、AI で処理されたファイル数を追跡します。
 
 **1.5 支払い情報**
-当社はクレジットカード情報を保存または処理しません。すべての支払いは、決済処理業者である [Paddle.com](https://www.paddle.com)（直接購入）、[Apple](https://www.apple.com/legal/privacy/)（Mac App Store 購入）、[Microsoft](https://privacy.microsoft.com/privacystatement)（Microsoft Store 購入）によって安全に処理されます。詳細は各社のプライバシーポリシーをご確認ください。
+当社はクレジットカード情報を保存または処理しません。すべての支払いは、決済処理業者である [Paddle.com](https://www.paddle.com)（当社ウェブサイトおよび Zush アプリでの購入、Microsoft Store 版を含む）と [Apple](https://www.apple.com/legal/privacy/)（Mac App Store 購入）によって安全に処理されます。詳細は各社のプライバシーポリシーをご確認ください。
 
 ストア購入の場合、Zush は PRO 権限の確認、購入復元、不正防止、アカウント状態の維持のため、ストアの製品および取引識別子を Zush バックエンドに送信します。
 
@@ -1253,6 +1373,8 @@ Zush はファイル分析ペイロードを第三者 AI サービスへ送信�
 
 **データ保持:** プレビュー、デザインプレビュー、抽出テキスト、一時的な iWork PDF プレビュー、文字起こし、音声ペイロード、要約、テンプレート、Naming Blocks、カスタムプロンプトはリアルタイム分析のために処理されます。Zush は通常動作の一部として処理後のファイル内容を保存せず、カスタムプロンプトをアプリ機能として意図的に保存しません。送信データは第三者 AI プロバイダーの条件に従って処理または保持される場合があります。ファイル内容およびプロンプトテキストは、Zush が自社モデルの学習に使用することはありません。
 
+**MCP で接続した AI アシスタント:** AI アシスタントを Zush に接続すると、Zush はリクエストへの応答に必要な情報（ファイル名、フォルダの場所、提案された名前とタグ、プランと利用状況など）をアシスタントと共有します。アシスタントとその提供元は、それぞれのプライバシー規約に従ってこの情報を処理します。これは Zush がローカル AI モデルを使用する場合にも当てはまります。ファイルの分析はデバイス上で行われますが、アシスタントと共有された結果はその提供元に送信されることがあります。アシスタントの接続解除や Zush MCP の無効化はいつでも行えます。
+
 ### 4. 第三者サービス
 
 当社は以下のサービス提供者とデータを共有します。
@@ -1260,7 +1382,7 @@ Zush はファイル分析ペイロードを第三者 AI サービスへ送信�
 - **AI プロバイダー:** Google Gemini、[OpenRouter](https://openrouter.ai/privacy) とそのモデル提供元、[Alibaba Cloud Model Studio（Qwen）](https://www.alibabacloud.com/help/en/model-studio/privacy-notice)、Groq（音声の文字起こし）。BYOK では Google Gemini、OpenRouter とそのモデル提供元、OpenAI、Anthropic Claude を利用できます。
 - **ローカル AI ランタイム:** Ollama または LM Studio をインストールし、Zush で選択した場合のそのランタイム。いずれもユーザーのデバイス上で動作し、ローカルのインストールにより管理されます。
 - **クラウドインフラ:** Supabase（バックエンドデータベース、ライセンス、API リレー）。
-- **決済処理業者:** [Paddle.com](https://www.paddle.com)（直接購入）、[Apple](https://www.apple.com/legal/privacy/)（Mac App Store 購入）、[Microsoft](https://privacy.microsoft.com/privacystatement)（Microsoft Store 購入）。
+- **決済処理業者:** [Paddle.com](https://www.paddle.com)（当社ウェブサイトおよび Zush アプリでの購入、Microsoft Store 版を含む）、[Apple](https://www.apple.com/legal/privacy/)（Mac App Store 購入）。
 - **エラートラッキング:** Sentry（匿名のクラッシュおよびエラーレポート）。
 - **利用分析:** TelemetryDeck（プライバシー重視のプロダクト分析）および PostHog（プライバシーに配慮したウェブサイト分析）。
 
@@ -1316,12 +1438,12 @@ FREE の 50 回上限は Cloud AI、BYOK、Offline AI 共通で、リセット�
 無料版には AI クラウド機能の利用制限があります。有料 PRO プランでは、合理的な技術的保護措置の範囲でクラウドリネーム制限が解除されます。現在の制限はアプリ内に表示されます。
 
 **3.5 Merchant of Record**
-注文処理はオンラインリセラー [Paddle.com](https://www.paddle.com) によって行われます。Paddle はすべての注文の Merchant of Record です。Paddle はカスタマーサービス問い合わせおよび返品を処理します。
+当社ウェブサイトおよび Zush アプリ（Microsoft Store 版を含む）での購入は、オンラインリセラー [Paddle.com](https://www.paddle.com) が処理します。Paddle はこれらの注文の Merchant of Record であり、支払いと返金に関する問い合わせに対応します。
 
-Mac App Store または Microsoft Store での購入は、該当するストアプラットフォームの支払い、返金、アカウント条件に従って処理されます。
+Mac App Store での購入は、Apple の支払い、返金、アカウント条件に従って Apple が処理します。
 
 **3.6 返金**
-返金リクエストは、当社の [返金ポリシー](/refund-policy) に従い Paddle によって処理されます。
+返金リクエストは、お支払いを処理した会社（Paddle または Apple）がその会社のポリシーに従って対応します。申請方法は当社の [返金ポリシー](/refund-policy) をご覧ください。
 
 ### 4. AI 機能と正確性
 
@@ -1331,6 +1453,7 @@ Zush は人工知能を使ってファイルを分析し、名前およびメタ
 - ユーザー提供の指示: カスタムリネームプロンプト、タグ付けプロンプト、その他のカスタマイズテキストを入力した場合、それらの指示は分析リクエストとともに処理されます。Cloud または BYOK モードでは、Zush バックエンド経由で該当 AI プロバイダーに送信されます。オフライン AI モードではローカルモデルで処理されます。
 - ローカル AI: オフライン AI モードを有効にする場合、ローカル Ollama モデルのインストール、実行、更新、選択はユーザーの責任です。ローカルモデルの品質、速度、ストレージ使用量、可用性はデバイスと Ollama インストールに依存します。
 - 無保証: AI 機能によって生成される情報の絶対的な正確性、完全性、信頼性を保証しません。
+- AI アシスタントと MCP: Zush MCP サーバーを通じて、第三者の AI アシスタントを Zush に接続できます。アシスタントの選択と許可はユーザー自身が行い、各アシスタントにはそれぞれの規約が適用されます。アシスタントが Zush MCP サーバーを通じて行う操作は、ユーザー自身の操作とみなされます。変更は Zush での追加確認なしに適用される場合があるため、提案された変更を確認し、重要なファイルのバックアップを保管してください。
 
 ### 5. 利用制限とフェアユース
 
@@ -1344,13 +1467,16 @@ Zush に関するすべての権利、権原、利益（ユーザー提供コン
 
 ユーザーは以下を行わないことに同意します。
 
-- アプリケーションのリバースエンジニアリング、逆コンパイル、逆アセンブル。
+- アプリケーションのリバースエンジニアリング、逆コンパイル、逆アセンブルを行うこと、またはそのために AI ツールを使用すること（適用法で明示的に認められている場合を除く）。
 - 違法な目的でサービスを使用すること。
 - バックエンドサービスまたはライセンスシステムへ不正アクセスを試みること。
 - 公式の Zush アプリケーションまたは Zush MCP サーバー以外の方法で Zush のバックエンドにアクセスすること。
 - プロンプト、モデルへの指示、その他サービスの非公開部分を抽出すること、または抽出を試みること。
 - 競合する AI モデルまたはサービスの学習や改善のためのデータセットを作成する目的でサービスを使用すること。
 - ライセンスキーまたはアカウントを第三者に販売、共有、譲渡すること。
+- 無料プランの制限を回避またはリセットすること。例として、デバイス識別子の変更、複数アカウントの作成、Zush の再インストール、制限を避ける目的でプレビュー結果を使って Zush の外でファイル名を変更することが挙げられます。
+- スクリプト、ボット、AI エージェントを使用して無料利用を繰り返し得ること。
+- 本規約で禁止されている行為を、AI エージェントその他の第三者に許可または指示すること。
 
 ### 8. ライセンスの終了
 
@@ -1375,19 +1501,33 @@ Zush に関するすべての権利、権原、利益（ユーザー提供コン
 ### 13. 連絡先
 
 本規約に関する質問は、[support@zushapp.com](mailto:support@zushapp.com) までご連絡ください。`,
-    '/refund-policy': `Zush に満足していただきたいと考えています。満足いただけない場合はサポートします。
+    '/refund-policy': `Zush に満足していただきたいと考えています。返金は、お支払いを処理した会社がその会社のポリシーに従って対応します。どの会社かは領収書で確認できます。
 
-### 買い切り購入
+### Paddle での購入
 
-Zush PRO は月額プランまたは買い切り購入として利用できます。購入日から 14 日間の返金保証を提供します。
+当社ウェブサイトおよび Zush アプリ（Microsoft Store 版を含む）での購入は、Merchant of Record である Paddle が処理します。購入日から 14 日間の返金保証を提供します。あわせて [Paddle の返金ポリシー](https://www.paddle.com/legal/refund-policy)も適用されます。
 
-### 返金の申請方法
+- 返金保証を利用するには、購入日から 14 日以内に返金を申請してください。返金処理は Paddle が行います。
+- お住まいの国の法律で撤回権または解約権が認められている場合は、Paddle のポリシーに記載されたとおりに適用されます。
+- 返金を申請するには、Paddle の領収書にあるリンクを使用するか、[paddle.net](https://paddle.net) にアクセスしてください。
+- 承認された返金は、可能な場合、承認から 14 日以内に元の支払い方法へ返金されます。銀行での反映にはさらに時間がかかることがあります。
+- 購入が返金されると、PRO の利用は終了します。
 
-返金を希望する場合は、注文番号と購入時に使用したメールアドレスを添えて [refund@zushapp.com](mailto:refund@zushapp.com) までご連絡ください。
+### Mac App Store での購入
 
-### 返金処理
+Apple がこれらの購入を処理し、独自の規約に基づいて返金の可否を判断します。返金は [reportaproblem.apple.com](https://reportaproblem.apple.com) から申請してください。Mac App Store での購入を当社から返金することはできません。
 
-返金リクエストを受領し承認した後、処理を行います。カード発行会社のポリシーに応じて、一定の日数内に元の支払い方法へ自動的に返金されます。
+### 月額サブスクリプション
+
+月額プランは、解約するまで自動的に更新されます。Paddle のサブスクリプションは確認メールのリンクまたは [paddle.net](https://paddle.net) から、Mac App Store のサブスクリプションは Apple Account の設定から解約できます。解約すると以後の支払いは停止し、PRO は支払い済みの期間が終わるまで利用できます。
+
+### お困りの場合
+
+Zush が正しく動作しない場合や申請先がわからない場合は、注文番号と購入時に使用したメールアドレスを添えて [refund@zushapp.com](mailto:refund@zushapp.com) までご連絡ください。
+
+### 法律上の権利
+
+本ポリシーは、お住まいの国の法律で認められている消費者の権利を制限するものではありません。
 
 ### 本ポリシーの変更
 
@@ -1422,7 +1562,7 @@ Windows의 무료 버전은 해시 처리된 PC 식별자도 전송할 수 있�
 - 사용 횟수: 사용 제한 관리를 위해 AI 처리 파일 수를 추적합니다.
 
 **1.5 결제 정보**
-당사는 신용카드 정보를 저장하거나 처리하지 않습니다. 모든 결제는 결제 처리자인 [Paddle.com](https://www.paddle.com)(직접 구매), [Apple](https://www.apple.com/legal/privacy/)(Mac App Store 구매), [Microsoft](https://privacy.microsoft.com/privacystatement)(Microsoft Store 구매)을 통해 안전하게 처리됩니다. 자세한 내용은 각 개인정보 처리방침을 참고하세요.
+당사는 신용카드 정보를 저장하거나 처리하지 않습니다. 모든 결제는 결제 처리자인 [Paddle.com](https://www.paddle.com)(당사 웹사이트 및 Zush 앱에서의 구매, Microsoft Store 버전 포함)과 [Apple](https://www.apple.com/legal/privacy/)(Mac App Store 구매)을 통해 안전하게 처리됩니다. 자세한 내용은 각 개인정보 처리방침을 참고하세요.
 
 스토어 구매의 경우 Zush는 PRO 권한 확인, 구매 복원, 남용 방지, 계정 상태 유지를 위해 스토어 제품 및 거래 식별자를 Zush 백엔드로 전송합니다.
 
@@ -1451,6 +1591,8 @@ Zush는 파일 분석 payload를 타사 AI 서비스로 전송합니다.
 
 **데이터 보관:** 파일 미리보기, 디자인 미리보기, 추출 텍스트, 임시 iWork PDF 미리보기, 전사, 오디오 payload, 요약, 템플릿, Naming Blocks, 사용자 지정 프롬프트는 실시간 분석을 위해 처리됩니다. Zush는 일반 작업의 일부로 처리 후 파일 콘텐츠를 저장하지 않으며, 사용자 지정 프롬프트를 애플리케이션 기능으로 의도적으로 저장하지 않습니다. 제출된 데이터는 타사 AI 제공자의 자체 약관에 따라 처리 또는 보관될 수 있습니다. 파일 콘텐츠와 프롬프트 텍스트는 Zush가 자체 모델 학습에 사용하지 않습니다.
 
+**MCP로 연결된 AI 어시스턴트:** AI 어시스턴트를 Zush에 연결하면 Zush는 요청에 답하는 데 필요한 정보(파일 이름, 폴더 위치, 제안된 이름과 태그, 플랜 및 사용 현황 등)를 어시스턴트와 공유합니다. 어시스턴트와 그 제공업체는 자체 개인정보 약관에 따라 이 정보를 처리합니다. Zush가 로컬 AI 모델을 사용할 때도 마찬가지입니다. 파일 분석은 기기에서 이루어지지만 어시스턴트와 공유된 결과는 해당 제공업체로 전송될 수 있습니다. 언제든지 어시스턴트 연결을 해제하거나 Zush MCP를 끌 수 있습니다.
+
 ### 4. 타사 서비스
 
 당사는 다음 서비스 제공자와 데이터를 공유합니다.
@@ -1458,7 +1600,7 @@ Zush는 파일 분석 payload를 타사 AI 서비스로 전송합니다.
 - **AI 제공자:** Google Gemini, [OpenRouter](https://openrouter.ai/privacy) 및 해당 모델 제공자, [Alibaba Cloud Model Studio(Qwen)](https://www.alibabacloud.com/help/en/model-studio/privacy-notice), Groq(오디오 전사). BYOK 사용 시 Google Gemini, OpenRouter 및 해당 모델 제공자, OpenAI 또는 Anthropic Claude를 사용할 수 있습니다.
 - **로컬 AI 런타임:** Ollama 또는 LM Studio를 설치하고 Zush에서 선택한 경우 해당 런타임. 둘 다 사용자의 기기에서 실행되며 로컬 설치에 의해 관리됩니다.
 - **클라우드 인프라:** Supabase(백엔드 데이터베이스, 라이선스, API relay).
-- **결제 처리자:** [Paddle.com](https://www.paddle.com)(직접 구매), [Apple](https://www.apple.com/legal/privacy/)(Mac App Store 구매), [Microsoft](https://privacy.microsoft.com/privacystatement)(Microsoft Store 구매).
+- **결제 처리자:** [Paddle.com](https://www.paddle.com)(당사 웹사이트 및 Zush 앱에서의 구매, Microsoft Store 버전 포함), [Apple](https://www.apple.com/legal/privacy/)(Mac App Store 구매).
 - **오류 추적:** Sentry(익명 크래시 및 오류 보고서).
 - **사용 분석:** TelemetryDeck(개인정보 보호 중심 제품 분석) 및 PostHog(개인정보 보호 중심 웹사이트 분석).
 
@@ -1514,12 +1656,12 @@ FREE의 50회 제한은 Cloud AI, BYOK, 오프라인 AI에서 공유되며 초�
 무료 버전에는 AI 기반 클라우드 기능 사용 제한이 있습니다. 유료 PRO 플랜은 합리적인 기술적 보호 장치에 따라 클라우드 이름 변경 제한을 제거합니다. 현재 제한은 애플리케이션에 표시됩니다.
 
 **3.5 Merchant of Record**
-주문 절차는 온라인 리셀러 [Paddle.com](https://www.paddle.com)이 수행합니다. Paddle은 모든 주문의 Merchant of Record입니다. Paddle은 고객 서비스 문의와 반품을 처리합니다.
+당사 웹사이트와 Zush 앱(Microsoft Store 버전 포함)에서의 구매는 온라인 리셀러 [Paddle.com](https://www.paddle.com)이 처리합니다. Paddle은 이러한 주문의 Merchant of Record이며 결제 및 환불 문의를 처리합니다.
 
-Mac App Store 또는 Microsoft Store에서 이루어진 구매는 해당 스토어 플랫폼의 결제, 환불 및 계정 약관에 따라 처리됩니다.
+Mac App Store에서 이루어진 구매는 Apple의 결제, 환불 및 계정 약관에 따라 Apple이 처리합니다.
 
 **3.6 환불**
-환불 요청은 당사의 [환불 정책](/refund-policy)에 따라 Paddle이 처리합니다.
+환불 요청은 결제를 처리한 회사(Paddle 또는 Apple)가 자체 정책에 따라 처리합니다. 요청 방법은 당사의 [환불 정책](/refund-policy)을 참고하세요.
 
 ### 4. AI 기능 및 정확성
 
@@ -1529,6 +1671,7 @@ Zush는 인공지능을 사용해 파일을 분석하고 이름 및 메타데이
 - 사용자 제공 지시: 사용자 지정 이름 변경 프롬프트, 태그 프롬프트 또는 기타 프롬프트 사용자 지정 텍스트를 입력하면 해당 지시가 분석 요청과 함께 처리됩니다. Cloud 또는 BYOK 모드에서는 Zush 백엔드 인프라를 통해 관련 AI 제공자에게 전송됩니다. 오프라인 AI 모드에서는 로컬 모델이 처리합니다.
 - 로컬 AI: 오프라인 AI 모드를 활성화하면 로컬 Ollama 모델의 설치, 실행, 업데이트 및 선택은 사용자의 책임입니다. 로컬 모델 품질, 속도, 저장 공간 사용량, 가용성은 기기와 Ollama 설치에 따라 달라집니다.
 - 보증 없음: AI 기능으로 생성된 정보의 절대적 정확성, 완전성 또는 신뢰성을 보장하지 않습니다.
+- AI 어시스턴트 및 MCP: Zush MCP 서버를 통해 타사 AI 어시스턴트를 Zush에 연결할 수 있습니다. 어시스턴트는 사용자가 직접 선택하고 승인하며, 각 어시스턴트에는 해당 약관이 적용됩니다. 어시스턴트가 Zush MCP 서버를 통해 수행하는 작업은 사용자의 작업으로 간주됩니다. 변경 사항은 Zush에서 추가 확인 없이 적용될 수 있으므로 제안된 변경 사항을 검토하고 중요한 파일은 백업해 두세요.
 
 ### 5. 사용 제한 및 공정 사용
 
@@ -1542,13 +1685,16 @@ Zush에 대한 모든 권리, 소유권 및 이익(사용자 제공 콘텐츠 �
 
 사용자는 다음을 하지 않기로 동의합니다.
 
-- 애플리케이션을 리버스 엔지니어링, 디컴파일 또는 디스어셈블하지 않습니다.
+- 관련 법률이 명시적으로 허용하는 경우를 제외하고, 애플리케이션을 리버스 엔지니어링, 디컴파일 또는 디스어셈블하거나 이를 위해 AI 도구를 사용하지 않습니다.
 - 불법적인 목적으로 서비스를 사용하지 않습니다.
 - 당사의 백엔드 서비스 또는 라이선스 시스템에 무단 접근을 시도하지 않습니다.
 - 공식 Zush 애플리케이션 또는 Zush MCP 서버 이외의 방법으로 Zush 백엔드에 접근하지 않습니다.
 - 프롬프트, 모델 지침 또는 서비스의 기타 비공개 부분을 추출하거나 추출하려고 시도하지 않습니다.
 - 경쟁 AI 모델 또는 서비스를 학습시키거나 개선하기 위한 데이터 세트를 만드는 데 서비스를 사용하지 않습니다.
 - 라이선스 키 또는 계정을 제3자에게 판매, 공유 또는 양도하지 않습니다.
+- 무료 플랜의 제한을 우회하거나 초기화하지 않습니다. 예를 들어 기기 식별자 변경, 여러 계정 생성, Zush 재설치, 제한을 피하기 위해 미리보기 결과로 Zush 외부에서 파일 이름을 변경하는 행위가 이에 해당합니다.
+- 스크립트, 봇 또는 AI 에이전트를 사용하여 무료 이용을 반복해서 얻지 않습니다.
+- 본 약관이 금지하는 행위를 AI 에이전트나 다른 제3자에게 허용하거나 지시하지 않습니다.
 
 ### 8. 라이선스 종료
 
@@ -1573,19 +1719,33 @@ Zush에 대한 모든 권리, 소유권 및 이익(사용자 제공 콘텐츠 �
 ### 13. 연락처
 
 본 약관에 대한 질문은 [support@zushapp.com](mailto:support@zushapp.com) 으로 문의하세요.`,
-    '/refund-policy': `Zush에 만족하시기를 바랍니다. 만족스럽지 않은 경우 도움을 드리겠습니다.
+    '/refund-policy': `Zush에 만족하시기를 바랍니다. 환불은 결제를 처리한 회사가 자체 정책에 따라 진행합니다. 어느 회사인지는 영수증에서 확인할 수 있습니다.
 
-### 일회성 구매
+### Paddle을 통한 구매
 
-Zush PRO는 월간 플랜 또는 일회성 구매로 제공됩니다. 구매일로부터 14일 환불 보장을 제공합니다.
+당사 웹사이트와 Zush 앱(Microsoft Store 버전 포함)에서의 구매는 Merchant of Record인 Paddle이 처리합니다. 구매일로부터 14일 환불 보장을 제공합니다. [Paddle 환불 정책](https://www.paddle.com/legal/refund-policy)도 함께 적용됩니다.
 
-### 환불 요청 방법
+- 환불 보장을 이용하려면 구매일로부터 14일 이내에 환불을 요청하세요. 환불 처리는 Paddle이 진행합니다.
+- 거주 국가의 법률이 철회권 또는 취소권을 보장하는 경우 Paddle 정책에 설명된 대로 적용됩니다.
+- 환불을 요청하려면 Paddle 영수증의 링크를 사용하거나 [paddle.net](https://paddle.net) 에서 신청하세요.
+- 승인된 환불금은 가능한 경우 승인 후 14일 이내에 원래 결제 수단으로 환불됩니다. 은행에 표시되기까지 시간이 더 걸릴 수 있습니다.
+- 구매가 환불되면 PRO 이용이 종료됩니다.
 
-환불을 요청하려면 주문 번호와 구매에 사용한 이메일 주소를 포함해 [refund@zushapp.com](mailto:refund@zushapp.com) 으로 연락해 주세요.
+### Mac App Store를 통한 구매
 
-### 환불 처리
+이 구매는 Apple이 처리하며 환불 여부도 Apple이 자체 약관에 따라 결정합니다. [reportaproblem.apple.com](https://reportaproblem.apple.com) 에서 환불을 요청하세요. Mac App Store 구매는 당사가 직접 환불할 수 없습니다.
 
-환불 요청이 접수되고 승인되면 처리되며, 카드 발급사의 정책에 따라 일정 기간 내 원래 결제 수단으로 자동 환불됩니다.
+### 월간 구독
+
+월간 플랜은 취소할 때까지 자동으로 갱신됩니다. Paddle 구독은 확인 이메일의 링크나 [paddle.net](https://paddle.net) 에서, Mac App Store 구독은 Apple 계정 설정에서 취소할 수 있습니다. 취소하면 이후 결제가 중단되며 PRO는 결제한 기간이 끝날 때까지 유지됩니다.
+
+### 도움이 필요하신가요?
+
+Zush가 제대로 작동하지 않거나 어디로 요청해야 할지 모르겠다면 주문 번호와 구매에 사용한 이메일 주소를 포함해 [refund@zushapp.com](mailto:refund@zushapp.com) 으로 연락해 주세요.
+
+### 법적 권리
+
+본 정책은 거주 국가의 법률에 따른 소비자 권리를 제한하지 않습니다.
 
 ### 본 정책의 변경
 
@@ -1621,7 +1781,7 @@ Zush PRO는 월간 플랜 또는 일회성 구매로 제공됩니다. 구매일�
 - 使用计数：我们跟踪 AI 处理文件数量以管理使用限制。
 
 **1.5 支付信息**
-我们不存储或处理你的信用卡详细信息。所有付款均由我们的支付处理方安全处理：[Paddle.com](https://www.paddle.com)（直接购买）、[Apple](https://www.apple.com/legal/privacy/)（Mac App Store 购买）和 [Microsoft](https://privacy.microsoft.com/privacystatement)（Microsoft Store 购买）。详情请参阅它们各自的隐私政策。
+我们不存储或处理你的信用卡详细信息。所有付款均由我们的支付处理方安全处理：[Paddle.com](https://www.paddle.com)（在我们网站和 Zush 应用中的购买，包括 Microsoft Store 版本）和 [Apple](https://www.apple.com/legal/privacy/)（Mac App Store 购买）。详情请参阅它们各自的隐私政策。
 
 对于应用商店购买，Zush 会将商店产品和交易标识符发送到 Zush 后端，用于验证 PRO 权益、恢复购买、防止滥用并维护账户状态。
 
@@ -1650,6 +1810,8 @@ Zush 会将文件分析 payload 发送给第三方 AI 服务进行分析：
 
 **数据保留：** 文件预览、设计预览、提取文本、临时 iWork PDF 预览、转录、音频 payload、摘要、模板、Naming Blocks 和自定义提示词文本会用于实时分析。Zush 在正常操作中不会在处理后存储文件内容，也不会故意将自定义提示词文本作为应用功能进行存储。提交的数据仍可能根据第三方 AI 提供商自己的条款被处理或保留。Zush 不会使用你的文件内容和提示词文本训练我们自己的模型。
 
+**通过 MCP 连接的 AI 助手：** 如果你将 AI 助手连接到 Zush，Zush 会与其共享响应你的请求所需的信息，例如文件名、文件夹位置、建议的名称和标签，以及你的方案和使用情况。助手及其提供商会按照各自的隐私条款处理这些信息。当 Zush 使用本地 AI 模型时也是如此：文件分析保留在你的设备上，但与助手共享的结果可能会发送给其提供商。你可以随时断开助手连接或关闭 Zush MCP。
+
 ### 4. 第三方服务
 
 我们会与以下服务提供商共享数据：
@@ -1657,7 +1819,7 @@ Zush 会将文件分析 payload 发送给第三方 AI 服务进行分析：
 - **AI 提供商：** Google Gemini、[OpenRouter](https://openrouter.ai/privacy) 及其模型提供商、[Alibaba Cloud Model Studio（Qwen）](https://www.alibabacloud.com/help/en/model-studio/privacy-notice)，以及 Groq（音频转录）。使用 BYOK 时，可使用 Google Gemini、OpenRouter 及其模型提供商、OpenAI 或 Anthropic Claude。
 - **本地 AI 运行时：** 如果你安装 Ollama 或 LM Studio 并在 Zush 中选择它，则为该运行时。两者都在你的设备上运行，并由你的本地安装管理。
 - **云基础设施：** Supabase（后端数据库、许可证和 API relay）。
-- **支付处理方：** [Paddle.com](https://www.paddle.com)（直接购买）、[Apple](https://www.apple.com/legal/privacy/)（Mac App Store 购买）、[Microsoft](https://privacy.microsoft.com/privacystatement)（Microsoft Store 购买）。
+- **支付处理方：** [Paddle.com](https://www.paddle.com)（在我们网站和 Zush 应用中的购买，包括 Microsoft Store 版本）、[Apple](https://www.apple.com/legal/privacy/)（Mac App Store 购买）。
 - **错误跟踪：** Sentry（匿名崩溃和错误报告）。
 - **使用分析：** TelemetryDeck（注重隐私的产品分析）和 PostHog（注重隐私的网站分析）。
 
@@ -1713,12 +1875,12 @@ FREE 的 50 次限制由 Cloud AI、BYOK 和离线 AI 共享，且不会重置�
 免费版对 AI 云端功能有使用限制。付费 PRO 方案会在合理技术保护措施范围内移除云端重命名限制。当前限制会显示在应用中。
 
 **3.5 Merchant of Record**
-我们的订单流程由在线经销商 [Paddle.com](https://www.paddle.com) 执行。Paddle 是我们所有订单的 Merchant of Record。Paddle 提供所有客户服务咨询并处理退货。
+在我们网站和 Zush 应用（包括 Microsoft Store 版本）中的购买由我们的在线经销商 [Paddle.com](https://www.paddle.com) 处理。Paddle 是这些订单的 Merchant of Record，并负责处理付款和退款咨询。
 
-通过 Mac App Store 或 Microsoft Store 完成的购买由相应商店平台按照其付款、退款和账户条款处理。
+通过 Mac App Store 完成的购买由 Apple 按照其付款、退款和账户条款处理。
 
 **3.6 退款**
-退款请求由 Paddle 按照我们的 [退款政策](/refund-policy) 处理。
+退款请求由处理你付款的公司（Paddle 或 Apple）按照其自身政策办理。申请方式请参阅我们的 [退款政策](/refund-policy)。
 
 ### 4. AI 功能和准确性
 
@@ -1728,6 +1890,7 @@ Zush 使用人工智能分析文件并生成名称和元数据建议。
 - 用户提供的指令：如果你输入自定义重命名提示词、标签提示词或其他提示词自定义文本，这些指令会随分析请求一起处理。在 Cloud 或 BYOK 模式下，这意味着它们会通过 Zush 后端基础设施发送给相关 AI 提供商。在离线 AI 模式下，它们由你的本地模型处理。
 - 本地 AI：如果你启用离线 AI 模式，你需要负责安装、运行、更新和选择本地 Ollama 模型。本地模型的质量、速度、存储占用和可用性取决于你的设备和 Ollama 安装。
 - 无保证：我们不保证 AI 功能生成的信息具有绝对准确性、完整性或可靠性。
+- AI 助手与 MCP：你可以通过 Zush MCP 服务器将第三方 AI 助手连接到 Zush。这些助手由你选择和授权，并适用其各自的条款。助手通过 Zush MCP 服务器执行的操作视为你本人的操作。更改可能无需在 Zush 中再次确认即会应用，因此请检查建议的更改，并备份重要文件。
 
 ### 5. 使用限制和公平使用
 
@@ -1741,13 +1904,16 @@ Zush 的所有权利、所有权和权益（不包括用户提供的内容）均
 
 你同意不：
 
-- 对应用进行逆向工程、反编译或反汇编。
+- 对应用进行逆向工程、反编译或反汇编，或使用 AI 工具进行此类操作，但适用法律明确允许的情况除外。
 - 将服务用于任何非法目的。
 - 试图未经授权访问我们的后端服务或许可证系统。
 - 通过官方 Zush 应用或 Zush MCP 服务器以外的方式访问 Zush 后端。
 - 提取或试图提取提示词、模型指令或服务的其他非公开部分。
 - 使用服务构建数据集，用于训练或改进与之竞争的 AI 模型或服务。
 - 向第三方出售、共享或转让许可证密钥或账户。
+- 绕过或重置免费方案的限制，例如更改设备标识符、创建多个账户、重新安装 Zush，或为规避这些限制而使用预览结果在 Zush 之外重命名文件。
+- 使用脚本、机器人或 AI 代理反复获取免费使用额度。
+- 允许或指示 AI 代理或任何其他第三方从事本条款禁止的行为。
 
 ### 8. 许可终止
 
@@ -1772,19 +1938,33 @@ Zush 的所有权利、所有权和权益（不包括用户提供的内容）均
 ### 13. 联系信息
 
 如果你对本条款有任何问题，请通过以下方式联系我们：[support@zushapp.com](mailto:support@zushapp.com)`,
-    '/refund-policy': `我们希望你喜欢 Zush。如果你不满意，我们会帮助你。
+    '/refund-policy': `我们希望你喜欢 Zush。退款由处理你付款的公司按照其自身政策办理。你可以在收据上查看是哪家公司。
 
-### 一次性购买
+### 通过 Paddle 购买
 
-Zush PRO 提供月付和一次性购买两种付费方案。我们自购买日起提供 14 天退款保证。
+在我们网站和 Zush 应用（包括 Microsoft Store 版本）中的购买由我们的 Merchant of Record Paddle 处理。我们自购买日起提供 14 天退款保证，同时适用 [Paddle 退款政策](https://www.paddle.com/legal/refund-policy)：
 
-### 如何申请退款
+- 如需使用退款保证，请在购买日起 14 天内申请退款。退款由 Paddle 处理。
+- 如果你所在国家/地区的法律赋予你撤回或取消的权利，则按照 Paddle 政策中的说明适用。
+- 要申请退款，请使用 Paddle 收据中的链接，或访问 [paddle.net](https://paddle.net)。
+- 获批的退款会在批准后 14 天内尽可能退回到你的原始付款方式。银行可能需要更长时间才能显示到账。
+- 购买退款后，PRO 权限即终止。
 
-要申请退款，请通过 [refund@zushapp.com](mailto:refund@zushapp.com) 联系我们，并提供你的订单号和购买时使用的电子邮件地址。
+### 通过 Mac App Store 购买
 
-### 退款处理
+此类购买由 Apple 处理，并由 Apple 根据其自身条款决定是否退款。请在 [reportaproblem.apple.com](https://reportaproblem.apple.com) 申请退款。我们无法自行为 Mac App Store 购买办理退款。
 
-收到并批准你的退款请求后，我们会处理退款，款项将在一定天数内自动退回到你的原始付款方式，具体取决于你的发卡机构政策。
+### 月度订阅
+
+月付方案会自动续订，直到你取消为止。Paddle 订阅可通过确认邮件中的链接或在 [paddle.net](https://paddle.net) 取消，Mac App Store 订阅可在 Apple 账户设置中取消。取消后不会再产生扣款，PRO 在已付费周期结束前仍然有效。
+
+### 需要帮助？
+
+如果 Zush 无法正常工作，或者你不确定该向哪里提交申请，请发送邮件至 [refund@zushapp.com](mailto:refund@zushapp.com)，并提供订单号和购买时使用的电子邮件地址。
+
+### 你的法定权利
+
+本政策不限制你根据所在国家/地区法律享有的消费者权利。
 
 ### 本政策的变更
 
