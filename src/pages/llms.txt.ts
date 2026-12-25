@@ -208,6 +208,8 @@ export async function GET() {
     `- [Kirill Isachenko, founder and author](${SITE_ORIGIN}/authors/kirill-isachenko)`,
     `- [Changelog](${SITE_ORIGIN}/changelog)`,
     `- [Privacy Policy](${SITE_ORIGIN}/privacy-policy)`,
+    `- [Terms of Service: license, free plan limits, and rules for AI assistants and MCP](${SITE_ORIGIN}/terms-of-service)`,
+    `- [Refund Policy: 14-day money-back guarantee, Paddle and Mac App Store refunds](${SITE_ORIGIN}/refund-policy)`,
     `- [Offline AI documentation](${SITE_ORIGIN}/docs/offline-ai)`,
     `- [BYOK documentation](${SITE_ORIGIN}/docs/byok)`,
     '',
