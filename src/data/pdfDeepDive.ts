@@ -10,6 +10,14 @@ export interface PdfDeepDiveCopy {
     after: string;
     detail: string;
   }>;
+  /** English only: what to compare before applying the first batch. */
+  review?: {
+    eyebrow: string;
+    title: string;
+    intro: string[];
+    headers: [string, string, string];
+    rows: Array<{ document: string; compare: string; fix: string }>;
+  };
   comparisonEyebrow: string;
   comparisonTitle: string;
   comparisonIntro: string;
@@ -57,6 +65,37 @@ const PDF_DEEP_DIVE_COPY: Partial<Record<Locale, PdfDeepDiveCopy>> = {
         detail: 'For image-only scans, AI vision reads visible page content when there is no embedded text layer.',
       },
     ],
+    review: {
+      eyebrow: 'Before you rename',
+      title: 'What to check in the first batch',
+      intro: [
+        'Start with 10 to 20 PDFs that look like the rest of the folder and compare each suggested name with the document. You can edit a name before applying it. If several names miss the same detail, change the template first.',
+        'For dates, go by the one printed in the PDF. The created date on a file is often just the day it was downloaded or scanned.',
+      ],
+      headers: ['Document', 'What to compare', 'When to fix the name'],
+      rows: [
+        {
+          document: 'Invoice',
+          compare: 'Vendor, invoice number, and printed invoice date',
+          fix: 'Fix it if the name uses the download date or another number from the page.',
+        },
+        {
+          document: 'Contract',
+          compare: 'Parties, agreement type, and signed or draft status',
+          fix: 'Fix it if a draft is described as signed.',
+        },
+        {
+          document: 'Report',
+          compare: 'Report title and the period it covers',
+          fix: 'Fix it if the export date has replaced the reporting period.',
+        },
+        {
+          document: 'Scanned form',
+          compare: 'Form title and any reference numbers you can read',
+          fix: 'Fix it if faint print led to a wrong name or number.',
+        },
+      ],
+    },
     comparisonEyebrow: 'Workflow comparison',
     comparisonTitle: 'Where Zush fits next to Finder, Preview, and Adobe Acrobat',
     comparisonIntro:

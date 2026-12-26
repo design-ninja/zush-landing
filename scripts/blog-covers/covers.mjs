@@ -97,7 +97,6 @@ export const COVERS = {
   'rename-files-with-ollama-mac': flow('apple', 'Cpu'),
   'rename-invoices-for-quickbooks-xero': flow('Receipt', 'Calculator'),
   'rename-pdf-files-automatically': flow('FileText', 'FolderSync'),
-  'rename-pdf-files-with-ai-mac': flow('apple', 'FileText'),
   'rename-pdf-files-with-ai-windows': flow('windows', 'FileText'),
   'rename-photos-by-date-windows': flow('Image', 'CalendarDays'),
   'rename-photos-for-social-media': flow('Image', 'Share2'),

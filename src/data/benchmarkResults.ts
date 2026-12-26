@@ -132,6 +132,13 @@ export const PDF_RENAMER_RESULTS: BenchmarkTable = {
   ],
   fileRows: true,
   note: 'Run on a Mac with Zush 3.32.4 on December 17, 2026. The template was AI Title plus one Custom AI block that asks for the date printed in the document. Zush renamed the files after we approved the names, and their contents stayed identical (checked by SHA-256). In our 30-file Mac test of seven AI renamers on December 1, Zush had the highest total score, 94.1 out of 100.',
+  image: {
+    src: '/images/blog/zush-mac-nine-pdfs-ai-names.webp',
+    width: 1840,
+    height: 1400,
+    alt: 'Zush for Mac listing nine test PDFs with proposed names built from AI Title and a Content Date block.',
+    caption: 'The same 9 PDFs in Zush for Mac before applying. This is a repeat run, so a few names are worded differently from the table. Content Date is the Custom AI block from the test.',
+  },
   links: [
     { label: 'Read the 30-file Mac test', href: '/blog/best-ai-file-renamer-tools-mac-compared' },
     { label: 'How we tested and the block we used', href: '/benchmarks/pdf-ai-renamers-2026-12-17/README.md' },

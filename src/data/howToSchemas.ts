@@ -145,30 +145,6 @@ export const HOW_TO_SCHEMAS: Record<string, HowToData> = {
       },
     ],
   },
-  'rename-pdf-files-with-ai-mac': {
-    name: 'How to Rename PDF Files with AI on Mac',
-    description:
-      'Stage the badly named PDFs, test one content-aware naming pattern on a small batch, review the results, and keep rollback available.',
-    totalTime: 'PT10M',
-    steps: [
-      {
-        name: 'Create a staging folder',
-        text: 'Move only the poorly named PDFs into a separate folder so clean files and unrelated documents stay outside the batch.',
-      },
-      {
-        name: 'Choose one naming pattern',
-        text: 'Combine the document type, date, party, or subject in the order you would use when searching in Finder or Spotlight.',
-      },
-      {
-        name: 'Test and review a representative batch',
-        text: 'Start with 10 to 20 scans, invoices, forms, and reports, then verify every proposed filename and collision.',
-      },
-      {
-        name: 'Apply the names and retain history',
-        text: 'Apply the reviewed batch and keep the rename history until the documents and naming pattern have been verified.',
-      },
-    ],
-  },
   'how-to-organize-downloads-folder-mac': {
     name: 'How to Organize the Downloads Folder on Mac',
     description:

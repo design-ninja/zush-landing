@@ -117,7 +117,6 @@ const RenamePDFWithAI = () => (
     relatedBlogPosts={[
       { title: 'How to Automatically Rename Invoices with AI', href: 'automatically-rename-invoices-ai' },
       { title: 'How to Rename PDF Files Automatically', href: 'rename-pdf-files-automatically' },
-      { title: 'How to Rename PDF Files with AI on Mac', href: 'rename-pdf-files-with-ai-mac' },
       { title: 'How to Rename PDF Files with AI on Windows', href: 'rename-pdf-files-with-ai-windows' },
       { title: 'How to Rename Files with AI: Step-by-Step Guide', href: 'rename-files-with-ai-guide' },
     ]}

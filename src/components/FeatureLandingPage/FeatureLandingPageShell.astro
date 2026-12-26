@@ -273,6 +273,28 @@ const relatedPageTitle = (href: string, fallback: string) =>
     <>
       {!showPdfScenariosEarly && <PdfScenarios copy={pdfDeepDive} locale={currentLocale} />}
 
+      {currentRoute === '/rename-pdf-with-ai' && pdfDeepDive.review && (
+        <section class={b.Section} id='first-batch-check'>
+          <SectionHeader
+            eyebrow={pdfDeepDive.review.eyebrow}
+            title={pdfDeepDive.review.title}
+            description={pdfDeepDive.review.intro}
+          />
+          <div class:list={[b.Table, styles.PdfComparisonTable]}>
+            <div class:list={[b.TableRow, b.TableRow_head]}>
+              {pdfDeepDive.review.headers.map((header) => <span>{header}</span>)}
+            </div>
+            {pdfDeepDive.review.rows.map((row) => (
+              <div class={b.TableRow}>
+                <strong>{row.document}</strong>
+                <span>{row.compare}</span>
+                <span>{row.fix}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section class={b.Section}>
         <SectionHeader
           eyebrow={pdfDeepDive.comparisonEyebrow}

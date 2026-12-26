@@ -110,6 +110,9 @@ assertRedirect('/ai-document-renamer', '/rename-documents-with-ai');
 assertRedirect('/blog/ai-photo-renamer-guide', '/blog/how-to-rename-images-with-ai-on-macos');
 assertRedirect('/blog/ai-photo-renamer-guide/', '/blog/how-to-rename-images-with-ai-on-macos');
 
+assertRedirect('/blog/rename-pdf-files-with-ai-mac', '/rename-pdf-with-ai');
+assertRedirect('/blog/rename-pdf-files-with-ai-mac/', '/rename-pdf-with-ai');
+
 assertRedirect('/rename-files-with-ai/', '/');
 assertRedirect('/rename-files-with-ai', '/');
 assertRedirect('/batch-rename-tool/', '/batch-rename-files');
