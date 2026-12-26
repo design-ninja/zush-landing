@@ -365,7 +365,7 @@ export const AI_FILE_SORTER_LOCALIZED: Record<NonDefaultLocale, AiFileSorterLoca
   ja: {
     seo: {
       title: 'Mac・Windows対応AIファイル仕分け：自分のルールでフォルダ整理',
-      description: 'MacとWindowsでAIを使ってファイルをフォルダに仕分け。普段の言葉でフォルダを指定するかAutoを使えば、Zushが書類・写真・動画を読み取り、名前を付けて整理します。',
+      description: 'MacとWindowsでAIを使ってファイルをフォルダに仕分け。普段の言葉でフォルダを指定するかAutoを使えば、Zushが書類・写真・動画を読み取り、名前を付けて整理します。適用前に結果を確認でき、50回まで無料でリネームできます。',
     },
     h1: 'AIファイル仕分け：自分のルールでファイルをフォルダに整理',
     accent: '自分のルールで',
@@ -414,7 +414,7 @@ export const AI_FILE_SORTER_LOCALIZED: Record<NonDefaultLocale, AiFileSorterLoca
   ko: {
     seo: {
       title: 'Mac·Windows용 AI 파일 분류기: 내 규칙대로 폴더 정리',
-      description: 'Mac과 Windows에서 AI로 파일을 폴더별로 분류하세요. 폴더 규칙을 평소 말투로 쓰거나 Auto를 사용하면 Zush가 문서, 사진, 동영상을 읽고 이름을 붙여 정리합니다.',
+      description: 'Mac과 Windows에서 AI로 파일을 폴더별로 분류하세요. 폴더 규칙을 평소 말투로 쓰거나 Auto를 사용하면 Zush가 문서, 사진, 동영상을 읽고 이름을 붙여 정리합니다. 적용 전에 결과를 확인할 수 있습니다.',
     },
     h1: 'AI 파일 분류기: 내 규칙대로 파일을 폴더에 정리',
     accent: '내 규칙대로',
@@ -463,7 +463,7 @@ export const AI_FILE_SORTER_LOCALIZED: Record<NonDefaultLocale, AiFileSorterLoca
   'zh-cn': {
     seo: {
       title: 'Mac 和 Windows AI 文件分类工具：按你的规则整理文件夹',
-      description: '在 Mac 和 Windows 上用 AI 把文件分类到文件夹。用日常语言描述文件夹，或使用 Auto。Zush 会读取、重命名并归档每个文档、照片和视频。',
+      description: '在 Mac 和 Windows 上用 AI 把文件分类到文件夹。用日常语言描述文件夹，或使用 Auto。Zush 会读取、重命名并归档每个文档、照片和视频。应用前可预览结果，支持本地 AI，免费重命名 50 次。',
     },
     h1: 'AI 文件分类：按你的规则把文件整理进文件夹',
     accent: '按你的规则',

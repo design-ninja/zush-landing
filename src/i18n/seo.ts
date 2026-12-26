@@ -208,10 +208,12 @@ export function getLocalizedSeoForRoute(route: LocalizedRoute, locale: Locale): 
       : null;
 
   const isNonDefaultLocale = locale !== DEFAULT_LOCALE;
-  const robots = isNonDefaultLocale
-    && (LOCALIZATION_PAUSED || isSeoExcludedLocalizedRoute(route))
-    ? 'noindex, nofollow'
-    : seo.robots;
+  // Excluded translations stay out of the index but keep passing links on: they
+  // share the header and footer with indexable pages. BaseLayout already drops
+  // hreflang for them by route, so only the paused state needs `nofollow`.
+  let { robots } = seo;
+  if (isNonDefaultLocale && LOCALIZATION_PAUSED) robots = 'noindex, nofollow';
+  else if (isNonDefaultLocale && isSeoExcludedLocalizedRoute(route)) robots = 'noindex, follow';
 
   return {
     ...seo,

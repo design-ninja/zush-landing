@@ -1395,7 +1395,7 @@ export const professions = {
     "path": "/for-legal",
     "seo": {
       "title": "离线 AI 文件重命名的法律文档管理",
-      "description": "Zush 读取诉状、合同、信件、发现和扫描，然后为它们提供一致的、可搜索的文件名。将其与 Mac 或 Windows 上的现有文件夹、共享驱动器和 DMS 导出一起使用。"
+      "description": "Zush 读取诉状、合同、信件、发现和扫描，然后为它们提供一致的、可搜索的文件名。将其与 Mac 或 Windows 上的现有文件夹、共享驱动器和 DMS 导出一起使用。应用前可预览名称，改名后可恢复原文件名。"
     },
     "pageTitle": "法律文件管理",
     "hero": {

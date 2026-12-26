@@ -816,7 +816,7 @@ export const professions = {
   "medical": {
     "path": "/for-medical",
     "seo": {
-      "title": "Çevrimdışı AI Dosya Yeniden Adlandırma ile Sağlık Hizmetleri Doküman Yönetimi",
+      "title": "Çevrimdışı AI ile Sağlık Hizmetleri Doküman Yönetimi",
       "description": "Zush, sağlık hizmetleri belge yönetiminin dosya adı katmanını yönetir: muayenehanenizin seçtiği alanları kullanarak taranan tıbbi kayıtları, faksları, laboratuvar raporlarını ve alım formlarını yeniden adlandırır. Yerel Çevrimdışı Yapay Zeka veya kuruluş tarafından kontrol edilen BYOK ile EHR'nizin yanı sıra toplu önizleme ve geri alma özellikleriyle birlikte çalışır."
     },
     "pageTitle": "Tıbbi belge yönetimi",

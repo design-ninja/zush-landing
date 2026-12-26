@@ -4418,11 +4418,11 @@ const COPY: Record<Locale, LocaleCopy> = {
       },
       '/rename-design-files-with-ai': {
         title: 'AIでデザインファイルをリネーム · Figma・PSD',
-        description: 'AI デザインファイル リネームツール。Zush が Sketch、Figma、Illustrator、Photoshop のプレビューを読み取り、内容とプロジェクトの文脈に沿ってリネームします。',
+        description: 'AI デザインファイル リネームツール。Zush が Sketch、Figma、Illustrator、Photoshop のプレビューを読み取り、内容とプロジェクトの文脈に沿ってリネームします。50回まで無料です。',
       },
       '/rename-documents-with-ai': {
         title: 'AIで文書をリネーム · Office・iWork・テキスト',
-        description: 'AI 文書・電子書籍リネームツール。Zush が EPUB、FB2、Office、iWork、テキスト、CSV、XML、YAML、メール、字幕ファイルを読み取り、実際の内容に基づいてリネームします。',
+        description: 'AI 文書・電子書籍リネームツール。Zush が EPUB、FB2、Office、iWork、テキスト、CSV、XML、YAML、メール、字幕ファイルを読み取り、実際の内容に基づいてリネームします。50回まで無料です。',
       },
       '/rename-screenshots-with-ai': {
         title: 'AIでスクリーンショットをリネーム · Mac・Windows',
@@ -4651,7 +4651,7 @@ const COPY: Record<Locale, LocaleCopy> = {
       },
       '/rename-design-files-with-ai': {
         title: '用 AI 重命名设计文件 · Figma、Sketch、PSD',
-        description: 'AI 设计文件重命名工具。Zush 读取 Sketch、Figma、Illustrator 和 Photoshop 的视觉预览，按文件内容和项目上下文批量重命名设计稿。',
+        description: 'AI 设计文件重命名工具。Zush 读取 Sketch、Figma、Illustrator 和 Photoshop 的视觉预览，按文件内容和项目上下文批量重命名设计稿。应用前可预览建议，改名后可撤销，免费重命名 50 次。',
       },
       '/rename-documents-with-ai': {
         title: '用 AI 重命名文档 · Office、iWork、文本',

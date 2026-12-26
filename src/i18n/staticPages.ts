@@ -14,6 +14,8 @@ export interface StaticPageSection {
 
 export interface StaticPageCopy {
   title: string;
+  /** Overrides the default `<title> — Zush`, which is too short in CJK languages. */
+  seoTitle?: string;
   description: string;
   updated?: string;
   sections: StaticPageSection[];
@@ -33,7 +35,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
   de: {
     '/privacy-policy': {
       title: 'Datenschutz',
-      description: 'Wie Zush Dateiinhalt, Lizenzdaten, Zahlungen, Analysen und Drittanbieter verarbeitet.',
+      description: 'Wie Zush mit Dateien und personenbezogenen Daten umgeht: was dein Gerät verlässt, was nie, welche KI-Anbieter genutzt werden und wie der Offline-Modus läuft.',
       updated: 'Zuletzt aktualisiert: 25. Dezember 2026',
       sections: [
         { eyebrow: 'Daten', title: 'Welche Informationen verarbeitet werden', body: 'Zush verarbeitet ausgewählte oder überwachte Dateien, um KI-gestützte Namen, Tags und Metadaten zu erzeugen. Je nach Dateityp werden Vorschauen, extrahierter Text, kompakte Zusammenfassungen, Audio-Metadaten oder Transkripte verwendet.' },
@@ -43,7 +45,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/terms-of-service': {
       title: 'Nutzungsbedingungen',
-      description: 'Bedingungen für die Nutzung von Zush auf macOS und Windows.',
+      description: 'Bedingungen für die Nutzung von Zush auf Mac und Windows: Lizenz und Abo, zulässige Nutzung, Zahlungen, Haftung und Änderungen der Bedingungen.',
       updated: 'Zuletzt aktualisiert: 25. Dezember 2026',
       sections: [
         { eyebrow: 'Service', title: 'Beschreibung', body: 'Zush ist ein Desktop-Werkzeug zum Organisieren, Umbenennen und Verwalten von Dateimetadaten mit KI. Dazu gehören Audio-Unterstützung, Templates, Naming Blocks, Stapel-Umbenennung, Ordnerüberwachung, eigene Prompts, BYOK und Offline-KI.' },
@@ -53,7 +55,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/refund-policy': {
       title: 'Rückerstattungsrichtlinie',
-      description: 'So funktionieren Rückerstattungen für Zush PRO bei Käufen über Paddle und den Mac App Store.',
+      description: 'So funktionieren Rückerstattungen für Zush PRO bei Käufen über Paddle und den Mac App Store und wie du eine Rückerstattung anfragst.',
       updated: 'Zuletzt aktualisiert: 25. Dezember 2026',
       sections: [
         { eyebrow: 'Einmalkauf', title: '14 Tage Geld zurück', body: 'Zush PRO ist als bezahlter Plan erstattungsfähig. Wenn du nicht zufrieden bist, kannst du innerhalb von 14 Tagen ab Kaufdatum eine Rückerstattung anfragen.' },
@@ -65,7 +67,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
   fr: {
     '/privacy-policy': {
       title: 'Politique de confidentialité',
-      description: 'Comment Zush traite les fichiers, licences, paiements, analyses et services tiers.',
+      description: 'Comment Zush traite vos fichiers et données personnelles : ce qui quitte votre appareil, ce qui y reste, les fournisseurs IA utilisés et le mode hors ligne.',
       updated: 'Dernière mise à jour: 25 décembre 2026',
       sections: [
         { eyebrow: 'Données', title: 'Informations traitées', body: 'Zush traite les fichiers que vous sélectionnez ou surveillez pour générer des noms, tags et métadonnées avec l’IA. Selon le type, cela peut utiliser des aperçus, du texte extrait, des résumés compacts, des métadonnées audio ou des transcriptions.' },
@@ -75,7 +77,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/terms-of-service': {
       title: 'Conditions d’utilisation',
-      description: 'Conditions d’utilisation de Zush sur macOS et Windows.',
+      description: 'Conditions d’utilisation de Zush sur Mac et Windows : licence et abonnement, usage autorisé, paiements, responsabilité et modification des conditions.',
       updated: 'Dernière mise à jour: 25 décembre 2026',
       sections: [
         { eyebrow: 'Service', title: 'Description', body: 'Zush est un utilitaire desktop pour organiser, renommer et gérer les métadonnées de fichiers avec l’IA: audio, modèles, blocs de nommage, lots, surveillance, prompts personnalisés, BYOK et IA hors ligne.' },
@@ -85,7 +87,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/refund-policy': {
       title: 'Politique de remboursement',
-      description: 'Comment fonctionnent les remboursements de Zush PRO pour les achats via Paddle et le Mac App Store.',
+      description: 'Comment fonctionnent les remboursements de Zush PRO pour les achats via Paddle et le Mac App Store, et comment en faire la demande.',
       updated: 'Dernière mise à jour: 25 décembre 2026',
       sections: [
         { eyebrow: 'Achat unique', title: '14 jours pour changer d’avis', body: 'Zush PRO est remboursable sur les offres payantes. Si cela ne vous convient pas, vous pouvez demander un remboursement sous 14 jours après l’achat.' },
@@ -97,7 +99,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
   'pt-br': {
     '/privacy-policy': {
       title: 'Política de privacidade',
-      description: 'Como o Zush lida com arquivos, licença, pagamentos, análises e serviços terceiros.',
+      description: 'Como o Zush trata seus arquivos e dados pessoais: o que sai do dispositivo, o que não sai, quais provedores de IA são usados e como funciona o modo offline.',
       updated: 'Última atualização: 25 de dezembro de 2026',
       sections: [
         { eyebrow: 'Dados', title: 'Informações processadas', body: 'O Zush processa arquivos selecionados ou monitorados para gerar nomes, tags e metadados com IA. Dependendo do tipo, usa prévias, texto extraído, resumos compactos, metadados de áudio ou transcrições.' },
@@ -107,7 +109,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/terms-of-service': {
       title: 'Termos de serviço',
-      description: 'Termos de uso do Zush no macOS e Windows.',
+      description: 'Termos de uso do Zush no Mac e no Windows: licença e assinatura, uso permitido, pagamentos, responsabilidade e alterações destes termos.',
       updated: 'Última atualização: 25 de dezembro de 2026',
       sections: [
         { eyebrow: 'Serviço', title: 'Descrição', body: 'Zush é um utilitário desktop para organizar, renomear e gerenciar metadados de arquivos com IA: áudio, modelos, blocos de nomes, lotes, monitoramento, prompts personalizados, BYOK e IA offline.' },
@@ -117,7 +119,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/refund-policy': {
       title: 'Política de reembolso',
-      description: 'Como funcionam os reembolsos do Zush PRO em compras pela Paddle e pela Mac App Store.',
+      description: 'Como funcionam os reembolsos do Zush PRO em compras pela Paddle e pela Mac App Store, e como solicitar um reembolso.',
       updated: 'Última atualização: 25 de dezembro de 2026',
       sections: [
         { eyebrow: 'Compra única', title: '14 dias de garantia', body: 'Zush PRO é reembolsável nos planos pagos. Se não ficar satisfeito, você pode pedir reembolso em até 14 dias após a compra.' },
@@ -129,7 +131,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
   es: {
     '/privacy-policy': {
       title: 'Política de privacidad',
-      description: 'Cómo Zush trata archivos, licencia, pagos, analítica y servicios de terceros.',
+      description: 'Cómo trata Zush tus archivos y datos personales: qué sale de tu dispositivo, qué no, qué proveedores de IA se usan y cómo funciona el modo sin conexión.',
       updated: 'Última actualización: 25 de diciembre de 2026',
       sections: [
         { eyebrow: 'Datos', title: 'Información procesada', body: 'Zush procesa archivos seleccionados o vigilados para generar nombres, etiquetas y metadatos con IA. Según el tipo, usa vistas previas, texto extraído, resúmenes compactos, metadatos de audio o transcripciones.' },
@@ -139,7 +141,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/terms-of-service': {
       title: 'Términos de servicio',
-      description: 'Términos para usar Zush en macOS y Windows.',
+      description: 'Términos para usar Zush en Mac y Windows: licencia y suscripción, uso permitido, pagos, responsabilidad y cambios en estos términos.',
       updated: 'Última actualización: 25 de diciembre de 2026',
       sections: [
         { eyebrow: 'Servicio', title: 'Descripción', body: 'Zush es una utilidad de escritorio para organizar, renombrar y gestionar metadatos con IA: audio, plantillas, bloques de nombres, lotes, monitoreo, prompts personalizados, BYOK e IA offline.' },
@@ -149,7 +151,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/refund-policy': {
       title: 'Política de reembolso',
-      description: 'Cómo funcionan los reembolsos de Zush PRO en compras a través de Paddle y Mac App Store.',
+      description: 'Cómo funcionan los reembolsos de Zush PRO en compras a través de Paddle y Mac App Store, y cómo solicitar un reembolso.',
       updated: 'Última actualización: 25 de diciembre de 2026',
       sections: [
         { eyebrow: 'Compra única', title: '14 días de garantía', body: 'Zush PRO es reembolsable en los planes pagos. Si no estás satisfecho, puedes pedir reembolso dentro de los 14 días posteriores a la compra.' },
@@ -161,7 +163,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
   nl: {
     '/privacy-policy': {
       title: 'Privacybeleid',
-      description: 'Hoe Zush omgaat met bestanden, licenties, betalingen, analyse en externe services.',
+      description: 'Hoe Zush omgaat met je bestanden en persoonsgegevens: wat je apparaat verlaat, wat niet, welke AI-providers worden gebruikt en hoe de offlinemodus werkt.',
       updated: 'Laatst bijgewerkt: 25 december 2026',
       sections: [
         { eyebrow: 'Data', title: 'Welke informatie wordt verwerkt', body: 'Zush verwerkt geselecteerde of bewaakte bestanden om AI-namen, tags en metadata te maken. Afhankelijk van het type gebruikt Zush previews, geëxtraheerde tekst, compacte samenvattingen, audiometadata of transcripties.' },
@@ -171,7 +173,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/terms-of-service': {
       title: 'Servicevoorwaarden',
-      description: 'Voorwaarden voor het gebruik van Zush op macOS en Windows.',
+      description: 'Voorwaarden voor het gebruik van Zush op Mac en Windows: licentie en abonnement, toegestaan gebruik, betalingen, aansprakelijkheid en wijzigingen.',
       updated: 'Laatst bijgewerkt: 25 december 2026',
       sections: [
         { eyebrow: 'Service', title: 'Beschrijving', body: 'Zush is een desktoptool om bestanden met AI te organiseren, hernoemen en van metadata te voorzien: audio, templates, Naming Blocks, batches, mapbewaking, eigen prompts, BYOK en offline AI.' },
@@ -181,7 +183,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/refund-policy': {
       title: 'Terugbetalingsbeleid',
-      description: 'Zo werken terugbetalingen voor Zush PRO bij aankopen via Paddle en de Mac App Store.',
+      description: 'Zo werken terugbetalingen voor Zush PRO bij aankopen via Paddle en de Mac App Store, en zo vraag je een terugbetaling aan.',
       updated: 'Laatst bijgewerkt: 25 december 2026',
       sections: [
         { eyebrow: 'Eenmalige aankoop', title: '14 dagen garantie', body: 'Zush PRO is terugbetaalbaar voor betaalde plannen. Ben je niet tevreden, dan kun je binnen 14 dagen na aankoop terugbetaling aanvragen.' },
@@ -193,7 +195,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
   it: {
     '/privacy-policy': {
       title: 'Informativa sulla privacy',
-      description: 'Come Zush gestisce file, licenze, pagamenti, analisi e servizi di terze parti.',
+      description: 'Come Zush tratta i tuoi file e dati personali: cosa lascia il dispositivo, cosa no, quali provider IA vengono usati e come funziona la modalità offline.',
       updated: 'Ultimo aggiornamento: 25 dicembre 2026',
       sections: [
         { eyebrow: 'Dati', title: 'Informazioni elaborate', body: 'Zush elabora file selezionati o monitorati per generare nomi, tag e metadati con IA. In base al tipo usa anteprime, testo estratto, riassunti compatti, metadati audio o trascrizioni.' },
@@ -203,7 +205,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/terms-of-service': {
       title: 'Termini di servizio',
-      description: 'Condizioni per usare Zush su macOS e Windows.',
+      description: 'Condizioni per usare Zush su Mac e Windows: licenza e abbonamento, uso consentito, pagamenti, responsabilità e modifiche alle condizioni.',
       updated: 'Ultimo aggiornamento: 25 dicembre 2026',
       sections: [
         { eyebrow: 'Servizio', title: 'Descrizione', body: 'Zush è un utility desktop per organizzare, rinominare e gestire metadati con IA: audio, modelli, blocchi di nomi, batch, monitoraggio cartelle, prompt personalizzati, BYOK e IA offline.' },
@@ -213,7 +215,7 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/refund-policy': {
       title: 'Politica di rimborso',
-      description: 'Come funzionano i rimborsi di Zush PRO per gli acquisti tramite Paddle e Mac App Store.',
+      description: 'Come funzionano i rimborsi di Zush PRO per gli acquisti tramite Paddle e Mac App Store, e come richiedere un rimborso.',
       updated: 'Ultimo aggiornamento: 25 dicembre 2026',
       sections: [
         { eyebrow: 'Acquisto unico', title: 'Garanzia di 14 giorni', body: 'Zush PRO è un acquisto unico. Se non sei soddisfatto, puoi chiedere il rimborso entro 14 giorni dall’acquisto.' },
@@ -225,7 +227,8 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
   ja: {
     '/privacy-policy': {
       title: 'プライバシーポリシー',
-      description: 'Zush がファイル、ライセンス、支払い、分析、外部サービスを扱う方法。',
+      seoTitle: 'プライバシーポリシー — Zush AIファイル整理アプリ',
+      description: 'Zush がファイルと個人データをどう扱うかを説明します。デバイスの外に送られる情報と送られない情報、利用する AI プロバイダー、ライセンスと支払い、分析、外部サービス、オフライン AI モードについて記載しています。',
       updated: '最終更新: 2026年12月25日',
       sections: [
         { eyebrow: 'データ', title: '処理される情報', body: 'Zush は選択または監視されたファイルを処理し、AI による名前、タグ、メタデータを生成します。種類によりプレビュー、抽出テキスト、要約、音声メタデータ、文字起こしを利用できます。' },
@@ -235,7 +238,8 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/terms-of-service': {
       title: '利用規約',
-      description: 'macOS と Windows で Zush を利用するための条件。',
+      seoTitle: '利用規約 — Zush AIファイル整理アプリ',
+      description: 'Mac と Windows で Zush を利用するための条件です。ライセンスとサブスクリプション、許可される使い方、支払い、AI が生成した名前の確認、責任の範囲、規約の変更について記載しています。',
       updated: '最終更新: 2026年12月25日',
       sections: [
         { eyebrow: 'サービス', title: '説明', body: 'Zush は AI でファイル名とメタデータを整理するデスクトップツールです。音声、テンプレート、命名ブロック、一括リネーム、フォルダ監視、カスタムプロンプト、BYOK、Offline AI を含みます。' },
@@ -245,7 +249,8 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/refund-policy': {
       title: '返金ポリシー',
-      description: 'Paddle および Mac App Store で購入した Zush PRO の返金について。',
+      seoTitle: '返金ポリシー — Zush AIファイル整理アプリ',
+      description: 'Paddle および Mac App Store で購入した Zush PRO の返金について説明します。返金の対象となる条件、申請の方法、問い合わせ先、処理にかかる時間、返金先の支払い方法を確認できます。',
       updated: '最終更新: 2026年12月25日',
       sections: [
         { eyebrow: '買い切り', title: '14日間保証', body: 'Zush PRO の有料プランは返金対象です。満足できない場合、購入日から14日以内に返金を申請できます。' },
@@ -257,7 +262,8 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
   ko: {
     '/privacy-policy': {
       title: '개인정보 처리방침',
-      description: 'Zush가 파일, 라이선스, 결제, 분석, 타사 서비스를 처리하는 방식.',
+      seoTitle: '개인정보 처리방침 — Zush AI 파일 정리 앱',
+      description: 'Zush가 파일과 개인정보를 처리하는 방식을 설명합니다. 기기 밖으로 전송되는 정보와 전송되지 않는 정보, 사용하는 AI 제공업체, 결제, 분석, 타사 서비스, 오프라인 AI 모드를 다룹니다.',
       updated: '마지막 업데이트: 2026년 12월 25일',
       sections: [
         { eyebrow: '데이터', title: '처리되는 정보', body: 'Zush는 선택하거나 모니터링하는 파일을 처리해 AI 이름, 태그, 메타데이터를 생성합니다. 파일 유형에 따라 미리보기, 추출 텍스트, 요약, 오디오 메타데이터, 전사를 사용할 수 있습니다.' },
@@ -267,7 +273,8 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/terms-of-service': {
       title: '이용 약관',
-      description: 'macOS 및 Windows에서 Zush를 사용하기 위한 조건.',
+      seoTitle: '이용 약관 — Zush AI 파일 정리 앱',
+      description: 'Mac과 Windows에서 Zush를 사용하기 위한 조건입니다. 라이선스와 구독, 허용되는 사용, 결제, AI가 만든 이름의 확인, 책임의 범위, 약관 변경에 관한 내용을 담고 있습니다.',
       updated: '마지막 업데이트: 2026년 12월 25일',
       sections: [
         { eyebrow: '서비스', title: '설명', body: 'Zush는 AI로 파일 이름과 메타데이터를 정리하는 데스크톱 도구입니다. 오디오, 템플릿, Naming Blocks, 일괄 이름 변경, 폴더 모니터링, 사용자 프롬프트, BYOK, 오프라인 AI를 포함합니다.' },
@@ -277,7 +284,8 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/refund-policy': {
       title: '환불 정책',
-      description: 'Paddle 및 Mac App Store에서 구매한 Zush PRO의 환불 안내.',
+      seoTitle: '환불 정책 — Zush AI 파일 정리 앱',
+      description: 'Paddle 및 Mac App Store에서 구매한 Zush PRO의 환불 방법을 설명합니다. 환불 조건, 신청 방법, 문의처, 처리 기간, 환불되는 결제 수단을 확인할 수 있습니다.',
       updated: '마지막 업데이트: 2026년 12월 25일',
       sections: [
         { eyebrow: '일회성 구매', title: '14일 보장', body: 'Zush PRO 유료 플랜은 환불 대상입니다. 만족하지 않으면 구매일로부터 14일 이내 환불을 요청할 수 있습니다.' },
@@ -289,7 +297,8 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
   'zh-cn': {
     '/privacy-policy': {
       title: '隐私政策',
-      description: 'Zush 如何处理文件、许可证、支付、分析和第三方服务。',
+      seoTitle: '隐私政策 — Zush AI 文件整理工具',
+      description: '说明 Zush 如何处理您的文件和个人数据：哪些信息会离开设备，哪些不会，使用哪些 AI 提供商，许可证、支付、分析和第三方服务如何处理，以及怎样改用在本机运行的离线 AI 模式。如有隐私方面的问题，可通过文中的邮箱联系我们。',
       updated: '最后更新：2026 年 12 月 25 日',
       sections: [
         { eyebrow: '数据', title: '处理哪些信息', body: 'Zush 会处理你选择或监控的文件，用 AI 生成名称、标签和元数据。根据文件类型，音频还可使用元数据或转录上下文。' },
@@ -299,7 +308,8 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/terms-of-service': {
       title: '服务条款',
-      description: '在 macOS 和 Windows 上使用 Zush 的条款。',
+      seoTitle: '服务条款 — Zush AI 文件整理工具',
+      description: '在 Mac 和 Windows 上使用 Zush 的条款，内容包括许可证与订阅规则、允许的使用方式、付款、AI 生成名称的核对责任、免责与责任范围，以及条款如何变更。使用 Zush 之前，请先阅读这些条款。',
       updated: '最后更新：2026 年 12 月 25 日',
       sections: [
         { eyebrow: '服务', title: '说明', body: 'Zush 是用 AI 整理、重命名并管理文件元数据的桌面工具，支持音频、模板、命名块、批量重命名、文件夹监控、自定义提示词、BYOK 和离线 AI。' },
@@ -309,7 +319,8 @@ const staticPages: Partial<Record<Exclude<Locale, 'en'>, Record<StaticLocalizedR
     },
     '/refund-policy': {
       title: '退款政策',
-      description: '通过 Paddle 和 Mac App Store 购买的 Zush PRO 的退款说明。',
+      seoTitle: '退款政策 — Zush AI 文件整理工具',
+      description: '通过 Paddle 和 Mac App Store 购买的 Zush PRO 的退款说明，内容包括哪些情况可以退款、申请退款的方法和联系邮箱、处理所需的时间，以及款项如何退回到您购买时使用的付款方式。',
       updated: '最后更新：2026 年 12 月 25 日',
       sections: [
         { eyebrow: '一次性购买', title: '14 天保证', body: 'Zush PRO 付费方案可退款。如果不满意，你可以在购买日起 14 天内申请退款。' },

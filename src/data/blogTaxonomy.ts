@@ -155,7 +155,7 @@ export const BLOG_PUBLIC_TAGS: Record<BlogPublicTagSlug, BlogPublicTagMeta> = {
       'Workflows for organizing downloads folders and automatically naming new incoming files',
     seoTitle: 'Downloads Folder Organization Guides — Zush Blog',
     seoDescription:
-      'Learn how to organize downloads folders and automatically rename new files on Mac and Windows.',
+      'Learn how to organize downloads folders and automatically rename new files on Mac and Windows. Guides cover folder rules, monitoring and cleanup.',
   },
   'file-explorer': {
     slug: 'file-explorer',

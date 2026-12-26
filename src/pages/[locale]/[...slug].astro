@@ -112,7 +112,7 @@ const staticCopy = isStaticLocalizedRoute(route) ? getStaticPageCopy(locale as E
 const staticSeo = staticCopy
   ? {
       ...seo,
-      title: `${staticCopy.title} — Zush`,
+      title: staticCopy.seoTitle ?? `${staticCopy.title} — Zush`,
       description: staticCopy.description,
       canonicalPath: localizedPath,
     }
