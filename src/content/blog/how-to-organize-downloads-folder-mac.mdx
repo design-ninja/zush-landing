@@ -9,7 +9,7 @@ tags:
   - "File Organization"
   - "Downloads"
 tldr: "Delete obvious junk, move active files into a few stable destinations, fix weak filenames, and repeat a five-minute review every week. Automate only the file types that arrive predictably."
-reviewed: "2026-09-28"
+reviewed: "2026-12-26"
 ---
 import BlogExampleBanner from '@/components/blog/BlogExampleBanner.astro';
 import BlogProductIntro from '@/components/blog/BlogProductIntro.astro';
@@ -19,28 +19,6 @@ Quick answer: organize the Downloads folder on Mac by treating it as an inbox, n
 The Downloads folder gets messy because it is not a destination. It is a landing zone. Files arrive there quickly, under inconsistent names, and without any shared structure. If you want to organize Downloads on Mac, the goal is not to create a perfect filing cabinet. It is to stop random files from accumulating faster than you can process them.
 
 A good system starts with a few broad categories and a short review habit. Automation comes later, after you know which files arrive often enough to justify a rule.
-
-## Sort mixed files into folders with AI
-
-[Zush](/ai-file-sorter) can give supported files descriptive names and group them into real folders by content in the same batch. **AI folder sorting works on Mac and Windows.** Leave **Folder rules** empty for Auto grouping, or describe the groups in plain language. For mixed files, try:
-
-> Group invoices by company and receipts by month.
-
-1. Add a small copied batch in **AI Rename** and select a Template.
-2. Enable **+ Sort** and choose the **Destination folder**, which is the root for the sorted subfolders. Without a separate destination, the source folder remains the root.
-3. Enter the grouping instruction in **Folder rules**. **Naming Blocks** set the filename format separately.
-4. Enable **Reuse existing folders** if suitable groups already exist inside the destination root. Zush can create a new folder when none fits.
-5. Review both the proposed names and folder groups. Correct folder names or file placement before applying the batch.
-
-![Zush for Mac previewing content-based folder groups and proposed filenames before Rename & sort](/images/showcase/macos/folder-sorting-light.webp)
-
-Save the tested destination and rules in the Template. Assign it to **Monitor** to rename and sort new files arriving directly inside the watched folder. This does not retroactively reorganize files already processed. With sorting off and the original destination selected, files keep their current folder.
-
-Follow the [step-by-step Mac sorting guide](/blog/sort-files-into-folders-with-ai-mac) or see the [folder sorting documentation](/docs/folder-sorting) and [30 example Folder rules](/blog/ai-folder-sorting-prompts).
-
-To compare Zush with other organizers, prices included, see the [AI file organizer](/ai-file-organizer) page.
-
-<BlogExampleBanner task="folder" platform="mac" />
 
 ## Pick the right level of organization
 
@@ -68,9 +46,6 @@ Start with the least complicated option that keeps the folder under control. A s
 
 The folder collects files from everywhere:
 
-![Zush folder monitoring settings for automatic file renaming](/images/showcase/macos/monitor-light.webp)
-
-
 - browser downloads
 - screenshots moved from the Desktop
 - email attachments
@@ -97,9 +72,6 @@ Keep those three folders temporary. Move completed work to its project or dated 
 Do not create twenty subfolders on day one. The system should be easy enough to maintain when you are busy. Apple's [Finder guide to organizing files](https://support.apple.com/guide/mac-help/mh26885/mac) covers the built-in folder and move operations if you are new to Finder.
 
 ## The two biggest wins: naming and triage
-
-
-![Zush naming pattern configuration with format template and localization options](/images/showcase/macos/naming-light.webp)
 
 ### 1. Triage the folder regularly
 
@@ -134,7 +106,22 @@ Downloaded web images often have useless or duplicate names. Descriptive filenam
 
 If you regularly download invoices, reports, or exports with similar patterns, route them into staging folders for quick review.
 
-For an existing pile of `attachment.pdf` files, use the [one-time Mac PDF batch workflow](/blog/rename-pdf-files-with-ai-mac). For documents arriving every week, use the [PDF intake folder and monitoring workflow](/blog/rename-pdf-files-automatically). Zush handles content-aware naming and optional AI folder sorting. Choose a destination and use Auto or describe the grouping in Folder rules. A separate routing tool is useful for deterministic conditions or scripts.
+For an existing pile of `attachment.pdf` files, use the [one-time Mac PDF batch workflow](/blog/rename-pdf-files-with-ai-mac). For documents arriving every week, use the [PDF intake folder and monitoring workflow](/blog/rename-pdf-files-automatically).
+
+### Clear a large backlog in one batch
+
+If Downloads already holds hundreds of files, sorting them one by one takes an evening. [Zush](/ai-file-sorter) can suggest a name and a folder for each file in one list:
+
+1. Leave installers and archives out, and add the rest in **AI Rename**.
+2. Turn on **Detect duplicate files** in the Template. Exact copies such as `invoice (1).pdf` are found by content, and you choose whether to keep them, mark them, or move them to the Trash.
+3. Turn on **+ Sort**, pick a destination outside Downloads, and describe the groups, for example "Invoices by company, receipts by month, everything else by topic."
+4. Check the names and folders, then apply. If you change your mind, undo the batch in **Activity**.
+
+![Zush for Mac previewing proposed filenames and folders before a batch is applied](/images/showcase/macos/folder-sorting-light.webp)
+
+After that, [Monitor](/docs/folder-monitoring) can use the same Template for new downloads. Folder sorting applies to files that arrive directly in Downloads, so what you put in `Action` and `Reference` stays there. The [Mac sorting guide](/blog/sort-files-into-folders-with-ai-mac) walks through each screen, and there are [30 example folder rules](/blog/ai-folder-sorting-prompts) to borrow from.
+
+<BlogExampleBanner task="folder" platform="mac" />
 
 ## Decide what to do with each download
 
@@ -154,7 +141,7 @@ Renaming makes a file recognizable; moving it gives it a permanent home. A saved
 
 Automation does not have to move or rename anything. A [Finder Smart Folder](https://support.apple.com/guide/mac-help/create-or-change-a-smart-folder-mchlp2804/mac) can show files that match criteria such as kind, date opened, or filename content while the originals stay in place. Finder [tags](https://support.apple.com/guide/mac-help/use-tags-to-organize-files-mchlp15236/mac) are useful for temporary states such as `Action`, `Waiting`, or `Reference`.
 
-For a broader automation strategy, see [How to Automate File Organization on macOS](/blog/automate-file-organization-macos). For a complete status-and-search setup, follow the [Finder tags and Smart Folders guide](/blog/finder-tags-guide-organize-files-mac). If you are deciding between naming and folder-moving apps, use the [Mac file organizer comparison](/blog/best-ai-file-organizers-mac). Students handling lecture notes, readings, assignments, and exports can use the [student file organization workflow for Mac](/blog/file-organization-tips-students-mac).
+For a broader automation strategy, see [How to Automate File Organization on macOS](/blog/automate-file-organization-macos). For a complete status-and-search setup, follow the [Finder tags and Smart Folders guide](/blog/finder-tags-guide-organize-files-mac). If you are deciding between naming and folder-moving apps, use the [Mac file organizer comparison](/blog/best-ai-file-organizers-mac) or see the [AI file organizer](/ai-file-organizer) page. Students handling lecture notes, readings, assignments, and exports can use the [student file organization workflow for Mac](/blog/file-organization-tips-students-mac).
 
 ## A practical weekly workflow
 
@@ -165,8 +152,6 @@ For a broader automation strategy, see [How to Automate File Organization on mac
 5. **Review old leftovers** and archive or delete files that no longer have a purpose.
 
 Stop after five minutes. A small repeatable reset works better than turning the folder into a weekend project.
-
-![Zush Monitor tab set up to organize the Downloads folder on Mac automatically](/images/showcase/macos/monitor-light.webp)
 
 
 ## Common mistakes
