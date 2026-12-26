@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.36.1] - 2026-12-26
+### Improved
+- Music with missing tags is now recognized by its sound, so the Artist, Track Title and Genre blocks get filled in. Your own tags always come first. If the song can't be recognized, the file keeps the name its other details give it.
+### Fixed
+- Dates without a day stay readable in names. For example, 03/2025 becomes 03-2025 instead of 032025.
+- E-books with very long chapters are read correctly instead of failing.
+- After you close a payment window during checkout, the checkout page always continues.
+
 ## [3.36.0] - 2026-12-26
 ### New
 - Ollama setup now suggests models that suit your Mac. On Apple silicon with 16 GB of memory or more, one model names files and another sorts them into folders. Each model has its own download, and you can pick them separately.
