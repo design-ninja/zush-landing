@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.28.0.0] - 2026-12-27
+
+### Added
+- The Microsoft Store version of Zush can now update itself. When a new version is available, an Update Zush button appears in the sidebar. Settings has a new Updates section, where you can check for a new version and open the changelog. An update doesn't start while Zush is working on your files.
+- Some older .mpg, .mpeg and .m2v videos that could only be named from their file name are now read for their content and shown with a thumbnail. This needs the MPEG-2 Video Extension from the Microsoft Store.
+
+### Improved
+- When the frames of a video can't be read and its name stays the same, the list now says "Video frames can't be read" instead of "Same name suggested".
+- Music tagged with a title but no artist now gets its artist from song recognition when your naming pattern has the Artist block and you use cloud AI.
+
+### Fixed
+- A month without a day, such as March 2025 or 2025-03, no longer turns into the first of that month in file names and folder sorting.
+
+
 ## [3.27.0.0] - 2026-12-26
 
 ### Added
